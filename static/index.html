@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Test Recommendation Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .step-indicator {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 12px;
+            color: #6c757d;
+            font-weight: 600;
+        }
+
+        .question {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+
+        .options {
+            space-y: 12px;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #28a745;
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #28a745;
+        }
+
+        .input-field.required {
+            border-color: #dc3545;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+        }
+
+        .results.active {
+            display: block;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .results h2 {
+            color: #28a745;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .recommended-tests {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .test-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            font-weight: 600;
+        }
+
+        .notes {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .note-item {
+            background: #e7f3ff;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 3px solid #007bff;
+            font-size: 14px;
+        }
+
+        .discount-note {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #28a745;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .header {
+                padding: 25px 20px;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Find Your Perfect English Test</h1>
+            <p>Get personalized recommendations for studying abroad</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="content">
+            <!-- Question 1: Country -->
+            <div class="question-container active" id="q1">
+                <div class="step-indicator">Step 1 of 7</div>
+                <div class="question">Which country are you planning to study in?</div>
+                <div class="options">
+                    <button class="option" data-value="uk">United Kingdom</button>
+                    <button class="option" data-value="canada">Canada</button>
+                    <button class="option" data-value="australia">Australia</button>
+                    <button class="option" data-value="usa">United States</button>
+                    <button class="option" data-value="other_europe">Other European Countries</button>
+                    <button class="option" data-value="other">Other Countries</button>
+                </div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn1" disabled>Continue</button>
+            </div>
+
+            <!-- Question 2: Universities -->
+            <div class="question-container" id="q2">
+                <div class="step-indicator">Step 2 of 7</div>
+                <div class="question">Do you already know your target universities?</div>
+                <div class="options">
+                    <button class="option" data-value="yes">Yes, I have specific universities in mind</button>
+                    <button class="option" data-value="no">No, I'm still exploring options</button>
+                </div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn2" disabled>Continue</button>
+            </div>
+
+            <!-- Question 2b: University Names -->
+            <div class="question-container" id="q2b" style="display: none;">
+                <div class="step-indicator">Step 2b of 7</div>
+                <div class="question">Please share your target universities:</div>
+                <textarea class="input-field" id="universities" placeholder="e.g., Harvard University, Oxford University, University of Toronto..." rows="3"></textarea>
+                <button class="btn" onclick="nextQuestion()">Continue</button>
+            </div>
+
+            <!-- Question 3: Timeline -->
+            <div class="question-container" id="q3">
+                <div class="step-indicator">Step 3 of 7</div>
+                <div class="question">How soon do you need your test results?</div>
+                <div class="options">
+                    <button class="option" data-value="<1 week">Less than 1 week (urgent)</button>
+                    <button class="option" data-value="2-3 weeks">2-3 weeks</button>
+                    <button class="option" data-value=">3 weeks">More than 3 weeks</button>
+                </div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn3" disabled>Continue</button>
+            </div>
+
+            <!-- Question 4: Test Mode -->
+            <div class="question-container" id="q4">
+                <div class="step-indicator">Step 4 of 7</div>
+                <div class="question">What's your preferred test format?</div>
+                <div class="options">
+                    <button class="option" data-value="computer">Computer-based test</button>
+                    <button class="option" data-value="paper">Paper-based test</button>
+                    <button class="option" data-value="no_preference">No preference</button>
+                </div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn4" disabled>Continue</button>
+            </div>
+
+            <!-- Question 5: Location -->
+            <div class="question-container" id="q5">
+                <div class="step-indicator">Step 5 of 7</div>
+                <div class="question">Where will you take the test?</div>
+                <input type="text" class="input-field" id="testLocation" placeholder="Enter your city">
+                <button class="btn" onclick="nextQuestion()">Continue</button>
+            </div>
+
+            <!-- Question 6: Contact Info -->
+            <div class="question-container" id="q6">
+                <div class="step-indicator">Step 6 of 7</div>
+                <div class="question">Almost done! Please share your contact details to receive your personalized recommendations:</div>
+                <input type="text" class="input-field" id="userName" placeholder="Your Full Name *" required>
+                <input type="email" class="input-field" id="userEmail" placeholder="Your Email Address *" required>
+                <input type="tel" class="input-field" id="userPhone" placeholder="Phone Number (Optional)">
+                <div class="error-message" id="contactError"></div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn6">Get My Recommendations</button>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Generating your personalized recommendations...</p>
+            </div>
+
+            <!-- Results -->
+            <div class="results" id="results">
+                <h2>Your Personalized Test Recommendations</h2>
+                <div class="recommended-tests" id="recommendedTests"></div>
+                <div class="notes" id="notesSection"></div>
+                <button class="btn btn-secondary" onclick="restartQuiz()">Take Quiz Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz state management
+        let currentQuestion = 1;
+        let responses = {};
+        const totalQuestions = 7;
+
+        // Initialize quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Option selection handlers
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const container = this.closest('.question-container');
+                    const questionId = container.id;
+                    
+                    // Remove selected class from siblings
+                    container.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store response
+                    const value = this.getAttribute('data-value');
+                    storeResponse(questionId, value);
+                    
+                    // Enable next button
+                    const nextBtn = container.querySelector('.btn');
+                    if (nextBtn) {
+                        nextBtn.disabled = false;
+                    }
+                });
+            });
+        }
+
+        function storeResponse(questionId, value) {
+            switch(questionId) {
+                case 'q1':
+                    responses.country = value;
+                    break;
+                case 'q2':
+                    responses.knows_universities = value === 'yes';
+                    break;
+                case 'q3':
+                    responses.test_urgency = value;
+                    break;
+                case 'q4':
+                    responses.test_mode = value;
+                    break;
+            }
+        }
+
+        function nextQuestion() {
+            // Handle special cases
+            if (currentQuestion === 2 && responses.knows_universities) {
+                // Show university input
+                document.getElementById('q2').style.display = 'none';
+                document.getElementById('q2b').style.display = 'block';
+                return;
+            }
+            
+            if (currentQuestion === 2 && document.getElementById('q2b').style.display === 'block') {
+                // Store university input
+                responses.target_universities = document.getElementById('universities').value;
+                document.getElementById('q2b').style.display = 'none';
+            }
+            
+            if (currentQuestion === 5) {
+                responses.test_location = document.getElementById('testLocation').value;
+            }
+            
+            if (currentQuestion === 6) {
+                if (!validateContactInfo()) {
+                    return;
+                }
+                responses.name = document.getElementById('userName').value.trim();
+                responses.email = document.getElementById('userEmail').value.trim();
+                responses.phone = document.getElementById('userPhone').value.trim();
+                
+                // Submit quiz
+                submitQuiz();
+                return;
+            }
+
+            // Move to next question
+            currentQuestion++;
+            if (currentQuestion <= totalQuestions) {
+                showQuestion(currentQuestion);
+                updateProgress();
+            }
+        }
+
+        function showQuestion(questionNum) {
+            // Hide all questions
+            document.querySelectorAll('.question-container').forEach(q => {
+                q.classList.remove('active');
+            });
+            
+            // Show current question
+            const currentQ = document.getElementById(`q${questionNum}`);
+            if (currentQ) {
+                currentQ.classList.add('active');
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion - 1) / (totalQuestions - 1)) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        function validateContactInfo() {
+            const name = document.getElementById('userName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const errorDiv = document.getElementById('contactError');
+            
+            if (!name || !email) {
+                errorDiv.textContent = 'Name and email are required fields.';
+                return false;
+            }
+            
+            if (!isValidEmail(email)) {
+                errorDiv.textContent = 'Please enter a valid email address.';
+                return false;
+            }
+            
+            errorDiv.textContent = '';
+            return true;
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        async function submitQuiz() {
+            // Show loading
+            document.getElementById('q6').classList.remove('active');
+            document.getElementById('loading').classList.add('active');
+            
+            try {
+                const response = await fetch('/api/submit-quiz', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(responses)
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to submit quiz');
+                }
+                
+                const result = await response.json();
+                displayResults(result.recommendations);
+                
+            } catch (error) {
+                console.error('Error submitting quiz:', error);
+                alert('Sorry, there was an error processing your quiz. Please try again.');
+            } finally {
+                document.getElementById('loading').classList.remove('active');
+            }
+        }
+
+        function displayResults(recommendations) {
+            const testsContainer = document.getElementById('recommendedTests');
+            const notesContainer = document.getElementById('notesSection');
+            
+            // Display recommended tests
+            testsContainer.innerHTML = '<h3 style="margin-bottom: 15px; color: #2c3e50;">Recommended Tests for You:</h3>';
+            recommendations.recommended_tests.forEach(test => {
+                testsContainer.innerHTML += `<div class="test-item">${test}</div>`;
+            });
+            
+            // Display notes
+            if (recommendations.notes.length > 0) {
+                notesContainer.innerHTML = '<h4 style="margin-bottom: 10px; color: #2c3e50;">Important Information:</h4>';
+                recommendations.notes.forEach(note => {
+                    const isDiscount = note.includes('GALVANIZE2025');
+                    const noteClass = isDiscount ? 'note-item discount-note' : 'note-item';
+                    notesContainer.innerHTML += `<div class="${noteClass}">${note}</div>`;
+                });
+            }
+            
+            // Show results
+            document.getElementById('results').classList.add('active');
+            updateProgress();
+        }
+
+        function restartQuiz() {
+            currentQuestion = 1;
+            responses = {};
+            
+            // Reset all inputs
+            document.querySelectorAll('.input-field').forEach(input => input.value = '');
+            document.querySelectorAll('.option').forEach(option => option.classList.remove('selected'));
+            document.querySelectorAll('.btn').forEach(btn => btn.disabled = true);
+            document.getElementById('nextBtn1').disabled = true;
+            
+            // Hide all sections except first question
+            document.querySelectorAll('.question-container, .loading, .results').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            document.getElementById('q1').classList.add('active');
+            document.getElementById('q2b').style.display = 'none';
+            
+            updateProgress();
+        }
+    </script>
+</body>
+</html>
