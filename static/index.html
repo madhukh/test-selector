@@ -4,32 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Test Recommendation Quiz</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #6366f1;
-            --primary-dark: #4f46e5;
-            --secondary-color: #06b6d4;
+            /* Brand Colors - From Reference Site */
+            --primary-color: #3b5bff;
+            --primary-dark: #13217c;
+            --secondary-color: #cc00cc;
+            --accent-color: #e6ebff;
             --success-color: #10b981;
             --warning-color: #f59e0b;
             --error-color: #ef4444;
-            --gray-50: #f9fafb;
-            --gray-100: #f3f4f6;
+            
+            /* Brand Gray Scale */
+            --gray-50: #f5f5f5;
+            --gray-100: #e6ebff;
             --gray-200: #e5e7eb;
             --gray-300: #d1d5db;
             --gray-400: #9ca3af;
-            --gray-500: #6b7280;
+            --gray-500: #808080;
             --gray-600: #4b5563;
             --gray-700: #374151;
-            --gray-800: #1f2937;
+            --gray-800: #333333;
             --gray-900: #111827;
             --white: #ffffff;
-            --border-radius: 12px;
-            --border-radius-lg: 16px;
+            
+            /* Brand Typography */
+            --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            /* Brand Spacing & Borders */
+            --border-radius: 10px;
+            --border-radius-lg: 20px;
+            --spacing-xs: 8px;
+            --spacing-sm: 15px;
+            --spacing-md: 20px;
+            --spacing-lg: 30px;
+            --spacing-xl: 35px;
+            
+            /* Brand Shadows */
             --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --shadow: 0 2px 8px 0 rgb(59 91 255 / 0.1);
+            --shadow-lg: 0 4px 16px 0 rgb(59 91 255 / 0.15);
+            --shadow-xl: 0 8px 24px 0 rgb(59 91 255 / 0.2);
         }
 
         * {
@@ -39,15 +56,17 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-            background: linear-gradient(135deg, var(--gray-50) 0%, #e0e7ff 50%, var(--gray-100) 100%);
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, var(--gray-50) 0%, var(--accent-color) 50%, var(--gray-100) 100%);
             min-height: 100vh;
-            padding: 16px;
+            padding: var(--spacing-sm);
             color: var(--gray-800);
             line-height: 1.6;
+            font-size: 16px;
         }
 
         .container {
+            width: 100%;
             max-width: 480px;
             margin: 2rem auto;
             background: var(--white);
@@ -56,6 +75,25 @@
             overflow: hidden;
             animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
             border: 1px solid var(--gray-200);
+        }
+
+        /* Responsive container sizing */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 600px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 720px;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .container {
+                max-width: 800px;
+            }
         }
 
         @keyframes slideUp {
@@ -70,7 +108,7 @@
         }
 
         .header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: var(--primary-color);
             color: var(--white);
             padding: 32px 24px;
             text-align: center;
@@ -90,16 +128,18 @@
         }
 
         .header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 8px;
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
             position: relative;
             z-index: 1;
             letter-spacing: -0.025em;
         }
 
         .header p {
-            font-size: 16px;
+            font-family: var(--font-body);
+            font-size: 18px;
             opacity: 0.9;
             position: relative;
             z-index: 1;
@@ -122,7 +162,7 @@
         }
 
         .content {
-            padding: 40px 32px 48px;
+            padding: var(--spacing-xl) var(--spacing-lg) 48px;
         }
 
         .question-container {
@@ -160,9 +200,10 @@
         }
 
         .question {
-            font-size: 22px;
+            font-family: var(--font-heading);
+            font-size: 24px;
             font-weight: 600;
-            margin-bottom: 28px;
+            margin-bottom: var(--spacing-lg);
             color: var(--gray-900);
             line-height: 1.4;
             letter-spacing: -0.025em;
@@ -172,6 +213,168 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
+        }
+
+        .sub-question {
+            font-size: 16px;
+            color: var(--gray-600);
+            margin-bottom: var(--spacing-md);
+            font-weight: 500;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            color: var(--gray-700);
+            position: relative;
+        }
+
+        .checkbox-option:hover {
+            background: var(--gray-50);
+            border-color: var(--primary-color);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .checkbox-option.selected {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--white);
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-300);
+            border-radius: 4px;
+            margin-right: var(--spacing-sm);
+            position: relative;
+            flex-shrink: 0;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .checkbox-option:hover .checkbox-custom {
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-option.selected .checkbox-custom {
+            background: var(--white);
+            border-color: var(--white);
+        }
+
+        .checkbox-option.selected .checkbox-custom::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .checkbox-label {
+            flex: 1;
+            font-size: 15px;
+        }
+
+        /* Custom Dropdown Styling */
+        .dropdown-container {
+            position: relative;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .dropdown-select {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            padding-right: 45px;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            font-family: var(--font-body);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .dropdown-select:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+
+        .dropdown-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 91, 255, 0.1);
+        }
+
+        .dropdown-select.selected {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(59, 91, 255, 0.05), rgba(19, 33, 124, 0.05));
+        }
+
+        .dropdown-arrow {
+            position: absolute;
+            right: var(--spacing-sm);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 6px solid var(--gray-500);
+            pointer-events: none;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dropdown-select:hover + .dropdown-arrow {
+            border-top-color: var(--primary-color);
+        }
+
+        .dropdown-select:focus + .dropdown-arrow {
+            border-top-color: var(--primary-color);
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .dropdown-label {
+            display: block;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-xs);
         }
 
         .option {
@@ -258,16 +461,18 @@
 
         .btn {
             width: 100%;
-            padding: 16px 24px;
+            padding: var(--spacing-sm) var(--spacing-md);
+            min-height: 48px;
             background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
             color: var(--white);
             border: none;
             border-radius: var(--border-radius);
+            font-family: var(--font-body);
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            margin-top: 24px;
+            margin-top: var(--spacing-md);
             position: relative;
             overflow: hidden;
             letter-spacing: -0.025em;
@@ -328,10 +533,11 @@
         }
 
         .results h2 {
+            font-family: var(--font-heading);
             color: var(--gray-900);
-            margin-bottom: 24px;
-            font-size: 26px;
-            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            font-size: 28px;
+            font-weight: 600;
             letter-spacing: -0.025em;
         }
 
@@ -519,17 +725,52 @@
         </div>
 
         <div class="content">
-            <!-- Question 1: Country -->
+            <!-- Question 1: Countries (Multi-Select) -->
             <div class="question-container active" id="q1">
                 <div class="step-indicator">Step 1 of 7</div>
-                <div class="question">Which country are you planning to study in?</div>
-                <div class="options">
-                    <button class="option" data-value="uk">United Kingdom</button>
-                    <button class="option" data-value="canada">Canada</button>
-                    <button class="option" data-value="australia">Australia</button>
-                    <button class="option" data-value="usa">United States</button>
-                    <button class="option" data-value="other_europe">Other European Countries</button>
-                    <button class="option" data-value="other">Other Countries</button>
+                <div class="question">Which countries are you considering for your studies?</div>
+                <div class="sub-question">Select all that apply:</div>
+                <div class="checkbox-grid">
+                    <label class="checkbox-option" data-value="usa" for="country-usa">
+                        <input type="checkbox" id="country-usa" name="countries" value="usa">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">United States</span>
+                    </label>
+                    <label class="checkbox-option" data-value="uk" for="country-uk">
+                        <input type="checkbox" id="country-uk" name="countries" value="uk">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">United Kingdom</span>
+                    </label>
+                    <label class="checkbox-option" data-value="canada" for="country-canada">
+                        <input type="checkbox" id="country-canada" name="countries" value="canada">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Canada</span>
+                    </label>
+                    <label class="checkbox-option" data-value="australia" for="country-australia">
+                        <input type="checkbox" id="country-australia" name="countries" value="australia">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Australia</span>
+                    </label>
+                    <label class="checkbox-option" data-value="germany" for="country-germany">
+                        <input type="checkbox" id="country-germany" name="countries" value="germany">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Germany</span>
+                    </label>
+                    <label class="checkbox-option" data-value="singapore" for="country-singapore">
+                        <input type="checkbox" id="country-singapore" name="countries" value="singapore">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Singapore</span>
+                    </label>
+                    <label class="checkbox-option" data-value="other_europe" for="country-other-europe">
+                        <input type="checkbox" id="country-other-europe" name="countries" value="other_europe">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Other European Countries</span>
+                    </label>
+                    <label class="checkbox-option" data-value="other" for="country-other">
+                        <input type="checkbox" id="country-other" name="countries" value="other">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Other Countries</span>
+                    </label>
                 </div>
                 <button class="btn" onclick="nextQuestion()" id="nextBtn1" disabled>Continue</button>
             </div>
@@ -543,6 +784,7 @@
                     <button class="option" data-value="no">No, I'm still exploring options</button>
                 </div>
                 <button class="btn" onclick="nextQuestion()" id="nextBtn2" disabled>Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Question 2b: University Names -->
@@ -551,30 +793,41 @@
                 <div class="question">Please share your target universities:</div>
                 <textarea class="input-field" id="universities" placeholder="e.g., Harvard University, Oxford University, University of Toronto..." rows="3"></textarea>
                 <button class="btn" onclick="nextQuestion()">Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Question 3: Timeline -->
             <div class="question-container" id="q3">
                 <div class="step-indicator">Step 3 of 7</div>
                 <div class="question">How soon do you need your test results?</div>
-                <div class="options">
-                    <button class="option" data-value="<1 week">Less than 1 week (urgent)</button>
-                    <button class="option" data-value="2-3 weeks">2-3 weeks</button>
-                    <button class="option" data-value=">3 weeks">More than 3 weeks</button>
+                <div class="dropdown-container">
+                    <select class="dropdown-select" id="timeline-select" data-question="q3">
+                        <option value="">Select your timeline...</option>
+                        <option value="<1 week">Less than 1 week (urgent)</option>
+                        <option value="2-3 weeks">2-3 weeks</option>
+                        <option value=">3 weeks">More than 3 weeks</option>
+                    </select>
+                    <div class="dropdown-arrow"></div>
                 </div>
                 <button class="btn" onclick="nextQuestion()" id="nextBtn3" disabled>Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
-            <!-- Question 4: Test Mode -->
+            <!-- Question 4: Test Format -->
             <div class="question-container" id="q4">
                 <div class="step-indicator">Step 4 of 7</div>
                 <div class="question">What's your preferred test format?</div>
-                <div class="options">
-                    <button class="option" data-value="computer">Computer-based test</button>
-                    <button class="option" data-value="paper">Paper-based test</button>
-                    <button class="option" data-value="no_preference">No preference</button>
+                <div class="dropdown-container">
+                    <select class="dropdown-select" id="format-select" data-question="q4">
+                        <option value="">Select your preference...</option>
+                        <option value="computer">Computer-based test</option>
+                        <option value="paper">Paper-based test</option>
+                        <option value="no_preference">No preference</option>
+                    </select>
+                    <div class="dropdown-arrow"></div>
                 </div>
                 <button class="btn" onclick="nextQuestion()" id="nextBtn4" disabled>Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Question 5: Location -->
@@ -583,6 +836,7 @@
                 <div class="question">Where will you take the test?</div>
                 <input type="text" class="input-field" id="testLocation" placeholder="Enter your city">
                 <button class="btn" onclick="nextQuestion()">Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Question 6: Contact Info -->
@@ -594,6 +848,7 @@
                 <input type="tel" class="input-field" id="userPhone" placeholder="Phone Number (Optional)">
                 <div class="error-message" id="contactError"></div>
                 <button class="btn" onclick="nextQuestion()" id="nextBtn6">Get My Recommendations</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Loading -->
@@ -625,7 +880,7 @@
         });
 
         function setupEventListeners() {
-            // Option selection handlers
+            // Option selection handlers (for radio button style questions)
             document.querySelectorAll('.option').forEach(option => {
                 option.addEventListener('click', function() {
                     const container = this.closest('.question-container');
@@ -636,6 +891,29 @@
                     quizStateMachine.selectOption(questionId, value);
                 });
             });
+
+            // Checkbox selection handlers (for multi-select questions)
+            document.querySelectorAll('.checkbox-option input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const container = this.closest('.question-container');
+                    const questionId = container.id;
+                    
+                    // Use state machine for checkbox selection
+                    quizStateMachine.toggleCheckbox(questionId, this);
+                });
+            });
+
+            // Labels are now properly associated with checkboxes via for/id attributes
+
+            // Dropdown selection handlers
+            document.querySelectorAll('.dropdown-select').forEach(dropdown => {
+                dropdown.addEventListener('change', function() {
+                    const questionId = this.getAttribute('data-question');
+                    
+                    // Use state machine for dropdown selection
+                    quizStateMachine.handleDropdownChange(questionId, this);
+                });
+            });
         }
 
         // Removed - now handled by state machine
@@ -643,6 +921,11 @@
         async function nextQuestion() {
             // Use state machine for navigation
             await quizStateMachine.next();
+        }
+
+        function previousQuestion() {
+            // Use state machine for back navigation
+            quizStateMachine.previous();
         }
 
         // Removed - now handled by state machine

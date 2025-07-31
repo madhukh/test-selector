@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Real Checkbox Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .pass { background-color: #d4edda; }
+        .fail { background-color: #f8d7da; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        #status { margin: 10px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Real UI Checkbox Test</h1>
+    
+    <div class="test-section">
+        <h2>Automatic Tests</h2>
+        <button onclick="runAutomaticTests()">Run Automatic Tests</button>
+        <div id="automatic-results"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Manual Test Instructions</h2>
+        <ol>
+            <li>Open the quiz in a new tab: <a href="http://127.0.0.1:8000/static/index.html" target="_blank">Open Quiz</a></li>
+            <li>Try clicking on different country checkboxes</li>
+            <li>Verify that:
+                <ul>
+                    <li>Checkboxes visually change when clicked (blue background)</li>
+                    <li>Multiple countries can be selected</li>
+                    <li>Continue button becomes enabled when at least one country is selected</li>
+                    <li>You can proceed to the next question</li>
+                </ul>
+            </li>
+            <li>Open browser console (F12) to see debug logs</li>
+        </ol>
+        
+        <div style="margin: 20px 0;">
+            <button onclick="testWithJS()">Test JavaScript Interaction</button>
+            <div id="js-test-results"></div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Live Quiz Preview</h2>
+        <iframe src="http://127.0.0.1:8000/static/index.html" width="100%" height="500px" style="border: 1px solid #ccc; border-radius: 8px;"></iframe>
+    </div>
+    
+    <script>
+        async function runAutomaticTests() {
+            const resultsDiv = document.getElementById('automatic-results');
+            resultsDiv.innerHTML = '<p>Running tests...</p>';
+            
+            const results = [];
+            
+            try {
+                // Test 1: Check if HTML structure is correct
+                const htmlResponse = await fetch('http://127.0.0.1:8000/static/index.html');
+                const htmlText = await htmlResponse.text();
+                
+                const hasCheckboxes = htmlText.includes('type="checkbox"');
+                const hasLabels = htmlText.includes('for="country-');
+                const hasEventListeners = htmlText.includes('toggleCheckbox');
+                
+                results.push({
+                    test: 'HTML Checkbox Structure',
+                    passed: hasCheckboxes && hasLabels,
+                    message: `Checkboxes: ${hasCheckboxes}, Labels: ${hasLabels}`
+                });
+                
+                results.push({
+                    test: 'JavaScript Event Handlers',
+                    passed: hasEventListeners,
+                    message: hasEventListeners ? 'toggleCheckbox found' : 'Event handlers missing'
+                });
+                
+                // Test 2: Check if state machine is accessible
+                const jsResponse = await fetch('http://127.0.0.1:8000/static/quiz-state-machine.js');
+                const jsText = await jsResponse.text();
+                
+                const hasToggleMethod = jsText.includes('toggleCheckbox');
+                const hasConsoleLog = jsText.includes('console.log');
+                
+                results.push({
+                    test: 'State Machine Methods',
+                    passed: hasToggleMethod,
+                    message: hasToggleMethod ? 'toggleCheckbox method found' : 'Method missing'
+                });
+                
+                results.push({
+                    test: 'Debug Logging',
+                    passed: hasConsoleLog,
+                    message: hasConsoleLog ? 'Console logging enabled' : 'No debug logs'
+                });
+                
+            } catch (error) {
+                results.push({
+                    test: 'Server Connection',
+                    passed: false,
+                    message: 'Error: ' + error.message
+                });
+            }
+            
+            // Display results
+            let html = '<h3>Test Results:</h3>';
+            results.forEach(result => {
+                const statusClass = result.passed ? 'pass' : 'fail';
+                const statusText = result.passed ? 'PASS' : 'FAIL';
+                html += `
+                    <div style="margin: 10px 0; padding: 10px; border-radius: 4px;" class="${statusClass}">
+                        <strong>${result.test}:</strong> ${statusText}<br>
+                        <small>${result.message}</small>
+                    </div>
+                `;
+            });
+            
+            resultsDiv.innerHTML = html;
+        }
+        
+        function testWithJS() {
+            const resultsDiv = document.getElementById('js-test-results');
+            resultsDiv.innerHTML = '<p>Testing JavaScript interaction...</p>';
+            
+            // Try to access the quiz iframe and interact with it
+            try {
+                const iframe = document.querySelector('iframe');
+                if (iframe && iframe.contentWindow) {
+                    // Note: This might fail due to CORS, but it's worth trying
+                    resultsDiv.innerHTML = `
+                        <div class="test-section">
+                            <p><strong>JavaScript Test:</strong></p>
+                            <p>Due to browser security (CORS), direct iframe interaction is limited.</p>
+                            <p><strong>Manual verification required:</strong></p>
+                            <ul>
+                                <li>Open browser console (F12)</li>
+                                <li>Click on checkboxes in the quiz above</li>
+                                <li>Look for console.log messages like "toggleCheckbox called"</li>
+                                <li>Verify button becomes enabled when countries are selected</li>
+                            </ul>
+                        </div>
+                    `;
+                } else {
+                    resultsDiv.innerHTML = '<p class="fail">Iframe not accessible for testing</p>';
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `<p class="fail">Error: ${error.message}</p>`;
+            }
+        }
+        
+        // Auto-run tests when page loads
+        window.addEventListener('load', () => {
+            setTimeout(runAutomaticTests, 1000);
+        });
+    </script>
+</body>
+</html>

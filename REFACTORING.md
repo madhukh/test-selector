@@ -1,8 +1,10 @@
-# Quiz Refactoring: State Machine Implementation
+# Quiz Refactoring: State Machine Implementation & Enhancement Plan
 
-## Overview
+## Phase 1 Complete: State Machine Implementation
 
 The quiz logic has been completely refactored from a fragile if-statement chain into a robust state machine pattern. This addresses multiple bugs and makes the code much more maintainable.
+
+## Phase 2 Planned: Major Enhancement & UI/UX Overhaul
 
 ## Problems Fixed
 
@@ -161,13 +163,74 @@ node tests/quiz-state-machine.test.js
 - Real DOM interaction
 - API submission
 
-## Future Improvements
+---
 
-1. **Add TypeScript** for better type safety
-2. **Add visual state diagram** for documentation
-3. **Add performance monitoring** for state transitions
-4. **Add accessibility testing** for screen readers
-5. **Add cross-browser testing** automation
+## 🚀 Phase 2: Major Enhancement Plan
+
+### **Upcoming Refactoring Roadmap**
+
+Based on reference site: https://wordpress-957189-5692991.cloudwaysapps.com/home/
+
+#### **Phase 1: UI/UX Overhaul**
+- [ ] **1A**: Brand styling - Extract colors/styles from reference site and update CSS
+- [ ] **1B**: Countries multi-select - Convert to checkbox list with specified order (US, UK, Canada, Australia, Germany, Singapore, Other European Countries, Others)
+- [ ] **1C**: Dropdown implementation - Replace radio buttons with dropdowns where applicable
+- [ ] **1D**: University autocomplete - Build autocomplete checkbox system with world universities list
+- [ ] **1E**: Test location logic - Split into "home vs center" then city selection
+
+#### **Phase 2: Data Architecture**
+- [ ] **2A**: Design recommendation engine data structure (countries, tests, requirements, scoring)
+- [ ] **2B**: Design database schema (users, responses, tests, universities, recommendations)
+- [ ] **2C**: Design test information schema (pros/cons, detailed descriptions, contextual info)
+- [ ] **2D**: Design partner links schema (voucher codes, course links, CTAs)
+- [ ] **2E**: Create SQLite migration scripts
+
+#### **Phase 3: Backend Enhancement**
+- [ ] **3A**: Implement SQLite database with all tables
+- [ ] **3B**: Populate with reference data (universities, tests, countries, rules)
+- [ ] **3C**: Populate test details (TOEFL/IELTS/PTE/Duolingo pros/cons, acceptance rates, difficulty)
+- [ ] **3D**: Configure Galvanize Test Prep links and voucher integration
+- [ ] **3E**: Build robust recommendation engine using database
+- [ ] **3F**: Update API endpoints for new data flow
+
+#### **Phase 4: Frontend Integration**
+- [ ] **4A**: Update state machine for new UI components
+- [ ] **4B**: Integrate autocomplete and multi-select components
+- [ ] **4C**: Design enhanced results page with test comparisons, pros/cons cards
+- [ ] **4D**: Add partner integration (voucher links, course CTAs, pricing buttons)
+- [ ] **4E**: Update form validation and data collection
+
+#### **Phase 5: Testing & Polish**
+- [ ] **5A**: Update unit tests for new logic
+- [ ] **5B**: End-to-end testing
+- [ ] **5C**: Performance optimization
+
+### **🆕 Enhanced Features Planned**
+
+#### **Test Recommendation Cards Will Include:**
+- **Test comparison** with pros/cons for each recommended test
+- **Contextual explanations** why each test fits the user's profile
+- **Acceptance statistics** for their target countries/universities
+- **Preparation timelines** and difficulty assessments
+- **Cost comparisons** and availability information
+- **🎯 TOEFL Cards**: Voucher code link (https://galvanizetestprep.com/toefl-voucher-code/)
+- **📚 Course CTAs**: TOEFL/IELTS prep course links:
+  - TOEFL: https://galvanizetestprep.com/toefl-test/
+  - IELTS: https://galvanizetestprep.com/ielts
+- **💰 Revenue optimization**: Strategic placement of partner links
+
+#### **UI/UX Improvements:**
+- **Multi-select countries** with priority ordering
+- **University autocomplete** with comprehensive database
+- **Smart test location** selection (home vs center → city)
+- **Brand-consistent** styling matching reference site
+- **Dropdown interfaces** for better user experience
+
+#### **Data & Recommendation Engine:**
+- **SQLite database** with comprehensive test data
+- **Robust scoring algorithm** for personalized recommendations
+- **Rich content** including test pros/cons and contextual advice
+- **Partner integration** for seamless course enrollment
 
 ## Migration Notes
 
@@ -178,3 +241,5 @@ The refactored code is **backward compatible** - no changes needed to:
 - User experience
 
 Only the JavaScript logic was refactored for better maintainability and reliability.
+
+**Phase 2 will be a breaking change** requiring database migration and UI updates, but will maintain API compatibility where possible.

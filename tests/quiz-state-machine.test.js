@@ -107,7 +107,7 @@ suite.test('All states should have proper configuration', () => {
     }
 });
 
-// Test: Q1 flow
+// Test: Q1 flow (Multi-select countries)
 suite.test('Q1 should transition to Q2', async () => {
     const quiz = new QuizStateMachine();
     
@@ -116,13 +116,20 @@ suite.test('Q1 should transition to Q2', async () => {
     document.elements.q2 = { classList: { add: () => {} } };
     document.elements.progressFill = { style: {} };
     
-    // Mock selected option
-    document.querySelector = () => ({ getAttribute: () => 'usa' });
+    // Mock selected checkboxes for multi-select
+    document.querySelectorAll = (selector) => {
+        if (selector === '#q1 input[type="checkbox"]:checked') {
+            return [{ value: 'usa' }, { value: 'uk' }];
+        }
+        return [];
+    };
     
     const success = await quiz.next();
     suite.assert(success, 'Q1 should successfully transition');
     suite.assertEquals(quiz.currentState, 'q2', 'Should transition to Q2');
-    suite.assertEquals(quiz.responses.country, 'usa', 'Should store country response');
+    suite.assert(Array.isArray(quiz.responses.countries), 'Should store countries as array');
+    suite.assertEquals(quiz.responses.countries[0], 'usa', 'Should store first country');
+    suite.assertEquals(quiz.responses.country, 'usa', 'Should store primary country for backward compatibility');
 });
 
 // Test: Q2 branching logic

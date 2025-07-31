@@ -106,9 +106,11 @@ class QuizStateMachine {
 
     // Data collection handlers
     collectQ1Data() {
-        const selected = document.querySelector('#q1 .option.selected');
-        if (selected) {
-            this.responses.country = selected.getAttribute('data-value');
+        const selectedCheckboxes = document.querySelectorAll('#q1 input[type="checkbox"]:checked');
+        if (selectedCheckboxes.length > 0) {
+            this.responses.countries = Array.from(selectedCheckboxes).map(cb => cb.value);
+            // For backward compatibility, also set the first selected country
+            this.responses.country = this.responses.countries[0];
             return true;
         }
         return false;
@@ -130,18 +132,18 @@ class QuizStateMachine {
     }
 
     collectQ3Data() {
-        const selected = document.querySelector('#q3 .option.selected');
-        if (selected) {
-            this.responses.test_urgency = selected.getAttribute('data-value');
+        const dropdown = document.getElementById('timeline-select');
+        if (dropdown && dropdown.value) {
+            this.responses.test_urgency = dropdown.value;
             return true;
         }
         return false;
     }
 
     collectQ4Data() {
-        const selected = document.querySelector('#q4 .option.selected');
-        if (selected) {
-            this.responses.test_mode = selected.getAttribute('data-value');
+        const dropdown = document.getElementById('format-select');
+        if (dropdown && dropdown.value) {
+            this.responses.test_mode = dropdown.value;
             return true;
         }
         return false;
@@ -165,6 +167,29 @@ class QuizStateMachine {
             return true;
         }
         return false;
+    }
+
+    // Back navigation method
+    previous() {
+        const previousState = this.getPreviousState();
+        if (previousState) {
+            this.transitionTo(previousState);
+            return true;
+        }
+        return false;
+    }
+
+    getPreviousState() {
+        const stateFlow = {
+            'q2': 'q1',
+            'q2b': 'q2',
+            'q3': this.responses.knows_universities ? 'q2b' : 'q2',
+            'q4': 'q3',
+            'q5': 'q4',
+            'q6': 'q5'
+        };
+        
+        return stateFlow[this.currentState] || null;
     }
 
     // Main navigation method
@@ -229,19 +254,30 @@ class QuizStateMachine {
     }
 
     showLoading() {
-        // Hide current question and show loading
+        // Hide current question and results, show loading
         document.querySelectorAll('.question-container').forEach(q => {
             q.classList.remove('active');
         });
+        document.getElementById('results').classList.remove('active');
         document.getElementById('loading').classList.add('active');
     }
 
     displayResults(recommendations) {
-        // Hide loading and show results
-        document.getElementById('loading').classList.remove('active');
+        // Ensure loading is hidden first
+        const loadingElement = document.getElementById('loading');
+        const resultsElement = document.getElementById('results');
+        
+        if (loadingElement) {
+            loadingElement.classList.remove('active');
+        }
         
         const testsContainer = document.getElementById('recommendedTests');
         const notesContainer = document.getElementById('notesSection');
+        
+        if (!testsContainer || !notesContainer) {
+            console.error('Results container elements not found');
+            return;
+        }
         
         // Display recommended tests
         testsContainer.innerHTML = '<h3 style="margin-bottom: 15px; color: #2c3e50;">Recommended Tests for You:</h3>';
@@ -259,9 +295,13 @@ class QuizStateMachine {
             });
         }
         
-        // Show results
-        document.getElementById('results').classList.add('active');
-        this.updateProgress();
+        // Show results after a small delay to ensure loading is fully hidden
+        setTimeout(() => {
+            if (resultsElement) {
+                resultsElement.classList.add('active');
+            }
+            this.updateProgress();
+        }, 100);
     }
 
     async submitQuiz() {
@@ -306,7 +346,7 @@ class QuizStateMachine {
     showValidationError() {
         // Show generic validation error based on current state
         const messages = {
-            'q1': 'Please select a country.',
+            'q1': 'Please select at least one country.',
             'q2': 'Please select an option.',
             'q3': 'Please select your timeline.',
             'q4': 'Please select your preferred test format.',
@@ -365,14 +405,20 @@ class QuizStateMachine {
         // Reset form inputs
         document.querySelectorAll('.input-field').forEach(input => input.value = '');
         document.querySelectorAll('.option').forEach(option => option.classList.remove('selected'));
-        document.querySelectorAll('.btn').forEach(btn => btn.disabled = true);
+        document.querySelectorAll('.checkbox-option').forEach(option => option.classList.remove('selected'));
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => checkbox.checked = false);
+        document.querySelectorAll('.dropdown-select').forEach(dropdown => {
+            dropdown.value = '';
+            dropdown.classList.remove('selected');
+        });
+        document.querySelectorAll('.btn:not(.btn-secondary)').forEach(btn => btn.disabled = true);
         document.getElementById('nextBtn1').disabled = true;
         
         this.clearValidationError();
         this.updateProgress();
     }
 
-    // Method to handle option selection
+    // Method to handle option selection (for radio-button style questions)
     selectOption(questionId, value) {
         const container = document.getElementById(questionId);
         if (!container) return;
@@ -394,6 +440,64 @@ class QuizStateMachine {
         
         // Store response immediately for proper state management
         this.storeOptionResponse(questionId, value);
+    }
+
+    // Method to handle checkbox selection (for multi-select questions)
+    toggleCheckbox(questionId, checkboxElement) {
+        const container = document.getElementById(questionId);
+        if (!container) return;
+        
+        const checkboxOption = checkboxElement.closest('.checkbox-option');
+        const isChecked = checkboxElement.checked;
+        
+        // Toggle visual state
+        if (isChecked) {
+            checkboxOption.classList.add('selected');
+        } else {
+            checkboxOption.classList.remove('selected');
+        }
+        
+        // Check if any checkboxes are selected to enable/disable button
+        const selectedCheckboxes = container.querySelectorAll('input[type="checkbox"]:checked');
+        const nextBtn = container.querySelector('.btn');
+        if (nextBtn) {
+            nextBtn.disabled = selectedCheckboxes.length === 0;
+        }
+        
+        // For Q1, store the countries array immediately
+        if (questionId === 'q1') {
+            const selectedValues = Array.from(selectedCheckboxes).map(cb => cb.value);
+            this.responses.countries = selectedValues;
+            this.responses.country = selectedValues[0] || null; // For backward compatibility
+        }
+    }
+
+    // Method to handle dropdown selection
+    handleDropdownChange(questionId, selectElement) {
+        const container = document.getElementById(questionId);
+        if (!container) return;
+        
+        const isSelected = selectElement.value !== '';
+        
+        // Toggle visual state
+        if (isSelected) {
+            selectElement.classList.add('selected');
+        } else {
+            selectElement.classList.remove('selected');
+        }
+        
+        // Enable/disable continue button
+        const nextBtn = container.querySelector('.btn');
+        if (nextBtn) {
+            nextBtn.disabled = !isSelected;
+        }
+        
+        // Store response immediately based on question
+        if (questionId === 'q3') {
+            this.responses.test_urgency = selectElement.value;
+        } else if (questionId === 'q4') {
+            this.responses.test_mode = selectElement.value;
+        }
     }
 
     storeOptionResponse(questionId, value) {
