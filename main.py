@@ -2,8 +2,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 import logging
+from database import get_db_manager
+from recommendation_engine import RecommendationEngine
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -26,17 +28,21 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # Mount data files
 app.mount("/data", StaticFiles(directory="data"), name="data")
 
-# In-memory storage for quiz responses
-quiz_responses = []
+# Initialize database and recommendation engine
+db_manager = get_db_manager()
+recommendation_engine = RecommendationEngine()
 
 # Pydantic models
 class QuizResponse(BaseModel):
-    country: Optional[str] = None
+    countries: Optional[List[str]] = None  # Multi-select countries
+    country: Optional[str] = None  # For backward compatibility
     knows_universities: Optional[bool] = None
     target_universities: Optional[str] = None
+    target_universities_data: Optional[List[Dict[str, Any]]] = None  # Full university data
     test_urgency: Optional[str] = None
     test_mode: Optional[str] = None
-    test_location: Optional[str] = None
+    test_location_preference: Optional[str] = None  # 'home', 'center', 'either'
+    test_location: Optional[str] = None  # City for center testing
     name: Optional[str] = None
     email: Optional[str] = None
     phone: Optional[str] = None
@@ -47,73 +53,30 @@ class UserLead(BaseModel):
     phone: Optional[str] = None
     quiz_responses: Dict[str, Any]
 
-# Quiz logic and recommendation engine
-def get_test_recommendations(responses: Dict[str, Any]) -> Dict[str, Any]:
-    """Generate test recommendations based on quiz responses"""
+# Legacy simple recommendation function (fallback)
+def get_simple_recommendations(responses: Dict[str, Any]) -> Dict[str, Any]:
+    """Simple fallback recommendation logic"""
     country = responses.get("country", "").lower()
-    urgency = responses.get("test_urgency", "")
-    mode = responses.get("test_mode", "")
+    countries = responses.get("countries", [country] if country else [])
     
-    # Base recommendations by country
-    recommendations = []
-    notes = []
+    if not countries:
+        countries = ["usa"]  # Default fallback
     
-    if country == "uk":
-        recommendations = ["IELTS UKVI", "TOEFL iBT"]
-        notes.append("TOEFL is accepted by 100% of UK universities and valid for UK visas")
-        notes.append("IELTS UKVI is specifically designed for UK visa applications")
-    elif country == "canada":
-        recommendations = ["TOEFL iBT", "IELTS", "PTE"]
-        notes.append("TOEFL is accepted by 100% of Canadian universities")
-        notes.append("All three tests are widely accepted for Canadian study permits")
-    elif country == "australia":
-        recommendations = ["TOEFL iBT", "IELTS", "PTE"]
-        notes.append("TOEFL is now accepted for Australian visas (2024 update)")
-        notes.append("All tests are recognized by Australian universities and immigration")
-    elif country == "usa":
-        recommendations = ["TOEFL iBT", "IELTS", "Duolingo"]
-        notes.append("TOEFL iBT is the preferred test for US universities")
-        notes.append("Most US institutions accept all three tests")
-    elif "europe" in country or country in ["germany", "france", "netherlands", "italy", "spain"]:
-        recommendations = ["TOEFL iBT", "IELTS", "Duolingo"]
-        notes.append("TOEFL has wide acceptance across European universities")
-        notes.append("Check specific university requirements as preferences may vary")
+    # Simple country-based logic
+    if "uk" in countries:
+        tests = ["IELTS UKVI", "IELTS", "TOEFL"]
+    elif "usa" in countries:
+        tests = ["TOEFL", "IELTS", "PTE"]
+    elif "canada" in countries or "australia" in countries:
+        tests = ["TOEFL", "IELTS", "PTE"]
     else:
-        recommendations = ["TOEFL iBT", "IELTS"]
-        notes.append("TOEFL is globally accepted by over 11,500 institutions")
-        notes.append("IELTS is also widely recognized internationally")
-    
-    # Apply filters based on urgency
-    if urgency == "<1 week" and "IELTS" in [r for r in recommendations if "IELTS" in r and "UKVI" not in r]:
-        # Remove regular IELTS for urgent needs (paper version takes longer)
-        recommendations = [r for r in recommendations if not (r == "IELTS")]
-        notes.append("IELTS paper-based test excluded due to urgent timeline")
-    
-    # Apply mode preferences
-    if mode == "computer":
-        if "IELTS" in recommendations:
-            recommendations = [r if r != "IELTS" else "IELTS Computer-Based" for r in recommendations]
-        notes.append("Computer-based test options prioritized based on your preference")
-    elif mode == "paper":
-        if "IELTS Computer-Based" in recommendations:
-            recommendations = [r if r != "IELTS Computer-Based" else "IELTS Paper-Based" for r in recommendations]
-        notes.append("Paper-based test options included based on your preference")
-    
-    # Add ETS partner discount note if TOEFL is recommended
-    toefl_discount = False
-    if any("TOEFL" in test for test in recommendations):
-        notes.append("🎉 As an official ETS partner, we can offer significant discounts on TOEFL test fees. Use our agent code: GALVANIZE2025")
-        toefl_discount = True
-    
-    # Add global acceptance note for TOEFL
-    if any("TOEFL" in test for test in recommendations):
-        notes.append("💡 Myth Buster: TOEFL isn't just for the US! It's accepted globally by universities worldwide")
+        tests = ["TOEFL", "IELTS", "PTE"]
     
     return {
-        "recommended_tests": recommendations,
-        "notes": notes,
-        "has_toefl_discount": toefl_discount,
-        "primary_recommendation": recommendations[0] if recommendations else "TOEFL iBT"
+        "recommended_tests": tests[:3],
+        "notes": ["Basic recommendations based on country preferences."],
+        "has_toefl_discount": True,
+        "primary_recommendation": tests[0]
     }
 
 @app.get("/")
@@ -123,27 +86,101 @@ async def root():
 
 @app.post("/api/submit-quiz")
 async def submit_quiz(responses: QuizResponse):
-    """Process quiz responses and generate recommendations"""
+    """Process quiz responses and generate recommendations using advanced engine"""
     try:
         # Convert to dict for processing
         response_dict = responses.dict(exclude_none=True)
         
-        # Generate recommendations
-        recommendations = get_test_recommendations(response_dict)
+        logger.info(f"Processing quiz submission: {response_dict}")
         
-        # Store lead information if name and email provided
+        # Store user data in database if name and email provided
+        user_id = None
         if responses.name and responses.email:
-            lead = UserLead(
-                name=responses.name,
-                email=responses.email,
-                phone=responses.phone,
-                quiz_responses=response_dict
-            )
-            quiz_responses.append(lead.dict())
-            
-            # Log lead capture (simulate CRM integration)
-            logger.info(f"New lead captured: {responses.name} ({responses.email})")
-            logger.info(f"Quiz responses: {response_dict}")
+            try:
+                # Insert user record
+                user_query = """
+                INSERT INTO users (email, name, phone, target_countries, target_universities, 
+                                 test_location, test_location_preference, test_urgency, test_format_preference, 
+                                 quiz_completed_at, is_lead)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, TRUE)
+                """
+                
+                # Prepare data for database
+                countries_json = str(response_dict.get('countries', [])).replace("'", '"') if response_dict.get('countries') else None
+                universities_json = response_dict.get('target_universities', '')
+                
+                user_params = (
+                    responses.email,
+                    responses.name,
+                    responses.phone,
+                    countries_json,
+                    universities_json,
+                    response_dict.get('test_location'),
+                    response_dict.get('test_location_preference'),
+                    response_dict.get('test_urgency'),
+                    response_dict.get('test_mode'),
+                )
+                
+                user_id = db_manager.execute_insert(user_query, user_params)
+                logger.info(f"User stored in database with ID: {user_id}")
+                
+                # Store detailed quiz responses
+                response_query = """
+                INSERT INTO quiz_responses (user_id, countries, knows_universities, target_universities,
+                                          test_urgency, test_format_preference, test_location,
+                                          test_location_preference, raw_responses, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+                """
+                
+                response_params = (
+                    user_id,
+                    countries_json,
+                    response_dict.get('knows_universities'),
+                    response_dict.get('target_universities', ''),
+                    response_dict.get('test_urgency'),
+                    response_dict.get('test_mode'),
+                    response_dict.get('test_location'),
+                    response_dict.get('test_location_preference'),
+                    str(response_dict).replace("'", '"')
+                )
+                
+                db_manager.execute_insert(response_query, response_params)
+                
+            except Exception as db_error:
+                logger.warning(f"Database storage failed, continuing with recommendation: {db_error}")
+        
+        # Generate recommendations using advanced engine
+        try:
+            recommendations = recommendation_engine.generate_recommendations(response_dict)
+            logger.info(f"Advanced recommendations generated successfully")
+        except Exception as rec_error:
+            logger.error(f"Advanced recommendation engine failed: {rec_error}")
+            logger.info("Falling back to simple recommendations")
+            recommendations = get_simple_recommendations(response_dict)
+        
+        # Store recommendation in database if user was created
+        if user_id and recommendations:
+            try:
+                rec_query = """
+                INSERT INTO recommendations (user_id, recommended_tests, reasoning, confidence_score,
+                                           based_on_countries, based_on_preferences, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+                """
+                
+                rec_params = (
+                    user_id,
+                    str(recommendations.get('recommended_tests', [])).replace("'", '"'),
+                    recommendations.get('reasoning', ''),
+                    recommendations.get('confidence_score', 0.7),
+                    str(response_dict.get('countries', [])).replace("'", '"'),
+                    str(response_dict).replace("'", '"')
+                )
+                
+                db_manager.execute_insert(rec_query, rec_params)
+                logger.info("Recommendation stored in database")
+                
+            except Exception as rec_db_error:
+                logger.warning(f"Failed to store recommendation in database: {rec_db_error}")
         
         return {
             "success": True,
@@ -153,12 +190,38 @@ async def submit_quiz(responses: QuizResponse):
         
     except Exception as e:
         logger.error(f"Error processing quiz: {str(e)}")
-        raise HTTPException(status_code=500, detail="Error processing quiz responses")
+        # Return fallback recommendations instead of failing completely
+        try:
+            fallback_recommendations = get_simple_recommendations(response_dict)
+            return {
+                "success": True,
+                "recommendations": fallback_recommendations,
+                "user_responses": response_dict,
+                "warning": "Using simplified recommendations due to system limitations"
+            }
+        except:
+            raise HTTPException(status_code=500, detail="Error processing quiz responses")
 
 @app.get("/api/leads")
 async def get_leads():
-    """Get all captured leads (for admin purposes)"""
-    return {"leads": quiz_responses, "total": len(quiz_responses)}
+    """Get all captured leads from database (for admin purposes)"""
+    try:
+        query = """
+        SELECT u.*, COUNT(qr.id) as quiz_count
+        FROM users u
+        LEFT JOIN quiz_responses qr ON u.id = qr.user_id
+        WHERE u.is_lead = TRUE
+        GROUP BY u.id
+        ORDER BY u.created_at DESC
+        """
+        
+        leads = db_manager.execute_query(query)
+        return {"leads": leads, "total": len(leads)}
+        
+    except Exception as e:
+        logger.error(f"Error fetching leads: {e}")
+        # Fallback to empty response
+        return {"leads": [], "total": 0, "error": "Database error"}
 
 @app.get("/api/health")
 async def health_check():
