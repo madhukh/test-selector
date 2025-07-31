@@ -546,7 +546,7 @@
             </div>
 
             <!-- Question 2b: University Names -->
-            <div class="question-container" id="q2b" style="display: none;">
+            <div class="question-container" id="q2b">
                 <div class="step-indicator">Step 2b of 7</div>
                 <div class="question">Please share your target universities:</div>
                 <textarea class="input-field" id="universities" placeholder="e.g., Harvard University, Oxford University, University of Toronto..." rows="3"></textarea>
@@ -669,17 +669,23 @@
 
         function nextQuestion() {
             // Handle special cases
-            if (currentQuestion === 2 && responses.knows_universities) {
-                // Show university input
-                document.getElementById('q2').style.display = 'none';
-                document.getElementById('q2b').style.display = 'block';
+            if (currentQuestion === 2 && document.getElementById('q2b').classList.contains('active')) {
+                // Store university input and move to next question
+                responses.target_universities = document.getElementById('universities').value;
+                document.getElementById('q2b').classList.remove('active');
+                currentQuestion++;
+                if (currentQuestion <= totalQuestions) {
+                    showQuestion(currentQuestion);
+                    updateProgress();
+                }
                 return;
             }
             
-            if (currentQuestion === 2 && document.getElementById('q2b').style.display === 'block') {
-                // Store university input
-                responses.target_universities = document.getElementById('universities').value;
-                document.getElementById('q2b').style.display = 'none';
+            if (currentQuestion === 2 && responses.knows_universities) {
+                // Show university input
+                document.getElementById('q2').classList.remove('active');
+                document.getElementById('q2b').classList.add('active');
+                return;
             }
             
             if (currentQuestion === 5) {
@@ -819,7 +825,7 @@
             });
             
             document.getElementById('q1').classList.add('active');
-            document.getElementById('q2b').style.display = 'none';
+            document.getElementById('q2b').classList.remove('active');
             
             updateProgress();
         }
