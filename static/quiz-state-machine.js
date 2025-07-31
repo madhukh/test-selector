@@ -44,6 +44,12 @@ class QuizStateMachine {
                 collect: this.collectQ5Data.bind(this),
                 step: 5
             },
+            'q5b': {
+                element: 'q5b',
+                next: this.handleQ5bNext.bind(this),
+                collect: this.collectQ5bData.bind(this),
+                step: 5.5
+            },
             'q6': {
                 element: 'q6',
                 next: this.handleQ6Next.bind(this),
@@ -84,6 +90,16 @@ class QuizStateMachine {
     }
 
     handleQ5Next() {
+        // If user selects "home", skip city question and go to Q6
+        const locationPreference = this.responses.test_location_preference;
+        if (locationPreference === 'home') {
+            return 'q6';
+        }
+        // For "center" or "either", ask for city
+        return 'q5b';
+    }
+
+    handleQ5bNext() {
         return 'q6';
     }
 
@@ -93,12 +109,20 @@ class QuizStateMachine {
             return null; // Stay on current state
         }
         
-        // Submit quiz
+        // Show loading immediately before API call
+        this.showLoading();
+        
+        // Submit quiz and handle results directly
         try {
             await this.submitQuiz();
-            return 'results';
+            // Don't return 'results' - we handle the display manually in submitQuiz
+            this.currentState = 'results'; // Update state manually
+            this.updateProgress();
+            return null; // Don't trigger transitionTo
         } catch (error) {
             console.error('Error submitting quiz:', error);
+            // Hide loading on error
+            document.getElementById('loading').classList.remove('active');
             alert('Sorry, there was an error processing your quiz. Please try again.');
             return null; // Stay on current state
         }
@@ -126,7 +150,16 @@ class QuizStateMachine {
     }
 
     collectQ2bData() {
-        const universities = document.getElementById('universities').value.trim();
+        // Collect selected universities from the autocomplete component
+        if (typeof universitySearch !== 'undefined' && universitySearch) {
+            const selectedUniversities = universitySearch.getSelectedUniversities();
+            this.responses.target_universities = selectedUniversities.map(uni => uni.name).join(', ');
+            this.responses.target_universities_data = selectedUniversities; // Store full data for future use
+            return true; // Optional field - always allow continuation
+        }
+        
+        // Fallback to text input if university search is not available
+        const universities = document.getElementById('universities')?.value?.trim() || '';
         this.responses.target_universities = universities;
         return true; // Optional field
     }
@@ -150,6 +183,15 @@ class QuizStateMachine {
     }
 
     collectQ5Data() {
+        const selected = document.querySelector('#q5 .option.selected');
+        if (selected) {
+            this.responses.test_location_preference = selected.getAttribute('data-value');
+            return true;
+        }
+        return false;
+    }
+
+    collectQ5bData() {
         const location = document.getElementById('testLocation').value.trim();
         this.responses.test_location = location;
         return true; // Optional field
@@ -186,7 +228,8 @@ class QuizStateMachine {
             'q3': this.responses.knows_universities ? 'q2b' : 'q2',
             'q4': 'q3',
             'q5': 'q4',
-            'q6': 'q5'
+            'q5b': 'q5',
+            'q6': this.responses.test_location_preference === 'home' ? 'q5' : 'q5b'
         };
         
         return stateFlow[this.currentState] || null;
@@ -249,26 +292,55 @@ class QuizStateMachine {
 
         // Handle special cases for results
         if (newState === 'results') {
-            this.showLoading();
+            console.log('Transitioning to results state'); // Debug log
+            // Loading is already shown by handleQ6Next, just ensure results element is ready
+            if (newElement) {
+                newElement.classList.remove('active');
+            }
         }
     }
 
     showLoading() {
-        // Hide current question and results, show loading
+        console.log('showLoading called - hiding current question and showing spinner'); // Debug log
+        
+        // Hide current active question
+        const currentElement = document.getElementById(this.stateConfig[this.currentState].element);
+        if (currentElement) {
+            currentElement.classList.remove('active');
+        }
+        
+        // Hide all question containers to be safe
         document.querySelectorAll('.question-container').forEach(q => {
             q.classList.remove('active');
         });
-        document.getElementById('results').classList.remove('active');
-        document.getElementById('loading').classList.add('active');
+        
+        const resultsElement = document.getElementById('results');
+        const loadingElement = document.getElementById('loading');
+        
+        // Hide results and show loading
+        if (resultsElement) {
+            resultsElement.classList.remove('active');
+        }
+        
+        if (loadingElement) {
+            loadingElement.classList.add('active');
+        }
     }
 
     displayResults(recommendations) {
-        // Ensure loading is hidden first
+        console.log('displayResults called'); // Debug log
+        
+        // Hide loading spinner and show results
         const loadingElement = document.getElementById('loading');
         const resultsElement = document.getElementById('results');
         
+        // Simply hide loading and show results
         if (loadingElement) {
             loadingElement.classList.remove('active');
+        }
+        
+        if (resultsElement) {
+            resultsElement.classList.add('active');
         }
         
         const testsContainer = document.getElementById('recommendedTests');
@@ -295,30 +367,40 @@ class QuizStateMachine {
             });
         }
         
-        // Show results after a small delay to ensure loading is fully hidden
-        setTimeout(() => {
-            if (resultsElement) {
-                resultsElement.classList.add('active');
-            }
-            this.updateProgress();
-        }, 100);
+        // Update progress
+        this.updateProgress();
+        
+        console.log('displayResults completed - results should now be visible'); // Debug log
     }
 
     async submitQuiz() {
-        const response = await fetch('/api/submit-quiz', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(this.responses)
-        });
+        console.log('submitQuiz started'); // Debug log
         
-        if (!response.ok) {
-            throw new Error('Failed to submit quiz');
+        try {
+            const response = await fetch('/api/submit-quiz', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(this.responses)
+            });
+            
+            console.log('API response received:', response.status); // Debug log
+            
+            if (!response.ok) {
+                throw new Error(`Failed to submit quiz: ${response.status}`);
+            }
+            
+            const result = await response.json();
+            console.log('API result:', result); // Debug log
+            
+            this.displayResults(result.recommendations);
+        } catch (error) {
+            console.error('submitQuiz error:', error); // Debug log
+            // Hide loading even if there's an error
+            document.getElementById('loading').classList.remove('active');
+            alert('Sorry, there was an error processing your quiz. Please try again.');
         }
-        
-        const result = await response.json();
-        this.displayResults(result.recommendations);
     }
 
     validateContactInfo() {
@@ -350,6 +432,7 @@ class QuizStateMachine {
             'q2': 'Please select an option.',
             'q3': 'Please select your timeline.',
             'q4': 'Please select your preferred test format.',
+            'q5': 'Please select your test location preference.',
             'q6': 'Please fill in all required fields.'
         };
         
@@ -513,6 +596,9 @@ class QuizStateMachine {
                 break;
             case 'q4':
                 this.responses.test_mode = value;
+                break;
+            case 'q5':
+                this.responses.test_location_preference = value;
                 break;
         }
     }

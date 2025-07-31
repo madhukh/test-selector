@@ -23,6 +23,9 @@ app.add_middleware(
 # Mount static files
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
+# Mount data files
+app.mount("/data", StaticFiles(directory="data"), name="data")
+
 # In-memory storage for quiz responses
 quiz_responses = []
 

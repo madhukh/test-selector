@@ -377,6 +377,181 @@
             margin-bottom: var(--spacing-xs);
         }
 
+        /* University Autocomplete Styles */
+        .university-autocomplete {
+            position: relative;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .university-search-input {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            padding-right: 45px;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            font-family: var(--font-body);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--gray-700);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .university-search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 91, 255, 0.1);
+        }
+
+        .university-search-input::placeholder {
+            color: var(--gray-400);
+            font-weight: 400;
+        }
+
+        .university-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            border-top: none;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            max-height: 240px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .university-dropdown.active {
+            display: block;
+        }
+
+        .university-option {
+            padding: var(--spacing-sm) var(--spacing-md);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .university-option:hover {
+            background: var(--gray-50);
+        }
+
+        .university-option.highlighted {
+            background: var(--accent-color);
+        }
+
+        .university-info {
+            flex: 1;
+        }
+
+        .university-name {
+            font-weight: 500;
+            color: var(--gray-800);
+            font-size: 14px;
+        }
+
+        .university-location {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .university-ranking {
+            font-size: 11px;
+            color: var(--gray-400);
+            background: var(--gray-100);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: var(--spacing-xs);
+        }
+
+        .selected-universities {
+            margin-top: var(--spacing-sm);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .selected-university {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--accent-color);
+            color: var(--gray-800);
+            border: 1px solid var(--primary-color);
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .selected-university:hover {
+            background: linear-gradient(135deg, var(--accent-color), rgba(59, 91, 255, 0.1));
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .selected-university-info {
+            flex: 1;
+        }
+
+        .selected-university-name {
+            font-weight: 500;
+        }
+
+        .selected-university-location {
+            font-size: 12px;
+            color: var(--gray-600);
+            margin-top: 2px;
+        }
+
+        .remove-university {
+            background: var(--gray-200);
+            border: none;
+            color: var(--gray-600);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 50%;
+            margin-left: var(--spacing-xs);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .remove-university:hover {
+            background: var(--error-color);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .no-universities-message {
+            padding: var(--spacing-md);
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .popular-universities-hint {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: var(--spacing-xs);
+            text-align: center;
+        }
+
         .option {
             display: flex;
             align-items: center;
@@ -426,7 +601,19 @@
         .option.selected::before {
             background: var(--white);
             border-color: var(--white);
-            transform: scale(0.8);
+        }
+
+        .option.selected::after {
+            content: '';
+            position: absolute;
+            left: 6%; /* 6% from left edge for proper centering */
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px var(--white);
         }
 
         .input-field {
@@ -656,6 +843,7 @@
             margin: 0 auto 24px;
         }
 
+
         .loading p {
             color: var(--gray-600);
             font-size: 16px;
@@ -790,8 +978,31 @@
             <!-- Question 2b: University Names -->
             <div class="question-container" id="q2b">
                 <div class="step-indicator">Step 2b of 7</div>
-                <div class="question">Please share your target universities:</div>
-                <textarea class="input-field" id="universities" placeholder="e.g., Harvard University, Oxford University, University of Toronto..." rows="3"></textarea>
+                <div class="question">Which universities are you targeting?</div>
+                <div class="sub-question">Search and select your target universities:</div>
+                
+                <div class="university-autocomplete" id="universityAutocomplete">
+                    <input 
+                        type="text" 
+                        class="university-search-input" 
+                        id="universitySearchInput"
+                        placeholder="Start typing to search universities..."
+                        autocomplete="off"
+                    >
+                    <div class="university-dropdown" id="universityDropdown">
+                        <div class="no-universities-message">
+                            Start typing to search for universities...
+                        </div>
+                    </div>
+                    <div class="popular-universities-hint">
+                        💡 Popular universities will appear as you type. You can select multiple universities.
+                    </div>
+                </div>
+                
+                <div class="selected-universities" id="selectedUniversities">
+                    <!-- Selected universities will appear here -->
+                </div>
+                
                 <button class="btn" onclick="nextQuestion()">Continue</button>
                 <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
@@ -830,11 +1041,25 @@
                 <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
-            <!-- Question 5: Location -->
+            <!-- Question 5: Location Preference -->
             <div class="question-container" id="q5">
                 <div class="step-indicator">Step 5 of 7</div>
-                <div class="question">Where will you take the test?</div>
-                <input type="text" class="input-field" id="testLocation" placeholder="Enter your city">
+                <div class="question">Where would you prefer to take your test?</div>
+                <div class="options">
+                    <button class="option" data-value="home">At home (online proctored)</button>
+                    <button class="option" data-value="center">At a test center</button>
+                    <button class="option" data-value="either">Either option works for me</button>
+                </div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn5" disabled>Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
+            </div>
+
+            <!-- Question 5b: City Location -->
+            <div class="question-container" id="q5b">
+                <div class="step-indicator">Step 5b of 7</div>
+                <div class="question">Which city are you located in?</div>
+                <div class="sub-question">This helps us recommend test centers and available test dates near you:</div>
+                <input type="text" class="input-field" id="testLocation" placeholder="Enter your city (e.g., New York, London, Toronto)">
                 <button class="btn" onclick="nextQuestion()">Continue</button>
                 <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
@@ -867,15 +1092,23 @@
         </div>
     </div>
 
+    <script src="university-search.js"></script>
     <script src="quiz-state-machine.js"></script>
     <script>
         // Quiz state management using state machine
         let quizStateMachine;
+        let universitySearch;
 
         // Initialize quiz
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', async function() {
             quizStateMachine = new QuizStateMachine();
+            
+            // Initialize university search
+            universitySearch = new UniversitySearch();
+            await universitySearch.initialize();
+            
             setupEventListeners();
+            setupUniversityAutocomplete();
             quizStateMachine.updateProgress();
         });
 
@@ -938,8 +1171,223 @@
 
         // Removed - now handled by state machine
 
+        function setupUniversityAutocomplete() {
+            const searchInput = document.getElementById('universitySearchInput');
+            const dropdown = document.getElementById('universityDropdown');
+            const selectedContainer = document.getElementById('selectedUniversities');
+            
+            if (!searchInput || !dropdown || !selectedContainer) {
+                console.warn('University autocomplete elements not found');
+                return;
+            }
+
+            let debounceTimer;
+            let highlightedIndex = -1;
+            let searchResults = [];
+
+            // Handle search input
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.trim();
+                
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    performSearch(query);
+                }, 300);
+            });
+
+            // Handle keyboard navigation
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    highlightedIndex = Math.min(highlightedIndex + 1, searchResults.length - 1);
+                    updateHighlight();
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    highlightedIndex = Math.max(highlightedIndex - 1, -1);
+                    updateHighlight();
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (highlightedIndex >= 0 && searchResults[highlightedIndex]) {
+                        selectUniversity(searchResults[highlightedIndex]);
+                    }
+                } else if (e.key === 'Escape') {
+                    hideDropdown();
+                }
+            });
+
+            // Handle focus/blur events
+            searchInput.addEventListener('focus', function() {
+                if (searchInput.value.trim().length >= 2) {
+                    showDropdown();
+                }
+            });
+
+            // Hide dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+                    hideDropdown();
+                }
+            });
+
+            function performSearch(query) {
+                if (!universitySearch) {
+                    console.warn('University search not initialized');
+                    return;
+                }
+
+                // Get selected countries from Q1 for filtering
+                const selectedCountries = quizStateMachine.responses.countries || [];
+                
+                const results = universitySearch.search(query, {
+                    countries: selectedCountries.length > 0 ? selectedCountries : null,
+                    limit: 8
+                });
+
+                searchResults = results;
+                highlightedIndex = -1;
+                renderSearchResults(results, query);
+                
+                if (query.length >= 2 && results.length > 0) {
+                    showDropdown();
+                } else if (query.length < 2) {
+                    showPopularUniversities();
+                } else {
+                    hideDropdown();
+                }
+            }
+
+            function renderSearchResults(results, query = '') {
+                if (results.length === 0) {
+                    dropdown.innerHTML = `
+                        <div class="no-universities-message">
+                            ${query ? `No universities found for "${query}"` : 'Start typing to search for universities...'}
+                        </div>
+                    `;
+                    return;
+                }
+
+                const html = results.map((university, index) => `
+                    <div class="university-option" data-university-id="${university.id}" data-index="${index}">
+                        <div class="university-info">
+                            <div class="university-name">${highlightText(university.name, query)}</div>
+                            <div class="university-location">${university.city}, ${universitySearch.getCountryName(university.country)}</div>
+                        </div>
+                        ${university.ranking ? `<div class="university-ranking">#${university.ranking}</div>` : ''}
+                    </div>
+                `).join('');
+
+                dropdown.innerHTML = html;
+
+                // Add click handlers
+                dropdown.querySelectorAll('.university-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        const universityId = parseInt(this.getAttribute('data-university-id'));
+                        const university = universitySearch.getUniversityById(universityId);
+                        if (university) {
+                            selectUniversity(university);
+                        }
+                    });
+                });
+            }
+
+            function showPopularUniversities() {
+                const selectedCountries = quizStateMachine.responses.countries || [];
+                const popular = universitySearch.getPopularUniversities(
+                    selectedCountries.length > 0 ? selectedCountries : null
+                ).slice(0, 6);
+
+                if (popular.length > 0) {
+                    searchResults = popular;
+                    renderSearchResults(popular);
+                    showDropdown();
+                }
+            }
+
+            function highlightText(text, query) {
+                if (!query) return text;
+                const regex = new RegExp(`(${query})`, 'gi');
+                return text.replace(regex, '<strong>$1</strong>');
+            }
+
+            function updateHighlight() {
+                dropdown.querySelectorAll('.university-option').forEach((option, index) => {
+                    option.classList.toggle('highlighted', index === highlightedIndex);
+                });
+            }
+
+            function selectUniversity(university) {
+                if (universitySearch.isSelected(university.id)) {
+                    return; // Already selected
+                }
+
+                universitySearch.selectUniversity(university.id);
+                renderSelectedUniversities();
+                
+                // Clear search
+                searchInput.value = '';
+                hideDropdown();
+                searchInput.focus();
+            }
+
+            function removeUniversity(universityId) {
+                universitySearch.deselectUniversity(universityId);
+                renderSelectedUniversities();
+            }
+
+            function renderSelectedUniversities() {
+                const selected = universitySearch.getSelectedUniversities();
+                
+                if (selected.length === 0) {
+                    selectedContainer.innerHTML = '';
+                    return;
+                }
+
+                const html = selected.map(university => `
+                    <div class="selected-university">
+                        <div class="selected-university-info">
+                            <div class="selected-university-name">${university.name}</div>
+                            <div class="selected-university-location">${university.city}, ${universitySearch.getCountryName(university.country)}</div>
+                        </div>
+                        <button class="remove-university" onclick="removeSelectedUniversity(${university.id})" title="Remove university">
+                            ×
+                        </button>
+                    </div>
+                `).join('');
+
+                selectedContainer.innerHTML = html;
+            }
+
+            function showDropdown() {
+                dropdown.classList.add('active');
+                searchInput.style.borderRadius = 'var(--border-radius) var(--border-radius) 0 0';
+            }
+
+            function hideDropdown() {
+                dropdown.classList.remove('active');
+                searchInput.style.borderRadius = 'var(--border-radius)';
+                highlightedIndex = -1;
+            }
+
+            // Global function for remove buttons
+            window.removeSelectedUniversity = function(universityId) {
+                removeUniversity(universityId);
+            };
+
+            // Show popular universities initially when field is focused
+            searchInput.addEventListener('focus', function() {
+                if (searchInput.value.trim().length === 0) {
+                    showPopularUniversities();
+                }
+            });
+        }
+
         function restartQuiz() {
             quizStateMachine.reset();
+            if (universitySearch) {
+                universitySearch.clearSelections();
+                document.getElementById('selectedUniversities').innerHTML = '';
+                document.getElementById('universitySearchInput').value = '';
+            }
         }
     </script>
 </body>

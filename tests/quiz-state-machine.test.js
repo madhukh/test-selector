@@ -98,7 +98,7 @@ suite.test('Initial state should be q1', () => {
 // Test: State configuration
 suite.test('All states should have proper configuration', () => {
     const quiz = new QuizStateMachine();
-    const requiredStates = ['q1', 'q2', 'q2b', 'q3', 'q4', 'q5', 'q6', 'results'];
+    const requiredStates = ['q1', 'q2', 'q2b', 'q3', 'q4', 'q5', 'q5b', 'q6', 'results'];
     
     for (const state of requiredStates) {
         suite.assert(quiz.stateConfig[state], `State ${state} should be configured`);
@@ -186,19 +186,57 @@ suite.test('Q2b should transition to Q3', async () => {
     suite.assertEquals(quiz.responses.target_universities, 'Harvard, MIT', 'Should store university input');
 });
 
-// Test: Q5 data collection (the bug we're fixing)
-suite.test('Q5 should collect location data and transition to Q6', async () => {
+// Test: Q5 location preference flow - center option
+suite.test('Q5 should transition to Q5b when selecting center', async () => {
+    const quiz = new QuizStateMachine();
+    quiz.currentState = 'q5';
+    
+    // Mock DOM elements
+    document.elements.q5 = { classList: { remove: () => {} } };
+    document.elements.q5b = { classList: { add: () => {} } };
+    document.elements.progressFill = { style: {} };
+    
+    // Mock "center" selection
+    document.querySelector = () => ({ getAttribute: () => 'center' });
+    
+    const success = await quiz.next();
+    suite.assert(success, 'Q5 should successfully transition');
+    suite.assertEquals(quiz.currentState, 'q5b', 'Should transition to Q5b for center option');
+    suite.assertEquals(quiz.responses.test_location_preference, 'center', 'Should store location preference');
+});
+
+// Test: Q5 location preference flow - home option
+suite.test('Q5 should skip Q5b and go to Q6 when selecting home', async () => {
     const quiz = new QuizStateMachine();
     quiz.currentState = 'q5';
     
     // Mock DOM elements
     document.elements.q5 = { classList: { remove: () => {} } };
     document.elements.q6 = { classList: { add: () => {} } };
+    document.elements.progressFill = { style: {} };
+    
+    // Mock "home" selection
+    document.querySelector = () => ({ getAttribute: () => 'home' });
+    
+    const success = await quiz.next();
+    suite.assert(success, 'Q5 should successfully transition');
+    suite.assertEquals(quiz.currentState, 'q6', 'Should skip Q5b and go directly to Q6 for home option');
+    suite.assertEquals(quiz.responses.test_location_preference, 'home', 'Should store location preference');
+});
+
+// Test: Q5b city location flow
+suite.test('Q5b should collect city location and transition to Q6', async () => {
+    const quiz = new QuizStateMachine();
+    quiz.currentState = 'q5b';
+    
+    // Mock DOM elements
+    document.elements.q5b = { classList: { remove: () => {} } };
+    document.elements.q6 = { classList: { add: () => {} } };
     document.elements.testLocation = { value: 'New York' };
     document.elements.progressFill = { style: {} };
     
     const success = await quiz.next();
-    suite.assert(success, 'Q5 should successfully transition');
+    suite.assert(success, 'Q5b should successfully transition');
     suite.assertEquals(quiz.currentState, 'q6', 'Should transition to Q6');
     suite.assertEquals(quiz.responses.test_location, 'New York', 'Should store test location');
 });
