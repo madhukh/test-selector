@@ -1,0 +1,420 @@
+/**
+ * Quiz State Machine
+ * Manages quiz flow and state transitions in a clean, testable way
+ */
+
+class QuizStateMachine {
+    constructor() {
+        this.currentState = 'q1';
+        this.responses = {};
+        this.stateConfig = {
+            'q1': {
+                element: 'q1',
+                next: this.handleQ1Next.bind(this),
+                collect: this.collectQ1Data.bind(this),
+                step: 1
+            },
+            'q2': {
+                element: 'q2',
+                next: this.handleQ2Next.bind(this),
+                collect: this.collectQ2Data.bind(this),
+                step: 2
+            },
+            'q2b': {
+                element: 'q2b',
+                next: this.handleQ2bNext.bind(this),
+                collect: this.collectQ2bData.bind(this),
+                step: 2.5
+            },
+            'q3': {
+                element: 'q3',
+                next: this.handleQ3Next.bind(this),
+                collect: this.collectQ3Data.bind(this),
+                step: 3
+            },
+            'q4': {
+                element: 'q4',
+                next: this.handleQ4Next.bind(this),
+                collect: this.collectQ4Data.bind(this),
+                step: 4
+            },
+            'q5': {
+                element: 'q5',
+                next: this.handleQ5Next.bind(this),
+                collect: this.collectQ5Data.bind(this),
+                step: 5
+            },
+            'q6': {
+                element: 'q6',
+                next: this.handleQ6Next.bind(this),
+                collect: this.collectQ6Data.bind(this),
+                step: 6
+            },
+            'results': {
+                element: 'results',
+                next: null,
+                collect: null,
+                step: 7
+            }
+        };
+    }
+
+    // State transition handlers
+    handleQ1Next() {
+        return 'q2';
+    }
+
+    handleQ2Next() {
+        if (this.responses.knows_universities) {
+            return 'q2b';
+        }
+        return 'q3';
+    }
+
+    handleQ2bNext() {
+        return 'q3';
+    }
+
+    handleQ3Next() {
+        return 'q4';
+    }
+
+    handleQ4Next() {
+        return 'q5';
+    }
+
+    handleQ5Next() {
+        return 'q6';
+    }
+
+    async handleQ6Next() {
+        // Validate contact info
+        if (!this.validateContactInfo()) {
+            return null; // Stay on current state
+        }
+        
+        // Submit quiz
+        try {
+            await this.submitQuiz();
+            return 'results';
+        } catch (error) {
+            console.error('Error submitting quiz:', error);
+            alert('Sorry, there was an error processing your quiz. Please try again.');
+            return null; // Stay on current state
+        }
+    }
+
+    // Data collection handlers
+    collectQ1Data() {
+        const selected = document.querySelector('#q1 .option.selected');
+        if (selected) {
+            this.responses.country = selected.getAttribute('data-value');
+            return true;
+        }
+        return false;
+    }
+
+    collectQ2Data() {
+        const selected = document.querySelector('#q2 .option.selected');
+        if (selected) {
+            this.responses.knows_universities = selected.getAttribute('data-value') === 'yes';
+            return true;
+        }
+        return false;
+    }
+
+    collectQ2bData() {
+        const universities = document.getElementById('universities').value.trim();
+        this.responses.target_universities = universities;
+        return true; // Optional field
+    }
+
+    collectQ3Data() {
+        const selected = document.querySelector('#q3 .option.selected');
+        if (selected) {
+            this.responses.test_urgency = selected.getAttribute('data-value');
+            return true;
+        }
+        return false;
+    }
+
+    collectQ4Data() {
+        const selected = document.querySelector('#q4 .option.selected');
+        if (selected) {
+            this.responses.test_mode = selected.getAttribute('data-value');
+            return true;
+        }
+        return false;
+    }
+
+    collectQ5Data() {
+        const location = document.getElementById('testLocation').value.trim();
+        this.responses.test_location = location;
+        return true; // Optional field
+    }
+
+    collectQ6Data() {
+        const name = document.getElementById('userName').value.trim();
+        const email = document.getElementById('userEmail').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        
+        if (name && email && this.isValidEmail(email)) {
+            this.responses.name = name;
+            this.responses.email = email;
+            this.responses.phone = phone;
+            return true;
+        }
+        return false;
+    }
+
+    // Main navigation method
+    async next() {
+        const currentConfig = this.stateConfig[this.currentState];
+        if (!currentConfig) {
+            console.error('Invalid state:', this.currentState);
+            return false;
+        }
+
+        // Collect data from current state
+        if (currentConfig.collect && !currentConfig.collect()) {
+            // Data collection failed, show error or stay on current state
+            this.showValidationError();
+            return false;
+        }
+
+        // Clear any previous validation errors
+        this.clearValidationError();
+
+        // Determine next state
+        const nextState = await currentConfig.next();
+        if (!nextState) {
+            // Stay on current state (validation failed or error occurred)
+            return false;
+        }
+
+        // Transition to next state
+        this.transitionTo(nextState);
+        return true;
+    }
+
+    transitionTo(newState) {
+        const newConfig = this.stateConfig[newState];
+        if (!newConfig) {
+            console.error('Invalid next state:', newState);
+            return;
+        }
+
+        // Hide current state
+        const currentElement = document.getElementById(this.stateConfig[this.currentState].element);
+        if (currentElement) {
+            currentElement.classList.remove('active');
+        }
+
+        // Show new state
+        const newElement = document.getElementById(newConfig.element);
+        if (newElement) {
+            newElement.classList.add('active');
+        }
+
+        // Update current state
+        this.currentState = newState;
+
+        // Update progress
+        this.updateProgress();
+
+        // Handle special cases for results
+        if (newState === 'results') {
+            this.showLoading();
+        }
+    }
+
+    showLoading() {
+        // Hide current question and show loading
+        document.querySelectorAll('.question-container').forEach(q => {
+            q.classList.remove('active');
+        });
+        document.getElementById('loading').classList.add('active');
+    }
+
+    displayResults(recommendations) {
+        // Hide loading and show results
+        document.getElementById('loading').classList.remove('active');
+        
+        const testsContainer = document.getElementById('recommendedTests');
+        const notesContainer = document.getElementById('notesSection');
+        
+        // Display recommended tests
+        testsContainer.innerHTML = '<h3 style="margin-bottom: 15px; color: #2c3e50;">Recommended Tests for You:</h3>';
+        recommendations.recommended_tests.forEach(test => {
+            testsContainer.innerHTML += `<div class="test-item">${test}</div>`;
+        });
+        
+        // Display notes
+        if (recommendations.notes.length > 0) {
+            notesContainer.innerHTML = '<h4 style="margin-bottom: 10px; color: #2c3e50;">Important Information:</h4>';
+            recommendations.notes.forEach(note => {
+                const isDiscount = note.includes('GALVANIZE2025');
+                const noteClass = isDiscount ? 'note-item discount-note' : 'note-item';
+                notesContainer.innerHTML += `<div class="${noteClass}">${note}</div>`;
+            });
+        }
+        
+        // Show results
+        document.getElementById('results').classList.add('active');
+        this.updateProgress();
+    }
+
+    async submitQuiz() {
+        const response = await fetch('/api/submit-quiz', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(this.responses)
+        });
+        
+        if (!response.ok) {
+            throw new Error('Failed to submit quiz');
+        }
+        
+        const result = await response.json();
+        this.displayResults(result.recommendations);
+    }
+
+    validateContactInfo() {
+        const name = document.getElementById('userName').value.trim();
+        const email = document.getElementById('userEmail').value.trim();
+        
+        if (!name || !email) {
+            this.showError('Name and email are required fields.');
+            return false;
+        }
+        
+        if (!this.isValidEmail(email)) {
+            this.showError('Please enter a valid email address.');
+            return false;
+        }
+        
+        return true;
+    }
+
+    isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+
+    showValidationError() {
+        // Show generic validation error based on current state
+        const messages = {
+            'q1': 'Please select a country.',
+            'q2': 'Please select an option.',
+            'q3': 'Please select your timeline.',
+            'q4': 'Please select your preferred test format.',
+            'q6': 'Please fill in all required fields.'
+        };
+        
+        const message = messages[this.currentState] || 'Please complete this step.';
+        this.showError(message);
+    }
+
+    showError(message) {
+        const errorDiv = document.getElementById('contactError') || this.createErrorDiv();
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+    }
+
+    clearValidationError() {
+        const errorDiv = document.getElementById('contactError');
+        if (errorDiv) {
+            errorDiv.textContent = '';
+            errorDiv.style.display = 'none';
+        }
+    }
+
+    createErrorDiv() {
+        const errorDiv = document.createElement('div');
+        errorDiv.id = 'contactError';
+        errorDiv.className = 'error-message';
+        
+        // Insert after current question
+        const currentElement = document.getElementById(this.stateConfig[this.currentState].element);
+        if (currentElement) {
+            currentElement.appendChild(errorDiv);
+        }
+        
+        return errorDiv;
+    }
+
+    updateProgress() {
+        const currentStep = this.stateConfig[this.currentState].step;
+        const totalSteps = 7;
+        const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+        document.getElementById('progressFill').style.width = `${progress}%`;
+    }
+
+    reset() {
+        this.currentState = 'q1';
+        this.responses = {};
+        
+        // Reset UI
+        document.querySelectorAll('.question-container, .loading, .results').forEach(el => {
+            el.classList.remove('active');
+        });
+        document.getElementById('q1').classList.add('active');
+        
+        // Reset form inputs
+        document.querySelectorAll('.input-field').forEach(input => input.value = '');
+        document.querySelectorAll('.option').forEach(option => option.classList.remove('selected'));
+        document.querySelectorAll('.btn').forEach(btn => btn.disabled = true);
+        document.getElementById('nextBtn1').disabled = true;
+        
+        this.clearValidationError();
+        this.updateProgress();
+    }
+
+    // Method to handle option selection
+    selectOption(questionId, value) {
+        const container = document.getElementById(questionId);
+        if (!container) return;
+        
+        // Remove selected class from all options in this question
+        container.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+        
+        // Add selected class to the option with this value
+        const selectedOption = container.querySelector(`[data-value="${value}"]`);
+        if (selectedOption) {
+            selectedOption.classList.add('selected');
+            
+            // Enable next button
+            const nextBtn = container.querySelector('.btn');
+            if (nextBtn) {
+                nextBtn.disabled = false;
+            }
+        }
+        
+        // Store response immediately for proper state management
+        this.storeOptionResponse(questionId, value);
+    }
+
+    storeOptionResponse(questionId, value) {
+        switch(questionId) {
+            case 'q1':
+                this.responses.country = value;
+                break;
+            case 'q2':
+                this.responses.knows_universities = value === 'yes';
+                break;
+            case 'q3':
+                this.responses.test_urgency = value;
+                break;
+            case 'q4':
+                this.responses.test_mode = value;
+                break;
+        }
+    }
+}
+
+// Export for testing
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = QuizStateMachine;
+}

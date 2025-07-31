@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Integration Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .pass { background-color: #d4edda; border-color: #c3e6cb; }
+        .fail { background-color: #f8d7da; border-color: #f5c6cb; }
+        .log { background-color: #f8f9fa; padding: 10px; margin: 10px 0; font-family: monospace; white-space: pre; }
+    </style>
+</head>
+<body>
+    <h1>Quiz State Machine Integration Test</h1>
+    <div id="results"></div>
+    
+    <script src="../static/quiz-state-machine.js"></script>
+    <script>
+        // Mock DOM elements for testing
+        const mockElements = {
+            q1: { classList: { add: () => {}, remove: () => {} } },
+            q2: { classList: { add: () => {}, remove: () => {} } },
+            q2b: { classList: { add: () => {}, remove: () => {} } },
+            q3: { classList: { add: () => {}, remove: () => {} } },
+            q4: { classList: { add: () => {}, remove: () => {} } },
+            q5: { classList: { add: () => {}, remove: () => {} } },
+            q6: { classList: { add: () => {}, remove: () => {} } },
+            results: { classList: { add: () => {}, remove: () => {} } },
+            loading: { classList: { add: () => {}, remove: () => {} } },
+            progressFill: { style: {} },
+            universities: { value: 'Harvard, MIT' },
+            testLocation: { value: 'New York' },
+            userName: { value: 'John Doe' },
+            userEmail: { value: 'john@example.com' },
+            userPhone: { value: '1234567890' },
+            recommendedTests: { innerHTML: '' },
+            notesSection: { innerHTML: '' }
+        };
+        
+        // Mock document methods
+        document.getElementById = (id) => mockElements[id] || null;
+        document.querySelector = (selector) => {
+            if (selector.includes('.selected')) {
+                return { getAttribute: () => 'usa' };
+            }
+            return null;
+        };
+        document.querySelectorAll = () => [];
+        
+        // Mock fetch
+        window.fetch = async () => ({
+            ok: true,
+            json: async () => ({
+                recommendations: {
+                    recommended_tests: ['TOEFL', 'IELTS'],
+                    notes: ['Test note']
+                }
+            })
+        });
+
+        class IntegrationTest {
+            constructor() {
+                this.results = [];
+                this.quiz = new QuizStateMachine();
+            }
+
+            async test(name, fn) {
+                try {
+                    await fn();
+                    this.results.push({ name, status: 'pass', error: null });
+                    console.log(`✅ ${name}`);
+                } catch (error) {
+                    this.results.push({ name, status: 'fail', error: error.message });
+                    console.log(`❌ ${name}: ${error.message}`);
+                }
+            }
+
+            assert(condition, message) {
+                if (!condition) {
+                    throw new Error(message || 'Assertion failed');
+                }
+            }
+
+            async runAll() {
+                console.log('🧪 Running Integration Tests\n');
+
+                await this.test('State machine initializes correctly', async () => {
+                    this.assert(this.quiz.currentState === 'q1', 'Should start at q1');
+                    this.assert(Object.keys(this.quiz.responses).length === 0, 'Should have empty responses');
+                });
+
+                await this.test('Q1 to Q2 transition works', async () => {
+                    // Mock option selection
+                    document.querySelector = () => ({ getAttribute: () => 'usa' });
+                    
+                    const success = await this.quiz.next();
+                    this.assert(success, 'Should transition successfully');
+                    this.assert(this.quiz.currentState === 'q2', 'Should be at q2');
+                    this.assert(this.quiz.responses.country === 'usa', 'Should store country');
+                });
+
+                await this.test('Q2 branches to Q2b when user knows universities', async () => {
+                    // Mock "yes" selection
+                    document.querySelector = () => ({ getAttribute: () => 'yes' });
+                    
+                    const success = await this.quiz.next();
+                    this.assert(success, 'Should transition successfully');
+                    this.assert(this.quiz.currentState === 'q2b', 'Should be at q2b');
+                    this.assert(this.quiz.responses.knows_universities === true, 'Should store knows_universities');
+                });
+
+                await this.test('Q2b transitions to Q3', async () => {
+                    const success = await this.quiz.next();
+                    this.assert(success, 'Should transition successfully');
+                    this.assert(this.quiz.currentState === 'q3', 'Should be at q3');
+                    this.assert(this.quiz.responses.target_universities === 'Harvard, MIT', 'Should store universities');
+                });
+
+                await this.test('Q3 to Q4 transition works', async () => {
+                    // Mock timeline selection
+                    document.querySelector = () => ({ getAttribute: () => '2-3 weeks' });
+                    
+                    const success = await this.quiz.next();
+                    this.assert(success, 'Should transition successfully');
+                    this.assert(this.quiz.currentState === 'q4', 'Should be at q4');
+                    this.assert(this.quiz.responses.test_urgency === '2-3 weeks', 'Should store urgency');
+                });
+
+                await this.test('Q4 to Q5 transition works', async () => {
+                    // Mock test mode selection
+                    document.querySelector = () => ({ getAttribute: () => 'computer' });
+                    
+                    const success = await this.quiz.next();
+                    this.assert(success, 'Should transition successfully');
+                    this.assert(this.quiz.currentState === 'q5', 'Should be at q5');
+                    this.assert(this.quiz.responses.test_mode === 'computer', 'Should store test mode');
+                });
+
+                await this.test('Q5 to Q6 transition works (the bug we fixed)', async () => {
+                    const success = await this.quiz.next();
+                    this.assert(success, 'Should transition successfully');
+                    this.assert(this.quiz.currentState === 'q6', 'Should be at q6');
+                    this.assert(this.quiz.responses.test_location === 'New York', 'Should store location');
+                });
+
+                await this.test('Q6 submits quiz and shows results', async () => {
+                    // Mock quiz submission
+                    this.quiz.showLoading = () => {};
+                    this.quiz.displayResults = () => {};
+                    
+                    const success = await this.quiz.next();
+                    this.assert(success, 'Should submit successfully');
+                    this.assert(this.quiz.currentState === 'results', 'Should be at results');
+                    this.assert(this.quiz.responses.name === 'John Doe', 'Should store name');
+                    this.assert(this.quiz.responses.email === 'john@example.com', 'Should store email');
+                });
+
+                await this.test('Reset functionality works', async () => {
+                    this.quiz.reset();
+                    this.assert(this.quiz.currentState === 'q1', 'Should reset to q1');
+                    this.assert(Object.keys(this.quiz.responses).length === 0, 'Should clear responses');
+                });
+
+                await this.test('Option selection works', async () => {
+                    // Mock DOM for option selection
+                    const mockContainer = {
+                        querySelectorAll: () => [{ classList: { remove: () => {} } }],
+                        querySelector: () => ({ classList: { add: () => {} } })
+                    };
+                    document.getElementById = (id) => 
+                        id === 'q1' ? { ...mockContainer, querySelector: () => ({ disabled: true }) } : mockElements[id];
+                    
+                    this.quiz.selectOption('q1', 'canada');
+                    this.assert(this.quiz.responses.country === 'canada', 'Should store selected option');
+                });
+
+                this.displayResults();
+            }
+
+            displayResults() {
+                const resultsDiv = document.getElementById('results');
+                const passed = this.results.filter(r => r.status === 'pass').length;
+                const failed = this.results.filter(r => r.status === 'fail').length;
+                
+                let html = `<h2>Results: ${passed} passed, ${failed} failed</h2>`;
+                
+                this.results.forEach(result => {
+                    html += `
+                        <div class="test ${result.status}">
+                            <strong>${result.name}</strong>
+                            ${result.error ? `<div class="log">Error: ${result.error}</div>` : ''}
+                        </div>
+                    `;
+                });
+                
+                resultsDiv.innerHTML = html;
+                
+                console.log(`\n📊 Integration Test Results: ${passed} passed, ${failed} failed`);
+            }
+        }
+
+        // Run tests when page loads
+        window.addEventListener('load', async () => {
+            const test = new IntegrationTest();
+            await test.runAll();
+        });
+    </script>
+</body>
+</html>

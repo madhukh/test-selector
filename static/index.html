@@ -612,16 +612,16 @@
         </div>
     </div>
 
+    <script src="quiz-state-machine.js"></script>
     <script>
-        // Quiz state management
-        let currentQuestion = 1;
-        let responses = {};
-        const totalQuestions = 7;
+        // Quiz state management using state machine
+        let quizStateMachine;
 
         // Initialize quiz
         document.addEventListener('DOMContentLoaded', function() {
-            updateProgress();
+            quizStateMachine = new QuizStateMachine();
             setupEventListeners();
+            quizStateMachine.updateProgress();
         });
 
         function setupEventListeners() {
@@ -630,204 +630,33 @@
                 option.addEventListener('click', function() {
                     const container = this.closest('.question-container');
                     const questionId = container.id;
-                    
-                    // Remove selected class from siblings
-                    container.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
-                    
-                    // Add selected class to clicked option
-                    this.classList.add('selected');
-                    
-                    // Store response
                     const value = this.getAttribute('data-value');
-                    storeResponse(questionId, value);
                     
-                    // Enable next button
-                    const nextBtn = container.querySelector('.btn');
-                    if (nextBtn) {
-                        nextBtn.disabled = false;
-                    }
+                    // Use state machine for option selection
+                    quizStateMachine.selectOption(questionId, value);
                 });
             });
         }
 
-        function storeResponse(questionId, value) {
-            switch(questionId) {
-                case 'q1':
-                    responses.country = value;
-                    break;
-                case 'q2':
-                    responses.knows_universities = value === 'yes';
-                    break;
-                case 'q3':
-                    responses.test_urgency = value;
-                    break;
-                case 'q4':
-                    responses.test_mode = value;
-                    break;
-            }
+        // Removed - now handled by state machine
+
+        async function nextQuestion() {
+            // Use state machine for navigation
+            await quizStateMachine.next();
         }
 
-        function nextQuestion() {
-            // Handle special cases
-            if (currentQuestion === 2 && document.getElementById('q2b').classList.contains('active')) {
-                // Store university input and move to next question
-                responses.target_universities = document.getElementById('universities').value;
-                document.getElementById('q2b').classList.remove('active');
-                currentQuestion++;
-                if (currentQuestion <= totalQuestions) {
-                    showQuestion(currentQuestion);
-                    updateProgress();
-                }
-                return;
-            }
-            
-            if (currentQuestion === 2 && responses.knows_universities) {
-                // Show university input
-                document.getElementById('q2').classList.remove('active');
-                document.getElementById('q2b').classList.add('active');
-                return;
-            }
-            
-            if (currentQuestion === 5) {
-                responses.test_location = document.getElementById('testLocation').value;
-            }
-            
-            if (currentQuestion === 6) {
-                if (!validateContactInfo()) {
-                    return;
-                }
-                responses.name = document.getElementById('userName').value.trim();
-                responses.email = document.getElementById('userEmail').value.trim();
-                responses.phone = document.getElementById('userPhone').value.trim();
-                
-                // Submit quiz
-                submitQuiz();
-                return;
-            }
+        // Removed - now handled by state machine
 
-            // Move to next question
-            currentQuestion++;
-            if (currentQuestion <= totalQuestions) {
-                showQuestion(currentQuestion);
-                updateProgress();
-            }
-        }
+        // Removed - now handled by state machine
 
-        function showQuestion(questionNum) {
-            // Hide all questions
-            document.querySelectorAll('.question-container').forEach(q => {
-                q.classList.remove('active');
-            });
-            
-            // Show current question
-            const currentQ = document.getElementById(`q${questionNum}`);
-            if (currentQ) {
-                currentQ.classList.add('active');
-            }
-        }
+        // Removed - now handled by state machine
 
-        function updateProgress() {
-            const progress = ((currentQuestion - 1) / (totalQuestions - 1)) * 100;
-            document.getElementById('progressFill').style.width = `${progress}%`;
-        }
+        // Removed - now handled by state machine
 
-        function validateContactInfo() {
-            const name = document.getElementById('userName').value.trim();
-            const email = document.getElementById('userEmail').value.trim();
-            const errorDiv = document.getElementById('contactError');
-            
-            if (!name || !email) {
-                errorDiv.textContent = 'Name and email are required fields.';
-                return false;
-            }
-            
-            if (!isValidEmail(email)) {
-                errorDiv.textContent = 'Please enter a valid email address.';
-                return false;
-            }
-            
-            errorDiv.textContent = '';
-            return true;
-        }
-
-        function isValidEmail(email) {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return emailRegex.test(email);
-        }
-
-        async function submitQuiz() {
-            // Show loading
-            document.getElementById('q6').classList.remove('active');
-            document.getElementById('loading').classList.add('active');
-            
-            try {
-                const response = await fetch('/api/submit-quiz', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(responses)
-                });
-                
-                if (!response.ok) {
-                    throw new Error('Failed to submit quiz');
-                }
-                
-                const result = await response.json();
-                displayResults(result.recommendations);
-                
-            } catch (error) {
-                console.error('Error submitting quiz:', error);
-                alert('Sorry, there was an error processing your quiz. Please try again.');
-            } finally {
-                document.getElementById('loading').classList.remove('active');
-            }
-        }
-
-        function displayResults(recommendations) {
-            const testsContainer = document.getElementById('recommendedTests');
-            const notesContainer = document.getElementById('notesSection');
-            
-            // Display recommended tests
-            testsContainer.innerHTML = '<h3 style="margin-bottom: 15px; color: #2c3e50;">Recommended Tests for You:</h3>';
-            recommendations.recommended_tests.forEach(test => {
-                testsContainer.innerHTML += `<div class="test-item">${test}</div>`;
-            });
-            
-            // Display notes
-            if (recommendations.notes.length > 0) {
-                notesContainer.innerHTML = '<h4 style="margin-bottom: 10px; color: #2c3e50;">Important Information:</h4>';
-                recommendations.notes.forEach(note => {
-                    const isDiscount = note.includes('GALVANIZE2025');
-                    const noteClass = isDiscount ? 'note-item discount-note' : 'note-item';
-                    notesContainer.innerHTML += `<div class="${noteClass}">${note}</div>`;
-                });
-            }
-            
-            // Show results
-            document.getElementById('results').classList.add('active');
-            updateProgress();
-        }
+        // Removed - now handled by state machine
 
         function restartQuiz() {
-            currentQuestion = 1;
-            responses = {};
-            
-            // Reset all inputs
-            document.querySelectorAll('.input-field').forEach(input => input.value = '');
-            document.querySelectorAll('.option').forEach(option => option.classList.remove('selected'));
-            document.querySelectorAll('.btn').forEach(btn => btn.disabled = true);
-            document.getElementById('nextBtn1').disabled = true;
-            
-            // Hide all sections except first question
-            document.querySelectorAll('.question-container, .loading, .results').forEach(el => {
-                el.classList.remove('active');
-            });
-            
-            document.getElementById('q1').classList.add('active');
-            document.getElementById('q2b').classList.remove('active');
-            
-            updateProgress();
+            quizStateMachine.reset();
         }
     </script>
 </body>
