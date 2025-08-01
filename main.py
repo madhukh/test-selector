@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, Dict, Any, List
 import logging
+import json
 from database import get_db_manager
 from recommendation_engine import RecommendationEngine
 
@@ -24,8 +25,6 @@ app.add_middleware(
 
 # Mount static files
 app.mount("/static", StaticFiles(directory="static"), name="static")
-
-# Mount data files
 app.mount("/data", StaticFiles(directory="data"), name="data")
 
 # Initialize database and recommendation engine
@@ -34,50 +33,119 @@ recommendation_engine = RecommendationEngine()
 
 # Pydantic models
 class QuizResponse(BaseModel):
-    countries: Optional[List[str]] = None  # Multi-select countries
+    countries: Optional[List[str]] = None
     country: Optional[str] = None  # For backward compatibility
     knows_universities: Optional[bool] = None
     target_universities: Optional[str] = None
-    target_universities_data: Optional[List[Dict[str, Any]]] = None  # Full university data
+    target_universities_data: Optional[List[Dict[str, Any]]] = None
     test_urgency: Optional[str] = None
     test_mode: Optional[str] = None
-    test_location_preference: Optional[str] = None  # 'home', 'center', 'either'
-    test_location: Optional[str] = None  # City for center testing
+    test_location_preference: Optional[str] = None
+    test_location: Optional[str] = None
     name: Optional[str] = None
     email: Optional[str] = None
     phone: Optional[str] = None
 
-class UserLead(BaseModel):
-    name: str
-    email: str
-    phone: Optional[str] = None
-    quiz_responses: Dict[str, Any]
-
-# Legacy simple recommendation function (fallback)
-def get_simple_recommendations(responses: Dict[str, Any]) -> Dict[str, Any]:
-    """Simple fallback recommendation logic"""
-    country = responses.get("country", "").lower()
-    countries = responses.get("countries", [country] if country else [])
-    
-    if not countries:
-        countries = ["usa"]  # Default fallback
-    
-    # Simple country-based logic
+def create_fallback_recommendations(countries: List[str]) -> Dict[str, Any]:
+    """Generate basic fallback recommendations when advanced engine fails"""
     if "uk" in countries:
         tests = ["IELTS UKVI", "IELTS", "TOEFL"]
     elif "usa" in countries:
         tests = ["TOEFL", "IELTS", "PTE"]
-    elif "canada" in countries or "australia" in countries:
+    elif any(c in countries for c in ["canada", "australia"]):
         tests = ["TOEFL", "IELTS", "PTE"]
     else:
         tests = ["TOEFL", "IELTS", "PTE"]
     
     return {
         "recommended_tests": tests[:3],
-        "notes": ["Basic recommendations based on country preferences."],
-        "has_toefl_discount": True,
-        "primary_recommendation": tests[0]
+        "detailed_recommendations": [],
+        "notes": ["Basic recommendations due to system limitations. Please contact support for detailed analysis."],
+        "confidence_score": 0.6,
+        "reasoning": "Fallback recommendations based on target countries."
     }
+
+def store_user_data(responses: QuizResponse, response_dict: Dict[str, Any]) -> Optional[int]:
+    """Store user data in database and return user ID"""
+    if not (responses.name and responses.email):
+        return None
+        
+    try:
+        user_query = """
+        INSERT INTO users (email, name, phone, target_countries, target_universities, 
+                         test_location, test_location_preference, test_urgency, test_format_preference, 
+                         quiz_completed_at, is_lead)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, TRUE)
+        """
+        
+        countries_json = json.dumps(response_dict.get('countries', []))
+        universities_json = response_dict.get('target_universities', '')
+        
+        user_params = (
+            responses.email,
+            responses.name,
+            responses.phone,
+            countries_json,
+            universities_json,
+            response_dict.get('test_location'),
+            response_dict.get('test_location_preference'),
+            response_dict.get('test_urgency'),
+            response_dict.get('test_mode'),
+        )
+        
+        user_id = db_manager.execute_insert(user_query, user_params)
+        logger.info(f"User stored in database with ID: {user_id}")
+        
+        # Store detailed quiz responses
+        response_query = """
+        INSERT INTO quiz_responses (user_id, countries, knows_universities, target_universities,
+                                  test_urgency, test_format_preference, test_location,
+                                  test_location_preference, raw_responses, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+        """
+        
+        response_params = (
+            user_id,
+            countries_json,
+            response_dict.get('knows_universities'),
+            universities_json,
+            response_dict.get('test_urgency'),
+            response_dict.get('test_mode'),
+            response_dict.get('test_location'),
+            response_dict.get('test_location_preference'),
+            json.dumps(response_dict)
+        )
+        
+        db_manager.execute_insert(response_query, response_params)
+        return user_id
+        
+    except Exception as e:
+        logger.warning(f"Database storage failed: {e}")
+        return None
+
+def store_recommendation(user_id: int, recommendations: Dict[str, Any], response_dict: Dict[str, Any]) -> None:
+    """Store recommendation in database"""
+    try:
+        rec_query = """
+        INSERT INTO recommendations (user_id, recommended_tests, reasoning, confidence_score,
+                                   based_on_countries, based_on_preferences, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+        """
+        
+        rec_params = (
+            user_id,
+            json.dumps(recommendations.get('recommended_tests', [])),
+            recommendations.get('reasoning', ''),
+            recommendations.get('confidence_score', 0.7),
+            json.dumps(response_dict.get('countries', [])),
+            json.dumps(response_dict)
+        )
+        
+        db_manager.execute_insert(rec_query, rec_params)
+        logger.info("Recommendation stored in database")
+        
+    except Exception as e:
+        logger.warning(f"Failed to store recommendation: {e}")
 
 @app.get("/")
 async def root():
@@ -88,99 +156,25 @@ async def root():
 async def submit_quiz(responses: QuizResponse):
     """Process quiz responses and generate recommendations using advanced engine"""
     try:
-        # Convert to dict for processing
         response_dict = responses.dict(exclude_none=True)
-        
         logger.info(f"Processing quiz submission: {response_dict}")
         
-        # Store user data in database if name and email provided
-        user_id = None
-        if responses.name and responses.email:
-            try:
-                # Insert user record
-                user_query = """
-                INSERT INTO users (email, name, phone, target_countries, target_universities, 
-                                 test_location, test_location_preference, test_urgency, test_format_preference, 
-                                 quiz_completed_at, is_lead)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, TRUE)
-                """
-                
-                # Prepare data for database
-                countries_json = str(response_dict.get('countries', [])).replace("'", '"') if response_dict.get('countries') else None
-                universities_json = response_dict.get('target_universities', '')
-                
-                user_params = (
-                    responses.email,
-                    responses.name,
-                    responses.phone,
-                    countries_json,
-                    universities_json,
-                    response_dict.get('test_location'),
-                    response_dict.get('test_location_preference'),
-                    response_dict.get('test_urgency'),
-                    response_dict.get('test_mode'),
-                )
-                
-                user_id = db_manager.execute_insert(user_query, user_params)
-                logger.info(f"User stored in database with ID: {user_id}")
-                
-                # Store detailed quiz responses
-                response_query = """
-                INSERT INTO quiz_responses (user_id, countries, knows_universities, target_universities,
-                                          test_urgency, test_format_preference, test_location,
-                                          test_location_preference, raw_responses, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
-                """
-                
-                response_params = (
-                    user_id,
-                    countries_json,
-                    response_dict.get('knows_universities'),
-                    response_dict.get('target_universities', ''),
-                    response_dict.get('test_urgency'),
-                    response_dict.get('test_mode'),
-                    response_dict.get('test_location'),
-                    response_dict.get('test_location_preference'),
-                    str(response_dict).replace("'", '"')
-                )
-                
-                db_manager.execute_insert(response_query, response_params)
-                
-            except Exception as db_error:
-                logger.warning(f"Database storage failed, continuing with recommendation: {db_error}")
+        # Store user data in database
+        user_id = store_user_data(responses, response_dict)
         
         # Generate recommendations using advanced engine
         try:
             recommendations = recommendation_engine.generate_recommendations(response_dict)
-            logger.info(f"Advanced recommendations generated successfully")
+            logger.info("Advanced recommendations generated successfully")
         except Exception as rec_error:
             logger.error(f"Advanced recommendation engine failed: {rec_error}")
-            logger.info("Falling back to simple recommendations")
-            recommendations = get_simple_recommendations(response_dict)
+            countries = response_dict.get('countries', ['usa'])
+            recommendations = create_fallback_recommendations(countries)
+            logger.info("Using fallback recommendations")
         
-        # Store recommendation in database if user was created
+        # Store recommendation in database
         if user_id and recommendations:
-            try:
-                rec_query = """
-                INSERT INTO recommendations (user_id, recommended_tests, reasoning, confidence_score,
-                                           based_on_countries, based_on_preferences, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
-                """
-                
-                rec_params = (
-                    user_id,
-                    str(recommendations.get('recommended_tests', [])).replace("'", '"'),
-                    recommendations.get('reasoning', ''),
-                    recommendations.get('confidence_score', 0.7),
-                    str(response_dict.get('countries', [])).replace("'", '"'),
-                    str(response_dict).replace("'", '"')
-                )
-                
-                db_manager.execute_insert(rec_query, rec_params)
-                logger.info("Recommendation stored in database")
-                
-            except Exception as rec_db_error:
-                logger.warning(f"Failed to store recommendation in database: {rec_db_error}")
+            store_recommendation(user_id, recommendations, response_dict)
         
         return {
             "success": True,
@@ -189,18 +183,15 @@ async def submit_quiz(responses: QuizResponse):
         }
         
     except Exception as e:
-        logger.error(f"Error processing quiz: {str(e)}")
-        # Return fallback recommendations instead of failing completely
-        try:
-            fallback_recommendations = get_simple_recommendations(response_dict)
-            return {
-                "success": True,
-                "recommendations": fallback_recommendations,
-                "user_responses": response_dict,
-                "warning": "Using simplified recommendations due to system limitations"
-            }
-        except:
-            raise HTTPException(status_code=500, detail="Error processing quiz responses")
+        logger.error(f"Critical error processing quiz: {str(e)}")
+        # Final fallback
+        countries = response_dict.get('countries', ['usa']) if 'response_dict' in locals() else ['usa']
+        return {
+            "success": True,
+            "recommendations": create_fallback_recommendations(countries),
+            "user_responses": response_dict if 'response_dict' in locals() else {},
+            "warning": "System temporarily unavailable. Basic recommendations provided."
+        }
 
 @app.get("/api/leads")
 async def get_leads():
@@ -220,8 +211,7 @@ async def get_leads():
         
     except Exception as e:
         logger.error(f"Error fetching leads: {e}")
-        # Fallback to empty response
-        return {"leads": [], "total": 0, "error": "Database error"}
+        return {"leads": [], "total": 0, "error": "Database temporarily unavailable"}
 
 @app.get("/api/health")
 async def health_check():

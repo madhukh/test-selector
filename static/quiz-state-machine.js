@@ -333,6 +333,7 @@ class QuizStateMachine {
         // Hide loading spinner and show results
         const loadingElement = document.getElementById('loading');
         const resultsElement = document.getElementById('results');
+        const containerElement = document.querySelector('.container');
         
         // Simply hide loading and show results
         if (loadingElement) {
@@ -341,6 +342,11 @@ class QuizStateMachine {
         
         if (resultsElement) {
             resultsElement.classList.add('active');
+        }
+        
+        // Expand container for results view
+        if (containerElement) {
+            containerElement.classList.add('showing-results');
         }
         
         const testsContainer = document.getElementById('recommendedTests');
@@ -365,157 +371,121 @@ class QuizStateMachine {
         console.log('displayResults completed - results should now be visible'); // Debug log
     }
     
+    getShortPrepTime(prepTime) {
+        // Convert long preparation time text to short format
+        if (prepTime.includes('crash course')) return '1-2 weeks';
+        if (prepTime.includes('1-2 weeks')) return '1-2 weeks';
+        if (prepTime.includes('2-3 weeks')) return '2-3 weeks';
+        if (prepTime.includes('2-4 weeks')) return '2-4 weeks';
+        if (prepTime.includes('4-8 weeks')) return '4-8 weeks';
+        return '2-4 weeks'; // default
+    }
+    
     displayEnhancedResults(recommendations, testsContainer, notesContainer) {
-        // Create enhanced test cards with detailed information
-        testsContainer.innerHTML = `
-            <div class="results-header">
-                <h3>Your Personalized Test Recommendations</h3>
-                <div class="confidence-score">
-                    <span class="confidence-label">Confidence Score:</span>
-                    <span class="confidence-value">${Math.round((recommendations.confidence_score || 0.7) * 100)}%</span>
-                </div>
-            </div>
-        `;
+        // Build complete HTML structure first
+        let cardsHTML = '';
         
+        // Create simplified comparison cards
         recommendations.detailed_recommendations.forEach((test, index) => {
             const isTopChoice = index === 0;
-            const rankLabel = index === 0 ? 'Best Match' : index === 1 ? '2nd Choice' : `${index + 1}rd Choice`;
             
-            testsContainer.innerHTML += `
-                <div class="enhanced-test-card ${isTopChoice ? 'top-choice' : ''}">
-                    <div class="test-card-header">
-                        <div class="test-rank">${rankLabel}</div>
-                        <div class="test-title">
+            cardsHTML += `
+                <div class="compact-test-card ${isTopChoice ? 'recommended' : ''}">
+                    <div class="card-header">
+                        <div class="test-info">
                             <h4>${test.test_name}</h4>
-                            <div class="test-subtitle">${test.full_name}</div>
-                        </div>
-                        <div class="test-score">
-                            <div class="score-circle">
-                                <span class="score-value">${Math.round(test.score * 100)}</span>
-                                <span class="score-label">Score</span>
-                            </div>
                         </div>
                     </div>
                     
-                    <div class="test-details">
-                        <div class="test-info-grid">
-                            <div class="info-item">
-                                <span class="info-label">Cost:</span>
-                                <span class="info-value">$${test.estimated_cost}</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Difficulty:</span>
-                                <span class="info-value">${'★'.repeat(test.difficulty_level)}${'☆'.repeat(5 - test.difficulty_level)}</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Prep Time:</span>
-                                <span class="info-value">${test.preparation_time}</span>
-                            </div>
+                    <div class="key-metrics">
+                        <div class="metric">
+                            <div class="metric-value">$${test.estimated_cost}</div>
+                            <div class="metric-label">Cost</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">${'★'.repeat(test.difficulty_level)}</div>
+                            <div class="metric-label">Difficulty</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">${this.getShortPrepTime(test.preparation_time)}</div>
+                            <div class="metric-label">Prep Time</div>
+                        </div>
+                    </div>
+                    
+                    ${Object.keys(test.country_acceptance_rates || {}).length > 0 ? `
+                        <div class="acceptance-summary">
+                            University acceptance: ${Object.entries(test.country_acceptance_rates).map(([country, rate]) => 
+                                `<span class="country-rate">${rate}% in ${country}</span>`
+                            ).join(', ')}
+                        </div>
+                    ` : ''}
+                    
+                    ${test.reasoning && test.reasoning.length > 0 ? `
+                        <div class="recommendation-summary">
+                            ${test.reasoning.slice(0, 2).join('. ')}.
+                        </div>
+                    ` : ''}
+                    
+                    ${test.partner_services && test.partner_services.length > 0 ? `
+                        <div class="offers">
+                            ${test.partner_services.slice(0, 2).map(service => `
+                                <a href="${service.service_url}" target="_blank" class="offer-button">
+                                    ${service.call_to_action}
+                                </a>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                    
+                    <button class="details-toggle" onclick="this.parentElement.classList.toggle('expanded')">
+                        <span class="show-more">Show Details</span>
+                        <span class="show-less">Show Less</span>
+                    </button>
+                    
+                    <div class="expanded-details">
+                        <div class="full-description">
+                            <p><strong>${test.full_name}</strong></p>
+                            ${test.reasoning.length > 0 ? `<p><em>Why we recommend this:</em> ${test.reasoning.join(', ')}</p>` : ''}
                         </div>
                         
-                        ${test.country_acceptance_rates && Object.keys(test.country_acceptance_rates).length > 0 ? `
-                            <div class="acceptance-rates">
-                                <h5>Acceptance Rates in Your Target Countries:</h5>
-                                <div class="acceptance-grid">
-                                    ${Object.entries(test.country_acceptance_rates).map(([country, rate]) => `
-                                        <div class="acceptance-item">
-                                            <span class="country-name">${country}:</span>
-                                            <span class="acceptance-rate">${rate}%</span>
-                                        </div>
-                                    `).join('')}
-                                </div>
+                        <div class="detailed-pros-cons">
+                            <div class="detailed-pros">
+                                <h6>Advantages:</h6>
+                                <ul>${test.pros.slice(0, 4).map(pro => `<li>${pro}</li>`).join('')}</ul>
                             </div>
-                        ` : ''}
-                        
-                        <div class="pros-cons">
-                            <div class="pros">
-                                <h5>Advantages:</h5>
-                                <ul>
-                                    ${test.pros.slice(0, 3).map(pro => `<li>${pro}</li>`).join('')}
-                                </ul>
-                            </div>
-                            <div class="cons">
-                                <h5>Considerations:</h5>
-                                <ul>
-                                    ${test.cons.slice(0, 3).map(con => `<li>${con}</li>`).join('')}
-                                </ul>
+                            <div class="detailed-cons">
+                                <h6>Considerations:</h6>
+                                <ul>${test.cons.slice(0, 3).map(con => `<li>${con}</li>`).join('')}</ul>
                             </div>
                         </div>
-                        
-                        ${test.reasoning && test.reasoning.length > 0 ? `
-                            <div class="test-reasoning">
-                                <h5>Why this test fits you:</h5>
-                                <ul class="reasoning-list">
-                                    ${test.reasoning.map(reason => `<li>${reason}</li>`).join('')}
-                                </ul>
-                            </div>
-                        ` : ''}
-                        
-                        ${test.partner_services && test.partner_services.length > 0 ? `
-                            <div class="partner-services">
-                                <h5>Special Offers & Services:</h5>
-                                ${test.partner_services.map(service => `
-                                    <div class="service-item">
-                                        <div class="service-info">
-                                            <strong>${service.service_name}</strong>
-                                            <p>${service.description}</p>
-                                            ${service.voucher_code ? `<div class="voucher-code">Code: <strong>${service.voucher_code}</strong></div>` : ''}
-                                        </div>
-                                        <a href="${service.service_url}" target="_blank" class="service-cta">
-                                            ${service.call_to_action}
-                                        </a>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        ` : ''}
                     </div>
                 </div>
             `;
         });
         
-        // Display enhanced notes and insights
-        if (recommendations.notes && recommendations.notes.length > 0) {
-            notesContainer.innerHTML = `
-                <div class="insights-section">
-                    <h4>Important Insights & Tips</h4>
-                    ${recommendations.notes.map(note => {
-                        const isDiscount = note.includes('💰') || note.includes('discount');
-                        const isInsight = note.includes('💡') || note.includes('Myth');
-                        const noteClass = isDiscount ? 'note-item discount-note' : 
-                                         isInsight ? 'note-item insight-note' : 'note-item';
-                        return `<div class="${noteClass}">${note}</div>`;
-                    }).join('')}
-                </div>
-            `;
-        }
+        // Set complete HTML structure in one go
+        testsContainer.innerHTML = `
+            <div class="comparison-grid">
+                ${cardsHTML}
+            </div>
+        `;
         
-        // Add overall reasoning if available
-        if (recommendations.reasoning) {
-            notesContainer.innerHTML += `
-                <div class="overall-reasoning">
-                    <h4>Recommendation Summary</h4>
-                    <div class="reasoning-text">${recommendations.reasoning}</div>
-                </div>
-            `;
-        }
+        // Clear notes container since we're not showing insights anymore
+        notesContainer.innerHTML = '';
     }
     
     displaySimpleResults(recommendations, testsContainer, notesContainer) {
-        // Fallback to simple display for backward compatibility
-        testsContainer.innerHTML = '<h3 style="margin-bottom: 15px; color: #2c3e50;">Recommended Tests for You:</h3>';
-        recommendations.recommended_tests.forEach(test => {
-            testsContainer.innerHTML += `<div class="test-item">${test}</div>`;
-        });
+        // Simple fallback when detailed recommendations unavailable
+        testsContainer.innerHTML = `
+            <div class="simple-results">
+                <h3>Basic Test Recommendations</h3>
+                ${recommendations.recommended_tests.map(test => 
+                    `<div class="simple-test-item">${test}</div>`
+                ).join('')}
+            </div>
+        `;
         
-        // Display notes
-        if (recommendations.notes && recommendations.notes.length > 0) {
-            notesContainer.innerHTML = '<h4 style="margin-bottom: 10px; color: #2c3e50;">Important Information:</h4>';
-            recommendations.notes.forEach(note => {
-                const isDiscount = note.includes('GALVANIZE2025');
-                const noteClass = isDiscount ? 'note-item discount-note' : 'note-item';
-                notesContainer.innerHTML += `<div class="${noteClass}">${note}</div>`;
-            });
-        }
+        // Clear notes container for simple results too
+        notesContainer.innerHTML = '';
     }
 
     async submitQuiz() {
@@ -659,6 +629,9 @@ class QuizStateMachine {
         if (selectedOption) {
             selectedOption.classList.add('selected');
             
+            // Dynamically position the center dot
+            this.positionRadioDot(selectedOption);
+            
             // Enable next button
             const nextBtn = container.querySelector('.btn');
             if (nextBtn) {
@@ -667,7 +640,56 @@ class QuizStateMachine {
         }
         
         // Store response immediately for proper state management
-        this.storeOptionResponse(questionId, value);
+        this.storeResponse(questionId, value);
+    }
+
+    // Method to dynamically position radio button center dot
+    positionRadioDot(optionElement) {
+        // STEP 1: Get option padding (where circle starts)
+        const computedStyle = window.getComputedStyle(optionElement);
+        const paddingLeft = parseInt(computedStyle.paddingLeft, 10);
+        
+        // STEP 2: Get circle dimensions from ::before pseudo-element
+        const beforeStyle = window.getComputedStyle(optionElement, '::before');
+        const contentWidth = parseInt(beforeStyle.width, 10) || 20;
+        const borderWidth = parseInt(beforeStyle.borderLeftWidth, 10) || 2;
+        
+        // STEP 3: Calculate total circle dimensions
+        const totalCircleWidth = contentWidth + (2 * borderWidth);
+        
+        // STEP 4: Calculate center position of the white circle
+        const circleCenterPosition = paddingLeft + (totalCircleWidth / 2);
+        
+        // STEP 5: Calculate where dot's LEFT EDGE should be positioned 
+        // (CSS 'left' positions the left edge, not center of the dot)
+        const dotWidth = 10; // From CSS: width: 10px
+        const dotLeftPosition = circleCenterPosition - (dotWidth / 2);
+        
+        console.log(`🎯 Radio Button Positioning Fix:
+        📍 White circle center: ${circleCenterPosition}px
+        📐 Blue dot width: ${dotWidth}px  
+        🎯 Blue dot left edge: ${circleCenterPosition}px - ${dotWidth/2}px = ${dotLeftPosition}px
+        ✅ This should center the blue dot in the white circle!`);
+        
+        // Update CSS with the dot's LEFT EDGE position
+        this.updateRadioDotCSS(dotLeftPosition);
+    }
+
+    // Method to update CSS rule for radio button center dot positioning
+    updateRadioDotCSS(leftPosition) {
+        let tempStyle = document.getElementById('dynamic-radio-style');
+        if (!tempStyle) {
+            tempStyle = document.createElement('style');
+            tempStyle.id = 'dynamic-radio-style';
+            document.head.appendChild(tempStyle);
+        }
+        
+        tempStyle.textContent = `
+            .option.selected::after { 
+                left: ${leftPosition}px !important; 
+                transform: translateY(-50%) !important;
+            }
+        `;
     }
 
     // Method to handle checkbox selection (for multi-select questions)
@@ -728,24 +750,16 @@ class QuizStateMachine {
         }
     }
 
-    storeOptionResponse(questionId, value) {
-        switch(questionId) {
-            case 'q1':
-                this.responses.country = value;
-                break;
-            case 'q2':
-                this.responses.knows_universities = value === 'yes';
-                break;
-            case 'q3':
-                this.responses.test_urgency = value;
-                break;
-            case 'q4':
-                this.responses.test_mode = value;
-                break;
-            case 'q5':
-                this.responses.test_location_preference = value;
-                break;
-        }
+    storeResponse(questionId, value) {
+        const responseMap = {
+            'q1': () => this.responses.country = value,
+            'q2': () => this.responses.knows_universities = value === 'yes',
+            'q3': () => this.responses.test_urgency = value,
+            'q4': () => this.responses.test_mode = value,
+            'q5': () => this.responses.test_location_preference = value
+        };
+        
+        responseMap[questionId]?.();
     }
 }
 
