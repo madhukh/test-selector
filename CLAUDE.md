@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is an English Test Recommendation Quiz application for study abroad students. It's a full-stack web application that provides personalized test recommendations (TOEFL, IELTS, PTE, Duolingo, IELTS UKVI) based on a branching quiz with lead generation capabilities.
+This is an advanced English Test Recommendation Quiz application for study abroad students. It's a production-ready full-stack web application that provides personalized test recommendations (TOEFL, IELTS, PTE, Duolingo, IELTS UKVI) using an advanced database-driven recommendation engine with modern UI/UX design.
 
 ## Common Development Tasks
 
