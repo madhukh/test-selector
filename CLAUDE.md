@@ -1,85 +1,235 @@
-# CLAUDE.md
+# CLAUDE.md - TestSelector.com Project Constraints
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+## CRITICAL: Folder Structure Rules
 
-## Project Overview
+### Documentation Files (Root Level)
+**ONLY these 4 documentation files should exist at the root:**
+1. `PRODUCT_REQUIREMENTS_DOCUMENT.md` - Complete business requirements
+2. `TECHNICAL_IMPLEMENTATION.md` - Technical architecture and implementation details  
+3. `TASKS.md` - Granular task checklist with daily breakdowns
+4. `CLAUDE.md` - This file (project constraints and guidance)
 
-This is an advanced English Test Recommendation Quiz application for study abroad students. It's a production-ready full-stack web application that provides personalized test recommendations (TOEFL, IELTS, PTE, Duolingo, IELTS UKVI) using an advanced database-driven recommendation engine with modern UI/UX design.
-
-## Common Development Tasks
-
-### Starting the Application
-```bash
-# Activate virtual environment
-source venv/bin/activate
-
-# Start FastAPI backend (development)
-uvicorn main:app --reload
-
-# Start with custom host/port
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+### Project Folders (Preserve Existing Structure)
+```
+elt-selector/
+├── backend/          # EXISTING - FastAPI application (DO NOT DELETE)
+│   ├── main.py
+│   ├── recommendation_engine.py
+│   └── requirements.txt
+├── static/          # EXISTING - Frontend assets (DO NOT DELETE)
+├── database/        # EXISTING - Schema files (DO NOT DELETE)
+├── data/           # EXISTING - Test acceptance data (DO NOT DELETE)
+├── tests/          # EXISTING - Test suite (DO NOT DELETE)
+├── wordpress/      # TO CREATE in Week 2 - Custom plugin
+└── scripts/        # TO CREATE - Deployment utilities
 ```
 
-### Development Server Access
-- Backend API: http://localhost:8000
-- Frontend Quiz: http://localhost:8000/static/index.html
-- API Documentation: http://localhost:8000/docs
+**CRITICAL RULES:**
+- **DO NOT delete any existing folders** - They contain working code
+- **DO NOT create additional documentation** - Use only the 4 root files
+- **DO NOT reorganize existing code** - Preserve current structure
 
-### Testing Commands
-```bash
-# Health check
-curl http://localhost:8000/api/health
+## Project Identity
 
-# Test quiz submission
-curl -X POST http://localhost:8000/api/submit-quiz -H "Content-Type: application/json" -d '{"country": "usa", "name": "Test", "email": "test@example.com"}'
+- **Product Name**: TestSelector.com (NOT GlobalTestHub or any other name)
+- **Domain**: testselector.com (to be purchased from Namecheap/GoDaddy)
+- **Purpose**: English Language Test recommendation quiz for lead generation and SEO
 
-# View captured leads
-curl http://localhost:8000/api/leads
-```
+## Technology Stack (FINAL DECISION)
 
-## Architecture
+### Frontend: WordPress + Bricks Builder
+**Rationale**: 
+- Team has existing expertise with WordPress/Bricks
+- Hostinger hosting already available
+- 4-week timeline achievable (vs 8 weeks for Next.js)
+- Proven SEO capabilities
+- Lower development risk
 
-### Backend (main.py)
-- **FastAPI** application with CORS enabled
-- **In-memory storage** for quiz responses (easily upgradeable to database)
-- **Recommendation engine** with country-specific logic
-- **Lead capture system** with contact validation
-- **ETS partnership integration** with discount codes and messaging
+### Backend: FastAPI (Python)
+**Existing Code Location**: `/elt-selector/` subdirectory
+- `main.py` - Quiz logic implementation
+- `recommendation_engine.py` - Recommendation algorithm
+- `requirements.txt` - Python dependencies
 
-### Frontend (static/index.html)
-- **Single-page application** with embedded CSS and JavaScript
-- **Progressive quiz interface** with 7 steps maximum
-- **Mobile-first responsive design** inspired by Galvanize Test Prep styling
-- **Real-time form validation** and progress tracking
-- **API integration** using fetch() for seamless backend communication
+### Infrastructure
+- **WordPress Hosting**: Hostinger (existing account)
+- **FastAPI Hosting**: Railway or Render ($20-50/month)
+- **Database**: PostgreSQL 15 + Redis 7
+- **CDN**: CloudFlare
+- **Email**: SendGrid or Mailgun
 
-### Key Components
-1. **Quiz Logic**: Branching questionnaire based on destination country
-2. **Recommendation Engine**: Filters tests based on urgency, format preferences, and country requirements
-3. **Lead Generation**: Captures name, email, and optional phone before showing results
-4. **ETS Partnership Features**: Promotes TOEFL global acceptance and partner discounts
+## Budget Constraints
 
-## Business Logic
+### One-time Costs ($315)
+- ACF Pro: $49
+- RankMath Pro: $59
+- WP Rocket: $49
+- Fluent Forms: $59
+- Bricks Builder: Already owned
+- WPML: $99
 
-### Quiz Flow
-1. Country selection (determines base recommendations)
-2. University awareness check (optional university input)
-3. Timeline requirements (filters urgent vs. standard options)
-4. Test format preference (computer vs. paper)
-5. Test location input
-6. Contact information capture
-7. Personalized results display
+### Monthly Costs (~$65)
+- Hostinger: $15/month (existing)
+- Railway/Render: $20-50/month
+- CloudFlare: Free tier initially
 
-### Recommendation Rules
-- **UK**: Emphasizes IELTS UKVI and TOEFL acceptance
-- **Canada/Australia**: Highlights TOEFL's 100% university acceptance
-- **USA**: TOEFL preferred, with alternatives
-- **Europe/Other**: Balanced recommendations with global acceptance notes
+## Development Timeline
 
-## Deployment Notes
+**STRICT 4-WEEK LAUNCH SCHEDULE:**
+- Week 1: Infrastructure setup and backend deployment
+- Week 2: WordPress development and quiz integration
+- Week 3: Content creation and SEO optimization
+- Week 4: Partner integration, testing, and launch
 
-The application is designed to run locally but is deployment-ready:
-- Environment variables can be added for configuration
-- Database integration ready (replace in-memory storage)
-- Static files served through FastAPI (can be moved to CDN)
-- CORS configured for cross-origin requests
+## Key Business Metrics (Non-negotiable)
+
+- **Lead Target**: 10,000+ qualified leads/month
+- **Traffic Target**: 500,000+ organic visitors/month
+- **Lead Capture Rate**: 60% of quiz completions
+- **Partner Conversion**: 5% click-through to partners
+- **Revenue Goal**: $10,000+/month by month 6
+
+## Partner Integrations
+
+### Confirmed Partners
+1. **Galvanize Test Prep** - TOEFL & IELTS courses (20-30% commission)
+2. **ETS** - TOEFL registration with discount codes
+
+### Future Partners
+- PTE preparation providers
+- Duolingo English Test prep
+- University consulting services
+
+## Quiz Specifications (7 Steps)
+
+1. Study destination country selection
+2. Study level (undergraduate/graduate/PhD)
+3. Application timeline (0-3, 3-6, 6-12, 12+ months)
+4. Test familiarity and preferences
+5. Technical requirements (computer/paper)
+6. Budget considerations
+7. Institutional requirements
+
+## Content Strategy
+
+### Initial Launch Content (20 articles minimum)
+- 5 Test Guides (TOEFL, IELTS, PTE, Duolingo, Cambridge)
+- 5 Comparison Articles (TOEFL vs IELTS, etc.)
+- 5 Country Guides (USA, UK, Canada, Australia, Europe)
+- 5 Supporting Pages (About, Contact, Privacy, Terms, Cookie Policy)
+
+### Ongoing Content Production
+- 20 new articles/month
+- 5 article updates/month
+- 2 lead magnets/month
+- 5 infographics/month
+
+## SEO Requirements
+
+### Technical SEO
+- Page speed: <3 seconds globally
+- Core Web Vitals: Green across all metrics
+- Mobile responsiveness: 100%
+- Schema markup: All content types
+- XML sitemap: Automated
+
+### Target Rankings
+- "which english test should i take" - Top 3
+- "toefl vs ielts" - Top 5
+- "english test for study abroad" - Top 5
+- Country-specific queries - Top 10
+
+## Development Workflow Rules
+
+1. **Check TASKS.md first** - Always review current progress
+2. **Update TASKS.md immediately** - Mark tasks complete as you work
+3. **No new documentation** - Update existing 4 files only
+4. **Preserve existing code** - FastAPI code in `/elt-selector/` is reference
+5. **Test everything** - Each component must be tested before marking complete
+
+## Common Mistakes to Avoid
+
+1. **DO NOT** create additional documentation files
+2. **DO NOT** use "GlobalTestHub" - the product is "TestSelector.com"
+3. **DO NOT** propose Next.js - decision is WordPress + Bricks
+4. **DO NOT** exceed the 4-week timeline
+5. **DO NOT** create complex architectures - keep it simple and proven
+
+## Quality Standards
+
+### Code Quality
+- Follow WordPress coding standards for PHP
+- Use FastAPI best practices for Python
+- Implement proper error handling
+- Add logging for debugging
+- Comment complex logic only
+
+### Performance Standards
+- Quiz completion: <5 minutes average
+- API response time: <500ms
+- Page load: <3 seconds
+- Database queries: Optimized with indexes
+- Caching: Implement at all levels
+
+## Security Requirements
+
+### WordPress Security
+- Wordfence Security plugin
+- Regular updates
+- Strong passwords
+- File permissions hardening
+- Database prefix change
+
+### API Security
+- Rate limiting (100 requests/minute)
+- CORS properly configured
+- Input validation
+- SQL injection prevention
+- API key authentication for partner endpoints
+
+## AI Agent Usage Guidelines
+
+### When to Use Specialized Agents
+**Use agents for complex tasks requiring expertise:**
+- `product-requirements-generator` - Creating comprehensive PRDs
+- `systems-architect` - Technical architecture design
+- `market-research-analyst` - Market data and competitive analysis
+- `financial-analyst-fs` - ROI projections and business models
+- `ui-ux-analyst` - User experience and interface design
+
+**Agent Commands:**
+- Always use the Task tool to launch agents
+- Provide clear, specific prompts
+- Review agent output critically
+- Don't hallucinate - if data is unknown, mark as placeholder
+
+### Data Integrity Rules
+**When information is unknown:**
+- Mark as `[PLACEHOLDER]` or `[TO BE RESEARCHED]`
+- Include in data collection checklist
+- Don't make up statistics or percentages
+- Use ranges when estimates are needed (e.g., "20-40%")
+
+## Communication Style
+
+When working on this project:
+- Be concise and direct
+- Focus on implementation, not planning
+- Update TASKS.md frequently
+- Ask for clarification if needed
+- Report blockers immediately
+- Use agents for research and complex tasks
+- Don't hallucinate data - use placeholders
+
+## Success Criteria
+
+The project is successful when:
+1. Quiz captures 10,000+ leads/month
+2. Site receives 500,000+ organic visitors/month
+3. Partner commission exceeds $10,000/month
+4. Launch completed within 4 weeks
+5. All technical requirements met
+
+---
+
+**Remember**: This project has been thoroughly planned. Your role is to EXECUTE the plan documented in these four files, not to create new documentation or propose alternative architectures. Focus on implementation and delivery within the 4-week timeline.

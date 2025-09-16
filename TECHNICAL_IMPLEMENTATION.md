@@ -1,0 +1,1191 @@
+# TestSelector.com Technical Implementation Document
+
+## Executive Summary
+
+TestSelector.com is a lead generation platform that captures high-intent users through an intelligent quiz system, requiring email and mobile number before revealing personalized English test recommendations with integrated partner course offerings. The system is designed to handle 500,000+ monthly visitors while generating 10,000+ qualified leads per month on a budget-conscious AWS infrastructure (~$90/month).
+
+**Key Technical Differentiators:**
+- Mandatory lead capture wall before results (95%+ capture rate)
+- Partner course integration directly in results for immediate monetization
+- WhatsApp/SMS follow-up capability for enhanced engagement
+- Budget-optimized AWS architecture with auto-scaling capability
+- 4-week development timeline with existing team expertise
+
+## 1. System Architecture Overview
+
+### High-Level Architecture
+
+```
+User Journey Flow:
+[SEO Content] → [Quiz Start] → [8 Questions] → [Lead Wall] → [Results + Partners]
+     ↓              ↓              ↓               ↓              ↓
+WordPress      FastAPI API    Session/Redis   Lead Capture   Monetization
+
+Infrastructure Layer:
+[CloudFront CDN] → [ALB] → [EC2 (FastAPI)] → [RDS PostgreSQL]
+                              ↓                    ↓
+                         [ElastiCache Redis]   [S3 Backups]
+```
+
+### Component Responsibilities
+
+**WordPress (Hostinger)**
+- SEO-optimized content pages for organic traffic
+- Quiz embedding via custom plugin
+- Blog and resource content management
+- Landing pages for paid campaigns
+
+**FastAPI Backend (AWS EC2)**
+- Quiz logic engine with adaptive questioning
+- Session management and quiz flow
+- Recommendation algorithm
+- Galvanize course matching
+- API endpoints for quiz interactions
+
+**Zoho Ecosystem**
+- **Zoho Forms**: Lead capture with validation
+- **Zoho CRM**: Lead management and scoring
+- **Zoho Campaigns**: WhatsApp/SMS automation
+- **Zoho Analytics**: Conversion tracking
+
+**Data Layer (AWS RDS + ElastiCache)**
+- PostgreSQL for persistent data (leads, requirements, partner data)
+- Redis for session management and caching
+- S3 for backups and static assets
+
+### Critical User Flow
+
+1. **Discovery**: User finds site via SEO/ads
+2. **Engagement**: Starts quiz (no registration required)
+3. **Completion**: Answers 7-10 adaptive questions
+4. **Lead Capture**: MUST provide email + mobile to see results
+5. **Monetization**: Views recommendations with partner course CTAs
+6. **Conversion**: Clicks partner links (tracked for commission)
+
+## 2. AWS Infrastructure Design (Budget-Conscious)
+
+### Infrastructure Components & Costs
+
+```
+Service              | Instance Type    | Monthly Cost | Purpose
+---------------------|------------------|--------------|------------------------
+EC2                  | t3.small         | $15          | FastAPI application
+RDS PostgreSQL       | db.t3.micro      | $12          | Primary database
+ElastiCache Redis    | cache.t3.micro   | $15          | Sessions & caching
+Application LB       | Standard         | $20          | Load balancing
+CloudFront          | Pay-as-you-go    | $10          | Global CDN
+S3                  | Standard         | $5           | Backups & assets
+CloudWatch          | Basic            | $5           | Monitoring
+Route 53            | 1 hosted zone    | $0.50        | DNS management
+Elastic IP          | 1 IP             | $3.60        | Static IP
+---------------------|------------------|--------------|------------------------
+TOTAL               |                  | ~$86-90      | Within budget
+```
+
+### Network Architecture
+
+```
+VPC Configuration:
+- Region: us-east-1 (lowest costs)
+- Availability Zones: 2 (us-east-1a, us-east-1b)
+- Public Subnet: EC2 instance, NAT Gateway
+- Private Subnet: RDS, ElastiCache
+- Security Groups: Restrictive ingress rules
+```
+
+### Auto-Scaling Configuration
+
+```yaml
+EC2 Auto-Scaling:
+  Min Instances: 1
+  Desired: 1
+  Max: 3
+  Scale-Up: CPU > 70% for 2 minutes
+  Scale-Down: CPU < 30% for 10 minutes
+  
+RDS Read Replicas: (Future enhancement)
+  Add when: Daily active users > 10,000
+```
+
+## 3. Database Schema Design
+
+### Core Tables Structure
+
+```sql
+-- Quiz and Lead Management
+quiz_sessions (
+  id UUID PRIMARY KEY,
+  started_at TIMESTAMP,
+  completed_at TIMESTAMP,
+  answers JSONB,  -- {q1: 'answer1', q2: 'answer2', ...}
+  user_agent TEXT,
+  ip_address INET,
+  referrer TEXT
+)
+
+leads (
+  id SERIAL PRIMARY KEY,
+  quiz_session_id UUID REFERENCES quiz_sessions,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  mobile_number VARCHAR(20) NOT NULL,  -- E.164 format
+  country_code VARCHAR(3),
+  whatsapp_consent BOOLEAN DEFAULT false,
+  marketing_consent BOOLEAN DEFAULT true,
+  created_at TIMESTAMP DEFAULT NOW(),
+  lead_score INTEGER,  -- 0-100 based on quiz responses
+  goal_type VARCHAR(50)  -- 'education', 'immigration', 'professional'
+)
+
+recommendations (
+  id SERIAL PRIMARY KEY,
+  lead_id INTEGER REFERENCES leads,
+  primary_test VARCHAR(50),  -- 'TOEFL', 'IELTS', etc.
+  secondary_test VARCHAR(50),
+  confidence_score DECIMAL(3,2),  -- 0.00-1.00
+  reasons JSONB,  -- Array of reason strings
+  partner_courses_shown JSONB,  -- IDs of partner courses displayed
+  created_at TIMESTAMP DEFAULT NOW()
+)
+
+-- Partner Management
+partner_courses (
+  id SERIAL PRIMARY KEY,
+  partner_name VARCHAR(100),  -- 'Galvanize', 'ETS'
+  course_name VARCHAR(255),
+  test_type VARCHAR(50),
+  price DECIMAL(10,2),
+  discount_percentage INTEGER,
+  commission_rate DECIMAL(4,2),  -- 0.20 for 20%
+  landing_url TEXT,
+  features JSONB,  -- ['Live Classes', 'Mock Tests', ...]
+  is_active BOOLEAN DEFAULT true
+)
+
+partner_clicks (
+  id SERIAL PRIMARY KEY,
+  lead_id INTEGER REFERENCES leads,
+  partner_course_id INTEGER REFERENCES partner_courses,
+  clicked_at TIMESTAMP DEFAULT NOW(),
+  converted BOOLEAN DEFAULT false,
+  commission_earned DECIMAL(10,2)
+)
+
+-- Test and Requirements Data
+tests (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(50),  -- 'TOEFL', 'IELTS'
+  current_version VARCHAR(20),
+  format_options JSONB,  -- ['iBT', 'Home Edition', 'Paper']
+  pricing_range VARCHAR(50),  -- '$195-245'
+  validity_years INTEGER DEFAULT 2
+)
+
+test_requirements (
+  id SERIAL PRIMARY KEY,
+  country VARCHAR(100),
+  purpose VARCHAR(50),  -- 'education', 'immigration', 'professional'
+  test_id INTEGER REFERENCES tests,
+  minimum_score JSONB,  -- {overall: 80, speaking: 20, ...}
+  notes TEXT
+)
+```
+
+### Indexing Strategy
+
+```sql
+-- Performance-critical indexes
+CREATE INDEX idx_leads_email ON leads(email);
+CREATE INDEX idx_leads_created ON leads(created_at DESC);
+CREATE INDEX idx_quiz_sessions_completed ON quiz_sessions(completed_at);
+CREATE INDEX idx_partner_clicks_lead ON partner_clicks(lead_id);
+CREATE INDEX idx_recommendations_lead ON recommendations(lead_id);
+```
+
+## 4. API Design & Endpoints
+
+### Quiz Flow APIs
+
+```python
+# 1. Start Quiz
+POST /api/v1/quiz/start
+Response: {
+  "session_id": "uuid-here",
+  "first_question": {
+    "id": 1,
+    "text": "What is your primary goal?",
+    "options": ["Study Abroad", "Immigration", "Professional"]
+  }
+}
+
+# 2. Submit Answer
+POST /api/v1/quiz/answer
+Body: {
+  "session_id": "uuid-here",
+  "question_id": 1,
+  "answer": "Study Abroad"
+}
+Response: {
+  "next_question": {...} or null,
+  "progress": 0.75
+}
+
+# 3. Lead Capture (MANDATORY before results)
+POST /api/v1/quiz/capture-lead
+Body: {
+  "session_id": "uuid-here",
+  "email": "user@example.com",
+  "mobile_number": "+919876543210",
+  "whatsapp_consent": true,
+  "marketing_consent": true
+}
+Response: {
+  "lead_id": 12345,
+  "status": "captured"
+}
+
+# 4. Get Results (only after lead capture)
+GET /api/v1/quiz/results/{session_id}
+Response: {
+  "recommendations": [
+    {
+      "test": "IELTS Academic",
+      "confidence": 0.92,
+      "reasons": ["Accepted by all UK universities", ...],
+      "partner_courses": [
+        {
+          "id": 101,
+          "partner": "Galvanize",
+          "course_name": "IELTS Mastery Program",
+          "price": "$499",
+          "discount": "20% OFF",
+          "cta_text": "Start Free Trial",
+          "tracking_url": "https://testselector.com/go/galvanize-ielts-101"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Partner Tracking APIs
+
+```python
+# Track partner link clicks
+POST /api/v1/partners/track-click
+Body: {
+  "lead_id": 12345,
+  "partner_course_id": 101
+}
+
+# Webhook for partner conversions
+POST /api/v1/partners/conversion-webhook
+Headers: { "X-Partner-Key": "secret-key" }
+Body: {
+  "lead_email": "user@example.com",
+  "course_id": 101,
+  "converted": true,
+  "order_value": 499.00
+}
+```
+
+### Admin APIs (Protected)
+
+```python
+# Export leads
+GET /api/v1/admin/leads/export?from=2024-01-01&to=2024-01-31
+Authorization: Bearer {admin-token}
+
+# Update partner course
+PUT /api/v1/admin/partners/courses/{id}
+Authorization: Bearer {admin-token}
+```
+
+## 5. Quiz Engine with Lead Capture Wall
+
+### Question Flow Logic
+
+```python
+class QuizEngine:
+    def get_next_question(session_data):
+        answered = len(session_data.answers)
+        
+        # Question routing based on purpose
+        if answered == 0:
+            return questions.PURPOSE_SELECTION
+        
+        if session_data.purpose == "education":
+            if answered == 1:
+                return questions.TARGET_COUNTRY
+            elif answered == 2:
+                return questions.DEGREE_LEVEL
+            # ... more education-specific questions
+        
+        elif session_data.purpose == "immigration":
+            if answered == 1:
+                return questions.DESTINATION_COUNTRY
+            elif answered == 2:
+                return questions.VISA_TYPE
+            # ... immigration-specific questions
+        
+        # After 7-10 questions, return None to trigger lead capture
+        if answered >= 7:
+            return None  # Triggers lead capture wall
+```
+
+### Lead Capture Wall Implementation (Zoho Forms)
+
+```javascript
+// Frontend JavaScript (in WordPress plugin)  
+async function showLeadCaptureWall() {
+    const modal = `
+        <div class="lead-capture-modal">
+            <h2>You're one step away from your personalized recommendations!</h2>
+            <p>Enter your details to see which English test is perfect for you</p>
+            
+            <!-- Zoho Forms Embed -->
+            <div id="zoho-form-container"></div>
+        </div>
+    `;
+    
+    // Show modal, prevent closing without submission
+    showModal(modal, { closable: false });
+    
+    // Embed Zoho Form with session data
+    embedZohoForm(sessionId);
+    
+    // Listen for Zoho form submission
+    window.addEventListener('message', handleZohoFormSubmission);
+}
+
+function embedZohoForm(sessionId) {
+    // Zoho form includes: Email, Mobile, WhatsApp consent
+    // Hidden fields: session_id, quiz_answers
+    const zohoFormHTML = `
+        <script type="text/javascript" src="https://forms.zohopublic.com/testselector/form/QuizLeadCapture/formperma/[FORM_ID]/script"></script>
+        <script>
+            // Pass session data to Zoho form
+            zf_SetCustomVariable('session_id', '${sessionId}');
+            zf_SetCustomVariable('quiz_data', JSON.stringify(quizAnswers));
+        </script>
+    `;
+    document.getElementById('zoho-form-container').innerHTML = zohoFormHTML;
+}
+```
+
+### Recommendation Algorithm with Partner Matching
+
+```python
+def generate_recommendations(session_data, lead_data):
+    # Calculate test scores
+    test_scores = {}
+    for test in AVAILABLE_TESTS:
+        score = calculate_test_score(test, session_data)
+        test_scores[test] = score
+    
+    # Sort by score
+    ranked_tests = sorted(test_scores.items(), key=lambda x: x[1], reverse=True)
+    
+    # Get top 2 recommendations
+    recommendations = []
+    for test_name, score in ranked_tests[:2]:
+        # Find matching partner courses
+        partner_courses = find_partner_courses(
+            test=test_name,
+            budget=session_data.get('budget'),
+            timeline=session_data.get('timeline')
+        )
+        
+        # Optimize partner selection for revenue
+        optimized_courses = optimize_partner_selection(
+            courses=partner_courses,
+            lead_score=lead_data.lead_score,
+            max_courses=3
+        )
+        
+        recommendations.append({
+            'test': test_name,
+            'confidence': score,
+            'reasons': generate_reasons(test_name, session_data),
+            'partner_courses': optimized_courses
+        })
+    
+    return recommendations
+
+def optimize_partner_selection(courses, lead_score, max_courses=3):
+    """
+    Balance relevance with commission rate for revenue optimization
+    """
+    for course in courses:
+        # Calculate combined score
+        relevance_weight = 0.6
+        commission_weight = 0.4
+        
+        course['optimization_score'] = (
+            relevance_weight * course['relevance_score'] +
+            commission_weight * course['commission_rate']
+        )
+    
+    # Sort by optimization score and return top courses
+    return sorted(courses, 
+                 key=lambda x: x['optimization_score'], 
+                 reverse=True)[:max_courses]
+```
+
+## 6. WordPress Integration
+
+### Custom Plugin Structure
+
+```
+testselector-quiz/
+├── testselector-quiz.php       # Main plugin file
+├── includes/
+│   ├── class-api-client.php   # FastAPI communication
+│   ├── class-quiz-handler.php # Quiz logic
+│   ├── class-lead-handler.php # Lead capture
+│   └── class-shortcode.php    # [testselector_quiz] implementation
+├── assets/
+│   ├── css/
+│   │   ├── quiz.css          # Quiz styling
+│   │   └── modal.css         # Lead capture modal
+│   ├── js/
+│   │   ├── quiz.js           # Quiz interactions
+│   │   ├── lead-capture.js   # Lead wall logic
+│   │   └── analytics.js      # Tracking
+│   └── images/
+│       └── partner-logos/    # Partner branding
+└── templates/
+    ├── quiz-container.html    # Quiz wrapper
+    ├── lead-modal.html        # Lead capture form
+    └── results.html           # Results with partners
+```
+
+### Shortcode Implementation
+
+```php
+// Main shortcode function
+function testselector_quiz_shortcode($atts) {
+    $atts = shortcode_atts([
+        'purpose' => 'all',  // Can pre-select: education, immigration, professional
+        'country' => '',     // Can pre-filter by country
+        'style' => 'default' // Can customize appearance
+    ], $atts);
+    
+    // Enqueue scripts and styles
+    wp_enqueue_script('testselector-quiz-js');
+    wp_enqueue_style('testselector-quiz-css');
+    
+    // Pass API endpoint to JavaScript
+    wp_localize_script('testselector-quiz-js', 'testselector_api', [
+        'endpoint' => get_option('testselector_api_endpoint'),
+        'nonce' => wp_create_nonce('testselector_quiz')
+    ]);
+    
+    // Return quiz container
+    return '<div id="testselector-quiz" 
+                 data-purpose="' . esc_attr($atts['purpose']) . '"
+                 data-country="' . esc_attr($atts['country']) . '">
+                <div class="quiz-loading">Loading your personalized quiz...</div>
+            </div>';
+}
+add_shortcode('testselector_quiz', 'testselector_quiz_shortcode');
+```
+
+### AJAX Communication Flow
+
+```javascript
+// quiz.js - Main quiz handler
+class TestSelectorQuiz {
+    constructor(container) {
+        this.container = container;
+        this.sessionId = null;
+        this.currentQuestion = null;
+        this.answers = {};
+        this.leadCaptured = false;
+    }
+    
+    async startQuiz() {
+        const response = await fetch(`${API_BASE}/quiz/start`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        
+        const data = await response.json();
+        this.sessionId = data.session_id;
+        this.displayQuestion(data.first_question);
+    }
+    
+    async submitAnswer(answer) {
+        const response = await fetch(`${API_BASE}/quiz/answer`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                session_id: this.sessionId,
+                question_id: this.currentQuestion.id,
+                answer: answer
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.next_question) {
+            this.displayQuestion(data.next_question);
+        } else {
+            // No more questions - show lead capture
+            this.showLeadCaptureWall();
+        }
+    }
+    
+    async captureLead(formData) {
+        const response = await fetch(`${API_BASE}/quiz/capture-lead`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                session_id: this.sessionId,
+                ...formData
+            })
+        });
+        
+        if (response.ok) {
+            this.leadCaptured = true;
+            this.showResults();
+        }
+    }
+    
+    async showResults() {
+        const response = await fetch(`${API_BASE}/quiz/results/${this.sessionId}`);
+        const data = await response.json();
+        
+        // Display recommendations with partner courses
+        this.displayRecommendations(data.recommendations);
+        
+        // Track completion event
+        this.trackEvent('quiz_completed', {
+            primary_test: data.recommendations[0].test
+        });
+    }
+}
+```
+
+## 7. Partner Integration & Monetization
+
+### Partner Configuration
+
+```python
+# Partner commission structures
+PARTNER_CONFIG = {
+    "galvanize": {
+        "name": "Galvanize Test Prep",
+        "commission_type": "percentage",
+        "commission_rate": 0.25,  # 25%
+        "cookie_duration_days": 30,
+        "courses": {
+            "TOEFL": ["toefl-complete", "toefl-speaking"],
+            "IELTS": ["ielts-mastery", "ielts-writing"],
+            "GRE": ["gre-comprehensive"]
+        }
+    },
+    "ets": {
+        "name": "ETS Official",
+        "commission_type": "flat",
+        "commission_amount": 10.00,  # $10 per registration
+        "cookie_duration_days": 7,
+        "services": ["toefl-registration", "gre-registration"]
+    }
+}
+```
+
+### Revenue Optimization Engine
+
+```python
+class RevenueOptimizer:
+    def select_partner_courses(self, test_type, lead_data):
+        """
+        Select partner courses that maximize expected revenue
+        """
+        courses = self.get_available_courses(test_type)
+        
+        for course in courses:
+            # Calculate expected revenue
+            conversion_probability = self.predict_conversion(
+                course=course,
+                lead_score=lead_data['lead_score'],
+                goal_type=lead_data['goal_type']
+            )
+            
+            expected_revenue = (
+                conversion_probability * 
+                course['commission_amount']
+            )
+            
+            course['expected_revenue'] = expected_revenue
+        
+        # Sort by expected revenue
+        sorted_courses = sorted(
+            courses, 
+            key=lambda x: x['expected_revenue'],
+            reverse=True
+        )
+        
+        # Return top 3 for display
+        return sorted_courses[:3]
+    
+    def predict_conversion(self, course, lead_score, goal_type):
+        """
+        ML model to predict conversion probability
+        """
+        # Simplified scoring - replace with actual ML model
+        base_rate = 0.02  # 2% baseline conversion
+        
+        # Adjust based on lead score
+        lead_multiplier = 1 + (lead_score / 100)
+        
+        # Adjust based on goal match
+        goal_multiplier = 1.5 if course['target_goal'] == goal_type else 1.0
+        
+        # Adjust based on price point
+        price_multiplier = 1.2 if course['price'] < 200 else 0.8
+        
+        return min(base_rate * lead_multiplier * goal_multiplier * price_multiplier, 0.10)
+```
+
+### Click Tracking & Attribution
+
+```python
+@app.post("/api/v1/partners/track-click")
+async def track_partner_click(click_data: PartnerClickData):
+    """
+    Track when user clicks partner link
+    """
+    # Record click in database
+    click_id = await db.partner_clicks.insert({
+        "lead_id": click_data.lead_id,
+        "partner_course_id": click_data.partner_course_id,
+        "clicked_at": datetime.now(),
+        "ip_address": request.client.host,
+        "user_agent": request.headers.get("user-agent")
+    })
+    
+    # Generate tracking URL
+    partner_course = await db.partner_courses.get(click_data.partner_course_id)
+    tracking_url = generate_tracking_url(
+        destination=partner_course.landing_url,
+        click_id=click_id,
+        lead_id=click_data.lead_id
+    )
+    
+    # Send real-time notification to partner (if configured)
+    if partner_course.partner.webhook_url:
+        await notify_partner_click(
+            webhook_url=partner_course.partner.webhook_url,
+            lead_data=await get_lead_data(click_data.lead_id)
+        )
+    
+    return {"tracking_url": tracking_url}
+```
+
+## 8. WhatsApp/SMS Integration (via Zoho Campaigns)
+
+### Zoho Campaigns Automation Setup
+
+```python
+# Zoho handles messaging automatically based on CRM triggers
+class ZohoIntegration:
+    """
+    Zoho Campaigns workflows triggered by CRM lead creation:
+    1. Welcome message (immediate)
+    2. Test preparation tips (Day 1)
+    3. Galvanize course offer (Day 3)
+    4. Follow-up check-in (Day 7)
+    """
+    
+    def configure_zoho_workflow(self):
+        # Workflows configured in Zoho Campaigns UI
+        # Triggered by lead tags and scoring from CRM
+        pass
+    
+    async def send_whatsapp_sequence(self, lead_data):
+        # Message 1: Immediate (Confirmation)
+        await self.whatsapp_client.send_template(
+            to=lead_data['mobile_number'],
+            template="quiz_results_ready",
+            params={
+                "name": lead_data['email'].split('@')[0],
+                "test": lead_data['primary_recommendation']
+            }
+        )
+        
+        # Message 2: Day 1 (Study tip)
+        await schedule_message(
+            delay_hours=24,
+            message_type="study_tip",
+            recipient=lead_data['mobile_number']
+        )
+        
+        # Message 3: Day 3 (Partner offer)
+        await schedule_message(
+            delay_hours=72,
+            message_type="partner_offer",
+            recipient=lead_data['mobile_number'],
+            data={"course_id": lead_data['top_partner_course']}
+        )
+        
+        # Message 4: Day 7 (Check-in)
+        await schedule_message(
+            delay_hours=168,
+            message_type="progress_checkin",
+            recipient=lead_data['mobile_number']
+        )
+```
+
+## 9. Data Collection & Management
+
+### Test Provider Data Sources
+
+```yaml
+TOEFL:
+  Source: ETS Official Website
+  URL: https://www.ets.org/toefl
+  Data Points:
+    - Test formats (iBT, Home Edition, Paper)
+    - Pricing by country ($185-$300)
+    - Test centers globally
+    - Score validity (2 years)
+    - Format changes (New pattern January 2025)
+  Update Frequency: Weekly
+
+IELTS:
+  Sources:
+    - British Council
+    - IDP IELTS
+    - Cambridge Assessment
+  Data Points:
+    - Academic vs General Training
+    - IELTS UKVI for UK immigration
+    - Computer vs Paper-based
+    - Band scores (0-9)
+  Update Frequency: Weekly
+
+PTE Academic:
+  Source: Pearson PTE
+  Data Points:
+    - Score range (10-90)
+    - Computer-based only
+    - 48-hour results
+    - PTE Academic UKVI
+  Update Frequency: Monthly
+
+Duolingo English Test:
+  Source: Official Website
+  Data Points:
+    - Online-only format
+    - Score range (10-160)
+    - 1-hour duration
+    - Global pricing ($59)
+  Update Frequency: Monthly
+```
+
+### Geographic Coverage (15-20 Countries)
+
+```yaml
+Tier 1 - Primary Markets:
+  - USA: Complete university data, visa requirements
+  - UK: IELTS UKVI specific requirements
+  - Canada: Express Entry, university data
+  - Australia: Skilled migration, student visas
+  - Germany: EU Blue Card, university programs
+
+Tier 2 - Growth Markets:
+  - Singapore: Employment Pass, universities
+  - Japan: Skilled Professional visa
+  - Ireland: Critical Skills permit
+  - Netherlands: Highly Skilled Migrant
+  - France: Talent Passport
+
+Tier 3 - Emerging Markets:
+  - UAE: Golden Visa, university campuses
+  - South Korea: Points-based immigration
+  - Switzerland: Work permits
+  - New Zealand: Skilled Migrant
+  - Sweden: Work permits
+```
+
+### Data Collection Pipeline
+
+```python
+# Automated scraping infrastructure
+class DataCollector:
+    def __init__(self):
+        self.scrapers = {
+            'toefl': TOEFLScraper(),
+            'ielts': IELTSScraper(),
+            'universities': UniversityScraper(),
+            'immigration': ImmigrationScraper()
+        }
+    
+    def collect_all(self):
+        """Daily automated collection"""
+        for scraper in self.scrapers.values():
+            data = scraper.collect()
+            self.validate(data)
+            self.store(data)
+```
+
+### Test Format Change Management
+
+```sql
+-- Track test format versions (e.g., TOEFL January 2025 changes)
+CREATE TABLE test_format_versions (
+    id SERIAL PRIMARY KEY,
+    test_id INTEGER REFERENCES tests(id),
+    version_name VARCHAR(100),
+    effective_date DATE,
+    end_date DATE,
+    format_details JSONB,
+    scoring_changes TEXT,
+    transition_period_days INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- User notifications for format changes
+CREATE TABLE format_change_notifications (
+    id SERIAL PRIMARY KEY,
+    test_id INTEGER REFERENCES tests(id),
+    change_date DATE,
+    notification_sent BOOLEAN DEFAULT FALSE,
+    affected_users INTEGER,
+    message_template TEXT
+);
+```
+
+## 10. Deployment Process
+
+### EC2 Instance Setup
+
+```bash
+#!/bin/bash
+# Initial EC2 setup script
+
+# Update system
+sudo apt update && sudo apt upgrade -y
+
+# Install Python 3.11
+sudo add-apt-repository ppa:deadsnakes/ppa -y
+sudo apt install python3.11 python3.11-venv python3.11-dev -y
+
+# Install PostgreSQL client
+sudo apt install postgresql-client -y
+
+# Install Nginx
+sudo apt install nginx -y
+
+# Install Certbot for SSL
+sudo snap install --classic certbot
+sudo ln -s /snap/bin/certbot /usr/bin/certbot
+
+# Create application user
+sudo useradd -m -s /bin/bash testselector
+sudo usermod -aG sudo testselector
+
+# Setup application directory
+sudo mkdir -p /opt/testselector
+sudo chown testselector:testselector /opt/testselector
+
+# Setup Python virtual environment
+cd /opt/testselector
+python3.11 -m venv venv
+source venv/bin/activate
+
+# Clone repository
+git clone https://github.com/yourusername/testselector-api.git .
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Setup environment variables
+cp .env.example .env
+# Edit .env with production values
+
+# Setup systemd service
+sudo cp deploy/testselector.service /etc/systemd/system/
+sudo systemctl enable testselector
+sudo systemctl start testselector
+
+# Configure Nginx
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/testselector
+sudo ln -s /etc/nginx/sites-available/testselector /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl restart nginx
+
+# Setup SSL
+sudo certbot --nginx -d api.testselector.com
+```
+
+### Database Setup
+
+```sql
+-- Create database and user
+CREATE DATABASE testselector_prod;
+CREATE USER testselector_app WITH ENCRYPTED PASSWORD 'secure_password_here';
+GRANT ALL PRIVILEGES ON DATABASE testselector_prod TO testselector_app;
+
+-- Run migrations
+\c testselector_prod;
+\i schema.sql
+\i initial_data.sql
+```
+
+### GitHub Actions CI/CD
+
+```yaml
+name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Run tests
+        run: |
+          pip install -r requirements.txt
+          pytest tests/
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: testselector
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd /opt/testselector
+            git pull origin main
+            source venv/bin/activate
+            pip install -r requirements.txt
+            alembic upgrade head
+            sudo systemctl restart testselector
+            
+            # Run smoke tests
+            python scripts/smoke_test.py
+```
+
+## 10. Monitoring & Analytics
+
+### Key Metrics Dashboard
+
+```python
+# CloudWatch custom metrics
+class MetricsCollector:
+    def __init__(self):
+        self.cloudwatch = boto3.client('cloudwatch')
+    
+    def track_quiz_metrics(self):
+        metrics = [
+            {
+                'MetricName': 'QuizStarts',
+                'Unit': 'Count',
+                'Value': await get_daily_quiz_starts()
+            },
+            {
+                'MetricName': 'QuizCompletions',
+                'Unit': 'Count',
+                'Value': await get_daily_quiz_completions()
+            },
+            {
+                'MetricName': 'LeadCaptureRate',
+                'Unit': 'Percent',
+                'Value': await calculate_lead_capture_rate()
+            },
+            {
+                'MetricName': 'PartnerClickRate',
+                'Unit': 'Percent',
+                'Value': await calculate_partner_click_rate()
+            },
+            {
+                'MetricName': 'RevenueGenerated',
+                'Unit': 'None',
+                'Value': await calculate_daily_revenue()
+            }
+        ]
+        
+        self.cloudwatch.put_metric_data(
+            Namespace='TestSelector',
+            MetricData=metrics
+        )
+```
+
+### Conversion Funnel Tracking
+
+```sql
+-- Daily funnel analysis query
+WITH funnel AS (
+  SELECT 
+    DATE(started_at) as date,
+    COUNT(DISTINCT session_id) as quiz_starts,
+    COUNT(DISTINCT CASE WHEN completed_at IS NOT NULL THEN session_id END) as quiz_completes,
+    COUNT(DISTINCT l.id) as leads_captured,
+    COUNT(DISTINCT pc.lead_id) as partner_clicks,
+    COUNT(DISTINCT CASE WHEN pc.converted = true THEN pc.lead_id END) as conversions
+  FROM quiz_sessions qs
+  LEFT JOIN leads l ON qs.id = l.quiz_session_id
+  LEFT JOIN partner_clicks pc ON l.id = pc.lead_id
+  WHERE started_at >= CURRENT_DATE - INTERVAL '30 days'
+  GROUP BY DATE(started_at)
+)
+SELECT 
+  date,
+  quiz_starts,
+  ROUND(100.0 * quiz_completes / NULLIF(quiz_starts, 0), 2) as completion_rate,
+  ROUND(100.0 * leads_captured / NULLIF(quiz_completes, 0), 2) as lead_capture_rate,
+  ROUND(100.0 * partner_clicks / NULLIF(leads_captured, 0), 2) as click_rate,
+  ROUND(100.0 * conversions / NULLIF(partner_clicks, 0), 2) as conversion_rate
+FROM funnel
+ORDER BY date DESC;
+```
+
+### CloudWatch Alarms
+
+```python
+# Critical business metrics alarms
+alarms = [
+    {
+        "name": "LowQuizCompletionRate",
+        "metric": "QuizCompletionRate",
+        "threshold": 50,  # Alert if drops below 50%
+        "comparison": "LessThanThreshold"
+    },
+    {
+        "name": "LowLeadCaptureRate",
+        "metric": "LeadCaptureRate",
+        "threshold": 90,  # Alert if drops below 90%
+        "comparison": "LessThanThreshold"
+    },
+    {
+        "name": "HighAPILatency",
+        "metric": "APILatency",
+        "threshold": 1000,  # Alert if API response > 1 second
+        "comparison": "GreaterThanThreshold"
+    },
+    {
+        "name": "DatabaseConnectionPoolExhaustion",
+        "metric": "DatabaseConnections",
+        "threshold": 90,  # Alert if > 90% of pool used
+        "comparison": "GreaterThanThreshold"
+    }
+]
+```
+
+## 11. Security & Compliance
+
+### Data Protection
+
+```python
+# GDPR/CCPA Compliance
+class PrivacyCompliance:
+    async def handle_data_request(self, email: str, request_type: str):
+        """
+        Handle GDPR/CCPA data requests
+        """
+        if request_type == "export":
+            # Export all user data
+            data = await self.collect_user_data(email)
+            return self.format_data_export(data)
+            
+        elif request_type == "delete":
+            # Delete user data (with audit trail)
+            await self.anonymize_user_data(email)
+            await self.log_deletion_request(email)
+            return {"status": "deleted"}
+            
+    async def anonymize_user_data(self, email: str):
+        """
+        Anonymize rather than delete for analytics continuity
+        """
+        await db.execute("""
+            UPDATE leads 
+            SET email = 'deleted@example.com',
+                mobile_number = '+00000000000',
+                anonymized_at = NOW()
+            WHERE email = %s
+        """, [email])
+```
+
+### API Security
+
+```python
+from slowapi import Limiter
+
+# Rate limiting configuration
+limiter = Limiter(
+    key_func=lambda: get_remote_address(),
+    default_limits=["100 per minute"]
+)
+
+# Input validation
+from pydantic import BaseModel, EmailStr, validator
+
+class LeadCaptureRequest(BaseModel):
+    session_id: str
+    email: EmailStr
+    mobile_number: str
+    whatsapp_consent: bool = False
+    marketing_consent: bool = True
+    
+    @validator('mobile_number')
+    def validate_mobile(cls, v):
+        # E.164 format validation
+        import phonenumbers
+        try:
+            parsed = phonenumbers.parse(v, None)
+            if not phonenumbers.is_valid_number(parsed):
+                raise ValueError('Invalid mobile number')
+            return phonenumbers.format_number(
+                parsed, 
+                phonenumbers.PhoneNumberFormat.E164
+            )
+        except:
+            raise ValueError('Invalid mobile number format')
+```
+
+## Implementation Timeline
+
+### Week 1: Infrastructure & Database
+- Day 1-2: AWS account setup, VPC configuration
+- Day 3: EC2, RDS, ElastiCache provisioning
+- Day 4: Database schema creation and initial data
+- Day 5: Basic API endpoints and testing
+
+### Week 2: Quiz Engine & Lead Capture
+- Day 1-2: Quiz flow implementation
+- Day 3: Lead capture wall with validation
+- Day 4: Recommendation algorithm
+- Day 5: Session management with Redis
+
+### Week 3: Partner Integration & WordPress
+- Day 1-2: Partner course database and matching
+- Day 3: Click tracking and attribution
+- Day 4: WordPress plugin development
+- Day 5: Frontend integration testing
+
+### Week 4: Polish & Launch
+- Day 1: WhatsApp/SMS integration
+- Day 2: Performance optimization
+- Day 3: Security audit and testing
+- Day 4: Monitoring setup
+- Day 5: Production deployment
+
+## Conclusion
+
+This technical implementation provides a robust, scalable foundation for TestSelector.com that prioritizes lead generation and partner monetization while maintaining excellent user experience. The architecture is designed to handle significant traffic growth while keeping infrastructure costs minimal, and can be successfully deployed within the 4-week timeline using the team's existing WordPress and Python expertise.
+
+Key success factors:
+- Mandatory lead capture maximizes conversion rates
+- Partner integration in results drives immediate revenue
+- Budget-conscious AWS architecture scales efficiently
+- WhatsApp/SMS enables multi-channel engagement
+- Comprehensive monitoring ensures optimal performance
