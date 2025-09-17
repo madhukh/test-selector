@@ -1267,7 +1267,7 @@
     <div class="container">
         <div class="header">
             <h1>Find Your Perfect English Test</h1>
-            <p>Get personalized recommendations for studying abroad</p>
+            <p>Get personalized recommendations for your goals</p>
         </div>
         
         <div class="progress-bar">
@@ -1275,9 +1275,31 @@
         </div>
 
         <div class="content">
-            <!-- Question 1: Countries (Multi-Select) -->
+            <!-- Question 1: Purpose Selection -->
             <div class="question-container active" id="q1">
                 <div class="step-indicator">Step 1 of 7</div>
+                <div class="question">What is your primary goal for taking an English test?</div>
+                <div class="sub-question">Choose the option that best describes your situation:</div>
+                <div class="options">
+                    <button class="option" data-value="study_abroad">
+                        🎓 Study Abroad
+                        <div style="font-size: 14px; color: #666; margin-top: 4px;">Apply to universities in English-speaking countries</div>
+                    </button>
+                    <button class="option" data-value="immigration">
+                        ✈️ Immigration & Visa
+                        <div style="font-size: 14px; color: #666; margin-top: 4px;">Meet visa or permanent residency requirements</div>
+                    </button>
+                    <button class="option" data-value="professional">
+                        💼 Professional Certification
+                        <div style="font-size: 14px; color: #666; margin-top: 4px;">Healthcare, engineering, or other professional licensing</div>
+                    </button>
+                </div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn1" disabled>Continue</button>
+            </div>
+
+            <!-- Question 1b: Countries (Multi-Select) for Study Abroad -->
+            <div class="question-container" id="q1b">
+                <div class="step-indicator">Step 2 of 7</div>
                 <div class="question">Which countries are you considering for your studies?</div>
                 <div class="sub-question">Select all that apply:</div>
                 <div class="checkbox-grid">
@@ -1322,12 +1344,13 @@
                         <span class="checkbox-label">Other Countries</span>
                     </label>
                 </div>
-                <button class="btn" onclick="nextQuestion()" id="nextBtn1" disabled>Continue</button>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn1b" disabled>Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Question 2: Universities -->
             <div class="question-container" id="q2">
-                <div class="step-indicator">Step 2 of 7</div>
+                <div class="step-indicator">Step 3 of 7</div>
                 <div class="question">Do you already know your target universities?</div>
                 <div class="options">
                     <button class="option" data-value="yes">Yes, I have specific universities in mind</button>

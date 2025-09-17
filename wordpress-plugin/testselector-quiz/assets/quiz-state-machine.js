@@ -14,6 +14,12 @@ class QuizStateMachine {
                 collect: this.collectQ1Data.bind(this),
                 step: 1
             },
+            'q1b': {
+                element: 'q1b',
+                next: this.handleQ1bNext.bind(this),
+                collect: this.collectQ1bData.bind(this),
+                step: 2
+            },
             'q2': {
                 element: 'q2',
                 next: this.handleQ2Next.bind(this),
@@ -67,6 +73,20 @@ class QuizStateMachine {
 
     // State transition handlers
     handleQ1Next() {
+        // Branch based on purpose selection
+        if (this.responses.purpose === 'study_abroad') {
+            return 'q1b'; // Go to country selection for study abroad
+        } else if (this.responses.purpose === 'immigration') {
+            // TODO: Implement immigration flow
+            return 'q1b'; // Temporarily use same flow
+        } else if (this.responses.purpose === 'professional') {
+            // TODO: Implement professional flow  
+            return 'q1b'; // Temporarily use same flow
+        }
+        return 'q1b';
+    }
+
+    handleQ1bNext() {
         return 'q2';
     }
 
@@ -130,7 +150,16 @@ class QuizStateMachine {
 
     // Data collection handlers
     collectQ1Data() {
-        const selectedCheckboxes = document.querySelectorAll('#q1 input[type="checkbox"]:checked');
+        const selectedOption = document.querySelector('#q1 .option.selected');
+        if (!selectedOption) {
+            return false;
+        }
+        this.responses.purpose = selectedOption.dataset.value;
+        return true;
+    }
+
+    collectQ1bData() {
+        const selectedCheckboxes = document.querySelectorAll('#q1b input[type="checkbox"]:checked');
         if (selectedCheckboxes.length > 0) {
             this.responses.countries = Array.from(selectedCheckboxes).map(cb => cb.value);
             // For backward compatibility, also set the first selected country
@@ -223,7 +252,8 @@ class QuizStateMachine {
 
     getPreviousState() {
         const stateFlow = {
-            'q2': 'q1',
+            'q1b': 'q1',
+            'q2': 'q1b',
             'q2b': 'q2',
             'q3': this.responses.knows_universities ? 'q2b' : 'q2',
             'q4': 'q3',
@@ -610,7 +640,8 @@ class QuizStateMachine {
             dropdown.classList.remove('selected');
         });
         document.querySelectorAll('.btn:not(.btn-secondary)').forEach(btn => btn.disabled = true);
-        document.getElementById('nextBtn1').disabled = true;
+        if (document.getElementById('nextBtn1')) document.getElementById('nextBtn1').disabled = true;
+        if (document.getElementById('nextBtn1b')) document.getElementById('nextBtn1b').disabled = true;
         
         this.clearValidationError();
         this.updateProgress();
