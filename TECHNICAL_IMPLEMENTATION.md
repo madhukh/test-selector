@@ -9,7 +9,7 @@ TestSelector.com is a lead generation platform that captures high-intent users t
 - Partner course integration directly in results for immediate monetization
 - WhatsApp/SMS follow-up capability for enhanced engagement
 - Budget-optimized AWS architecture with auto-scaling capability
-- 4-week development timeline with existing team expertise
+- Version-based implementation (v1.0 MVP in 1-2 weeks, full system in 2-3 months)
 
 ## 1. System Architecture Overview
 
@@ -1154,30 +1154,110 @@ class LeadCaptureRequest(BaseModel):
 
 ## Implementation Timeline
 
-### Week 1: Infrastructure & Database
-- Day 1-2: AWS account setup, VPC configuration
-- Day 3: EC2, RDS, ElastiCache provisioning
-- Day 4: Database schema creation and initial data
-- Day 5: Basic API endpoints and testing
+### Version-Based Implementation Plan
 
-### Week 2: Quiz Engine & Lead Capture
-- Day 1-2: Quiz flow implementation
-- Day 3: Lead capture wall with validation
-- Day 4: Recommendation algorithm
-- Day 5: Session management with Redis
+#### v0.5 Prototype (✅ COMPLETE)
+- EC2 t3a.nano deployed (18.136.193.4)
+- Basic quiz with 7 steps
+- WordPress plugin created
+- Mock recommendations
+- SQLite database (temporary)
 
-### Week 3: Partner Integration & WordPress
-- Day 1-2: Partner course database and matching
-- Day 3: Click tracking and attribution
-- Day 4: WordPress plugin development
-- Day 5: Frontend integration testing
+#### v1.0 Production MVP (🚧 CURRENT - 1-2 weeks)
+**Week 1: Core Infrastructure**
+- Day 1-2: Set up PostgreSQL on RDS, migrate from SQLite
+- Day 3: Implement MANDATORY lead capture wall (blocks results)
+- Day 4-5: Collect real test data for TOEFL (2026 changes), IELTS, PTE
 
-### Week 4: Polish & Launch
-- Day 1: WhatsApp/SMS integration
-- Day 2: Performance optimization
-- Day 3: Security audit and testing
-- Day 4: Monitoring setup
-- Day 5: Production deployment
+**Week 2: Use Cases & Launch**
+- Day 1-2: Implement 3 flows (study abroad, immigration, professional)
+- Day 3: Add hardcoded Galvanize courses (sister company)
+- Day 4: Integrate Zoho Forms for lead capture
+- Day 5: Deploy to production and test
+
+#### v1.5 Lead Quality Enhancement (Week 3)
+- Zoho CRM integration with lead scoring
+- Email marketing automation setup
+- WhatsApp opt-in collection
+- A/B testing framework
+
+#### v2.0 Full Partner Integration (Month 2)
+- Dynamic Galvanize API
+- Commission tracking system
+- WhatsApp/SMS campaigns
+- Advanced analytics dashboard
+
+#### v3.0 Scale & Optimize (Month 3+)
+- Machine learning recommendations
+- Multi-language support
+- Advanced SEO strategy
+- Multiple partner onboarding
+
+## 10. Data Collection Strategy
+
+### Test Data Requirements
+
+#### TOEFL Data Collection
+- **Source**: ETS official website
+- **Key Data**: 
+  - New format changes (January 2026)
+  - Score requirements by university
+  - Test center locations
+  - Pricing by country ($185-$300)
+- **Update Frequency**: Weekly
+
+#### IELTS Data Collection
+- **Sources**: British Council, IDP, Cambridge
+- **Key Data**:
+  - Academic vs General Training requirements
+  - IELTS UKVI for UK immigration
+  - Band score requirements by institution
+  - Computer vs Paper availability
+- **Update Frequency**: Weekly
+
+#### Immigration Requirements (Priority Countries)
+1. **USA**: USCIS requirements, university I-20 requirements
+2. **UK**: UKVI approved tests, point-based system
+3. **Canada**: Express Entry CLB levels, Provincial Nominee Programs
+4. **Australia**: Department of Home Affairs requirements
+
+#### University Requirements (Top 50)
+- Minimum scores by program (undergraduate/graduate)
+- Department-specific requirements
+- Conditional admission thresholds
+- Test waivers and exceptions
+
+#### Professional Certification Requirements
+- **Healthcare**: OET vs IELTS for medical professionals
+- **Engineering**: Professional body requirements
+- **Teaching**: State certification requirements
+- **Finance**: Industry-specific English requirements
+
+### Data Storage Schema
+```sql
+-- Test requirements by purpose
+CREATE TABLE test_requirements (
+  id SERIAL PRIMARY KEY,
+  country VARCHAR(50),
+  purpose VARCHAR(50), -- 'education', 'immigration', 'professional'
+  test_name VARCHAR(50),
+  minimum_score VARCHAR(50),
+  notes TEXT,
+  last_updated TIMESTAMP
+);
+
+-- University requirements
+CREATE TABLE university_requirements (
+  id SERIAL PRIMARY KEY,
+  university_name VARCHAR(255),
+  country VARCHAR(50),
+  program_level VARCHAR(50), -- 'undergraduate', 'graduate', 'phd'
+  toefl_minimum INTEGER,
+  ielts_minimum DECIMAL(2,1),
+  accepts_duolingo BOOLEAN,
+  last_verified TIMESTAMP
+);
+```
 
 ## Conclusion
 
@@ -1189,3 +1269,4 @@ Key success factors:
 - Budget-conscious AWS architecture scales efficiently
 - WhatsApp/SMS enables multi-channel engagement
 - Comprehensive monitoring ensures optimal performance
+- Real-time data collection for test requirements

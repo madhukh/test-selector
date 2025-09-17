@@ -28,8 +28,15 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 
 **Revenue Model**:
 - **Primary**: Lead generation sales to test prep companies ($10-50 per qualified lead)
-- **Secondary**: Affiliate commissions from partner course sales (20-30% commission from Galvanize, flat fee from ETS)
+- **Secondary**: Affiliate commissions from partner course sales (20-30% commission from Galvanize - sister company)
 - **Projected**: $10K+ monthly revenue by month 6
+
+### Implementation Strategy (Version-Based)
+**v0.5 Prototype** (✅ Complete): Basic quiz flow, mock data, infrastructure setup
+**v1.0 Production MVP** (Current): Mandatory lead capture, real test data, 3 use cases
+**v1.5 Lead Quality**: Zoho CRM integration, lead scoring, email automation
+**v2.0 Partner Integration**: Dynamic Galvanize API, commission tracking, WhatsApp campaigns
+**v3.0 Scale & Optimize**: ML recommendations, multi-language, advanced SEO
 
 ## User Personas
 
@@ -148,9 +155,9 @@ TestSelector.com is the definitive English proficiency test recommendation platf
   - Pros/cons listed for each recommended test
   - Alternative options mentioned with brief explanations
 
-**US-2.2**: As a Graduate School Applicant, I want recommendations to consider the new TOEFL format (January 2025) so that I receive current and accurate advice.
+**US-2.2**: As a Graduate School Applicant, I want recommendations to consider the new TOEFL format (January 2026) so that I receive current and accurate advice.
 - **Acceptance Criteria**:
-  - TOEFL recommendations reference 2025 format changes
+  - TOEFL recommendations reference 2026 format changes
   - Score conversion between old/new formats explained
   - University acceptance of new format confirmed [TO BE RESEARCHED]
   - Timeline considerations for format transition included
@@ -412,7 +419,7 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 
 ### Test Information Database
 **Core Test Data**:
-- TOEFL (including 2025 format changes) [PARTIAL DATA - needs updates]
+- TOEFL (including 2026 format changes) [PARTIAL DATA - needs updates]
 - IELTS Academic & General Training
 - PTE Academic
 - Duolingo English Test

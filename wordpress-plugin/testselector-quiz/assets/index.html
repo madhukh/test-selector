@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Test Recommendation Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Brand Colors - From Reference Site */
+            --primary-color: #3b5bff;
+            --primary-dark: #13217c;
+            --secondary-color: #cc00cc;
+            --accent-color: #e6ebff;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            
+            /* Brand Gray Scale */
+            --gray-50: #f5f5f5;
+            --gray-100: #e6ebff;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #808080;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #333333;
+            --gray-900: #111827;
+            --white: #ffffff;
+            
+            /* Brand Typography */
+            --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            /* Brand Spacing & Borders */
+            --border-radius: 10px;
+            --border-radius-lg: 20px;
+            --spacing-xs: 8px;
+            --spacing-sm: 15px;
+            --spacing-md: 20px;
+            --spacing-lg: 30px;
+            --spacing-xl: 35px;
+            
+            /* Brand Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 2px 8px 0 rgb(59 91 255 / 0.1);
+            --shadow-lg: 0 4px 16px 0 rgb(59 91 255 / 0.15);
+            --shadow-xl: 0 8px 24px 0 rgb(59 91 255 / 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, var(--gray-50) 0%, var(--accent-color) 50%, var(--gray-100) 100%);
+            min-height: 100vh;
+            padding: var(--spacing-sm);
+            color: var(--gray-800);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 2rem auto;
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--gray-200);
+        }
+
+        /* Responsive container sizing */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 600px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 720px;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .container {
+                max-width: 800px;
+            }
+            
+            /* Expand container width when showing results */
+            .container.showing-results {
+                max-width: 1200px;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .header {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 32px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-family: var(--font-heading);
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.025em;
+        }
+
+        .header p {
+            font-family: var(--font-body);
+            font-size: 18px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+        }
+
+        .progress-bar {
+            height: 3px;
+            background: rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .content {
+            padding: var(--spacing-xl) var(--spacing-lg) 48px;
+        }
+
+        .question-container {
+            display: none;
+            animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateX(16px) translateY(8px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0) translateY(0); 
+            }
+        }
+
+        .step-indicator {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 16px;
+            background: var(--gray-100);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--gray-600);
+            font-weight: 500;
+            margin: 0 auto 32px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .question {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            color: #333333;
+            line-height: 1.3;
+            letter-spacing: 0;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sub-question {
+            font-size: 16px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #666666;
+            margin-bottom: 17px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            height: 61px;
+            padding: 16px 20px;
+            background: #FFFFFF;
+            border: 2px solid #A0AEFF;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 400;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #333333;
+            position: relative;
+            margin-bottom: 17px;
+            box-sizing: border-box;
+        }
+
+        .checkbox-option:hover {
+            background: rgba(59, 91, 255, 0.05);
+            border-color: #3B5BFF;
+            box-shadow: 0 2px 8px rgba(59, 91, 255, 0.1);
+        }
+
+        .checkbox-option.selected {
+            background: rgba(59, 91, 255, 0.1);
+            color: #3B5BFF;
+            border-color: #3B5BFF;
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-300);
+            border-radius: 4px;
+            margin-right: var(--spacing-sm);
+            position: relative;
+            flex-shrink: 0;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .checkbox-option:hover .checkbox-custom {
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-option.selected .checkbox-custom {
+            background: var(--white);
+            border-color: var(--white);
+        }
+
+        .checkbox-option.selected .checkbox-custom::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .checkbox-label {
+            flex: 1;
+            font-size: 18px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 400;
+        }
+
+        /* Custom Dropdown Styling */
+        .dropdown-container {
+            position: relative;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .dropdown-select {
+            width: 100%;
+            height: 61px;
+            padding: 16px 20px;
+            padding-right: 45px;
+            background: #FFFFFF;
+            border: 2px solid #A0AEFF;
+            border-radius: 10px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 18px;
+            font-weight: 400;
+            color: #333333;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            box-sizing: border-box;
+        }
+
+        .dropdown-select:hover {
+            border-color: #3B5BFF;
+            box-shadow: 0 2px 8px rgba(59, 91, 255, 0.1);
+        }
+
+        .dropdown-select:focus {
+            outline: none;
+            border-color: #3B5BFF;
+            box-shadow: 0 0 0 3px rgba(59, 91, 255, 0.1);
+        }
+
+        .dropdown-select.selected {
+            border-color: #3B5BFF;
+            background: rgba(59, 91, 255, 0.05);
+        }
+
+        .dropdown-arrow {
+            position: absolute;
+            right: var(--spacing-sm);
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 6px solid var(--gray-500);
+            pointer-events: none;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dropdown-select:hover + .dropdown-arrow {
+            border-top-color: var(--primary-color);
+        }
+
+        .dropdown-select:focus + .dropdown-arrow {
+            border-top-color: var(--primary-color);
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .dropdown-label {
+            display: block;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        /* University Autocomplete Styles */
+        .university-autocomplete {
+            position: relative;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .university-search-input {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            padding-right: 45px;
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            font-family: var(--font-body);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--gray-700);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .university-search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 91, 255, 0.1);
+        }
+
+        .university-search-input::placeholder {
+            color: var(--gray-400);
+            font-weight: 400;
+        }
+
+        .university-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            border-top: none;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            max-height: 240px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .university-dropdown.active {
+            display: block;
+        }
+
+        .university-option {
+            padding: var(--spacing-sm) var(--spacing-md);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .university-option:hover {
+            background: var(--gray-50);
+        }
+
+        .university-option.highlighted {
+            background: var(--accent-color);
+        }
+
+        .university-info {
+            flex: 1;
+        }
+
+        .university-name {
+            font-weight: 500;
+            color: var(--gray-800);
+            font-size: 14px;
+        }
+
+        .university-location {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .university-ranking {
+            font-size: 11px;
+            color: var(--gray-400);
+            background: var(--gray-100);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: var(--spacing-xs);
+        }
+
+        .selected-universities {
+            margin-top: var(--spacing-sm);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .selected-university {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--accent-color);
+            color: var(--gray-800);
+            border: 1px solid var(--primary-color);
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .selected-university:hover {
+            background: linear-gradient(135deg, var(--accent-color), rgba(59, 91, 255, 0.1));
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .selected-university-info {
+            flex: 1;
+        }
+
+        .selected-university-name {
+            font-weight: 500;
+        }
+
+        .selected-university-location {
+            font-size: 12px;
+            color: var(--gray-600);
+            margin-top: 2px;
+        }
+
+        .remove-university {
+            background: var(--gray-200);
+            border: none;
+            color: var(--gray-600);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 50%;
+            margin-left: var(--spacing-xs);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .remove-university:hover {
+            background: var(--error-color);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .no-universities-message {
+            padding: var(--spacing-md);
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .popular-universities-hint {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: var(--spacing-xs);
+            text-align: center;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 61px;
+            padding: 16px 20px;
+            background: #FFFFFF;
+            border: 2px solid #A0AEFF;
+            border-radius: 10px;
+            font-size: 18px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            position: relative;
+            font-weight: 400;
+            color: #333333;
+            margin-bottom: 17px;
+            box-sizing: border-box;
+        }
+
+        .option::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid #A0AEFF;
+            border-radius: 50%;
+            margin-right: 16px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .option:hover {
+            background: rgba(59, 91, 255, 0.05);
+            border-color: #3B5BFF;
+            box-shadow: 0 2px 8px rgba(59, 91, 255, 0.1);
+        }
+
+        .option:hover::before {
+            border-color: #3B5BFF;
+        }
+
+        .option.selected {
+            background: rgba(59, 91, 255, 0.1);
+            border-color: #3B5BFF;
+            color: #3B5BFF;
+        }
+
+        .option.selected::before {
+            border-color: #3B5BFF;
+            background: #FFFFFF;
+        }
+
+        .option.selected::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            background: #3B5BFF;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px #FFFFFF;
+            /* Left position will be set dynamically via JavaScript */
+        }
+
+        .input-field {
+            width: 100%;
+            height: 61px;
+            padding: 16px 20px;
+            border: 2px solid #A0AEFF;
+            border-radius: 10px;
+            font-size: 18px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 400;
+            transition: all 0.2s ease;
+            margin-bottom: 17px;
+            background: #FFFFFF;
+            color: #333333;
+            box-sizing: border-box;
+        }
+
+        .input-field::placeholder {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 400;
+            line-height: 29px;
+            color: #808080;
+            font-size: 18px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #3B5BFF;
+            box-shadow: 0 0 0 3px rgba(59, 91, 255, 0.1);
+            background: #FFFFFF;
+        }
+
+        .input-field.required {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px 24px;
+            min-height: 48px;
+            background-color: #3B5BFF;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 17px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0;
+            box-shadow: 0 2px 8px rgba(59, 91, 255, 0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover:not(:disabled) {
+            background-color: #2943e6;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 91, 255, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background-color: #A0AEFF;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.6;
+        }
+
+        .btn:disabled::before {
+            display: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #666666;
+            border: 2px solid #A0AEFF;
+            box-shadow: none;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin-top: 17px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(160, 174, 255, 0.1);
+            border-color: #3B5BFF;
+            color: #3B5BFF;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+        }
+
+        .results.active {
+            display: block;
+            animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .results h2 {
+            font-family: var(--font-heading);
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-md);
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+
+        .recommended-tests {
+            background: linear-gradient(135deg, var(--gray-50), var(--white));
+            padding: 24px;
+            border-radius: var(--border-radius-lg);
+            margin: 24px 0;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow);
+        }
+
+        .recommended-tests h3 {
+            color: var(--gray-900);
+            margin-bottom: 16px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .test-item {
+            background: var(--white);
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--success-color);
+            font-weight: 600;
+            color: var(--gray-800);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .test-item::before {
+            content: '✓';
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--success-color);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .notes {
+            text-align: left;
+            margin-top: 24px;
+        }
+
+        .notes h4 {
+            color: var(--gray-900);
+            margin-bottom: 16px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .note-item {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            padding: 16px 20px;
+            margin: 12px 0;
+            border-radius: var(--border-radius);
+            border-left: 3px solid var(--secondary-color);
+            font-size: 14px;
+            color: var(--gray-700);
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .note-item::before {
+            content: 'ℹ';
+            position: absolute;
+            left: 16px;
+            top: 16px;
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .note-item {
+            padding-left: 48px;
+        }
+
+        .discount-note {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-left-color: var(--warning-color);
+        }
+
+        .discount-note::before {
+            content: '🎉';
+            color: var(--warning-color);
+        }
+
+        .insight-note {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-left-color: var(--primary-color);
+        }
+
+        .insight-note::before {
+            content: '💡';
+            color: var(--primary-color);
+        }
+
+        /* Compact Test Cards */
+
+        .comparison-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 20px !important;
+            margin-bottom: 32px;
+            align-items: start;
+            width: 100%;
+        }
+
+        .compact-test-card {
+            background: #e6ebff;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            height: fit-content;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 300px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .compact-test-card:hover {
+            border: 2px solid #a0aeff;
+            transform: translateY(-2px);
+        }
+
+        .compact-test-card.recommended {
+            background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+            border: 2px solid #ec4899;
+        }
+
+        .card-header {
+            padding: 0 0 16px 0;
+            background: transparent;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+
+        .test-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .test-info h4 {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #333333;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+
+        .key-metrics {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 12px 0;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .metric {
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .metric-value {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333333;
+            line-height: 1.2;
+            margin-bottom: 2px;
+        }
+
+        .metric-label {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 10px;
+            color: #666666;
+            line-height: 1.2;
+            font-weight: 400;
+        }
+
+        .acceptance-summary {
+            padding: 8px 0;
+            font-size: 12px;
+            color: #666666;
+            text-align: center;
+            line-height: 1.3;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin-bottom: 12px;
+        }
+
+        .country-rate {
+            font-weight: 600;
+            color: #3b5bff;
+        }
+
+        .recommendation-summary {
+            padding: 8px 0;
+            font-size: 12px;
+            color: #333333;
+            text-align: center;
+            line-height: 1.4;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin-bottom: 16px;
+        }
+
+        .offers {
+            padding: 0;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .offer-button {
+            display: block;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 11px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            background: #3b5bff;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .offer-button:hover {
+            background: #2943e6;
+            transform: translateY(-1px);
+        }
+
+        .details-toggle {
+            background: none;
+            border: none;
+            color: #3b5bff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: underline;
+            text-align: center;
+            padding: 8px 0;
+            margin-top: auto;
+        }
+
+        .details-toggle:hover {
+            color: #2943e6;
+        }
+
+        .compact-test-card .show-less {
+            display: none;
+        }
+
+        .compact-test-card.expanded .show-more {
+            display: none;
+        }
+
+        .compact-test-card.expanded .show-less {
+            display: inline;
+        }
+
+        .expanded-details {
+            display: none;
+            padding: 12px 0 0 0;
+            background: transparent;
+        }
+
+        .compact-test-card.expanded .expanded-details {
+            display: block;
+        }
+
+        .full-description p {
+            margin: 0 0 12px 0;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .detailed-pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .detailed-pros h6, .detailed-cons h6 {
+            margin: 0 0 8px 0;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .detailed-pros h6 {
+            color: var(--success-color);
+        }
+
+        .detailed-cons h6 {
+            color: var(--warning-color);
+        }
+
+        .detailed-pros ul, .detailed-cons ul {
+            margin: 0;
+            padding-left: 16px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .detailed-pros li, .detailed-cons li {
+            margin-bottom: 4px;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 1200px) {
+            .comparison-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 18px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 16px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .comparison-grid {
+                grid-template-columns: 1fr !important;
+                gap: 20px;
+            }
+        }
+
+
+            .compact-test-card {
+                padding: 8px;
+            }
+
+            .key-metrics {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 12px;
+                gap: 4px;
+                margin: 0 4px 12px 4px;
+            }
+
+            .metric {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .metric-value {
+                font-size: 13px;
+            }
+
+            .metric-label {
+                font-size: 11px;
+            }
+
+            .detailed-pros-cons {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .card-header {
+                padding: 16px 12px;
+                min-height: 80px;
+            }
+
+            .test-info h4 {
+                font-size: 20px;
+            }
+
+            .test-score {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+
+            .acceptance-summary,
+            .highlights,
+            .offers {
+                margin: 0 4px 12px 4px;
+                padding: 10px 12px;
+            }
+
+            .details-toggle {
+                width: calc(100% - 8px);
+                margin: 0 4px 4px 4px;
+            }
+
+            .expanded-details {
+                margin: 0 4px 4px 4px;
+                padding: 12px;
+            }
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 13px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 48px;
+            display: none;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid var(--gray-200);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 24px;
+        }
+
+
+        .loading p {
+            color: var(--gray-600);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 8px;
+            }
+
+            .container {
+                margin: 1rem auto;
+                border-radius: var(--border-radius);
+            }
+            
+            .content {
+                padding: 32px 24px 40px;
+            }
+            
+            .header {
+                padding: 24px 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .question {
+                font-size: 20px;
+            }
+            
+            .option {
+                padding: 14px 16px;
+            }
+            
+            .btn {
+                padding: 14px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .question {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Find Your Perfect English Test</h1>
+            <p>Get personalized recommendations for studying abroad</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="content">
+            <!-- Question 1: Countries (Multi-Select) -->
+            <div class="question-container active" id="q1">
+                <div class="step-indicator">Step 1 of 7</div>
+                <div class="question">Which countries are you considering for your studies?</div>
+                <div class="sub-question">Select all that apply:</div>
+                <div class="checkbox-grid">
+                    <label class="checkbox-option" data-value="usa" for="country-usa">
+                        <input type="checkbox" id="country-usa" name="countries" value="usa">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">United States</span>
+                    </label>
+                    <label class="checkbox-option" data-value="uk" for="country-uk">
+                        <input type="checkbox" id="country-uk" name="countries" value="uk">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">United Kingdom</span>
+                    </label>
+                    <label class="checkbox-option" data-value="canada" for="country-canada">
+                        <input type="checkbox" id="country-canada" name="countries" value="canada">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Canada</span>
+                    </label>
+                    <label class="checkbox-option" data-value="australia" for="country-australia">
+                        <input type="checkbox" id="country-australia" name="countries" value="australia">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Australia</span>
+                    </label>
+                    <label class="checkbox-option" data-value="germany" for="country-germany">
+                        <input type="checkbox" id="country-germany" name="countries" value="germany">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Germany</span>
+                    </label>
+                    <label class="checkbox-option" data-value="singapore" for="country-singapore">
+                        <input type="checkbox" id="country-singapore" name="countries" value="singapore">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Singapore</span>
+                    </label>
+                    <label class="checkbox-option" data-value="other_europe" for="country-other-europe">
+                        <input type="checkbox" id="country-other-europe" name="countries" value="other_europe">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Other European Countries</span>
+                    </label>
+                    <label class="checkbox-option" data-value="other" for="country-other">
+                        <input type="checkbox" id="country-other" name="countries" value="other">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-label">Other Countries</span>
+                    </label>
+                </div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn1" disabled>Continue</button>
+            </div>
+
+            <!-- Question 2: Universities -->
+            <div class="question-container" id="q2">
+                <div class="step-indicator">Step 2 of 7</div>
+                <div class="question">Do you already know your target universities?</div>
+                <div class="options">
+                    <button class="option" data-value="yes">Yes, I have specific universities in mind</button>
+                    <button class="option" data-value="no">No, I'm still exploring options</button>
+                </div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn2" disabled>Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
+            </div>
+
+            <!-- Question 2b: University Names -->
+            <div class="question-container" id="q2b">
+                <div class="step-indicator">Step 2b of 7</div>
+                <div class="question">Which universities are you targeting?</div>
+                <div class="sub-question">Search and select your target universities:</div>
+                
+                <div class="university-autocomplete" id="universityAutocomplete">
+                    <input 
+                        type="text" 
+                        class="university-search-input" 
+                        id="universitySearchInput"
+                        placeholder="Start typing to search universities..."
+                        autocomplete="off"
+                    >
+                    <div class="university-dropdown" id="universityDropdown">
+                        <div class="no-universities-message">
+                            Start typing to search for universities...
+                        </div>
+                    </div>
+                    <div class="popular-universities-hint">
+                        💡 Popular universities will appear as you type. You can select multiple universities.
+                    </div>
+                </div>
+                
+                <div class="selected-universities" id="selectedUniversities">
+                    <!-- Selected universities will appear here -->
+                </div>
+                
+                <button class="btn" onclick="nextQuestion()">Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
+            </div>
+
+            <!-- Question 3: Timeline -->
+            <div class="question-container" id="q3">
+                <div class="step-indicator">Step 3 of 7</div>
+                <div class="question">How soon do you need your test results?</div>
+                <div class="dropdown-container">
+                    <select class="dropdown-select" id="timeline-select" data-question="q3">
+                        <option value="">Select your timeline...</option>
+                        <option value="<1 week">Less than 1 week (urgent)</option>
+                        <option value="2-3 weeks">2-3 weeks</option>
+                        <option value=">3 weeks">More than 3 weeks</option>
+                    </select>
+                    <div class="dropdown-arrow"></div>
+                </div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn3" disabled>Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
+            </div>
+
+            <!-- Question 4: Test Format -->
+            <div class="question-container" id="q4">
+                <div class="step-indicator">Step 4 of 7</div>
+                <div class="question">What's your preferred test format?</div>
+                <div class="dropdown-container">
+                    <select class="dropdown-select" id="format-select" data-question="q4">
+                        <option value="">Select your preference...</option>
+                        <option value="computer">Computer-based test</option>
+                        <option value="paper">Paper-based test</option>
+                        <option value="no_preference">No preference</option>
+                    </select>
+                    <div class="dropdown-arrow"></div>
+                </div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn4" disabled>Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
+            </div>
+
+            <!-- Question 5: Location Preference -->
+            <div class="question-container" id="q5">
+                <div class="step-indicator">Step 5 of 7</div>
+                <div class="question">Where would you prefer to take your test?</div>
+                <div class="options">
+                    <button class="option" data-value="home">At home (online proctored)</button>
+                    <button class="option" data-value="center">At a test center</button>
+                    <button class="option" data-value="either">Either option works for me</button>
+                </div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn5" disabled>Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
+            </div>
+
+            <!-- Question 5b: City Location -->
+            <div class="question-container" id="q5b">
+                <div class="step-indicator">Step 5b of 7</div>
+                <div class="question">Which city are you located in?</div>
+                <div class="sub-question">This helps us recommend test centers and available test dates near you:</div>
+                <input type="text" class="input-field" id="testLocation" placeholder="Enter your city (e.g., New York, London, Toronto)">
+                <button class="btn" onclick="nextQuestion()">Continue</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
+            </div>
+
+            <!-- Question 6: Contact Info -->
+            <div class="question-container" id="q6">
+                <div class="step-indicator">Step 6 of 7</div>
+                <div class="question">Almost done! Please share your contact details to receive your personalized recommendations:</div>
+                <input type="text" class="input-field" id="userName" placeholder="Your Full Name *" required>
+                <input type="email" class="input-field" id="userEmail" placeholder="Your Email Address *" required>
+                <input type="tel" class="input-field" id="userPhone" placeholder="Phone Number (Optional)">
+                <div class="error-message" id="contactError"></div>
+                <button class="btn" onclick="nextQuestion()" id="nextBtn6">Get My Recommendations</button>
+                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Generating your personalized recommendations...</p>
+            </div>
+
+            <!-- Results -->
+            <div class="results" id="results">
+                <h2>Your Personalized Test Recommendations</h2>
+                <div class="recommended-tests" id="recommendedTests"></div>
+                <div class="notes" id="notesSection"></div>
+                <button class="btn btn-secondary" onclick="restartQuiz()">Take Quiz Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="university-search.js"></script>
+    <script src="quiz-state-machine.js"></script>
+    <script>
+        // Quiz state management using state machine
+        let quizStateMachine;
+        let universitySearch;
+
+        // Initialize quiz
+        document.addEventListener('DOMContentLoaded', async function() {
+            quizStateMachine = new QuizStateMachine();
+            
+            // Initialize university search
+            universitySearch = new UniversitySearch();
+            await universitySearch.initialize();
+            
+            setupEventListeners();
+            setupUniversityAutocomplete();
+            quizStateMachine.updateProgress();
+        });
+
+        function setupEventListeners() {
+            // Option selection handlers (for radio button style questions)
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const container = this.closest('.question-container');
+                    const questionId = container.id;
+                    const value = this.getAttribute('data-value');
+                    
+                    // Use state machine for option selection
+                    quizStateMachine.selectOption(questionId, value);
+                });
+            });
+
+            // Checkbox selection handlers (for multi-select questions)
+            document.querySelectorAll('.checkbox-option input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const container = this.closest('.question-container');
+                    const questionId = container.id;
+                    
+                    // Use state machine for checkbox selection
+                    quizStateMachine.toggleCheckbox(questionId, this);
+                });
+            });
+
+            // Labels are now properly associated with checkboxes via for/id attributes
+
+            // Dropdown selection handlers
+            document.querySelectorAll('.dropdown-select').forEach(dropdown => {
+                dropdown.addEventListener('change', function() {
+                    const questionId = this.getAttribute('data-question');
+                    
+                    // Use state machine for dropdown selection
+                    quizStateMachine.handleDropdownChange(questionId, this);
+                });
+            });
+        }
+
+        // Removed - now handled by state machine
+
+        async function nextQuestion() {
+            // Use state machine for navigation
+            await quizStateMachine.next();
+        }
+
+        function previousQuestion() {
+            // Use state machine for back navigation
+            quizStateMachine.previous();
+        }
+
+        // Removed - now handled by state machine
+
+        // Removed - now handled by state machine
+
+        // Removed - now handled by state machine
+
+        // Removed - now handled by state machine
+
+        // Removed - now handled by state machine
+
+        function setupUniversityAutocomplete() {
+            const searchInput = document.getElementById('universitySearchInput');
+            const dropdown = document.getElementById('universityDropdown');
+            const selectedContainer = document.getElementById('selectedUniversities');
+            
+            if (!searchInput || !dropdown || !selectedContainer) {
+                console.warn('University autocomplete elements not found');
+                return;
+            }
+
+            let debounceTimer;
+            let highlightedIndex = -1;
+            let searchResults = [];
+
+            // Handle search input
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.trim();
+                
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    performSearch(query);
+                }, 300);
+            });
+
+            // Handle keyboard navigation
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    highlightedIndex = Math.min(highlightedIndex + 1, searchResults.length - 1);
+                    updateHighlight();
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    highlightedIndex = Math.max(highlightedIndex - 1, -1);
+                    updateHighlight();
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (highlightedIndex >= 0 && searchResults[highlightedIndex]) {
+                        selectUniversity(searchResults[highlightedIndex]);
+                    }
+                } else if (e.key === 'Escape') {
+                    hideDropdown();
+                }
+            });
+
+            // Handle focus/blur events
+            searchInput.addEventListener('focus', function() {
+                if (searchInput.value.trim().length >= 2) {
+                    showDropdown();
+                }
+            });
+
+            // Hide dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+                    hideDropdown();
+                }
+            });
+
+            function performSearch(query) {
+                if (!universitySearch) {
+                    console.warn('University search not initialized');
+                    return;
+                }
+
+                // Get selected countries from Q1 for filtering
+                const selectedCountries = quizStateMachine.responses.countries || [];
+                
+                const results = universitySearch.search(query, {
+                    countries: selectedCountries.length > 0 ? selectedCountries : null,
+                    limit: 8
+                });
+
+                searchResults = results;
+                highlightedIndex = -1;
+                renderSearchResults(results, query);
+                
+                if (query.length >= 2 && results.length > 0) {
+                    showDropdown();
+                } else if (query.length < 2) {
+                    showPopularUniversities();
+                } else {
+                    hideDropdown();
+                }
+            }
+
+            function renderSearchResults(results, query = '') {
+                if (results.length === 0) {
+                    dropdown.innerHTML = `
+                        <div class="no-universities-message">
+                            ${query ? `No universities found for "${query}"` : 'Start typing to search for universities...'}
+                        </div>
+                    `;
+                    return;
+                }
+
+                const html = results.map((university, index) => `
+                    <div class="university-option" data-university-id="${university.id}" data-index="${index}">
+                        <div class="university-info">
+                            <div class="university-name">${highlightText(university.name, query)}</div>
+                            <div class="university-location">${university.city}, ${universitySearch.getCountryName(university.country)}</div>
+                        </div>
+                        ${university.ranking ? `<div class="university-ranking">#${university.ranking}</div>` : ''}
+                    </div>
+                `).join('');
+
+                dropdown.innerHTML = html;
+
+                // Add click handlers
+                dropdown.querySelectorAll('.university-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        const universityId = parseInt(this.getAttribute('data-university-id'));
+                        const university = universitySearch.getUniversityById(universityId);
+                        if (university) {
+                            selectUniversity(university);
+                        }
+                    });
+                });
+            }
+
+            function showPopularUniversities() {
+                const selectedCountries = quizStateMachine.responses.countries || [];
+                const popular = universitySearch.getPopularUniversities(
+                    selectedCountries.length > 0 ? selectedCountries : null
+                ).slice(0, 6);
+
+                if (popular.length > 0) {
+                    searchResults = popular;
+                    renderSearchResults(popular);
+                    showDropdown();
+                }
+            }
+
+            function highlightText(text, query) {
+                if (!query) return text;
+                const regex = new RegExp(`(${query})`, 'gi');
+                return text.replace(regex, '<strong>$1</strong>');
+            }
+
+            function updateHighlight() {
+                dropdown.querySelectorAll('.university-option').forEach((option, index) => {
+                    option.classList.toggle('highlighted', index === highlightedIndex);
+                });
+            }
+
+            function selectUniversity(university) {
+                if (universitySearch.isSelected(university.id)) {
+                    return; // Already selected
+                }
+
+                universitySearch.selectUniversity(university.id);
+                renderSelectedUniversities();
+                
+                // Clear search
+                searchInput.value = '';
+                hideDropdown();
+                searchInput.focus();
+            }
+
+            function removeUniversity(universityId) {
+                universitySearch.deselectUniversity(universityId);
+                renderSelectedUniversities();
+            }
+
+            function renderSelectedUniversities() {
+                const selected = universitySearch.getSelectedUniversities();
+                
+                if (selected.length === 0) {
+                    selectedContainer.innerHTML = '';
+                    return;
+                }
+
+                const html = selected.map(university => `
+                    <div class="selected-university">
+                        <div class="selected-university-info">
+                            <div class="selected-university-name">${university.name}</div>
+                            <div class="selected-university-location">${university.city}, ${universitySearch.getCountryName(university.country)}</div>
+                        </div>
+                        <button class="remove-university" onclick="removeSelectedUniversity(${university.id})" title="Remove university">
+                            ×
+                        </button>
+                    </div>
+                `).join('');
+
+                selectedContainer.innerHTML = html;
+            }
+
+            function showDropdown() {
+                dropdown.classList.add('active');
+                searchInput.style.borderRadius = 'var(--border-radius) var(--border-radius) 0 0';
+            }
+
+            function hideDropdown() {
+                dropdown.classList.remove('active');
+                searchInput.style.borderRadius = 'var(--border-radius)';
+                highlightedIndex = -1;
+            }
+
+            // Global function for remove buttons
+            window.removeSelectedUniversity = function(universityId) {
+                removeUniversity(universityId);
+            };
+
+            // Show popular universities initially when field is focused
+            searchInput.addEventListener('focus', function() {
+                if (searchInput.value.trim().length === 0) {
+                    showPopularUniversities();
+                }
+            });
+        }
+
+        function restartQuiz() {
+            quizStateMachine.reset();
+            if (universitySearch) {
+                universitySearch.clearSelections();
+                document.getElementById('selectedUniversities').innerHTML = '';
+                document.getElementById('universitySearchInput').value = '';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
 define('TESTSELECTOR_VERSION', '1.0.0');
 define('TESTSELECTOR_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('TESTSELECTOR_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('TESTSELECTOR_API_URL', 'http://18.136.193.4'); // Your EC2 instance
+define('TESTSELECTOR_API_URL', 'https://18.136.193.4'); // Your EC2 instance with SSL
 
 // Enqueue scripts and styles
 function testselector_enqueue_scripts() {
@@ -47,71 +47,46 @@ function testselector_enqueue_scripts() {
 }
 add_action('wp_enqueue_scripts', 'testselector_enqueue_scripts');
 
-// Register the quiz shortcode
+// Register the quiz shortcode - BOTH iframe and button options
 function testselector_quiz_shortcode($atts) {
     $atts = shortcode_atts(array(
-        'zoho_form_id' => '', // Zoho form ID to be configured
-        'style' => 'default'
+        'height' => '900',
+        'mode' => 'iframe', // 'iframe' or 'button'
+        'button_text' => 'Take the Test Selector Quiz →',
+        'button_style' => 'primary'
     ), $atts);
     
     ob_start();
-    ?>
-    <div id="testselector-quiz-container" class="testselector-quiz <?php echo esc_attr($atts['style']); ?>">
-        <!-- Loading State -->
-        <div class="quiz-loading">
-            <div class="spinner"></div>
-            <p>Loading your personalized quiz...</p>
+    
+    if ($atts['mode'] === 'button') {
+        // Button mode - opens quiz in new window
+        ?>
+        <div class="testselector-quiz-button-container" style="text-align: center; margin: 30px 0;">
+            <a href="<?php echo TESTSELECTOR_API_URL; ?>/static/index.html" 
+               target="_blank"
+               class="testselector-quiz-button <?php echo esc_attr($atts['button_style']); ?>"
+               style="display: inline-block; padding: 18px 40px; background: #3b5bff; color: white; text-decoration: none; border-radius: 8px; font-size: 18px; font-weight: bold; box-shadow: 0 4px 6px rgba(59, 91, 255, 0.3); transition: transform 0.2s;">
+                <?php echo esc_html($atts['button_text']); ?>
+            </a>
+            <p style="margin-top: 15px; color: #666;">Find your perfect English test in just 3 minutes</p>
         </div>
-        
-        <!-- Quiz Content (populated by JavaScript) -->
-        <div id="quiz-content" style="display:none;">
-            <!-- Progress Bar -->
-            <div class="quiz-progress">
-                <div class="progress-bar">
-                    <div class="progress-fill" style="width: 0%;"></div>
-                </div>
-                <span class="progress-text">Question 1 of 7</span>
-            </div>
-            
-            <!-- Question Container -->
-            <div class="question-container">
-                <h2 class="question-text"></h2>
-                <div class="options-container"></div>
-            </div>
-            
-            <!-- Navigation -->
-            <div class="quiz-navigation">
-                <button id="prev-btn" class="quiz-btn secondary" style="display:none;">Previous</button>
-                <button id="next-btn" class="quiz-btn primary" disabled>Next</button>
-            </div>
+        <?php
+    } else {
+        // Iframe mode - embed quiz directly
+        ?>
+        <div id="testselector-quiz-container" class="testselector-quiz">
+            <iframe 
+                src="<?php echo TESTSELECTOR_API_URL; ?>/static/index.html" 
+                width="100%" 
+                height="<?php echo esc_attr($atts['height']); ?>" 
+                frameborder="0"
+                style="border: none; border-radius: 8px;"
+                allow="fullscreen">
+            </iframe>
         </div>
-        
-        <!-- Lead Capture Modal (Zoho Form) -->
-        <div id="lead-capture-modal" class="modal" style="display:none;">
-            <div class="modal-content">
-                <h2>You're one step away from your personalized recommendations!</h2>
-                <p>Enter your details to see which English test is perfect for you</p>
-                
-                <!-- Zoho Form will be embedded here -->
-                <div id="zoho-form-container" data-form-id="<?php echo esc_attr($atts['zoho_form_id']); ?>">
-                    <!-- Zoho form iframe will be inserted via JavaScript -->
-                </div>
-            </div>
-        </div>
-        
-        <!-- Results Container -->
-        <div id="results-container" style="display:none;">
-            <h2>Your Personalized Test Recommendations</h2>
-            <div class="recommendations-list"></div>
-            
-            <!-- Galvanize Courses Section -->
-            <div class="partner-courses">
-                <h3>Recommended Preparation Courses</h3>
-                <div class="courses-grid"></div>
-            </div>
-        </div>
-    </div>
-    <?php
+        <?php
+    }
+    
     return ob_get_clean();
 }
 add_shortcode('testselector_quiz', 'testselector_quiz_shortcode');

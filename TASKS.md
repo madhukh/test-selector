@@ -1,724 +1,246 @@
 # Tasks Checklist - TestSelector.com
-# Living Document - Last Updated: Current Date
+# Living Document - Last Updated: 2025-09-17
 
-## ⚠️ CRITICAL REQUIREMENTS
-- **Lead Capture**: Zoho Forms integration - MANDATORY before showing results (95% capture rate)
-- **Galvanize Integration**: Display sister company courses prominently in results
-- **Infrastructure**: AWS EC2/RDS/ElastiCache for backend (~$90/month)
-- **Zoho Ecosystem**: Forms for capture, CRM for leads, Campaigns for WhatsApp/SMS
-- **Lead Quality**: Zoho CRM scoring and segmentation for Galvanize sales team
+## 🎯 VERSION STRATEGY
 
-## Legend
-- ✅ Completed
-- 🚧 In Progress  
-- ⏳ Pending
-- ❌ Blocked
-- 🔄 Revised
-- 🔴 CRITICAL - Revenue impacting
+### v0.5 - Current Prototype (✅ COMPLETE)
+- ✅ Basic quiz flow working
+- ✅ EC2 deployment running (18.136.193.4)
+- ✅ WordPress plugin created
+- ✅ Mock recommendations displaying
+- ✅ Bitbucket repository setup
+
+### v1.0 - Production MVP (🚧 IN PROGRESS)
+**Goal**: Real leads with real data for 3 use cases
+**Timeline**: 1-2 weeks
+**Status**: ~40% complete
+
+### v1.5 - Lead Quality Enhancement (📋 PLANNED)
+**Goal**: Zoho CRM integration, lead scoring, email sequences
+**Timeline**: Week 3
+
+### v2.0 - Partner Integration (📋 FUTURE)
+**Goal**: Dynamic Galvanize API, commission tracking, WhatsApp campaigns
+**Timeline**: Month 2
+
+### v3.0 - Scale & Optimize (📋 FUTURE)
+**Goal**: ML recommendations, multi-language, advanced SEO
+**Timeline**: Month 3+
 
 ---
 
-## Phase 0: Pre-Development Setup (Day 0)
+## v1.0 PRODUCTION MVP - PRIORITY TASKS
+
+### 🔴 CRITICAL: Lead Capture Implementation
+- [ ] Implement mandatory lead capture wall that blocks results
+- [ ] Add email validation (real-time verification)
+- [ ] Add mobile number formatting with country codes
+- [ ] Integrate Zoho Forms for lead capture
+- [ ] Test lead capture flow (must achieve 95% capture rate)
+- [ ] Add "One step away from your results!" compelling copy
+
+### Infrastructure & Database
+- [ ] Set up PostgreSQL on AWS RDS (db.t3.micro - $12/month)
+- [ ] Migrate from SQLite to PostgreSQL
+- [ ] Set up Redis on ElastiCache (cache.t3.micro - $15/month)
+- [ ] Configure database backup to S3
+- [ ] Set up proper environment variables
+- [ ] Configure connection pooling
+
+### Real Data Collection
+- [ ] Collect TOEFL requirements for top 50 universities
+- [ ] Collect IELTS requirements for top 50 universities
+- [ ] Add immigration requirements for USA, UK, Canada, Australia
+- [ ] Add professional certification requirements (healthcare, engineering)
+- [ ] Create data update scripts (weekly refresh)
+- [ ] Store TOEFL January 2026 format changes
+
+### Three Use Case Implementation
+
+#### 1. Study Abroad Flow
+- [ ] Create university selection step
+- [ ] Add country selection (15 countries)
+- [ ] Add program level (undergrad/grad/PhD)
+- [ ] Implement score requirement matching
+- [ ] Add timeline consideration logic
+- [ ] Display university-specific recommendations
+
+#### 2. Immigration Flow  
+- [ ] Add visa type selection (PR, work, family)
+- [ ] Implement point calculation for Express Entry
+- [ ] Add UK point-based system logic
+- [ ] Show immigration score requirements
+- [ ] Add pathway-specific recommendations
+- [ ] Include processing time estimates
+
+#### 3. Professional Certification Flow
+- [ ] Add profession selection (healthcare, engineering, teaching)
+- [ ] Implement OET vs IELTS logic for healthcare
+- [ ] Add licensing body requirements
+- [ ] Show profession-specific test options
+- [ ] Include validity period information
+- [ ] Add regional variations (state/province)
+
+### Basic Galvanize Integration
+- [ ] Create hardcoded Galvanize course data
+- [ ] Display Galvanize courses in results (prominent placement)
+- [ ] Add "Sister Company" or "Recommended" badges
+- [ ] Include course pricing and features
+- [ ] Add tracking URLs for click analytics
+- [ ] Test course display on all device types
+
+### WordPress & Deployment
+- [ ] Upload testselector-quiz plugin to WordPress
+- [ ] Test iframe embedding on Hostinger site
+- [ ] Configure plugin settings page
+- [ ] Test quiz flow end-to-end
+- [ ] Set up domain when purchased (testselector.com)
+- [ ] Configure proper SSL certificate with domain
+
+---
+
+## v1.5 LEAD QUALITY ENHANCEMENT
+
+### Zoho CRM Integration
+- [ ] Set up Zoho CRM account and API access
+- [ ] Create lead scoring algorithm (0-100 based on responses)
+- [ ] Implement lead segmentation (hot/warm/cold)
+- [ ] Set up lead assignment rules for Galvanize team
+- [ ] Create automated lead nurturing workflows
+- [ ] Build lead quality dashboard
+
+### Email Marketing Setup
+- [ ] Configure Zoho Campaigns or SendGrid
+- [ ] Create welcome email template
+- [ ] Design 3-email follow-up sequence
+- [ ] Build test preparation tips email series
+- [ ] Set up triggered emails based on quiz responses
+- [ ] Implement email performance tracking
+
+### WhatsApp/SMS Foundation
+- [ ] Set up Zoho Campaigns for WhatsApp
+- [ ] Create WhatsApp Business account
+- [ ] Design message templates (results ready, tips, offers)
+- [ ] Implement opt-in collection in quiz
+- [ ] Test WhatsApp message delivery
+- [ ] Set up SMS fallback via Twilio
+
+### A/B Testing Framework
+- [ ] Implement A/B testing for quiz questions
+- [ ] Test different lead capture copy
+- [ ] Experiment with result page layouts
+- [ ] Test partner course placements
+- [ ] Measure conversion improvements
+- [ ] Document winning variations
+
+---
+
+## v2.0 FULL PARTNER INTEGRATION
+
+### Dynamic Galvanize Integration
+- [ ] Build Galvanize course API endpoint
+- [ ] Implement real-time course availability
+- [ ] Add dynamic pricing based on promotions
+- [ ] Create course recommendation algorithm
+- [ ] Build enrollment tracking system
+- [ ] Implement commission calculation
+
+### Partner Management System
+- [ ] Create partner onboarding portal
+- [ ] Build partner dashboard for analytics
+- [ ] Implement commission tracking
+- [ ] Add conversion attribution system
+- [ ] Create partner API documentation
+- [ ] Set up automated reporting
+
+### WhatsApp/SMS Campaigns
+- [ ] Launch automated WhatsApp campaigns
+- [ ] Implement drip campaigns based on user journey
+- [ ] Create re-engagement campaigns
+- [ ] Build abandoned quiz recovery flow
+- [ ] Add promotional message system
+- [ ] Track message engagement metrics
+
+### Advanced Analytics
+- [ ] Implement conversion funnel tracking
+- [ ] Build cohort analysis system
+- [ ] Create LTV prediction model
+- [ ] Add revenue attribution tracking
+- [ ] Build real-time analytics dashboard
+- [ ] Implement custom event tracking
+
+---
+
+## COMPLETED WORK (v0.5 Prototype)
+
+### AWS Infrastructure ✅
+- ✅ Launch EC2 t3a.nano instance (18.136.193.4)
+- ✅ Configure VPC and security groups
+- ✅ Install Python 3.11, PostgreSQL client, Redis client
+- ✅ Deploy FastAPI application
+- ✅ Configure Nginx reverse proxy
+- ✅ Set up self-signed SSL certificate
+- ✅ Configure Supervisor for process management
+
+### WordPress Setup ✅
+- ✅ Install WordPress on Hostinger (orange-spider-630859.hostingersite.com)
+- ✅ Configure basic WordPress settings
+- ✅ Install Elementor page builder
+- ✅ Install security plugins (Wordfence)
+- ✅ Install backup solution (UpdraftPlus)
+- ✅ Install caching (LiteSpeed Cache)
+- ✅ Install WP Mail SMTP and Redirection plugins
+
+### WordPress Plugin Development ✅
+- ✅ Create testselector-quiz plugin structure
+- ✅ Implement jQuery-based quiz.js
+- ✅ Create quiz.css styling
+- ✅ Add iframe and button display modes
+- ✅ Configure HTTPS API endpoint
+- ✅ Create admin settings page
+- ✅ Add shortcode support [testselector_quiz]
+
+### Version Control ✅
+- ✅ Create Bitbucket repository (bitbucket.org:entrayn/test-selector)
+- ✅ Initialize git and commit code
+- ✅ Create deployment scripts
+- ✅ Set up .gitignore
+
+### Basic Quiz Implementation ✅
+- ✅ 7-step quiz flow working
+- ✅ Session management with Redis
+- ✅ Basic recommendation algorithm
+- ✅ Mock Galvanize courses display
+- ✅ Results page with recommendations
+
+---
+
+## PENDING ITEMS (Not Version-Specific)
 
 ### Domain & Accounts
 - ⏳ Purchase testselector.com domain from Namecheap/GoDaddy
 - ⏳ Purchase testselector.io and testselector.net for brand protection
 - ⏳ Set up CloudFlare account for CDN
-- ⏳ Verify Hostinger account access and available resources
-- 🔴 Set up AWS account with billing alerts
-- 🔴 Configure AWS IAM roles and security policies
-- ⏳ Set up SendGrid/Mailgun account for email services
+- ⏳ Set up SendGrid/Mailgun for email services
 
-### Development Environment
-- ⏳ Clone existing FastAPI quiz code from elt-selector repository
-- ⏳ Set up local WordPress development environment
-- ⏳ Install Bricks Builder license on local environment
-- ⏳ Create GitHub/GitLab repository for version control
+### Documentation & Planning
 - ⏳ Set up project management tool (Trello/Notion)
-
----
-
-## Week 1: Foundation Setup (Days 1-7)
-
-### Day 1-2: Infrastructure Setup
-
-#### Hostinger Configuration
-- ⏳ Point testselector.com DNS to Hostinger
-- ⏳ Install WordPress on main domain
-- ⏳ Configure SSL certificate via Let's Encrypt
-- ⏳ Set up staging subdomain (staging.testselector.com)
-- ⏳ Configure automated backups in Hostinger panel
-- ⏳ Set up FTP/SFTP access for deployment
-
-#### CloudFlare Setup
-- ⏳ Add testselector.com to CloudFlare
-- ⏳ Configure DNS records (A, CNAME, MX)
-- ⏳ Set up page rules for caching
-- ⏳ Configure SSL/TLS settings (Full Strict)
-- ⏳ Enable Brotli compression
-- ⏳ Set up firewall rules
-
-### Day 3: Database Schema & Data Pipeline Setup
-
-#### PostgreSQL Database Design
-- 🔴 Create quiz_sessions table with JSONB answers field
-- 🔴 Create leads table with email, mobile_number, whatsapp_consent
-- 🔴 Create recommendations table with partner_courses_shown tracking
-- 🔴 Create partner_courses table with commission rates
-- 🔴 Create partner_clicks table for conversion tracking
-- 🔴 Create test_requirements table for country/purpose mapping
-- ⏳ Set up database indexes for performance
-- ⏳ Create database backup procedures
-
-#### Data Collection Infrastructure
-- 🔴 Implement TOEFL scraper (including Jan 2025 format changes)
-- 🔴 Implement IELTS scraper (Academic vs General)
-- ⏳ Implement PTE Academic scraper
-- ⏳ Implement Duolingo English Test scraper
-- 🔴 Create test_format_versions table for tracking changes
-- ⏳ Set up daily automated scraping cron jobs
-- ⏳ Implement data validation pipeline
-
-### Day 4: WordPress Configuration
-
-#### Core WordPress Setup
-- ✅ Configure WordPress settings:
-  - ✅ General settings (site title: TestSelector, tagline set)
-  - ✅ Permalink structure (Post name)
-  - ⏳ Discussion settings (disable comments)
-  - ⏳ Media settings (image sizes)
-  - ⏳ User roles and capabilities
-- ⏳ Install and activate Bricks Builder OR free alternative
-- ⏳ Create child theme for customizations
-- ⏳ Remove default WordPress content
-
-#### Essential Plugin Installation
-- ⏳ Consider ACF Pro ($49) OR use free ACF initially
-- ⏳ Install free RankMath (skip Pro for now - saves $59)
-- ✅ LiteSpeed Cache configured (saves $49 vs WP Rocket)
-- ✅ Skip Fluent Forms (using Zoho Forms - saves $59)
-- ✅ Install free plugins:
-  - ✅ UpdraftPlus (backup)
-  - ✅ Wordfence Security
-  - ✅ WP Mail SMTP (installed, config pending)
-  - ✅ Redirection (301 redirects)
-
-### Day 5: Data Collection Setup
-
-#### Test Data Collection
-- ⏳ Set up scrapers for test provider websites:
-  - ⏳ TOEFL (ETS) - formats, pricing, centers
-  - ⏳ IELTS (British Council) - test types, locations
-  - ⏳ PTE (Pearson) - availability, pricing
-  - ⏳ Duolingo - online format details
-- ⏳ Create test format version tracking (TOEFL Jan 2025 changes)
-- ⏳ Set up automated daily data updates
-- ⏳ Validate and store test center locations
-
-#### Immigration Data Collection
-- ⏳ Compile visa requirements for 15 target countries:
-  - ⏳ Tier 1: USA, UK, Canada, Australia, Germany
-  - ⏳ Tier 2: Singapore, Japan, Ireland, Netherlands, France
-  - ⏳ Tier 3: UAE, South Korea, Switzerland, New Zealand, Sweden
-- ⏳ Map test scores to immigration points
-- ⏳ Document visa category requirements
-- ⏳ Create test validity period database
-
-### Day 5-6: AWS Infrastructure & FastAPI Deployment
-
-#### AWS Infrastructure Setup
-- 🔴 Launch EC2 t3.small instance in us-east-1
-- 🔴 Create RDS PostgreSQL db.t3.micro instance
-- 🔴 Set up ElastiCache Redis cache.t3.micro
-- 🔴 Configure Application Load Balancer
-- 🔴 Set up CloudFront CDN distribution
-- ⏳ Create S3 buckets for backups and assets
-- ⏳ Configure VPC with public/private subnets
-- ⏳ Set up security groups with restrictive rules
-- ⏳ Configure auto-scaling (1 min, 3 max)
-- ⏳ Set up CloudWatch monitoring and alerts
-
-#### FastAPI Deployment on EC2
-- 🔴 SSH into EC2 and install Python 3.11
-- 🔴 Install PostgreSQL client and Redis client
-- 🔴 Deploy FastAPI application code
-- ⏳ Install Nginx as reverse proxy
-- ⏳ Configure SSL with Certbot
-- ⏳ Set up systemd service for FastAPI
-- ⏳ Configure environment variables:
-  - 🔴 DATABASE_URL (RDS endpoint)
-  - 🔴 REDIS_URL (ElastiCache endpoint)
-  - 🔴 SECRET_KEY
-  - 🔴 GALVANIZE_API_KEY
-  - 🔴 ETS_API_KEY
-  - 🔴 WHATSAPP_API_KEY
-  - ⏳ SENTRY_DSN
-
-#### Backend Code Implementation
-- 🔴 Implement QuizEngine class with adaptive questioning
-- 🔴 Create mandatory lead capture wall logic:
-  - 🔴 Block results until email + mobile provided
-  - 🔴 Validate E.164 phone format
-  - 🔴 Implement WhatsApp consent checkbox
-- 🔴 Build RevenueOptimizer class:
-  - 🔴 predict_conversion() method with ML scoring
-  - 🔴 optimize_partner_selection() for commission maximization
-  - 🔴 Expected revenue calculation per lead
-- 🔴 Implement partner course matching:
-  - 🔴 Match courses to test recommendations
-  - 🔴 Filter by user budget and timeline
-  - 🔴 Sort by expected revenue
-- ⏳ Create API endpoints:
-  - 🔴 POST /api/v1/quiz/start
-  - 🔴 POST /api/v1/quiz/answer
-  - 🔴 POST /api/v1/quiz/capture-lead (MANDATORY)
-  - 🔴 GET /api/v1/quiz/results/{session_id}
-  - 🔴 POST /api/v1/partners/track-click
-  - 🔴 POST /api/v1/partners/conversion-webhook
-  - ⏳ GET /api/v1/admin/leads/export
-- ⏳ Configure CORS for testselector.com
-- ⏳ Implement rate limiting (100 req/min)
-- ⏳ Add comprehensive error handling
-- ⏳ Test all API endpoints
-
-### Day 7: WhatsApp/SMS Integration & Testing
-
-#### WhatsApp Business API Setup
-- 🔴 Create WhatsApp Business account
-- 🔴 Get API access token
-- 🔴 Create message templates:
-  - 🔴 quiz_results_ready template
-  - 🔴 study_tip template  
-  - 🔴 partner_offer template
-  - 🔴 progress_checkin template
-- 🔴 Implement MessagingAutomation class
-- ⏳ Set up Twilio for SMS fallback
-- ⏳ Create message scheduling system
-- ⏳ Test message delivery
-
-#### Integration Testing
-
-- ⏳ Test WordPress installation
-- ⏳ Verify FastAPI endpoints
-- ⏳ Test database connections
-- ⏳ Verify Redis caching
-- ⏳ Test CORS configuration
-- ⏳ Document any issues
-
----
-
-## Week 2: Core Development (Days 8-14)
-
-### Day 8-9: Custom WordPress Plugin Development
-
-#### Plugin Structure Creation
-- ⏳ Create testselector-integration plugin folder
-- ⏳ Create main plugin file (testselector-integration.php)
-- ⏳ Set up plugin header and metadata
-- ⏳ Create folder structure:
-  - ⏳ /includes (PHP classes)
-  - ⏳ /admin (admin interface)
-  - ⏳ /assets (CSS/JS)
-  - ⏳ /templates (display templates)
-
-#### Core Plugin Functionality  
-- 🔴 Create TestSelectorQuiz JavaScript class:
-  - 🔴 Implement showLeadCaptureWall() method
-  - 🔴 Block results until lead captured
-  - 🔴 Phone number country code selector
-  - 🔴 WhatsApp consent checkbox
-- 🔴 Build results display with partner courses:
-  - 🔴 Partner course cards with CTAs
-  - 🔴 "Exclusive Offer" badges
-  - 🔴 Tracking URLs for clicks
-  - 🔴 "Start Free Trial" buttons
-- ⏳ Create API client class for FastAPI
-- ⏳ Implement AJAX handlers for quiz flow
-- ⏳ Add conversion tracking pixels
-- ⏳ Create admin dashboard for leads
-- ⏳ Test lead capture wall blocking
-
-### Day 10: Lead Capture Wall Implementation
-
-#### Frontend Lead Capture Modal
-- 🔴 Create uncloseable modal component
-- 🔴 Design compelling copy: "One step away from your results!"
-- 🔴 Implement email validation (real-time)
-- 🔴 Add country code selector (15 countries)
-- 🔴 Create mobile number formatter (E.164)
-- 🔴 Add WhatsApp opt-in with incentive
-- 🔴 Implement form submission via AJAX
-- 🔴 Block results until successful submission
-- 🔴 Show loading state during submission
-- 🔴 Handle errors gracefully
-
-### Day 11: Content Structure Setup
-
-#### Custom Post Types
-- ⏳ Create "Test Guide" post type
-- ⏳ Create "Comparison" post type
-- ⏳ Create "University Guide" post type
-- ⏳ Set up taxonomies:
-  - ⏳ Test Types (TOEFL, IELTS, PTE, etc.)
-  - ⏳ Countries (USA, UK, Canada, etc.)
-  - ⏳ Purpose (Study, Work, Immigration)
-- ⏳ Configure permalinks for custom post types
-
-#### ACF Field Groups
-- ⏳ Create Test Guide fields:
-  - ⏳ Test overview (textarea)
-  - ⏳ Test format (select)
-  - ⏳ Scoring system (repeater)
-  - ⏳ Cost information (number)
-  - ⏳ Validity period (text)
-  - ⏳ Pros (repeater)
-  - ⏳ Cons (repeater)
-- ⏳ Create Comparison fields:
-  - ⏳ Test A selection (post object)
-  - ⏳ Test B selection (post object)
-  - ⏳ Comparison table (flexible content)
-  - ⏳ Winner declaration (radio)
-- ⏳ Create schema markup fields
-
-### Day 12: Partner Results Integration
-
-#### Results Page with Partners
-- 🔴 Design results layout with partner courses
-- 🔴 Create partner course cards:
-  - 🔴 Course name and logo
-  - 🔴 Original price with discount
-  - 🔴 "Exclusive Offer" badges
-  - 🔴 Feature bullet points
-  - 🔴 Prominent CTA buttons
-- 🔴 Implement click tracking:
-  - 🔴 Generate unique click_id
-  - 🔴 Create tracking redirect URLs
-  - 🔴 Record in partner_clicks table
-- 🔴 Add trust signals:
-  - 🔴 "Recommended by TestSelector"
-  - 🔴 Partner ratings/reviews
-  - 🔴 "10,000+ students enrolled"
-- 🔴 Test partner link functionality
-
-### Day 13: Bricks Templates Development
-
-#### Homepage Template
-- ⏳ Design hero section with quiz CTA
-- ⏳ Add trust badges section
-- ⏳ Create featured comparisons grid
-- ⏳ Add recent guides carousel
-- ⏳ Design newsletter signup section
-- ⏳ Implement footer with links
-
-#### Quiz Page Template
-- ⏳ Create dedicated quiz page
-- ⏳ Embed quiz using shortcode
-- ⏳ Add supporting content sections
-- ⏳ Design progress indicators
-- ⏳ Add FAQ section below quiz
-
-#### Content Templates
-- ⏳ Design test guide single template
-- ⏳ Create comparison page template
-- ⏳ Build blog archive template
-- ⏳ Design search results template
-- ⏳ Create 404 error page
-
-### Day 14: Frontend Polish
-
-- ⏳ Implement responsive design
-- ⏳ Add animations and transitions
-- ⏳ Optimize images with WebP
-- ⏳ Test on mobile devices
-- ⏳ Fix any CSS issues
-- ⏳ Browser compatibility testing
-
----
-
-## Week 3: Content & SEO (Days 15-21)
-
-### Day 15-16: SEO Foundation
-
-#### Technical SEO Setup
-- ⏳ Configure RankMath settings:
-  - ⏳ General settings
-  - ⏳ Titles & Meta
-  - ⏳ Sitemap settings
-  - ⏳ Schema markup
-  - ⏳ Redirections
-- ⏳ Create XML sitemap
-- ⏳ Configure robots.txt
-- ⏳ Set up breadcrumbs
-- ⏳ Implement schema markup for:
-  - ⏳ Organization
-  - ⏳ FAQ
-  - ⏳ Article
-  - ⏳ Review
-
-#### Analytics Setup
-- ⏳ Create Google Analytics 4 property
-- ⏳ Install GA4 tracking code
-- ⏳ Set up conversion goals:
-  - ⏳ Quiz completion
-  - ⏳ Lead capture
-  - ⏳ Partner clicks
-- ⏳ Create Google Search Console account
-- ⏳ Verify domain ownership
-- ⏳ Submit sitemap to GSC
-
-### Day 17-18: Initial Content Creation
-
-#### Test Guide Articles (5 core guides)
-- ⏳ TOEFL Complete Guide (2000+ words)
-- ⏳ IELTS Complete Guide (2000+ words)
-- ⏳ PTE Complete Guide (2000+ words)
-- ⏳ Duolingo English Test Guide (2000+ words)
-- ⏳ Cambridge English Guide (2000+ words)
-
-#### Comparison Articles (5 comparisons)
-- ⏳ TOEFL vs IELTS: Complete Comparison
-- ⏳ PTE vs IELTS: Which is Better?
-- ⏳ Duolingo vs TOEFL: Quick Guide
-- ⏳ IELTS UKVI vs Regular IELTS
-- ⏳ Best Test for USA Universities
-
-### Day 19-20: Country-Specific Content
-
-#### Country Guides (5 countries)
-- ⏳ English Tests for USA (guide)
-- ⏳ English Tests for UK (guide)
-- ⏳ English Tests for Canada (guide)
-- ⏳ English Tests for Australia (guide)
-- ⏳ English Tests for Europe (guide)
-
-#### Supporting Pages
-- ⏳ About Us page
-- ⏳ Contact page
-- ⏳ Privacy Policy
-- ⏳ Terms of Service
-- ⏳ Cookie Policy
-
-### Day 21: Email Marketing Setup
-
-#### Email Service Configuration
-- ⏳ Set up SendGrid/Mailgun account
-- ⏳ Verify domain for email sending
-- ⏳ Configure WP Mail SMTP plugin
-- ⏳ Test email delivery
-
-#### Email Templates
-- ⏳ Create welcome email template
-- ⏳ Design quiz results email
-- ⏳ Build follow-up email sequence (3 emails)
-- ⏳ Create partner offer email
-- ⏳ Set up automated workflows
-
----
-
-## Week 4: Integration & Launch (Days 22-28)
-
-### Day 22-23: Galvanize Integration (Sister Company)
-
-#### Simplified Galvanize Integration
-- ⏳ Direct API access to Galvanize course catalog
-- ⏳ Import course data:
-  - ⏳ TOEFL Complete ($499)
-  - ⏳ IELTS Mastery ($599)
-  - ⏳ GRE courses
-- ⏳ Simple internal tracking (no complex commission)
-- ⏳ Direct course links (no third-party tracking)
-- ⏳ Shared lead database access
-- ⏳ Test course display in results
-
-#### ETS & Future Partners (Lower Priority)
-- ⏳ ETS discount code integration
-- ⏳ Basic tracking for ETS registrations
-- ⏳ Future partner research:
-  - ⏳ PTE preparation providers
-  - ⏳ Duolingo English Test prep
-  - ⏳ OET healthcare preparation
-- ⏳ Simple partner onboarding template
-
-### Day 24: Machine Learning & Lead Scoring
-
-#### Lead Scoring Implementation
-- 🔴 Create lead scoring algorithm:
-  - 🔴 Quiz completion speed (weight: 20%)
-  - 🔴 Goal type match (weight: 30%)
-  - 🔴 Timeline urgency (weight: 25%)
-  - 🔴 Budget indication (weight: 15%)
-  - 🔴 Mobile verification (weight: 10%)
-- 🔴 Implement ML conversion predictor:
-  - 🔴 Historical conversion data analysis
-  - 🔴 Feature engineering for predictions
-  - 🔴 A/B test model variations
-- 🔴 Create lead quality dashboard
-- ⏳ Set up lead scoring webhooks
-- ⏳ Export high-score leads to partners
-
-### Day 25: Performance Optimization
-
-#### WordPress Optimization
-- ⏳ Configure WP Rocket:
-  - ⏳ Enable page caching
-  - ⏳ Minify CSS/JS
-  - ⏳ Enable lazy loading
-  - ⏳ Optimize database
-- ⏳ Optimize images:
-  - ⏳ Convert to WebP format
-  - ⏳ Compress existing images
-  - ⏳ Set proper dimensions
-- ⏳ Enable Brotli compression
-- ⏳ Configure browser caching
-
-#### Speed Testing
-- ⏳ Test with Google PageSpeed Insights
-- ⏳ Check Core Web Vitals
-- ⏳ Test with GTmetrix
-- ⏳ Optimize for mobile speed
-- ⏳ Fix any performance issues
-
-### Day 26: Load Testing & Revenue Validation
-
-#### Load Testing
-- 🔴 Test with 10,000 concurrent quiz sessions
-- 🔴 Verify lead capture under load
-- 🔴 Test partner click tracking accuracy
-- ⏳ Monitor database performance
-- ⏳ Check Redis cache hit rates
-- ⏳ Verify auto-scaling triggers
-
-#### Revenue Flow Testing  
-- 🔴 Test complete conversion funnel:
-  - 🔴 Quiz → Lead capture → Results → Partner click
-  - 🔴 Verify commission calculation
-  - 🔴 Test webhook notifications
-- 🔴 Validate WhatsApp message delivery
-- ⏳ Test email follow-up sequences
-- ⏳ Verify analytics tracking
-
-#### Security Hardening
-- ⏳ Configure Wordfence settings
-- ⏳ Set up firewall rules
-- ⏳ Enable brute force protection
-- ⏳ Hide WordPress version
-- ⏳ Secure wp-config.php
-- ⏳ Set file permissions
-
-#### Comprehensive Testing
-- ⏳ Test quiz flow (all 7 steps)
-- ⏳ Test lead capture
-- ⏳ Verify email delivery
-- ⏳ Test partner links
-- ⏳ Check mobile responsiveness
-- ⏳ Cross-browser testing:
-  - ⏳ Chrome
-  - ⏳ Firefox
-  - ⏳ Safari
-  - ⏳ Edge
-- ⏳ Load testing (100 concurrent users)
-
-### Day 27: Pre-Launch Checklist
-
-#### Final Preparations
-- ⏳ Review all content for errors
-- ⏳ Check all internal links
-- ⏳ Verify external links
-- ⏳ Test contact forms
-- ⏳ Verify analytics tracking
-- ⏳ Check meta descriptions
-- ⏳ Review schema markup
-- ⏳ Test 301 redirects
-- ⏳ Verify SSL certificate
-- ⏳ Check backup system
-
-#### Documentation
-- ⏳ Document admin credentials
-- ⏳ Create user guide for quiz
-- ⏳ Document API endpoints
-- ⏳ Create troubleshooting guide
-- ⏳ Prepare launch announcement
-
-### Day 28: Launch Day
-
-#### Pre-Launch Validation
-- 🔴 Confirm lead capture wall blocks results
-- 🔴 Test complete conversion funnel
-- 🔴 Verify partner tracking works
-- 🔴 Check WhatsApp messages sending
-- 🔴 Validate commission tracking
-- ⏳ Run final load test
-
-#### Launch Tasks
-- 🔴 Enable production mode
-- 🔴 Activate partner webhooks
-- 🔴 Start WhatsApp campaigns
-- ⏳ Submit sitemaps to search engines
-- ⏳ Begin paid traffic campaigns
-- ⏳ Monitor real-time analytics
-- ⏳ Track first conversions
-- ⏳ Monitor AWS auto-scaling
-- ⏳ Be ready for quick fixes
-
----
-
-## Post-Launch Tasks (Week 5+)
-
-### Week 5: Revenue Optimization & Scaling
-
-#### Lead Quality & Conversion Optimization
-- 🔴 Analyze lead-to-sale conversion rates
-- 🔴 A/B test partner course placements
-- 🔴 Optimize lead scoring algorithm
-- 🔴 Test different commission structures
-- ⏳ Implement lead nurturing campaigns
-- ⏳ Create retargeting pixel strategy
-
-#### Data Maintenance & Updates  
-- 🔴 Monitor TOEFL January 2025 format transition
-- 🔴 Update test pricing for 15 countries
-- ⏳ Verify test center availability
-- ⏳ Track immigration policy changes
-- ⏳ Monthly immigration requirement updates:
-  - ⏳ Check visa policy changes
-  - ⏳ Update score requirements
-  - ⏳ Add new visa categories
-- ⏳ Quarterly university requirement updates:
-  - ⏳ Update admission requirements
-  - ⏳ Add new partner universities
-  - ⏳ Verify program-specific needs
-
-#### Performance Monitoring
-- ⏳ Monitor site speed daily
-- ⏳ Check error logs
-- ⏳ Review 404 errors
-- ⏳ Monitor conversion rates
-- ⏳ Analyze user behavior
-- ⏳ Fix identified issues
-
-#### Content Expansion
-- ⏳ Publish 5 new articles
-- ⏳ Update existing content
-- ⏳ Add more comparisons
-- ⏳ Create video content
-- ⏳ Build backlinks
-
-### Week 6-8: Growth & Lead Quality Optimization
-
-#### Galvanize Course Optimization
-- 🔴 A/B test course placement in results
-- 🔴 Optimize course descriptions for conversion
-- 🔴 Create course-specific landing pages
-- 🔴 Add student testimonials from Galvanize
-- ⏳ Implement course recommendation algorithm
-- ⏳ Add course preview functionality
-
-#### Conversion Rate Optimization
-- 🔴 A/B test lead capture wall designs
-- 🔴 Test different WhatsApp opt-in incentives
-- 🔴 Optimize partner course placement
-- 🔴 Test urgency/scarcity in CTAs
-- ⏳ Implement exit-intent popups
-- ⏳ Create lead magnet downloads
-
-#### SEO & Traffic Growth
-- ⏳ Target 500K monthly visitors goal
-- ⏳ Create 100+ long-tail keyword pages
-- ⏳ Build backlinks from education sites
-- ⏳ Launch YouTube channel for test tips
-- ⏳ Reddit community engagement
-
----
-
-## Ongoing Monthly Tasks
-
-### Lead Quality & Galvanize Performance (PRIORITY)
-- 🔴 Track lead quality for Galvanize sales
-- 🔴 Monitor lead-to-enrollment conversion
-- 🔴 Analyze course click-through rates
-- 🔴 Review lead scoring accuracy
-- 🔴 Calculate cost per qualified lead
-- 🔴 Weekly sync with Galvanize team
-- ⏳ Optimize lead handoff process
-- ⏳ Refine lead qualification criteria
-
-### Lead Management
-- 🔴 Monitor lead capture rate (target 95%)
-- 🔴 Track WhatsApp opt-in rate (target 40%)
-- 🔴 Analyze lead-to-sale conversion
-- 🔴 Segment leads by quality score
-- ⏳ Export leads for partners
-- ⏳ Clean duplicate/invalid leads
-
-### Content & SEO
-- ⏳ Publish 20 new articles/month
-- ⏳ Update test format changes
-- ⏳ Monitor keyword rankings
-- ⏳ Track organic traffic growth
-- ⏳ Competitor content analysis
-
-### Technical Maintenance
-- ⏳ AWS cost monitoring (target <$90)
-- ⏳ Database performance tuning
-- ⏳ API response time optimization
-- ⏳ Security patches and updates
-- ⏳ Backup verification
-
----
-
-## Critical Dependencies & Revenue Path
-
-### Revenue-Critical Path (MUST HAVE)
-1. **AWS Infrastructure** → Scalable backend
-2. **Lead Capture Wall** → 95% capture rate
-3. **Galvanize Integration** → Sister company courses
-4. **WhatsApp/SMS** → Lead nurturing
-5. **Lead Scoring** → Quality leads for Galvanize
-
-### Supporting Infrastructure
-6. **Domain purchase** → Brand presence
-7. **WordPress/Hostinger** → Content platform
-8. **SEO Content** → Organic traffic
-9. **Email Marketing** → Follow-up campaigns
-
----
-
-## Revenue Protection & Risk Mitigation
-
-### Revenue Protection
-- 🔴 Implement commission tracking redundancy
-- 🔴 Create lead backup system
-- 🔴 Monitor partner API uptime
-- 🔴 Track conversion anomalies
-- ⏳ Set up revenue alerts
-- ⏳ Create commission reconciliation process
-
-## Technical Risk Mitigation
-
-### Backup Plans
-- ⏳ Daily automated backups
-- ⏳ Test restore procedure
-- ⏳ Document rollback process
-- ⏳ Keep staging site updated
-
-### Monitoring Setup
-- ⏳ UptimeRobot configuration
-- ⏳ Error tracking (Sentry)
-- ⏳ Performance monitoring
-- ⏳ Security monitoring
+- ✅ Data collection strategy integrated into Technical Implementation
+- ✅ Version-based roadmap created (v0.5 → v1.0 → v1.5 → v2.0)
 
 ---
 
 ## Notes
 
-- Update this document daily during development
-- Mark tasks complete immediately after finishing
-- Add new tasks as discovered
-- Review with team daily
-- Prioritize blockers
+- **Current Focus**: v1.0 Production MVP
+- **Priority**: Lead capture wall + real data + 3 use cases
+- **Timeline**: 1-2 weeks for v1.0
+- **Next Steps**: 
+  1. Implement mandatory lead capture
+  2. Set up PostgreSQL database
+  3. Collect real test requirements data
+  4. Deploy and test production flow
 
----
-
-*Owner: Project Manager*
-*Last Review: Current Date*
-*Next Review: Tomorrow*
+*Owner: Development Team*
+*Last Review: 2025-09-17*
+*Next Review: Daily during v1.0 development*
