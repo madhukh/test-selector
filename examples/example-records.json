@@ -1,0 +1,169 @@
+{
+  "examples": [
+    {
+      "name": "CGFNS VisaScreen English Requirement",
+      "record": {
+        "record_id": "cgfns_visascreen_english_2024_12",
+        "source_domain": "cgfns.org",
+        "url": "https://www.cgfns.org/services/visascreen/english-proficiency/",
+        "entity_type": "professional",
+        "sector": "healthcare",
+        "jurisdiction": "professional_body",
+        "jurisdiction_detail": "CGFNS",
+        "requirement_type": "english_proficiency",
+        "test_name": "TOEFL",
+        "min_score_overall": 83,
+        "min_scores_sub": {
+          "reading": 21,
+          "writing": 26,
+          "listening": 21,
+          "speaking": 26
+        },
+        "language_policy": "All VisaScreen applicants must demonstrate English language proficiency through approved tests. TOEFL iBT minimum scores: Reading 21, Writing 26, Listening 21, Speaking 26 (total 83+).",
+        "exemptions": [
+          "Graduated from U.S. nursing program",
+          "Native English speaker from approved countries",
+          "Completed education in English-speaking institution"
+        ],
+        "policy_change": false,
+        "summary": "CGFNS VisaScreen requires TOEFL iBT 83+ with specific subscore minimums for healthcare workers seeking U.S. immigration.",
+        "effective_date": null,
+        "published_date": "2023-01-15",
+        "last_updated": "2024-12-01",
+        "evidence_links": [
+          {
+            "url": "https://www.cgfns.org/services/visascreen/english-proficiency/",
+            "title": "CGFNS English Proficiency Requirements",
+            "type": "html"
+          }
+        ],
+        "conflict_status": "none",
+        "confidence": 0.95,
+        "hierarchy_applied": null,
+        "notes": "Also accepts IELTS 6.5+ and other tests",
+        "scraped_at": "2024-12-27T10:30:00Z"
+      }
+    },
+    {
+      "name": "Texas PE TOEFL Requirement",
+      "record": {
+        "record_id": "texas_pe_toefl_requirement_2024",
+        "source_domain": "pels.texas.gov",
+        "url": "https://pels.texas.gov/lic/english.htm",
+        "entity_type": "professional",
+        "sector": "engineering",
+        "jurisdiction": "state",
+        "jurisdiction_detail": "TX",
+        "requirement_type": "license_requirement",
+        "test_name": "TOEFL",
+        "min_score_overall": 550,
+        "min_scores_sub": null,
+        "language_policy": "Foreign-educated engineers must demonstrate English proficiency via TOEFL PBT 550+, CBT 213+, or iBT 79+ for PE licensure in Texas.",
+        "exemptions": [
+          "Degree from ABET-accredited U.S. program",
+          "Native English speaker",
+          "Completed engineering degree in English"
+        ],
+        "policy_change": false,
+        "summary": "Texas requires TOEFL scores for PE license if educated outside U.S. in non-English programs.",
+        "effective_date": "2018-09-01",
+        "published_date": "2018-07-15",
+        "last_updated": "2024-08-15",
+        "evidence_links": [
+          {
+            "url": "https://pels.texas.gov/lic/english.htm",
+            "title": "English Proficiency Requirements",
+            "type": "html"
+          }
+        ],
+        "conflict_status": "none",
+        "confidence": 0.92,
+        "hierarchy_applied": null,
+        "notes": "State-specific requirement, not federal",
+        "scraped_at": "2024-12-27T10:45:00Z"
+      }
+    },
+    {
+      "name": "CFA English-Only Policy",
+      "record": {
+        "record_id": "cfa_english_only_policy_2024",
+        "source_domain": "cfainstitute.org",
+        "url": "https://www.cfainstitute.org/en/programs/cfa/exam",
+        "entity_type": "professional",
+        "sector": "finance",
+        "jurisdiction": "professional_body",
+        "jurisdiction_detail": "CFA Institute",
+        "requirement_type": "exam_language",
+        "test_name": "None",
+        "min_score_overall": null,
+        "min_scores_sub": null,
+        "language_policy": "CFA exams are administered only in English. Level III includes constructed response (essay) questions requiring strong English writing skills.",
+        "exemptions": [],
+        "policy_change": false,
+        "summary": "CFA exams require strong English proficiency; administered only in English with written components.",
+        "effective_date": null,
+        "published_date": "2020-01-01",
+        "last_updated": "2024-11-20",
+        "evidence_links": [
+          {
+            "url": "https://www.cfainstitute.org/en/programs/cfa/exam",
+            "title": "CFA Program Exam Information",
+            "type": "html"
+          }
+        ],
+        "conflict_status": "none",
+        "confidence": 0.98,
+        "hierarchy_applied": null,
+        "notes": "No formal TOEFL requirement but English fluency essential",
+        "scraped_at": "2024-12-27T11:00:00Z"
+      }
+    },
+    {
+      "name": "USCIS H-1B Modernization Rule Metadata",
+      "record": {
+        "record_id": "uscis_h1b_modernization_2025",
+        "source_domain": "federalregister.gov",
+        "url": "https://www.federalregister.gov/documents/2024/12/17/2024-28719/modernizing-h-1b-requirements",
+        "entity_type": "immigration",
+        "sector": "general",
+        "jurisdiction": "federal",
+        "jurisdiction_detail": "USCIS",
+        "requirement_type": "policy_change",
+        "test_name": null,
+        "min_score_overall": null,
+        "min_scores_sub": null,
+        "language_policy": "H-1B Modernization Rule does not establish English proficiency requirements. Specialty occupation definition changed from 'normally requires' to 'usually requires' bachelor's degree.",
+        "exemptions": [],
+        "policy_change": true,
+        "summary": "H-1B Modernization Rule effective January 17, 2025 modernizes specialty occupation definitions but maintains no English requirements.",
+        "effective_date": "2025-01-17",
+        "published_date": "2024-12-17",
+        "last_updated": "2024-12-17",
+        "evidence_links": [
+          {
+            "url": "https://www.federalregister.gov/documents/2024/12/17/2024-28719/modernizing-h-1b-requirements",
+            "title": "Modernizing H-1B Requirements Final Rule",
+            "type": "html"
+          }
+        ],
+        "conflict_status": "none",
+        "confidence": 1.0,
+        "hierarchy_applied": null,
+        "notes": "Major policy change affecting specialty occupation definitions",
+        "scraped_at": "2024-12-27T11:15:00Z"
+      }
+    }
+  ],
+  "metadata": {
+    "schema_version": "1.0",
+    "created_at": "2024-12-27T11:20:00Z",
+    "description": "Example records demonstrating the TestSelector immigration and professional requirements data structure",
+    "total_examples": 4,
+    "coverage": {
+      "entity_types": ["immigration", "professional"],
+      "sectors": ["healthcare", "engineering", "finance", "general"],
+      "jurisdictions": ["federal", "state", "professional_body"],
+      "requirement_types": ["english_proficiency", "license_requirement", "exam_language", "policy_change"]
+    }
+  }
+}

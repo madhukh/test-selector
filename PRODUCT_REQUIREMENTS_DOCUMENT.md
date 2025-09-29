@@ -12,7 +12,7 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 
 ### Target Market
 - **Primary**: International students applying to universities (60% of traffic)
-- **Secondary**: Immigration applicants seeking PR/citizenship (25% of traffic)  
+- **Secondary**: Immigration applicants seeking PR/citizenship (25% of traffic)
 - **Tertiary**: Working professionals requiring English certification (15% of traffic)
 
 ### Success Metrics & KPIs
@@ -37,7 +37,7 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 **Demographics**: 22-26 years old, international student, bachelor's degree holder
 **Location**: India, China, South Korea, Brazil
 **Goals**: Gain admission to top-tier US/UK graduate programs (MBA, MS Engineering, etc.)
-**Pain Points**: 
+**Pain Points**:
 - Confused between TOEFL, IELTS, and newer options like Duolingo
 - Tight application deadlines with limited test slots
 - Need to understand score requirements for target universities
@@ -45,7 +45,7 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 **Decision Factors**: University acceptance rates, test difficulty, score validity period
 **Quote**: "I need to know which test gives me the best chance at getting into Stanford's MBA program"
 
-### Persona 2: Undergraduate International Student - "Freshman Felix"  
+### Persona 2: Undergraduate International Student - "Freshman Felix"
 **Demographics**: 17-19 years old, high school graduate, first-time test taker
 **Location**: Vietnam, Thailand, Mexico, Turkey
 **Goals**: Meet English requirements for undergraduate admission to English-speaking countries
@@ -250,14 +250,14 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 - Progress saving for partial completions
 
 **Question Flow**:
-1. **Primary Goal** (Study abroad, Immigration, Professional certification)
-2. **Target Location** (15 countries with tier-based prioritization)
-3. **Timeline** (Immediate, 1-3 months, 3-6 months, 6+ months)
-4. **Degree Level/Visa Type/Profession** (conditional based on goal)
-5. **Specific Institution/Program** (optional)
-6. **Budget Considerations** (optional)
-7. **Test Format Preference** (computer vs paper)
-8. **Previous Test Experience** (optional)
+1. Primary Goal (Study abroad, Immigration, Professional certification)
+2. Target Location (15 countries with tier-based prioritization)
+3. Timeline (Immediate, 1-3 months, 3-6 months, 6+ months)
+4. Degree Level/Visa Type/Profession (conditional based on goal)
+5. Specific Institution/Program (optional)
+6. Budget Considerations (optional)
+7. Test Format Preference (computer vs paper)
+8. Previous Test Experience (optional)
 9. **LEAD CAPTURE WALL** (Email + Mobile required)
 10. **RESULTS PAGE** (Recommendations + Partner Links)
 
@@ -278,7 +278,7 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 **Recommendation Output**:
 - Primary recommendation with confidence score
 - Alternative option with comparison rationale
-- **Integrated partner links and courses**:
+- Integrated partner links and courses:
   - "Top Recommended Courses" section
   - Partner course cards with pricing and features
   - "Exclusive Offer" badges for special discounts
@@ -304,7 +304,7 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 - **Mandatory capture BEFORE results**: Email + mobile number required
 - **Placement**: After final quiz question, before recommendations
 - **Messaging**: "Get Your Personalized Test Recommendations"
-- **Fields**: 
+- **Fields**:
   - Email (required, validated)
   - Mobile number with country code (required)
   - WhatsApp opt-in checkbox (optional)
@@ -326,8 +326,8 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 - Revenue optimization through recommendation rotation
 
 **Confirmed Partners**:
-- Galvanize Test Prep (20-30% commission on TOEFL/IELTS courses)
-- ETS (Flat fee per TOEFL registration with discount code)
+- **Galvanize Test Prep** (20-30% commission on TOEFL/IELTS courses)
+- **ETS** (Flat fee per TOEFL registration with discount code)
 
 **Target Partners** [TO BE PURSUED]:
 - PTE preparation providers
@@ -382,8 +382,8 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 ### Conversion Optimization
 **Quiz Completion Targets**:
 - 60% completion rate from quiz start to finish
-- **95% lead capture rate** (mandatory before results)
-- **100% email + mobile capture** (required fields)
+- 95% lead capture rate (mandatory before results)
+- 100% email + mobile capture (required fields)
 - 80% mobile completion rate
 - Average time to complete: <3 minutes
 
@@ -525,7 +525,7 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 - Analytics setup
 - Production deployment
 
-### Post-Launch Priorities
+## Post-Launch Priorities
 - Content expansion (20 articles/month)
 - Additional partner onboarding
 - A/B testing and optimization
@@ -549,7 +549,7 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 - SEO can achieve significant organic traffic within 6 months
 - TOEFL format changes will drive search volume
 
-### Data Collection Challenges
+## Data Collection Challenges
 - University requirements change frequently [NEEDS ONGOING MONITORING]
 - Immigration policies vary by country [NEEDS REGULAR UPDATES]
 - Professional requirements are complex [NEEDS EXPERT VALIDATION]

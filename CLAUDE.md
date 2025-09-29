@@ -5,23 +5,22 @@
 ### Documentation Files (Root Level)
 **ONLY these 4 documentation files should exist at the root:**
 1. `PRODUCT_REQUIREMENTS_DOCUMENT.md` - Complete business requirements
-2. `TECHNICAL_IMPLEMENTATION.md` - Technical architecture and implementation details  
+2. `TECHNICAL_IMPLEMENTATION.md` - Technical architecture and implementation details
 3. `TASKS.md` - Granular task checklist with daily breakdowns
 4. `CLAUDE.md` - This file (project constraints and guidance)
 
 ### Project Folders (Preserve Existing Structure)
 ```
-elt-selector/
-├── backend/          # EXISTING - FastAPI application (DO NOT DELETE)
-│   ├── main.py
-│   ├── recommendation_engine.py
-│   └── requirements.txt
-├── static/          # EXISTING - Frontend assets (DO NOT DELETE)
-├── database/        # EXISTING - Schema files (DO NOT DELETE)
-├── data/           # EXISTING - Test acceptance data (DO NOT DELETE)
-├── tests/          # EXISTING - Test suite (DO NOT DELETE)
-├── wordpress/      # TO CREATE in Week 2 - Custom plugin
-└── scripts/        # TO CREATE - Deployment utilities
+test-selector/
+├── main.py                    # EXISTING - FastAPI application entry point
+├── recommendation_engine.py   # EXISTING - Core recommendation logic
+├── requirements.txt          # EXISTING - Python dependencies
+├── database/                 # EXISTING - Database schema and init files
+├── static/                   # EXISTING - Frontend assets (HTML, JS)
+├── data/                     # EXISTING - Universities and test data
+├── tests/                    # EXISTING - Test suite (JS and HTML tests)
+├── scripts/                  # EXISTING - Deployment utilities
+└── wordpress-plugin/         # EXISTING - WordPress integration files
 ```
 
 **CRITICAL RULES:**
@@ -38,7 +37,7 @@ elt-selector/
 ## Technology Stack (FINAL DECISION)
 
 ### Frontend: WordPress + Bricks Builder
-**Rationale**: 
+**Rationale**:
 - Team has existing expertise with WordPress/Bricks
 - Hostinger hosting already available
 - 4-week timeline achievable (vs 8 weeks for Next.js)
@@ -46,10 +45,11 @@ elt-selector/
 - Lower development risk
 
 ### Backend: FastAPI (Python)
-**Existing Code Location**: `/elt-selector/` subdirectory
-- `main.py` - Quiz logic implementation
+**Existing Code Location**: Root directory
+- `main.py` - Quiz logic implementation and FastAPI app
 - `recommendation_engine.py` - Recommendation algorithm
 - `requirements.txt` - Python dependencies
+- `database/` - Database management and schema files
 
 ### Infrastructure
 - **WordPress Hosting**: Hostinger (existing account)
@@ -144,7 +144,7 @@ elt-selector/
 1. **Check TASKS.md first** - Always review current progress
 2. **Update TASKS.md immediately** - Mark tasks complete as you work
 3. **No new documentation** - Update existing 4 files only
-4. **Preserve existing code** - FastAPI code in `/elt-selector/` is reference
+4. **Preserve existing code** - FastAPI code in root directory is reference
 5. **Test everything** - Each component must be tested before marking complete
 
 ## Common Mistakes to Avoid

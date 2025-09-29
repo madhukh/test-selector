@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TestSelector Immigration & Professional Requirements",
+  "type": "object",
+  "required": [
+    "record_id", "source_domain", "url", "entity_type", "sector",
+    "jurisdiction", "requirement_type", "scraped_at", "confidence"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "description": "Unique identifier: {domain}_{entity}_{hash}"
+    },
+    "source_domain": {
+      "type": "string",
+      "enum": ["uscis.gov", "federalregister.gov", "cgfns.org", "nabp.pharmacy", "ncees.org", "pels.texas.gov", "kansas.gov", "aicpa-cima.com", "nasba.org", "cfainstitute.org", "garp.org", "ets.org", "ielts.org", "ielts.idp.com"]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": ["immigration", "professional"]
+    },
+    "sector": {
+      "type": ["string", "null"],
+      "enum": ["healthcare", "engineering", "finance", "general", null]
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": ["federal", "state", "professional_body"]
+    },
+    "jurisdiction_detail": {
+      "type": ["string", "null"],
+      "description": "State code (TX, KS) or specific body name"
+    },
+    "requirement_type": {
+      "type": "string",
+      "enum": ["english_proficiency", "visa_eligibility", "license_requirement", "exam_language", "policy_change"]
+    },
+    "test_name": {
+      "type": ["string", "null"],
+      "enum": ["TOEFL", "IELTS", "PTE", "Duolingo", "CGFNS", "FPGEC", "None", null]
+    },
+    "min_score_overall": {
+      "type": ["number", "null"],
+      "description": "Overall minimum score required"
+    },
+    "min_scores_sub": {
+      "type": ["object", "null"],
+      "properties": {
+        "reading": {"type": ["number", "null"]},
+        "writing": {"type": ["number", "null"]},
+        "listening": {"type": ["number", "null"]},
+        "speaking": {"type": ["number", "null"]}
+      }
+    },
+    "language_policy": {
+      "type": "string",
+      "description": "Full text of language requirement policy"
+    },
+    "exemptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of exemption criteria"
+    },
+    "policy_change": {
+      "type": "boolean",
+      "description": "Whether this represents a policy change"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Human-readable summary of requirement"
+    },
+    "effective_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "When requirement takes effect (ISO 8601)"
+    },
+    "published_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "When policy was published (ISO 8601)"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date",
+      "description": "When source was last updated (ISO 8601)"
+    },
+    "evidence_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {"type": "string", "format": "uri"},
+          "title": {"type": "string"},
+          "type": {"type": "string", "enum": ["pdf", "html", "api"]}
+        }
+      }
+    },
+    "conflict_status": {
+      "type": "string",
+      "enum": ["none", "resolved", "flagged", "manual_review"]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence score 0-1 based on source reliability"
+    },
+    "hierarchy_applied": {
+      "type": ["string", "null"],
+      "description": "Which hierarchy rule resolved conflicts"
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Additional context or scraping notes"
+    },
+    "scraped_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this record was scraped (ISO 8601)"
+    }
+  }
+}

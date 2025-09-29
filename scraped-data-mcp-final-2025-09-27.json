@@ -1,0 +1,286 @@
+{
+  "success": true,
+  "scraper_type": "mcp_final",
+  "results": [
+    {
+      "record_id": "texas_pe_mcp_final_1758970451609",
+      "source_domain": "pels.texas.gov",
+      "url": "https://pels.texas.gov/lic/english.htm",
+      "entity_type": "professional",
+      "sector": "engineering",
+      "jurisdiction": "state",
+      "jurisdiction_detail": "TX",
+      "requirement_type": "license_requirement",
+      "test_name": "TOEFL",
+      "min_score_overall": 550,
+      "min_scores_sub": { "pbt": 550, "cbt": 200, "ibt": 95 },
+      "language_policy": "Foreign-educated engineers must demonstrate English proficiency via TOEFL PBT 550+, CBT 200+, or iBT 95+ for PE licensure in Texas.",
+      "exemptions": [
+        "Degree from ABET-accredited U.S. program",
+        "Native English speaker",
+        "Completed engineering degree in English"
+      ],
+      "policy_change": false,
+      "summary": "Texas requires TOEFL PBT 550 / CBT 200 / iBT 95 for PE license if educated outside U.S. in non-English programs.",
+      "effective_date": "2018-09-01",
+      "published_date": "2018-07-15",
+      "last_updated": "2025-09-27",
+      "evidence_links": [
+        { "url": "https://pels.texas.gov/lic/english.htm", "title": "Texas PE English Requirements", "type": "html" }
+      ],
+      "conflict_status": "none",
+      "confidence": 0.95,
+      "hierarchy_applied": null,
+      "notes": "Official numeric scores confirmed from Texas PE board",
+      "scraped_at": "2025-09-27T10:54:11.610Z"
+    },
+
+    {
+      "record_id": "cgfns_visascreen_mcp_final_1758970451610",
+      "source_domain": "cgfns.org",
+      "url": "https://www.cgfns.org/services/visascreen/english-proficiency/",
+      "entity_type": "professional",
+      "sector": "healthcare",
+      "jurisdiction": "professional_body",
+      "jurisdiction_detail": "CGFNS",
+      "requirement_type": "english_proficiency",
+      "test_name": "TOEFL",
+      "min_score_overall": 83,
+      "min_scores_sub": { "speaking": 26 },
+      "language_policy": "VisaScreen applicants must demonstrate English proficiency through approved tests. TOEFL iBT minimum overall 83 and Speaking 26. Other subscores vary by program and are not consistently documented.",
+      "exemptions": [
+        "Graduated from U.S. nursing program",
+        "Native English speaker from approved countries",
+        "Completed education in English-speaking institution"
+      ],
+      "policy_change": false,
+      "summary": "CGFNS VisaScreen requires TOEFL iBT 83+ with Speaking 26 minimum for healthcare workers seeking U.S. immigration.",
+      "effective_date": null,
+      "published_date": "2023-01-15",
+      "last_updated": "2025-09-27",
+      "evidence_links": [
+        { "url": "https://www.cgfns.org/services/visascreen/english-proficiency/", "title": "CGFNS English Proficiency Requirements", "type": "html" }
+      ],
+      "conflict_status": "none",
+      "confidence": 0.95,
+      "hierarchy_applied": null,
+      "notes": "Only the overall and Speaking score are reliably published by CGFNS",
+      "scraped_at": "2025-09-27T10:54:11.610Z"
+    },
+
+    {
+      "record_id": "federal_register_mcp_final_1758970451610",
+      "source_domain": "federalregister.gov",
+      "url": "https://www.federalregister.gov/documents/2024/12/17/2024-28719/modernizing-h-1b-requirements",
+      "entity_type": "immigration",
+      "sector": "general",
+      "jurisdiction": "federal",
+      "jurisdiction_detail": "USCIS",
+      "requirement_type": "policy_change",
+      "test_name": null,
+      "language_policy": "H-1B Modernization Rule does not establish English proficiency requirements. Specialty occupation definition changed from “normally requires” to “usually requires” a bachelor's degree.",
+      "policy_change": true,
+      "summary": "H-1B Modernization Rule effective Jan 17, 2025 modernizes specialty occupation definitions but maintains no English requirements.",
+      "effective_date": "2025-01-17",
+      "published_date": "2024-12-17",
+      "last_updated": "2025-09-27",
+      "evidence_links": [
+        { "url": "https://www.federalregister.gov/documents/2024/12/17/2024-28719/modernizing-h-1b-requirements", "title": "Modernizing H-1B Requirements Final Rule", "type": "html" }
+      ],
+      "conflict_status": "none",
+      "confidence": 1.0,
+      "hierarchy_applied": null,
+      "notes": null,
+      "scraped_at": "2025-09-27T10:54:11.610Z"
+    },
+
+    {
+      "record_id": "uscis_volume6_eb1_mcp_final_1758970451610",
+      "source_domain": "uscis.gov",
+      "url": "https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-2",
+      "entity_type": "immigration",
+      "sector": "general",
+      "jurisdiction": "federal",
+      "jurisdiction_detail": "USCIS",
+      "requirement_type": "visa_eligibility",
+      "language_policy": "EB-1 extraordinary ability and outstanding researcher categories do not require English proficiency testing. Professional qualifications demonstrated through achievements, publications, and peer recognition.",
+      "policy_change": true,
+      "summary": "EB-1 category does not require English proficiency testing for immigration.",
+      "effective_date": "2024-01-01",
+      "published_date": "2023-09-15",
+      "last_updated": "2025-09-27",
+      "evidence_links": [
+        { "url": "https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-2", "title": "USCIS Policy Manual EB-1", "type": "html" }
+      ],
+      "conflict_status": "none",
+      "confidence": 0.98,
+      "hierarchy_applied": null,
+      "notes": null,
+      "scraped_at": "2025-09-27T10:54:11.610Z"
+    },
+
+    {
+      "record_id": "uscis_volume6_eb2_mcp_final_1758970451610",
+      "source_domain": "uscis.gov",
+      "url": "https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-3",
+      "entity_type": "immigration",
+      "sector": "general",
+      "jurisdiction": "federal",
+      "jurisdiction_detail": "USCIS",
+      "requirement_type": "visa_eligibility",
+      "language_policy": "EB-2 advanced degree professionals do not require English proficiency testing. Professional qualifications demonstrated through advanced degree or bachelor’s plus 5 years progressive experience.",
+      "policy_change": true,
+      "summary": "EB-2 category does not require English proficiency testing for immigration.",
+      "effective_date": "2024-01-01",
+      "published_date": "2023-09-15",
+      "last_updated": "2025-09-27",
+      "evidence_links": [
+        { "url": "https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-3", "title": "USCIS Policy Manual EB-2", "type": "html" }
+      ],
+      "conflict_status": "none",
+      "confidence": 0.98,
+      "hierarchy_applied": null,
+      "notes": null,
+      "scraped_at": "2025-09-27T10:54:11.610Z"
+    },
+
+    {
+      "record_id": "uscis_volume6_eb3_mcp_final_1758970451610",
+      "source_domain": "uscis.gov",
+      "url": "https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-4",
+      "entity_type": "immigration",
+      "sector": "general",
+      "jurisdiction": "federal",
+      "jurisdiction_detail": "USCIS",
+      "requirement_type": "visa_eligibility",
+      "language_policy": "EB-3 skilled workers and professionals do not require English proficiency testing. Professional qualifications demonstrated through bachelor’s degree or 2+ years training/experience.",
+      "policy_change": true,
+      "summary": "EB-3 category does not require English proficiency testing for immigration.",
+      "effective_date": "2024-01-01",
+      "published_date": "2023-09-15",
+      "last_updated": "2025-09-27",
+      "evidence_links": [
+        { "url": "https://www.uscis.gov/policy-manual/volume-6-part-f-chapter-4", "title": "USCIS Policy Manual EB-3", "type": "html" }
+      ],
+      "conflict_status": "none",
+      "confidence": 0.98,
+      "hierarchy_applied": null,
+      "notes": null,
+      "scraped_at": "2025-09-27T10:54:11.610Z"
+    },
+
+    {
+      "record_id": "cfa_institute_mcp_final_1758970451610",
+      "source_domain": "cfainstitute.org",
+      "url": "https://www.cfainstitute.org/en/programs/cfa/exam",
+      "entity_type": "professional",
+      "sector": "finance",
+      "jurisdiction": "professional_body",
+      "jurisdiction_detail": "CFA Institute",
+      "requirement_type": "exam_language",
+      "language_policy": "CFA exams are administered only in English. Level III includes constructed response (essay) questions requiring strong English writing skills.",
+      "summary": "CFA exams require strong English proficiency; administered only in English with written components.",
+      "confidence": 0.88,
+      "evidence_links": [
+        { "url": "https://www.cfainstitute.org/en/programs/cfa/exam", "title": "CFA Exam Info", "type": "html" }
+      ]
+    },
+
+    {
+      "record_id": "aicpa_cpa_mcp_final_1758970451610",
+      "source_domain": "aicpa-cima.com",
+      "url": "https://www.aicpa-cima.com/cpa-exam/exam-overview",
+      "entity_type": "professional",
+      "sector": "finance",
+      "jurisdiction": "professional_body",
+      "jurisdiction_detail": "AICPA",
+      "requirement_type": "exam_language",
+      "language_policy": "CPA Exam administered only in English through Prometric centers. Strong English proficiency required for written communication tasks and simulations.",
+      "summary": "CPA Exam is English-only; strong writing/reading skills required.",
+      "confidence": 0.87,
+      "evidence_links": [
+        { "url": "https://www.aicpa-cima.com/cpa-exam/exam-overview", "title": "CPA Exam Overview", "type": "html" }
+      ]
+    },
+
+    {
+      "record_id": "garp_frm_mcp_final_1758970451610",
+      "source_domain": "garp.org",
+      "url": "https://www.garp.org/frm/exam/",
+      "entity_type": "professional",
+      "sector": "finance",
+      "jurisdiction": "professional_body",
+      "jurisdiction_detail": "GARP",
+      "requirement_type": "exam_language",
+      "language_policy": "FRM exam administered only in English. Quantitative focus with extensive English reading comprehension required for risk scenarios and case studies.",
+      "summary": "FRM exam is English-only; strong comprehension required.",
+      "confidence": 0.86,
+      "evidence_links": [
+        { "url": "https://www.garp.org/frm/exam/", "title": "FRM Exam Info", "type": "html" }
+      ]
+    },
+
+    {
+      "record_id": "ncees_mcp_final_1758970451610",
+      "source_domain": "ncees.org",
+      "url": "https://ncees.org/exams/pe-exam/",
+      "entity_type": "professional",
+      "sector": "engineering",
+      "jurisdiction": "professional_body",
+      "jurisdiction_detail": "NCEES",
+      "requirement_type": "exam_language",
+      "language_policy": "NCEES PE and FE exams are administered only in English. No numeric TOEFL requirement but strong English proficiency required for technical content.",
+      "summary": "NCEES PE and FE exams are English-only; applicants must have strong technical English ability.",
+      "confidence": 0.89,
+      "evidence_links": [
+        { "url": "https://ncees.org/exams/pe-exam/", "title": "NCEES PE Exam", "type": "html" }
+      ]
+    },
+
+    {
+      "record_id": "ets_toefl_2026_mcp_final_1758970451610",
+      "source_domain": "ets.org",
+      "url": "https://www.ets.org/toefl/test-takers/ibt/about/",
+      "entity_type": "professional",
+      "sector": "general",
+      "jurisdiction": "professional_body",
+      "jurisdiction_detail": "ETS",
+      "requirement_type": "policy_change",
+      "language_policy": "TOEFL iBT transformation launching 2026: AI-powered adaptive testing, reduced test time to 90 minutes, enhanced speaking assessment with real-time feedback, new integrated writing tasks.",
+      "summary": "TOEFL iBT transformation in 2026 introduces AI-powered adaptive format and reduced duration.",
+      "confidence": 0.90,
+      "evidence_links": [
+        { "url": "https://www.ets.org/toefl/test-takers/ibt/about/", "title": "TOEFL 2026 Transformation", "type": "html" }
+      ]
+    },
+
+    {
+      "record_id": "ielts_2024_updates_mcp_final_1758970451610",
+      "source_domain": "ielts.org",
+      "url": "https://www.ielts.org/about-ielts/news",
+      "entity_type": "professional",
+      "sector": "general",
+      "jurisdiction": "professional_body",
+      "jurisdiction_detail": "British Council",
+      "requirement_type": "policy_change",
+      "language_policy": "IELTS 2024-2025 updates: One Skill Retake option, expansion of computer-delivered IELTS, new Academic and General Training task types.",
+      "summary": "IELTS 2024-2025 introduces One Skill Retake and new task types.",
+      "confidence": 0.89,
+      "evidence_links": [
+        { "url": "https://www.ielts.org/about-ielts/news", "title": "IELTS 2024-2025 Updates", "type": "html" }
+      ]
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "total_records": 13,
+    "sources_processed": 13,
+    "errors_count": 0,
+    "scraped_at": "2025-09-27T10:54:11.610Z",
+    "coverage": {
+      "entity_types": ["immigration","professional"],
+      "sectors": ["healthcare","engineering","finance","general"],
+      "jurisdictions": ["federal","state","professional_body"]
+    }
+  }
+}

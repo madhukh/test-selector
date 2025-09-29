@@ -102,7 +102,7 @@ EC2 Auto-Scaling:
   Max: 3
   Scale-Up: CPU > 70% for 2 minutes
   Scale-Down: CPU < 30% for 10 minutes
-  
+
 RDS Read Replicas: (Future enhancement)
   Add when: Daily active users > 10,000
 ```
@@ -308,25 +308,25 @@ Authorization: Bearer {admin-token}
 class QuizEngine:
     def get_next_question(session_data):
         answered = len(session_data.answers)
-        
+
         # Question routing based on purpose
         if answered == 0:
             return questions.PURPOSE_SELECTION
-        
+
         if session_data.purpose == "education":
             if answered == 1:
                 return questions.TARGET_COUNTRY
             elif answered == 2:
                 return questions.DEGREE_LEVEL
             # ... more education-specific questions
-        
+
         elif session_data.purpose == "immigration":
             if answered == 1:
                 return questions.DESTINATION_COUNTRY
             elif answered == 2:
                 return questions.VISA_TYPE
             # ... immigration-specific questions
-        
+
         # After 7-10 questions, return None to trigger lead capture
         if answered >= 7:
             return None  # Triggers lead capture wall
@@ -335,24 +335,24 @@ class QuizEngine:
 ### Lead Capture Wall Implementation (Zoho Forms)
 
 ```javascript
-// Frontend JavaScript (in WordPress plugin)  
+// Frontend JavaScript (in WordPress plugin)
 async function showLeadCaptureWall() {
     const modal = `
         <div class="lead-capture-modal">
             <h2>You're one step away from your personalized recommendations!</h2>
             <p>Enter your details to see which English test is perfect for you</p>
-            
+
             <!-- Zoho Forms Embed -->
             <div id="zoho-form-container"></div>
         </div>
     `;
-    
+
     // Show modal, prevent closing without submission
     showModal(modal, { closable: false });
-    
+
     // Embed Zoho Form with session data
     embedZohoForm(sessionId);
-    
+
     // Listen for Zoho form submission
     window.addEventListener('message', handleZohoFormSubmission);
 }
@@ -381,10 +381,10 @@ def generate_recommendations(session_data, lead_data):
     for test in AVAILABLE_TESTS:
         score = calculate_test_score(test, session_data)
         test_scores[test] = score
-    
+
     # Sort by score
     ranked_tests = sorted(test_scores.items(), key=lambda x: x[1], reverse=True)
-    
+
     # Get top 2 recommendations
     recommendations = []
     for test_name, score in ranked_tests[:2]:
@@ -394,21 +394,21 @@ def generate_recommendations(session_data, lead_data):
             budget=session_data.get('budget'),
             timeline=session_data.get('timeline')
         )
-        
+
         # Optimize partner selection for revenue
         optimized_courses = optimize_partner_selection(
             courses=partner_courses,
             lead_score=lead_data.lead_score,
             max_courses=3
         )
-        
+
         recommendations.append({
             'test': test_name,
             'confidence': score,
             'reasons': generate_reasons(test_name, session_data),
             'partner_courses': optimized_courses
         })
-    
+
     return recommendations
 
 def optimize_partner_selection(courses, lead_score, max_courses=3):
@@ -419,15 +419,15 @@ def optimize_partner_selection(courses, lead_score, max_courses=3):
         # Calculate combined score
         relevance_weight = 0.6
         commission_weight = 0.4
-        
+
         course['optimization_score'] = (
             relevance_weight * course['relevance_score'] +
             commission_weight * course['commission_rate']
         )
-    
+
     # Sort by optimization score and return top courses
-    return sorted(courses, 
-                 key=lambda x: x['optimization_score'], 
+    return sorted(courses,
+                 key=lambda x: x['optimization_score'],
                  reverse=True)[:max_courses]
 ```
 
@@ -469,19 +469,19 @@ function testselector_quiz_shortcode($atts) {
         'country' => '',     // Can pre-filter by country
         'style' => 'default' // Can customize appearance
     ], $atts);
-    
+
     // Enqueue scripts and styles
     wp_enqueue_script('testselector-quiz-js');
     wp_enqueue_style('testselector-quiz-css');
-    
+
     // Pass API endpoint to JavaScript
     wp_localize_script('testselector-quiz-js', 'testselector_api', [
         'endpoint' => get_option('testselector_api_endpoint'),
         'nonce' => wp_create_nonce('testselector_quiz')
     ]);
-    
+
     // Return quiz container
-    return '<div id="testselector-quiz" 
+    return '<div id="testselector-quiz"
                  data-purpose="' . esc_attr($atts['purpose']) . '"
                  data-country="' . esc_attr($atts['country']) . '">
                 <div class="quiz-loading">Loading your personalized quiz...</div>
@@ -502,18 +502,18 @@ class TestSelectorQuiz {
         this.answers = {};
         this.leadCaptured = false;
     }
-    
+
     async startQuiz() {
         const response = await fetch(`${API_BASE}/quiz/start`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' }
         });
-        
+
         const data = await response.json();
         this.sessionId = data.session_id;
         this.displayQuestion(data.first_question);
     }
-    
+
     async submitAnswer(answer) {
         const response = await fetch(`${API_BASE}/quiz/answer`, {
             method: 'POST',
@@ -524,9 +524,9 @@ class TestSelectorQuiz {
                 answer: answer
             })
         });
-        
+
         const data = await response.json();
-        
+
         if (data.next_question) {
             this.displayQuestion(data.next_question);
         } else {
@@ -534,7 +534,7 @@ class TestSelectorQuiz {
             this.showLeadCaptureWall();
         }
     }
-    
+
     async captureLead(formData) {
         const response = await fetch(`${API_BASE}/quiz/capture-lead`, {
             method: 'POST',
@@ -544,20 +544,20 @@ class TestSelectorQuiz {
                 ...formData
             })
         });
-        
+
         if (response.ok) {
             this.leadCaptured = true;
             this.showResults();
         }
     }
-    
+
     async showResults() {
         const response = await fetch(`${API_BASE}/quiz/results/${this.sessionId}`);
         const data = await response.json();
-        
+
         // Display recommendations with partner courses
         this.displayRecommendations(data.recommendations);
-        
+
         // Track completion event
         this.trackEvent('quiz_completed', {
             primary_test: data.recommendations[0].test
@@ -603,7 +603,7 @@ class RevenueOptimizer:
         Select partner courses that maximize expected revenue
         """
         courses = self.get_available_courses(test_type)
-        
+
         for course in courses:
             # Calculate expected revenue
             conversion_probability = self.predict_conversion(
@@ -611,40 +611,40 @@ class RevenueOptimizer:
                 lead_score=lead_data['lead_score'],
                 goal_type=lead_data['goal_type']
             )
-            
+
             expected_revenue = (
-                conversion_probability * 
+                conversion_probability *
                 course['commission_amount']
             )
-            
+
             course['expected_revenue'] = expected_revenue
-        
+
         # Sort by expected revenue
         sorted_courses = sorted(
-            courses, 
+            courses,
             key=lambda x: x['expected_revenue'],
             reverse=True
         )
-        
+
         # Return top 3 for display
         return sorted_courses[:3]
-    
+
     def predict_conversion(self, course, lead_score, goal_type):
         """
         ML model to predict conversion probability
         """
         # Simplified scoring - replace with actual ML model
         base_rate = 0.02  # 2% baseline conversion
-        
+
         # Adjust based on lead score
         lead_multiplier = 1 + (lead_score / 100)
-        
+
         # Adjust based on goal match
         goal_multiplier = 1.5 if course['target_goal'] == goal_type else 1.0
-        
+
         # Adjust based on price point
         price_multiplier = 1.2 if course['price'] < 200 else 0.8
-        
+
         return min(base_rate * lead_multiplier * goal_multiplier * price_multiplier, 0.10)
 ```
 
@@ -664,7 +664,7 @@ async def track_partner_click(click_data: PartnerClickData):
         "ip_address": request.client.host,
         "user_agent": request.headers.get("user-agent")
     })
-    
+
     # Generate tracking URL
     partner_course = await db.partner_courses.get(click_data.partner_course_id)
     tracking_url = generate_tracking_url(
@@ -672,14 +672,14 @@ async def track_partner_click(click_data: PartnerClickData):
         click_id=click_id,
         lead_id=click_data.lead_id
     )
-    
+
     # Send real-time notification to partner (if configured)
     if partner_course.partner.webhook_url:
         await notify_partner_click(
             webhook_url=partner_course.partner.webhook_url,
             lead_data=await get_lead_data(click_data.lead_id)
         )
-    
+
     return {"tracking_url": tracking_url}
 ```
 
@@ -697,12 +697,12 @@ class ZohoIntegration:
     3. Galvanize course offer (Day 3)
     4. Follow-up check-in (Day 7)
     """
-    
+
     def configure_zoho_workflow(self):
         # Workflows configured in Zoho Campaigns UI
         # Triggered by lead tags and scoring from CRM
         pass
-    
+
     async def send_whatsapp_sequence(self, lead_data):
         # Message 1: Immediate (Confirmation)
         await self.whatsapp_client.send_template(
@@ -713,14 +713,14 @@ class ZohoIntegration:
                 "test": lead_data['primary_recommendation']
             }
         )
-        
+
         # Message 2: Day 1 (Study tip)
         await schedule_message(
             delay_hours=24,
             message_type="study_tip",
             recipient=lead_data['mobile_number']
         )
-        
+
         # Message 3: Day 3 (Partner offer)
         await schedule_message(
             delay_hours=72,
@@ -728,7 +728,7 @@ class ZohoIntegration:
             recipient=lead_data['mobile_number'],
             data={"course_id": lead_data['top_partner_course']}
         )
-        
+
         # Message 4: Day 7 (Check-in)
         await schedule_message(
             delay_hours=168,
@@ -821,7 +821,7 @@ class DataCollector:
             'universities': UniversityScraper(),
             'immigration': ImmigrationScraper()
         }
-    
+
     def collect_all(self):
         """Daily automated collection"""
         for scraper in self.scrapers.values():
@@ -969,7 +969,7 @@ jobs:
             pip install -r requirements.txt
             alembic upgrade head
             sudo systemctl restart testselector
-            
+
             # Run smoke tests
             python scripts/smoke_test.py
 ```
@@ -983,7 +983,7 @@ jobs:
 class MetricsCollector:
     def __init__(self):
         self.cloudwatch = boto3.client('cloudwatch')
-    
+
     def track_quiz_metrics(self):
         metrics = [
             {
@@ -1012,7 +1012,7 @@ class MetricsCollector:
                 'Value': await calculate_daily_revenue()
             }
         ]
-        
+
         self.cloudwatch.put_metric_data(
             Namespace='TestSelector',
             MetricData=metrics
@@ -1024,7 +1024,7 @@ class MetricsCollector:
 ```sql
 -- Daily funnel analysis query
 WITH funnel AS (
-  SELECT 
+  SELECT
     DATE(started_at) as date,
     COUNT(DISTINCT session_id) as quiz_starts,
     COUNT(DISTINCT CASE WHEN completed_at IS NOT NULL THEN session_id END) as quiz_completes,
@@ -1037,7 +1037,7 @@ WITH funnel AS (
   WHERE started_at >= CURRENT_DATE - INTERVAL '30 days'
   GROUP BY DATE(started_at)
 )
-SELECT 
+SELECT
   date,
   quiz_starts,
   ROUND(100.0 * quiz_completes / NULLIF(quiz_starts, 0), 2) as completion_rate,
@@ -1095,19 +1095,19 @@ class PrivacyCompliance:
             # Export all user data
             data = await self.collect_user_data(email)
             return self.format_data_export(data)
-            
+
         elif request_type == "delete":
             # Delete user data (with audit trail)
             await self.anonymize_user_data(email)
             await self.log_deletion_request(email)
             return {"status": "deleted"}
-            
+
     async def anonymize_user_data(self, email: str):
         """
         Anonymize rather than delete for analytics continuity
         """
         await db.execute("""
-            UPDATE leads 
+            UPDATE leads
             SET email = 'deleted@example.com',
                 mobile_number = '+00000000000',
                 anonymized_at = NOW()
@@ -1135,7 +1135,7 @@ class LeadCaptureRequest(BaseModel):
     mobile_number: str
     whatsapp_consent: bool = False
     marketing_consent: bool = True
-    
+
     @validator('mobile_number')
     def validate_mobile(cls, v):
         # E.164 format validation
@@ -1145,7 +1145,7 @@ class LeadCaptureRequest(BaseModel):
             if not phonenumbers.is_valid_number(parsed):
                 raise ValueError('Invalid mobile number')
             return phonenumbers.format_number(
-                parsed, 
+                parsed,
                 phonenumbers.PhoneNumberFormat.E164
             )
         except:

@@ -56,7 +56,7 @@ def create_fallback_recommendations(countries: List[str]) -> Dict[str, Any]:
         tests = ["TOEFL", "IELTS", "PTE"]
     else:
         tests = ["TOEFL", "IELTS", "PTE"]
-    
+
     return {
         "recommended_tests": tests[:3],
         "detailed_recommendations": [],
@@ -64,6 +64,7 @@ def create_fallback_recommendations(countries: List[str]) -> Dict[str, Any]:
         "confidence_score": 0.6,
         "reasoning": "Fallback recommendations based on target countries."
     }
+
 
 def store_user_data(responses: QuizResponse, response_dict: Dict[str, Any]) -> Optional[int]:
     """Store user data in database and return user ID"""
@@ -193,6 +194,7 @@ async def submit_quiz(responses: QuizResponse):
             "warning": "System temporarily unavailable. Basic recommendations provided."
         }
 
+
 @app.get("/api/leads")
 async def get_leads():
     """Get all captured leads from database (for admin purposes)"""
@@ -205,10 +207,10 @@ async def get_leads():
         GROUP BY u.id
         ORDER BY u.created_at DESC
         """
-        
+
         leads = db_manager.execute_query(query)
         return {"leads": leads, "total": len(leads)}
-        
+
     except Exception as e:
         logger.error(f"Error fetching leads: {e}")
         return {"leads": [], "total": 0, "error": "Database temporarily unavailable"}
