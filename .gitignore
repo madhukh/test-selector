@@ -51,4 +51,4 @@ logs/
 
 # Database
 *.db
-*.sqlite3
+*.sqlite3wordpress-setup/.wp-credentials
