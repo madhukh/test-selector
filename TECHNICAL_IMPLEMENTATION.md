@@ -13,54 +13,66 @@ TestSelector.com is a lead generation platform that captures high-intent users t
 
 ## 1. System Architecture Overview
 
-### High-Level Architecture
+### High-Level Architecture (AJAX-based, NO iframe)
 
 ```
 User Journey Flow:
-[SEO Content] → [Quiz Start] → [8 Questions] → [Lead Wall] → [Results + Partners]
-     ↓              ↓              ↓               ↓              ↓
-WordPress      FastAPI API    Session/Redis   Lead Capture   Monetization
+[WordPress Page] → [Inline Quiz Component] → [AJAX Calls] → [FastAPI JSON API]
+       ↓                    ↓                      ↓                 ↓
+  SEO Content      JavaScript Rendering    Session/Redis      Business Logic
+
+Data Flow:
+User Action → JavaScript Event → fetch() API Call → FastAPI Endpoint → JSON Response → DOM Update
 
 Infrastructure Layer:
-[CloudFront CDN] → [ALB] → [EC2 (FastAPI)] → [RDS PostgreSQL]
-                              ↓                    ↓
-                         [ElastiCache Redis]   [S3 Backups]
+[CloudFront CDN] → [WordPress/Hostinger] (quiz-app.js, quiz.css)
+                   [FastAPI/Railway] (API endpoints only)
+                   [RDS PostgreSQL] (persistent data)
+                   [ElastiCache Redis] (sessions)
 ```
 
 ### Component Responsibilities
 
-**WordPress (Hostinger)**
+**WordPress (Hostinger) - Content & Landing**
 - SEO-optimized content pages for organic traffic
-- Quiz embedding via custom plugin
+- Simple script tag inclusion for quiz: `<script src="cdn.testselector.com/quiz-app.js"></script>`
 - Blog and resource content management
 - Landing pages for paid campaigns
+- NO PHP quiz logic, NO WordPress plugin
 
-**FastAPI Backend (AWS EC2)**
+**JavaScript Quiz Component (Vanilla JS/React) - Frontend**
+- Standalone component loaded via CDN
+- Renders quiz UI inline on WordPress page
+- Handles all user interactions
+- Makes AJAX calls to FastAPI backend
+- Renders results with partner courses
+- Styled with Tailwind CSS
+
+**FastAPI Backend (Railway/Render) - JSON API Only**
+- Pure JSON endpoints (NO HTML rendering)
 - Quiz logic engine with adaptive questioning
-- Session management and quiz flow
+- Session management via Redis
 - Recommendation algorithm
-- Galvanize course matching
-- API endpoints for quiz interactions
+- Lead capture and validation
+- Partner course matching
+- Click tracking
 
-**Zoho Ecosystem**
-- **Zoho Forms**: Lead capture with validation
-- **Zoho CRM**: Lead management and scoring
-- **Zoho Campaigns**: WhatsApp/SMS automation
-- **Zoho Analytics**: Conversion tracking
+**Data Layer**
+- **PostgreSQL (RDS)**: Persistent data (leads, requirements, partner courses)
+- **Redis (ElastiCache)**: Session management and caching
+- **CloudFlare CDN**: Static assets (quiz-app.js, quiz.css)
+- **S3**: Database backups only
 
-**Data Layer (AWS RDS + ElastiCache)**
-- PostgreSQL for persistent data (leads, requirements, partner data)
-- Redis for session management and caching
-- S3 for backups and static assets
+### Critical User Flow (Seamless Single-Page Experience)
 
-### Critical User Flow
+1. **Discovery**: User lands on WordPress page (SEO-optimized content)
+2. **Quiz Loads**: JavaScript component initializes inline (no iframe)
+3. **Engagement**: User answers 7-10 adaptive questions (AJAX per question)
+4. **Lead Capture Wall**: Modal blocks results until email + mobile provided
+5. **Results Render**: Recommendations + partner courses display on same page
+6. **Partner Click**: Tracked redirect to partner site for commission
 
-1. **Discovery**: User finds site via SEO/ads
-2. **Engagement**: Starts quiz (no registration required)
-3. **Completion**: Answers 7-10 adaptive questions
-4. **Lead Capture**: MUST provide email + mobile to see results
-5. **Monetization**: Views recommendations with partner course CTAs
-6. **Conversion**: Clicks partner links (tracked for commission)
+**Key Advantage**: User never leaves WordPress domain, entire quiz feels native to the site.
 
 ## 2. AWS Infrastructure Design (Budget-Conscious)
 
@@ -201,38 +213,41 @@ CREATE INDEX idx_partner_clicks_lead ON partner_clicks(lead_id);
 CREATE INDEX idx_recommendations_lead ON recommendations(lead_id);
 ```
 
-## 4. API Design & Endpoints
+## 4. API Design & Endpoints (JSON Only - NO HTML)
 
 ### Quiz Flow APIs
 
 ```python
-# 1. Start Quiz
+# 1. Start Quiz Session
 POST /api/v1/quiz/start
+Request: {}
 Response: {
-  "session_id": "uuid-here",
-  "first_question": {
-    "id": 1,
-    "text": "What is your primary goal?",
-    "options": ["Study Abroad", "Immigration", "Professional"]
-  }
+  "session_id": "550e8400-e29b-41d4-a716-446655440000",
+  "expires_at": "2025-10-07T12:00:00Z"
 }
 
-# 2. Submit Answer
-POST /api/v1/quiz/answer
-Body: {
-  "session_id": "uuid-here",
-  "question_id": 1,
-  "answer": "Study Abroad"
+# 2. Get Next Question (based on previous answers)
+POST /api/v1/quiz/question
+Request: {
+  "session_id": "550e8400-e29b-41d4-a716-446655440000",
+  "answers": {
+    "q1": "Study Abroad",
+    "q2": "USA"
+  }
 }
 Response: {
-  "next_question": {...} or null,
-  "progress": 0.75
+  "question_id": "q3",
+  "question_text": "What is your program level?",
+  "question_type": "single_choice",
+  "options": ["Undergraduate", "Graduate", "PhD"],
+  "progress": 0.375,
+  "is_final": false
 }
 
 # 3. Lead Capture (MANDATORY before results)
 POST /api/v1/quiz/capture-lead
-Body: {
-  "session_id": "uuid-here",
+Request: {
+  "session_id": "550e8400-e29b-41d4-a716-446655440000",
   "email": "user@example.com",
   "mobile_number": "+919876543210",
   "whatsapp_consent": true,
@@ -240,30 +255,41 @@ Body: {
 }
 Response: {
   "lead_id": 12345,
-  "status": "captured"
+  "status": "captured",
+  "allow_results": true
 }
 
-# 4. Get Results (only after lead capture)
-GET /api/v1/quiz/results/{session_id}
+# 4. Get Results (only accessible if lead captured)
+GET /api/v1/quiz/results/550e8400-e29b-41d4-a716-446655440000
 Response: {
   "recommendations": [
     {
-      "test": "IELTS Academic",
-      "confidence": 0.92,
-      "reasons": ["Accepted by all UK universities", ...],
+      "test_name": "IELTS Academic",
+      "confidence_score": 0.92,
+      "reasons": [
+        "Accepted by all UK universities",
+        "Preferred by Commonwealth universities",
+        "Available in computer and paper format"
+      ],
+      "score_requirement": {
+        "overall": 6.5,
+        "individual": 6.0
+      },
       "partner_courses": [
         {
-          "id": 101,
-          "partner": "Galvanize",
-          "course_name": "IELTS Mastery Program",
+          "course_id": 101,
+          "partner_name": "Galvanize Test Prep",
+          "course_title": "IELTS Mastery Program",
           "price": "$499",
-          "discount": "20% OFF",
+          "discount": "20% OFF - Sister Company",
+          "features": ["Live Classes", "Mock Tests", "Score Guarantee"],
           "cta_text": "Start Free Trial",
-          "tracking_url": "https://testselector.com/go/galvanize-ielts-101"
+          "tracking_url": "/api/v1/partners/click/101?lead=12345"
         }
       ]
     }
-  ]
+  ],
+  "alternative_tests": ["TOEFL iBT", "PTE Academic"]
 }
 ```
 
@@ -431,138 +457,295 @@ def optimize_partner_selection(courses, lead_score, max_courses=3):
                  reverse=True)[:max_courses]
 ```
 
-## 6. WordPress Integration
+## 6. WordPress Integration (Simplified - NO Plugin)
 
-### Custom Plugin Structure
+### Direct Script Inclusion (Recommended Approach)
 
-```
-testselector-quiz/
-├── testselector-quiz.php       # Main plugin file
-├── includes/
-│   ├── class-api-client.php   # FastAPI communication
-│   ├── class-quiz-handler.php # Quiz logic
-│   ├── class-lead-handler.php # Lead capture
-│   └── class-shortcode.php    # [testselector_quiz] implementation
-├── assets/
-│   ├── css/
-│   │   ├── quiz.css          # Quiz styling
-│   │   └── modal.css         # Lead capture modal
-│   ├── js/
-│   │   ├── quiz.js           # Quiz interactions
-│   │   ├── lead-capture.js   # Lead wall logic
-│   │   └── analytics.js      # Tracking
-│   └── images/
-│       └── partner-logos/    # Partner branding
-└── templates/
-    ├── quiz-container.html    # Quiz wrapper
-    ├── lead-modal.html        # Lead capture form
-    └── results.html           # Results with partners
+**WordPress Page/Post Content**:
+```html
+<!-- Step 1: Add container div -->
+<div id="testselector-quiz-container"></div>
+
+<!-- Step 2: Include CSS from CDN -->
+<link rel="stylesheet" href="https://cdn.testselector.com/quiz.css">
+
+<!-- Step 3: Include JavaScript component -->
+<script src="https://cdn.testselector.com/quiz-app.js"></script>
+
+<!-- Step 4: Initialize quiz -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    new TestSelectorQuiz(
+        'testselector-quiz-container',
+        'https://api.testselector.com'
+    ).init();
+});
+</script>
 ```
 
-### Shortcode Implementation
+### Static Assets Structure (CDN)
 
-```php
-// Main shortcode function
-function testselector_quiz_shortcode($atts) {
-    $atts = shortcode_atts([
-        'purpose' => 'all',  // Can pre-select: education, immigration, professional
-        'country' => '',     // Can pre-filter by country
-        'style' => 'default' // Can customize appearance
-    ], $atts);
-    
-    // Enqueue scripts and styles
-    wp_enqueue_script('testselector-quiz-js');
-    wp_enqueue_style('testselector-quiz-css');
-    
-    // Pass API endpoint to JavaScript
-    wp_localize_script('testselector-quiz-js', 'testselector_api', [
-        'endpoint' => get_option('testselector_api_endpoint'),
-        'nonce' => wp_create_nonce('testselector_quiz')
-    ]);
-    
-    // Return quiz container
-    return '<div id="testselector-quiz" 
-                 data-purpose="' . esc_attr($atts['purpose']) . '"
-                 data-country="' . esc_attr($atts['country']) . '">
-                <div class="quiz-loading">Loading your personalized quiz...</div>
-            </div>';
-}
-add_shortcode('testselector_quiz', 'testselector_quiz_shortcode');
+```
+cdn.testselector.com/
+├── quiz-app.js           # Main quiz component (30-50 KB)
+├── quiz-app.min.js       # Minified production version
+├── quiz.css              # Tailwind-based styling (20 KB)
+└── quiz.min.css          # Minified CSS
 ```
 
-### AJAX Communication Flow
+**Why No WordPress Plugin**:
+1. ✅ Simpler deployment (copy-paste script tag)
+2. ✅ Faster updates (update CDN, no plugin updates)
+3. ✅ Works with any WordPress theme
+4. ✅ No WordPress approval process
+5. ✅ CDN delivery for global performance
+6. ✅ Version control via CDN URLs
+
+### JavaScript Implementation (quiz-app.js)
 
 ```javascript
-// quiz.js - Main quiz handler
+// Standalone quiz component - No WordPress dependencies
 class TestSelectorQuiz {
-    constructor(container) {
-        this.container = container;
+    constructor(containerId, apiBaseUrl) {
+        this.container = document.getElementById(containerId);
+        this.apiBase = apiBaseUrl;
         this.sessionId = null;
-        this.currentQuestion = null;
         this.answers = {};
         this.leadCaptured = false;
     }
-    
-    async startQuiz() {
-        const response = await fetch(`${API_BASE}/quiz/start`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' }
-        });
-        
-        const data = await response.json();
-        this.sessionId = data.session_id;
-        this.displayQuestion(data.first_question);
+
+    async init() {
+        this.showLoading();
+        try {
+            const data = await this.apiCall('/api/v1/quiz/start', 'POST');
+            this.sessionId = data.session_id;
+            await this.loadNextQuestion();
+        } catch (error) {
+            this.showError('Failed to start quiz. Please refresh the page.');
+        }
     }
-    
-    async submitAnswer(answer) {
-        const response = await fetch(`${API_BASE}/quiz/answer`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                session_id: this.sessionId,
-                question_id: this.currentQuestion.id,
-                answer: answer
-            })
+
+    async loadNextQuestion() {
+        const data = await this.apiCall('/api/v1/quiz/question', 'POST', {
+            session_id: this.sessionId,
+            answers: this.answers
         });
-        
-        const data = await response.json();
-        
-        if (data.next_question) {
-            this.displayQuestion(data.next_question);
-        } else {
-            // No more questions - show lead capture
+
+        if (data.is_final) {
             this.showLeadCaptureWall();
+        } else {
+            this.renderQuestion(data);
         }
     }
-    
-    async captureLead(formData) {
-        const response = await fetch(`${API_BASE}/quiz/capture-lead`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
+
+    async handleAnswer(questionId, answer) {
+        this.answers[questionId] = answer;
+        this.showLoading();
+        await this.loadNextQuestion();
+    }
+
+    showLeadCaptureWall() {
+        const html = `
+            <div class="lead-capture-modal">
+                <div class="modal-content">
+                    <h2>You're One Step Away!</h2>
+                    <p>Get your personalized test recommendations</p>
+                    <form id="lead-form" class="lead-form">
+                        <input type="email"
+                               name="email"
+                               placeholder="Your Email"
+                               required
+                               class="form-input" />
+                        <input type="tel"
+                               name="mobile"
+                               placeholder="+1 234 567 8900"
+                               required
+                               class="form-input" />
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="whatsapp" />
+                            <span>Send me updates via WhatsApp</span>
+                        </label>
+                        <button type="submit" class="cta-button">
+                            Show My Recommendations →
+                        </button>
+                    </form>
+                </div>
+            </div>
+        `;
+        this.container.innerHTML = html;
+
+        document.getElementById('lead-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            await this.submitLead(formData);
+        };
+    }
+
+    async submitLead(formData) {
+        this.showLoading();
+        try {
+            const data = await this.apiCall('/api/v1/quiz/capture-lead', 'POST', {
                 session_id: this.sessionId,
-                ...formData
-            })
-        });
-        
-        if (response.ok) {
-            this.leadCaptured = true;
-            this.showResults();
+                email: formData.get('email'),
+                mobile_number: formData.get('mobile'),
+                whatsapp_consent: formData.get('whatsapp') === 'on',
+                marketing_consent: true
+            });
+
+            if (data.allow_results) {
+                this.leadCaptured = true;
+                await this.showResults();
+            }
+        } catch (error) {
+            this.showError('Failed to submit. Please try again.');
         }
     }
-    
+
     async showResults() {
-        const response = await fetch(`${API_BASE}/quiz/results/${this.sessionId}`);
-        const data = await response.json();
-        
-        // Display recommendations with partner courses
-        this.displayRecommendations(data.recommendations);
-        
-        // Track completion event
+        const data = await this.apiCall(`/api/v1/quiz/results/${this.sessionId}`, 'GET');
+        this.renderResults(data.recommendations);
+    }
+
+    renderResults(recommendations) {
+        let html = '<div class="quiz-results">';
+
+        recommendations.forEach((rec, idx) => {
+            html += `
+                <div class="recommendation-card ${idx === 0 ? 'primary' : 'secondary'}">
+                    <div class="test-header">
+                        <h3>${rec.test_name}</h3>
+                        <span class="confidence-badge">
+                            ${(rec.confidence_score * 100).toFixed(0)}% Match
+                        </span>
+                    </div>
+
+                    <div class="reasons-section">
+                        <h4>Why ${rec.test_name}?</h4>
+                        <ul class="reasons-list">
+                            ${rec.reasons.map(r => `<li>${r}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="partner-courses-section">
+                        <h4>Recommended Preparation Courses</h4>
+                        ${rec.partner_courses.map(course => `
+                            <div class="course-card">
+                                <div class="course-header">
+                                    <strong>${course.partner_name}</strong>
+                                    ${course.discount ? `<span class="discount-badge">${course.discount}</span>` : ''}
+                                </div>
+                                <h5>${course.course_title}</h5>
+                                <div class="course-price">${course.price}</div>
+                                <ul class="course-features">
+                                    ${course.features.map(f => `<li>✓ ${f}</li>`).join('')}
+                                </ul>
+                                <a href="${course.tracking_url}"
+                                   class="course-cta"
+                                   target="_blank"
+                                   onclick="this.closest('.quiz-results').dispatchEvent(new CustomEvent('partner-click', {detail: {courseId: ${course.course_id}}}))">
+                                    ${course.cta_text} →
+                                </a>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        });
+
+        html += '</div>';
+        this.container.innerHTML = html;
+
+        // Track quiz completion
         this.trackEvent('quiz_completed', {
-            primary_test: data.recommendations[0].test
+            primary_test: recommendations[0].test_name,
+            session_id: this.sessionId
         });
     }
+
+    renderQuestion(questionData) {
+        const html = `
+            <div class="quiz-question">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${questionData.progress * 100}%"></div>
+                </div>
+                <div class="question-content">
+                    <h3 class="question-text">${questionData.question_text}</h3>
+                    <div class="options-grid">
+                        ${questionData.options.map(opt => `
+                            <button class="option-button"
+                                    data-question="${questionData.question_id}"
+                                    data-answer="${opt}">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+        this.container.innerHTML = html;
+
+        // Add click handlers
+        document.querySelectorAll('.option-button').forEach(btn => {
+            btn.onclick = () => this.handleAnswer(
+                btn.dataset.question,
+                btn.dataset.answer
+            );
+        });
+    }
+
+    async apiCall(endpoint, method, body = null) {
+        const response = await fetch(this.apiBase + endpoint, {
+            method,
+            headers: {'Content-Type': 'application/json'},
+            body: body ? JSON.stringify(body) : null
+        });
+
+        if (!response.ok) {
+            throw new Error(`API call failed: ${response.status}`);
+        }
+
+        return response.json();
+    }
+
+    showLoading() {
+        this.container.innerHTML = `
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading...</p>
+            </div>
+        `;
+    }
+
+    showError(message) {
+        this.container.innerHTML = `
+            <div class="error-message">
+                <p>${message}</p>
+                <button onclick="location.reload()">Try Again</button>
+            </div>
+        `;
+    }
+
+    trackEvent(eventName, data) {
+        // Google Analytics tracking
+        if (typeof gtag !== 'undefined') {
+            gtag('event', eventName, data);
+        }
+
+        // Custom tracking pixel
+        if (window.testSelectorTracking) {
+            window.testSelectorTracking.track(eventName, data);
+        }
+    }
+}
+
+// Auto-initialize if container exists
+if (document.getElementById('testselector-quiz-container')) {
+    document.addEventListener('DOMContentLoaded', () => {
+        new TestSelectorQuiz(
+            'testselector-quiz-container',
+            'https://api.testselector.com'
+        ).init();
+    });
 }
 ```
 

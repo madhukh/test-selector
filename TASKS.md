@@ -3,17 +3,19 @@
 
 ## 🎯 VERSION STRATEGY
 
-### v0.5 - Current Prototype (✅ COMPLETE)
+### v0.5 - Current Prototype (✅ COMPLETE - ARCHITECTURE CHANGED)
 - ✅ Basic quiz flow working
 - ✅ EC2 deployment running (18.136.193.4)
-- ✅ WordPress plugin created
+- ~~WordPress plugin created~~ **DEPRECATED: Switching to script tag approach**
+- ~~iframe embedding~~ **DEPRECATED: Using inline AJAX instead**
 - ✅ Mock recommendations displaying
 - ✅ Bitbucket repository setup
 
-### v1.0 - Production MVP (🚧 IN PROGRESS)
+### v1.0 - Production MVP (🚧 IN PROGRESS - ARCHITECTURE REFACTOR)
 **Goal**: Real leads with real data for 3 use cases
-**Timeline**: 1-2 weeks
-**Status**: ~40% complete
+**Timeline**: 2-3 weeks (1 week added for architecture refactor)
+**Status**: ~20% complete (reset due to architecture change)
+**NEW APPROACH**: WordPress + JavaScript/AJAX (NO iframe, NO plugin)
 
 ### v1.5 - Lead Quality Enhancement (📋 PLANNED)
 **Goal**: Zoho CRM integration, lead scoring, email sequences
@@ -31,11 +33,29 @@
 
 ## v1.0 PRODUCTION MVP - PRIORITY TASKS
 
+### 🔴 CRITICAL: Frontend Architecture Change
+**NEW APPROACH: JavaScript/AJAX instead of iframe**
+- [ ] Build standalone JavaScript quiz component (quiz-app.js)
+- [ ] Create Tailwind CSS styling (quiz.css)
+- [ ] Set up CloudFlare CDN for static assets
+- [ ] Test script tag inclusion on WordPress page
+- [ ] Remove old WordPress plugin code (iframe approach)
+- [ ] Implement AJAX calls to FastAPI backend
+
+### 🔴 CRITICAL: Backend API Refactor
+**FastAPI must return JSON only (NO HTML)**
+- [ ] Refactor /api/v1/quiz/start endpoint (return JSON)
+- [ ] Refactor /api/v1/quiz/question endpoint (return JSON with question data)
+- [ ] Refactor /api/v1/quiz/capture-lead endpoint (validate and store)
+- [ ] Refactor /api/v1/quiz/results endpoint (return JSON with recommendations)
+- [ ] Remove all HTML template rendering from FastAPI
+- [ ] Add CORS configuration for WordPress domain
+
 ### 🔴 CRITICAL: Lead Capture Implementation
-- [ ] Implement mandatory lead capture wall that blocks results
+- [ ] Build lead capture modal in JavaScript
 - [ ] Add email validation (real-time verification)
 - [ ] Add mobile number formatting with country codes
-- [ ] Integrate Zoho Forms for lead capture
+- [ ] Implement mandatory capture (block results without submission)
 - [ ] Test lead capture flow (must achieve 95% capture rate)
 - [ ] Add "One step away from your results!" compelling copy
 
@@ -46,6 +66,8 @@
 - [ ] Configure database backup to S3
 - [ ] Set up proper environment variables
 - [ ] Configure connection pooling
+- [ ] Deploy FastAPI to Railway/Render
+- [ ] Configure CloudFlare CDN for quiz-app.js and quiz.css
 
 ### Real Data Collection
 - [ ] Collect TOEFL requirements for top 50 universities
@@ -89,13 +111,16 @@
 - [ ] Add tracking URLs for click analytics
 - [ ] Test course display on all device types
 
-### WordPress & Deployment
-- [ ] Upload testselector-quiz plugin to WordPress
-- [ ] Test iframe embedding on Hostinger site
-- [ ] Configure plugin settings page
-- [ ] Test quiz flow end-to-end
+### WordPress & Deployment (Simplified - No Plugin)
+- [ ] Add script tag to WordPress page: `<div id="testselector-quiz-container"></div>`
+- [ ] Include CDN scripts: quiz-app.js and quiz.css
+- [ ] Test inline quiz rendering on Hostinger site
+- [ ] Configure API endpoint URL in JavaScript
+- [ ] Test quiz flow end-to-end (no iframe)
 - [ ] Set up domain when purchased (testselector.com)
 - [ ] Configure proper SSL certificate with domain
+- [ ] Point api.testselector.com to FastAPI backend
+- [ ] Point cdn.testselector.com to CloudFlare
 
 ---
 
@@ -232,15 +257,24 @@
 
 ## Notes
 
-- **Current Focus**: v1.0 Production MVP
-- **Priority**: Lead capture wall + real data + 3 use cases
-- **Timeline**: 1-2 weeks for v1.0
-- **Next Steps**: 
-  1. Implement mandatory lead capture
-  2. Set up PostgreSQL database
-  3. Collect real test requirements data
-  4. Deploy and test production flow
+- **Current Focus**: v1.0 Production MVP - Architecture Refactor
+- **ARCHITECTURE CHANGE**: Switched from iframe to AJAX-based integration
+  - Frontend: Standalone JavaScript component (no WordPress plugin)
+  - Backend: FastAPI JSON API only (no HTML rendering)
+  - Integration: Simple script tag inclusion on WordPress pages
+- **Priority**:
+  1. Build quiz-app.js JavaScript component
+  2. Refactor FastAPI to JSON-only endpoints
+  3. Lead capture wall + real data + 3 use cases
+- **Timeline**: 2-3 weeks for v1.0 (1 week added for refactor)
+- **Next Steps**:
+  1. Build standalone JavaScript quiz component
+  2. Refactor FastAPI endpoints to return JSON only
+  3. Set up CloudFlare CDN for static assets
+  4. Implement mandatory lead capture in JavaScript
+  5. Set up PostgreSQL database
+  6. Collect real test requirements data
 
 *Owner: Development Team*
-*Last Review: 2025-09-17*
+*Last Review: 2025-10-07*
 *Next Review: Daily during v1.0 development*

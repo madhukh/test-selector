@@ -509,22 +509,57 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 - Lead sales: 70% of revenue
 - Affiliate commissions: 30% of revenue
 
+## Technical Integration Approach
+
+### Architecture: WordPress + FastAPI via AJAX (NO iframe)
+
+**Frontend**: WordPress pages with standalone JavaScript quiz component
+- Clean script tag inclusion: `<script src="https://cdn.testselector.com/quiz-app.js"></script>`
+- Inline rendering on WordPress page (no iframe)
+- Tailwind CSS for consistent styling
+- Direct AJAX calls to FastAPI backend
+
+**Backend**: FastAPI JSON API only (no HTML rendering)
+- Pure JSON endpoints for quiz logic
+- Session management via Redis
+- Lead capture and validation
+- Recommendation algorithm
+- Partner course matching
+
+**User Experience Flow**:
+1. User lands on WordPress page (SEO-optimized content)
+2. JavaScript quiz component loads inline
+3. Each interaction calls FastAPI endpoint
+4. Results render on same WordPress page
+5. No iframe, no redirect, seamless experience
+
+**Why This Approach**:
+- ✅ Seamless UX (no iframe issues)
+- ✅ Full styling control
+- ✅ WordPress handles SEO/content
+- ✅ FastAPI handles complex logic only
+- ✅ Mobile-optimized
+- ✅ Single domain experience
+
 ## MVP Scope (4 Weeks)
 
 ### Week 1: Foundation
+- FastAPI JSON API endpoints
 - Database schema with test versions
-- Data collection infrastructure
-- Basic quiz flow implementation
+- Standalone JavaScript quiz component
+- Tailwind CSS styling
 
 ### Week 2: Core Development
 - Recommendation engine
-- WordPress plugin development
+- Lead capture wall (mandatory before results)
 - Initial content creation (20 pages)
+- WordPress page setup (script inclusion)
 
 ### Week 3: Integration
 - Partner integrations (Galvanize, ETS)
 - Email capture and CRM setup
 - SEO optimization
+- CDN setup for static assets
 
 ### Week 4: Polish & Launch
 - Testing and bug fixes

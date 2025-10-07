@@ -37,25 +37,45 @@ elt-selector/
 
 ## Technology Stack (FINAL DECISION)
 
-### Frontend: WordPress + Bricks Builder
-**Rationale**: 
-- Team has existing expertise with WordPress/Bricks
-- Hostinger hosting already available
-- 4-week timeline achievable (vs 8 weeks for Next.js)
-- Proven SEO capabilities
-- Lower development risk
+### Architecture: WordPress Frontend + FastAPI Backend (AJAX-based)
+**Critical Change**: NO iframe embedding. Clean separation of concerns.
 
-### Backend: FastAPI (Python)
-**Existing Code Location**: `/elt-selector/` subdirectory
-- `main.py` - Quiz logic implementation
-- `recommendation_engine.py` - Recommendation algorithm
-- `requirements.txt` - Python dependencies
+**Frontend Layer (WordPress + Custom JavaScript)**:
+- WordPress pages for SEO content and landing pages
+- Standalone JavaScript quiz component (vanilla JS or React)
+- Tailwind CSS for styling
+- Direct AJAX calls to FastAPI backend
+- Renders quiz UI inline on WordPress pages
+
+**Backend Layer (FastAPI - JSON API only)**:
+- Pure JSON API endpoints (no HTML rendering)
+- Quiz logic and session management
+- Recommendation algorithm
+- Lead capture and validation
+- Partner course matching
+- PostgreSQL + Redis for data/sessions
+
+**Integration Method**:
+```html
+<!-- WordPress page content -->
+<div id="testselector-quiz-container"></div>
+<script src="https://cdn.testselector.com/quiz-app.js"></script>
+```
+
+**Why This Architecture**:
+- ✅ No iframe = seamless UX
+- ✅ Full styling control with Tailwind
+- ✅ WordPress handles SEO/content
+- ✅ FastAPI handles complex logic
+- ✅ Single domain experience
+- ✅ Mobile-optimized
+- ✅ 4-week timeline maintained
 
 ### Infrastructure
-- **WordPress Hosting**: Hostinger (existing account)
-- **FastAPI Hosting**: Railway or Render ($20-50/month)
+- **WordPress Hosting**: Hostinger (existing account) - $15/month
+- **FastAPI Hosting**: Railway or Render - $20-50/month
+- **Static Assets CDN**: CloudFlare (free tier) for quiz-app.js and CSS
 - **Database**: PostgreSQL 15 + Redis 7
-- **CDN**: CloudFlare
 - **Email**: SendGrid or Mailgun
 
 ## Budget Constraints
@@ -151,9 +171,10 @@ elt-selector/
 
 1. **DO NOT** create additional documentation files
 2. **DO NOT** use "GlobalTestHub" - the product is "TestSelector.com"
-3. **DO NOT** propose Next.js - decision is WordPress + Bricks
+3. **DO NOT** propose Next.js - decision is WordPress + JavaScript/AJAX
 4. **DO NOT** exceed the 4-week timeline
-5. **DO NOT** create complex architectures - keep it simple and proven
+5. **DO NOT** use iframe embedding - use direct script tag inclusion
+6. **DO NOT** render HTML from FastAPI - return JSON only
 
 ## Quality Standards
 
