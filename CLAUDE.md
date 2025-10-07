@@ -73,9 +73,9 @@ elt-selector/
 
 ### Infrastructure
 - **WordPress Hosting**: Hostinger (existing account) - $15/month
-- **FastAPI Hosting**: Railway or Render - $20-50/month
+- **FastAPI Hosting**: AWS EC2 t3a.nano (18.136.193.4) - $5/month
 - **Static Assets CDN**: CloudFlare (free tier) for quiz-app.js and CSS
-- **Database**: PostgreSQL 15 + Redis 7
+- **Database**: PostgreSQL (will migrate from SQLite) + Redis 7
 - **Email**: SendGrid or Mailgun
 
 ## Budget Constraints

@@ -60,14 +60,16 @@
 - [ ] Add "One step away from your results!" compelling copy
 
 ### Infrastructure & Database
-- [ ] Set up PostgreSQL on AWS RDS (db.t3.micro - $12/month)
+- [ ] Install PostgreSQL on existing EC2 instance (18.136.193.4)
 - [ ] Migrate from SQLite to PostgreSQL
-- [ ] Set up Redis on ElastiCache (cache.t3.micro - $15/month)
-- [ ] Configure database backup to S3
-- [ ] Set up proper environment variables
-- [ ] Configure connection pooling
-- [ ] Deploy FastAPI to Railway/Render
+- [ ] Install/configure Redis on EC2 for sessions
+- [ ] Set up automated database backup script
+- [ ] Configure proper environment variables (.env file)
+- [ ] Configure PostgreSQL connection pooling
+- [ ] Update FastAPI deployment on EC2 with new endpoints
 - [ ] Configure CloudFlare CDN for quiz-app.js and quiz.css
+- [ ] Point api.testselector.com to EC2 (18.136.193.4)
+- [ ] Point cdn.testselector.com to CloudFlare
 
 ### Real Data Collection
 - [ ] Collect TOEFL requirements for top 50 universities
@@ -201,11 +203,12 @@
 ### AWS Infrastructure ✅
 - ✅ Launch EC2 t3a.nano instance (18.136.193.4)
 - ✅ Configure VPC and security groups
-- ✅ Install Python 3.11, PostgreSQL client, Redis client
+- ✅ Install Python 3.12, PostgreSQL client, Redis client
 - ✅ Deploy FastAPI application
 - ✅ Configure Nginx reverse proxy
 - ✅ Set up self-signed SSL certificate
 - ✅ Configure Supervisor for process management
+- ✅ CORS enabled for cross-origin requests
 
 ### WordPress Setup ✅
 - ✅ Install WordPress on Hostinger (orange-spider-630859.hostingersite.com)
@@ -216,27 +219,31 @@
 - ✅ Install caching (LiteSpeed Cache)
 - ✅ Install WP Mail SMTP and Redirection plugins
 
-### WordPress Plugin Development ✅
+### WordPress Plugin Development ✅ (DEPRECATED - Will be replaced)
 - ✅ Create testselector-quiz plugin structure
-- ✅ Implement jQuery-based quiz.js
+- ✅ Implement jQuery-based quiz.js with iframe
 - ✅ Create quiz.css styling
-- ✅ Add iframe and button display modes
 - ✅ Configure HTTPS API endpoint
 - ✅ Create admin settings page
 - ✅ Add shortcode support [testselector_quiz]
+- ⚠️ **DEPRECATED**: iframe approach replaced with script tag inclusion
 
 ### Version Control ✅
 - ✅ Create Bitbucket repository (bitbucket.org:entrayn/test-selector)
 - ✅ Initialize git and commit code
 - ✅ Create deployment scripts
 - ✅ Set up .gitignore
+- ✅ Create feature/three-path-quiz-flow branch
 
-### Basic Quiz Implementation ✅
-- ✅ 7-step quiz flow working
-- ✅ Session management with Redis
-- ✅ Basic recommendation algorithm
-- ✅ Mock Galvanize courses display
-- ✅ Results page with recommendations
+### FastAPI Backend (v0.5) ✅
+- ✅ FastAPI application structure with main.py
+- ✅ Database integration with SQLite
+- ✅ Recommendation engine (recommendation_engine.py)
+- ✅ `/api/submit-quiz` endpoint
+- ✅ `/api/leads` endpoint
+- ✅ `/api/health` endpoint
+- ✅ Basic quiz flow working
+- ⚠️ **NEEDS REFACTOR**: Must change to new JSON-only API structure
 
 ---
 

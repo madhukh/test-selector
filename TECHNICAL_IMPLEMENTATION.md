@@ -26,9 +26,9 @@ User Action → JavaScript Event → fetch() API Call → FastAPI Endpoint → J
 
 Infrastructure Layer:
 [CloudFront CDN] → [WordPress/Hostinger] (quiz-app.js, quiz.css)
-                   [FastAPI/Railway] (API endpoints only)
-                   [RDS PostgreSQL] (persistent data)
-                   [ElastiCache Redis] (sessions)
+                   [FastAPI/EC2 18.136.193.4] (API endpoints only)
+                   [PostgreSQL on EC2] (persistent data - migrate from SQLite)
+                   [Redis on EC2] (sessions)
 ```
 
 ### Component Responsibilities
