@@ -20,7 +20,16 @@ test-selector/
 ├── data/                     # EXISTING - Universities and test data
 ├── tests/                    # EXISTING - Test suite (JS and HTML tests)
 ├── scripts/                  # EXISTING - Deployment utilities
-└── wordpress-plugin/         # EXISTING - WordPress integration files
+├── wordpress-plugin/         # EXISTING - WordPress integration files
+├── stagehand-workflow/       # NEW - Web scraping automation
+│   ├── ets_scraper.py       # COMPLETED - TOEFL DI code scraper (15,147 records)
+│   ├── merge_batches.py     # COMPLETED - Batch file merger
+│   ├── ielts_analyzer.py    # NEW - IELTS page structure analyzer
+│   └── check_progress.sh    # NEW - Real-time batch progress monitor
+└── outputs/                  # NEW - Scraped data storage
+    ├── toefl_di_programs_fy26_successful.csv  # 14,749 validated records
+    ├── toefl_di_programs_fy26_failed.csv      # 398 failed records
+    └── logs/                 # Scraper execution logs
 ```
 
 **CRITICAL RULES:**
@@ -139,6 +148,43 @@ test-selector/
 - "english test for study abroad" - Top 5
 - Country-specific queries - Top 10
 
+## Data Collection Progress
+
+### TOEFL DI Code Scraping (COMPLETED ✅)
+**Status**: All 15,147 records processed with 97.4% success rate
+
+**Implementation Details**:
+- **Technology**: Playwright-based web scraper with JavaScript rendering support
+- **Batch Processing**: 16 parallel batches (1,000 records each, batch 16 with 147 records)
+- **Execution Time**: ~40 hours total across batches 1-16
+- **Success Rate**: 14,749 successful / 15,147 total (97.4%)
+- **Failed Records**: 398 (primarily F-series ADEA-PASS dental programs not in ETS database)
+
+**Output Files** (outputs/ directory):
+1. **toefl_di_programs_fy26_successful.csv** (1.4M)
+   - 14,749 validated TOEFL-accepting institutions
+   - Columns: DI Code, Organization Name, Org Type, Country, Official Name from ETS
+   - Confirmed matches between Galvanize data and ETS database
+
+2. **toefl_di_programs_fy26_failed.csv** (26K)
+   - 398 records where DI code lookup failed
+   - Most are dental schools (F-codes) not in ETS TOEFL database
+   - Useful for data quality analysis
+
+3. **Individual batch files** (batch_01.csv through batch_16.csv)
+   - Preserved for audit trail and incremental processing
+
+**Key Scripts** (stagehand-workflow/):
+1. **ets_scraper.py** - Main scraper with retry logic and rate limiting
+2. **merge_batches.py** - Combines all batches and splits success/failure
+3. **check_progress.sh** - Real-time batch monitoring with ETA calculations
+4. **ielts_analyzer.py** - Started (for future IELTS scraping)
+
+**Next Steps**:
+- IELTS organization scraping (similar approach)
+- PTE Academic provider data collection
+- University-specific TOEFL score requirements
+
 ## Development Workflow Rules
 
 1. **Check TASKS.md first** - Always review current progress
@@ -146,6 +192,7 @@ test-selector/
 3. **No new documentation** - Update existing 4 files only
 4. **Preserve existing code** - FastAPI code in root directory is reference
 5. **Test everything** - Each component must be tested before marking complete
+6. **Data collection** - Use stagehand-workflow/ for scraping tasks
 
 ## Common Mistakes to Avoid
 

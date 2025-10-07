@@ -1,0 +1,22 @@
+[
+  {
+    "di_code": "4380",
+    "organization_name": "LA SIERRA UNIVERSITY",
+    "country": "United States",
+    "official_name_from_ets": "LA SIERRA UNIVERSITY",
+    "confirmed_di_code_from_ets": "4380",
+    "match_confidence_0to1": 1,
+    "notes": "Exact match from ETS PDF",
+    "scraped_at": "2025-10-04T09:28:20.358Z"
+  },
+  {
+    "di_code": "3008",
+    "organization_name": "University of Maine at Presque",
+    "country": "United States",
+    "official_name_from_ets": "University of Maine at Presque Isle",
+    "confirmed_di_code_from_ets": "3008",
+    "match_confidence_0to1": 0.9,
+    "notes": "Found via web search - name was truncated in source data",
+    "scraped_at": "2025-10-04T09:29:24.564Z"
+  }
+]

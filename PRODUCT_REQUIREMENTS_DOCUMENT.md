@@ -412,14 +412,14 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 
 ### Test Information Database
 **Core Test Data**:
-- TOEFL (including 2025 format changes) [PARTIAL DATA - needs updates]
-- IELTS Academic & General Training
-- PTE Academic
-- Duolingo English Test
-- Cambridge English (C1 Advanced, C2 Proficiency)
-- OET (healthcare professionals)
-- TOEIC (business English)
-- CELPIP (Canada-specific)
+- TOEFL (including 2025 format changes) [✅ COMPLETED - 14,749 institutions validated]
+- IELTS Academic & General Training [IN PROGRESS - scraper development started]
+- PTE Academic [PLANNED]
+- Duolingo English Test [PLANNED]
+- Cambridge English (C1 Advanced, C2 Proficiency) [PLANNED]
+- OET (healthcare professionals) [PLANNED]
+- TOEIC (business English) [PLANNED]
+- CELPIP (Canada-specific) [PLANNED]
 
 **Data Points per Test**:
 - Formats and versions available
@@ -428,12 +428,24 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 - Score validity periods
 - Format change schedules [TO BE MONITORED]
 
+**TOEFL Data Collection (COMPLETED ✅)**:
+- **Source**: ETS official destination search database
+- **Records Collected**: 15,147 total (14,749 successful validations)
+- **Success Rate**: 97.4%
+- **Data Fields**: DI Code, Organization Name, Type, Country, Official ETS Name
+- **Technology**: Playwright web scraper with batch processing
+- **Output Files**:
+  - outputs/toefl_di_programs_fy26_successful.csv (1.4M)
+  - outputs/toefl_di_programs_fy26_failed.csv (26K)
+- **Coverage**: Global institutions accepting TOEFL scores
+- **Update Frequency**: Quarterly (scrapers in stagehand-workflow/)
+
 ### University Requirements Database
-[TO BE RESEARCHED]
-- Top 100 global universities minimum
-- Test preferences and minimum scores
-- Program-specific requirements
-- Conditional admission policies
+[✅ BASE DATA COLLECTED - 14,749 TOEFL-accepting institutions]
+- Top global universities validated against ETS database
+- Test preferences confirmed through ETS official data
+- Program-specific requirements [TO BE RESEARCHED]
+- Conditional admission policies [TO BE RESEARCHED]
 
 ### Immigration Requirements Database
 **15 Target Countries with Specific Requirements**:

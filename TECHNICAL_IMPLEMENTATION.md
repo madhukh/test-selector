@@ -809,17 +809,51 @@ Tier 3 - Emerging Markets:
   - Sweden: Work permits
 ```
 
-### Data Collection Pipeline
+### Data Collection Pipeline (IMPLEMENTED ✅)
 
 ```python
-# Automated scraping infrastructure
+# stagehand-workflow/ets_scraper.py - PRODUCTION READY
+class TOEFLScraper:
+    """
+    Production web scraper for ETS TOEFL destination search
+
+    COMPLETED: October 2025
+    - 15,147 records processed across 16 batches
+    - 97.4% success rate (14,749 validated)
+    - Playwright-based with JavaScript rendering
+    - Batch processing with retry logic
+    - Rate limiting: 2-4 second delays between requests
+    - Output: CSV files in outputs/ directory
+    """
+    def __init__(self, batch_number, min_delay=2, max_delay=4):
+        self.batch_number = batch_number
+        self.min_delay = min_delay
+        self.max_delay = max_delay
+        self.max_retries = 3
+
+    def scrape_batch(self, start_record, end_record):
+        """
+        Scrape a batch of DI codes from ETS website
+
+        Features:
+        - Automated browser control via Playwright
+        - JavaScript-rendered content handling
+        - Multiple search strategies (full name, short name, DI code)
+        - Retry logic for failed lookups
+        - Comprehensive logging
+        - CSV output with validation status
+        """
+        # Implementation details in stagehand-workflow/ets_scraper.py
+        pass
+
+# Automated scraping infrastructure (EXPANDED)
 class DataCollector:
     def __init__(self):
         self.scrapers = {
-            'toefl': TOEFLScraper(),
-            'ielts': IELTSScraper(),
-            'universities': UniversityScraper(),
-            'immigration': ImmigrationScraper()
+            'toefl': TOEFLScraper(),        # ✅ COMPLETED - 14,749 records
+            'ielts': IELTSScraper(),        # 🚧 IN PROGRESS
+            'universities': UniversityScraper(),  # PLANNED
+            'immigration': ImmigrationScraper()   # PLANNED
         }
 
     def collect_all(self):
@@ -828,7 +862,46 @@ class DataCollector:
             data = scraper.collect()
             self.validate(data)
             self.store(data)
+
+    def merge_batch_results(self):
+        """
+        Merge individual batch files and split by success/failure
+        Implementation: stagehand-workflow/merge_batches.py
+        """
+        pass
 ```
+
+**Data Collection Infrastructure**:
+
+1. **TOEFL Scraper (stagehand-workflow/ets_scraper.py)** ✅
+   - **Status**: Production-ready, completed October 2025
+   - **Records**: 15,147 total, 14,749 successful (97.4%)
+   - **Technology**: Playwright + Python async
+   - **Features**:
+     - Batch processing (1,000 records per batch)
+     - Parallel execution (6 batches simultaneously)
+     - Intelligent retry logic (3 attempts per record)
+     - Rate limiting to avoid blocking
+     - Comprehensive logging to outputs/logs/
+   - **Output Format**: CSV with DI Code, Org Name, Type, Country, Official ETS Name
+   - **Execution Time**: ~40 hours for complete dataset
+
+2. **Batch Merger (stagehand-workflow/merge_batches.py)** ✅
+   - Combines 16 individual batch files
+   - Splits into successful/failed records
+   - Generates data quality reports
+   - Logs: Timestamp, record counts, success rates
+
+3. **Progress Monitor (stagehand-workflow/check_progress.sh)** ✅
+   - Real-time batch progress tracking
+   - ETA calculations based on current pace
+   - Success rate monitoring
+   - Batch-specific regex patterns
+
+4. **IELTS Analyzer (stagehand-workflow/ielts_analyzer.py)** 🚧
+   - Page structure analysis for IELTS.org
+   - Preparation for IELTS organization scraping
+   - Similar approach to ETS scraper
 
 ### Test Format Change Management
 

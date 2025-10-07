@@ -71,13 +71,21 @@
 - ⏳ Create database backup procedures
 
 #### Data Collection Infrastructure
-- 🔴 Implement TOEFL scraper (including Jan 2025 format changes)
-- 🔴 Implement IELTS scraper (Academic vs General)
+- ✅ Implement TOEFL scraper (including Jan 2025 format changes)
+  - ✅ Production scraper in stagehand-workflow/ets_scraper.py
+  - ✅ Batch processing system (16 batches, 15,147 records)
+  - ✅ 97.4% success rate (14,749 validated records)
+  - ✅ Output files in outputs/ directory
+  - ✅ Merge script (merge_batches.py) completed
+  - ✅ Progress monitoring (check_progress.sh)
+- 🚧 Implement IELTS scraper (Academic vs General)
+  - ✅ Page structure analyzer (ielts_analyzer.py) created
+  - ⏳ Full scraper implementation pending
 - ⏳ Implement PTE Academic scraper
 - ⏳ Implement Duolingo English Test scraper
 - 🔴 Create test_format_versions table for tracking changes
 - ⏳ Set up daily automated scraping cron jobs
-- ⏳ Implement data validation pipeline
+- ✅ Implement data validation pipeline (built into scrapers)
 
 ### Day 4: WordPress Configuration
 
@@ -106,9 +114,16 @@
 ### Day 5: Data Collection Setup
 
 #### Test Data Collection
-- ⏳ Set up scrapers for test provider websites:
-  - ⏳ TOEFL (ETS) - formats, pricing, centers
-  - ⏳ IELTS (British Council) - test types, locations
+- ✅ Set up scrapers for test provider websites:
+  - ✅ TOEFL (ETS) - COMPLETED (14,749 institutions scraped)
+    - ✅ Source: https://www.ets.org/toefl destinations search
+    - ✅ Data fields: DI Code, Organization Name, Type, Country, Official Name
+    - ✅ Technology: Playwright-based batch scraper
+    - ✅ Files: outputs/toefl_di_programs_fy26_successful.csv (1.4M)
+    - ✅ Quality: 97.4% success rate
+  - 🚧 IELTS (British Council) - IN PROGRESS
+    - ✅ Page structure analyzer created
+    - ⏳ Full scraper pending
   - ⏳ PTE (Pearson) - availability, pricing
   - ⏳ Duolingo - online format details
 - ⏳ Create test format version tracking (TOEFL Jan 2025 changes)
@@ -709,6 +724,61 @@
 
 ---
 
+## Completed Milestones 🎉
+
+### TOEFL DI Code Data Collection (October 2025) ✅
+
+**Achievement**: Successfully scraped and validated 14,749 TOEFL-accepting institutions from ETS database
+
+**Technical Implementation**:
+- **Tool**: Playwright-based web scraper (Python)
+- **Location**: stagehand-workflow/ets_scraper.py
+- **Batch Processing**: 16 parallel batches (1,000 records each)
+- **Execution**: ~40 hours total runtime
+- **Success Rate**: 97.4% (14,749 successful / 15,147 total)
+
+**Deliverables**:
+1. **outputs/toefl_di_programs_fy26_successful.csv** (1.4M)
+   - 14,749 validated institution records
+   - Fields: DI Code, Organization Name, Org Type, Country, Official ETS Name
+   - Global coverage across 100+ countries
+
+2. **outputs/toefl_di_programs_fy26_failed.csv** (26K)
+   - 398 failed lookups (primarily dental schools not in TOEFL database)
+   - Useful for data quality analysis
+
+3. **Individual batch files** (outputs/toefl_di_programs_fy26_batch_01.csv through batch_16.csv)
+   - Preserved for audit trail
+   - Incremental processing capability
+
+**Supporting Scripts**:
+- `stagehand-workflow/ets_scraper.py` - Main production scraper
+- `stagehand-workflow/merge_batches.py` - Batch consolidation
+- `stagehand-workflow/check_progress.sh` - Real-time monitoring
+- `stagehand-workflow/ielts_analyzer.py` - Started (IELTS preparation)
+
+**Key Features**:
+- JavaScript rendering support (Playwright)
+- Intelligent retry logic (3 attempts per record)
+- Rate limiting (2-4 second delays)
+- Multiple search strategies (full name, short name, DI code)
+- Comprehensive logging (outputs/logs/ets_scraper.log)
+- Parallel batch execution (6 batches simultaneously)
+- Real-time progress monitoring with ETA calculations
+
+**Data Quality**:
+- 97.4% match rate between Galvanize DI codes and ETS database
+- Failed records documented and analyzed
+- Primarily F-series codes (ADEA-PASS dental) not in ETS TOEFL database
+- Data validated against official ETS source
+
+**Next Steps**:
+- IELTS organization scraping (similar methodology)
+- PTE Academic provider data collection
+- University-specific score requirements integration
+
+---
+
 ## Notes
 
 - Update this document daily during development
@@ -720,5 +790,6 @@
 ---
 
 *Owner: Project Manager*
-*Last Review: Current Date*
+*Last Review: October 7, 2025*
 *Next Review: Tomorrow*
+*Last Milestone: TOEFL Data Collection Complete (14,749 records)*

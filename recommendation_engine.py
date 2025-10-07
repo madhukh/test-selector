@@ -44,9 +44,27 @@ class RecommendationEngine:
     def generate_recommendations(self, user_responses: Dict[str, Any]) -> Dict[str, Any]:
         """Generate comprehensive test recommendations based on user responses"""
         try:
+            # Determine persona type
+            persona_type = user_responses.get('persona_type', 'student')
+
+            # Route to appropriate recommendation logic
+            if persona_type == 'immigrant':
+                return self._generate_immigrant_recommendations(user_responses)
+            elif persona_type == 'professional':
+                return self._generate_professional_recommendations(user_responses)
+            else:
+                return self._generate_student_recommendations(user_responses)
+
+        except Exception as e:
+            logger.error(f"Error in generate_recommendations: {str(e)}")
+            return self._create_fallback_response(user_responses)
+
+    def _generate_student_recommendations(self, user_responses: Dict[str, Any]) -> Dict[str, Any]:
+        """Generate recommendations for student persona (original logic)"""
+        try:
             # Extract and validate user preferences
             countries = user_responses.get('countries', [])
-            test_urgency = user_responses.get('test_urgency', '>3 weeks')
+            test_urgency = user_responses.get('test_urgency') or user_responses.get('timeline', '>3 weeks')
             location_preference = user_responses.get('test_location_preference', 'either')
             target_universities = user_responses.get('target_universities_data', [])
 
@@ -533,3 +551,211 @@ class RecommendationEngine:
             'confidence_score': 0.6,
             'reasoning': 'Basic recommendations based on country preferences.'
         }
+
+    def _generate_immigrant_recommendations(self, user_responses: Dict[str, Any]) -> Dict[str, Any]:
+        """Generate recommendations for immigrant persona"""
+        try:
+            target_country = user_responses.get('target_country', 'canada')
+            visa_type = user_responses.get('visa_type', 'skilled_worker')
+            timeline = user_responses.get('timeline') or user_responses.get('test_urgency', '>3 weeks')
+
+            logger.info(f"Generating immigrant recommendations for {target_country}, visa: {visa_type}")
+
+            # Country-specific immigrant test requirements (dummy data for now)
+            immigrant_requirements = {
+                'canada': {
+                    'preferred_tests': ['IELTS General Training', 'CELPIP'],
+                    'minimum_clb': 7,
+                    'notes': [
+                        'General Training version required (not Academic)',
+                        'CLB 7+ strongly recommended for Express Entry points',
+                        'CELPIP accepted only for Canadian immigration'
+                    ]
+                },
+                'australia': {
+                    'preferred_tests': ['IELTS General Training', 'PTE General'],
+                    'minimum_score': 6.0,
+                    'notes': [
+                        'General Training IELTS required for most visa categories',
+                        'PTE Academic also accepted for skilled migration',
+                        'Higher scores improve visa application competitiveness'
+                    ]
+                },
+                'uk': {
+                    'preferred_tests': ['IELTS UKVI', 'IELTS General Training'],
+                    'minimum_score': 4.0,
+                    'notes': [
+                        'UKVI version required for visa applications',
+                        'Minimum B1 level (IELTS 4.0) for most visas',
+                        'Higher scores required for Skilled Worker visas'
+                    ]
+                },
+                'usa': {
+                    'preferred_tests': ['TOEFL iBT', 'IELTS Academic'],
+                    'minimum_score': 79,
+                    'notes': [
+                        'TOEFL preferred for most US immigration',
+                        'IELTS accepted but less common',
+                        'Employment-based visas have specific requirements'
+                    ]
+                }
+            }
+
+            # Get country-specific requirements
+            requirements = immigrant_requirements.get(target_country, immigrant_requirements['canada'])
+
+            # Generate recommendations based on country requirements
+            recommendations = []
+            for test_name in requirements['preferred_tests']:
+                score = 0.9 if test_name == requirements['preferred_tests'][0] else 0.7
+                recommendations.append({
+                    'test_name': test_name,
+                    'score': score,
+                    'reasoning': [
+                        f"Required for {target_country.title()} {visa_type}",
+                        f"Optimized for immigration applications",
+                        f"Timeline fits {timeline} requirement"
+                    ]
+                })
+
+            # Add partner courses focused on immigration
+            partner_courses = [
+                {
+                    'partner_name': 'Galvanize Immigration Prep',
+                    'course_type': 'Immigration English Prep',
+                    'focus': f'{target_country.title()} Immigration Requirements',
+                    'discount': '25% off immigration-focused courses'
+                }
+            ]
+
+            return {
+                'recommended_tests': [r['test_name'] for r in recommendations],
+                'detailed_recommendations': recommendations,
+                'notes': requirements['notes'],
+                'confidence_score': 0.85,
+                'reasoning': f'Recommendations optimized for {target_country.title()} immigration requirements',
+                'partner_courses': partner_courses,
+                'persona_specific': {
+                    'target_country': target_country,
+                    'visa_type': visa_type,
+                    'requirements_met': True
+                }
+            }
+
+        except Exception as e:
+            logger.error(f"Error in immigrant recommendations: {str(e)}")
+            return self._create_fallback_response(user_responses, 'immigrant')
+
+    def _generate_professional_recommendations(self, user_responses: Dict[str, Any]) -> Dict[str, Any]:
+        """Generate recommendations for professional persona"""
+        try:
+            profession = user_responses.get('profession', 'healthcare')
+            target_state = user_responses.get('target_state', 'california')
+            education_country = user_responses.get('education_country', 'india')
+            timeline = user_responses.get('timeline') or user_responses.get('test_urgency', '>3 weeks')
+
+            logger.info(f"Generating professional recommendations for {profession} in {target_state}")
+
+            # Professional licensing requirements (dummy data for now)
+            professional_requirements = {
+                'medical_doctor': {
+                    'required_tests': ['IELTS Academic', 'TOEFL iBT'],
+                    'minimum_scores': {'IELTS': 7.0, 'TOEFL': 100},
+                    'licensing_bodies': ['USMLE', 'ECFMG'],
+                    'notes': [
+                        'IELTS Academic 7.0+ required for ECFMG certification',
+                        'TOEFL iBT 100+ accepted as alternative',
+                        'All four skills must meet minimum requirements'
+                    ]
+                },
+                'registered_nurse': {
+                    'required_tests': ['IELTS Academic', 'OET Nursing', 'TOEFL iBT'],
+                    'minimum_scores': {'IELTS': 6.5, 'OET': 'B', 'TOEFL': 83},
+                    'licensing_bodies': ['CGFNS', 'State Boards'],
+                    'notes': [
+                        'CGFNS requires IELTS Academic 6.5+ all bands',
+                        'OET Nursing Grade B+ accepted as alternative',
+                        'State-specific requirements may vary'
+                    ]
+                },
+                'professional_engineer': {
+                    'required_tests': ['IELTS Academic', 'TOEFL iBT'],
+                    'minimum_scores': {'IELTS': 6.0, 'TOEFL': 79},
+                    'licensing_bodies': ['NCEES', 'State PE Boards'],
+                    'notes': [
+                        'English proficiency required for PE license',
+                        'Requirements vary by state engineering board',
+                        'WES credential evaluation often required'
+                    ]
+                }
+            }
+
+            # Get profession-specific requirements
+            prof_key = profession.lower().replace(' ', '_')
+            requirements = professional_requirements.get(prof_key, professional_requirements['registered_nurse'])
+
+            # Generate recommendations based on professional requirements
+            recommendations = []
+            for test_name in requirements['required_tests']:
+                score = 0.9 if test_name == requirements['required_tests'][0] else 0.75
+                min_score = requirements['minimum_scores'].get(test_name.split()[0], 'N/A')
+                recommendations.append({
+                    'test_name': test_name,
+                    'score': score,
+                    'minimum_required': min_score,
+                    'reasoning': [
+                        f"Required for {profession} licensing",
+                        f"Accepted by {', '.join(requirements['licensing_bodies'])}",
+                        f"Minimum score: {min_score}"
+                    ]
+                })
+
+            # Add profession-specific partner courses
+            partner_courses = [
+                {
+                    'partner_name': 'Galvanize Professional Prep',
+                    'course_type': f'{profession} English Certification',
+                    'focus': f'Professional English for {profession}',
+                    'discount': '30% off professional courses'
+                }
+            ]
+
+            return {
+                'recommended_tests': [r['test_name'] for r in recommendations],
+                'detailed_recommendations': recommendations,
+                'notes': requirements['notes'],
+                'confidence_score': 0.9,
+                'reasoning': f'Recommendations for {profession} licensing in {target_state}',
+                'partner_courses': partner_courses,
+                'persona_specific': {
+                    'profession': profession,
+                    'target_state': target_state,
+                    'licensing_bodies': requirements['licensing_bodies'],
+                    'requirements_met': True
+                }
+            }
+
+        except Exception as e:
+            logger.error(f"Error in professional recommendations: {str(e)}")
+            return self._create_fallback_response(user_responses, 'professional')
+
+    def _create_fallback_response(self, user_responses: Dict[str, Any], persona_type: str = 'student') -> Dict[str, Any]:
+        """Create fallback response for any persona type"""
+        if persona_type == 'immigrant':
+            return {
+                'recommended_tests': ['IELTS General Training', 'CELPIP'],
+                'detailed_recommendations': [],
+                'notes': ['Basic immigration test recommendations. Contact support for detailed guidance.'],
+                'confidence_score': 0.6,
+                'reasoning': 'Fallback recommendations for immigration requirements'
+            }
+        elif persona_type == 'professional':
+            return {
+                'recommended_tests': ['IELTS Academic', 'TOEFL iBT'],
+                'detailed_recommendations': [],
+                'notes': ['Basic professional licensing recommendations. Contact support for detailed guidance.'],
+                'confidence_score': 0.6,
+                'reasoning': 'Fallback recommendations for professional licensing'
+            }
+        else:
+            return self._fallback_recommendations(user_responses)
