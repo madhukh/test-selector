@@ -33,6 +33,16 @@
 
 ## v1.0 PRODUCTION MVP - PRIORITY TASKS
 
+### 🔴 CRITICAL: WordPress Content & Pages (IN PROGRESS)
+**Goal**: Live site with meaningful content while backend is refactored
+- [ ] Create homepage with hero section and quiz CTA button
+- [ ] Add TOEFL/IELTS/PTE comparison cards to homepage
+- [ ] Create About page (mission, founder story, why TestSelector)
+- [ ] Create Privacy Policy page (GDPR-compliant)
+- [ ] Create Terms of Service page
+- [ ] Create Contact page with email form
+- [ ] Configure homepage CTA to open quiz.testselector.com in new tab
+
 ### 🔴 CRITICAL: Frontend Architecture Change
 **NEW APPROACH: JavaScript/AJAX instead of iframe**
 - [ ] Build standalone JavaScript quiz component (quiz-app.js)
@@ -211,7 +221,8 @@
 - ✅ CORS enabled for cross-origin requests
 
 ### WordPress Setup ✅
-- ✅ Install WordPress on Hostinger (orange-spider-630859.hostingersite.com)
+- ✅ Install WordPress on Hostinger
+- ✅ Configure custom domain testselector.com
 - ✅ Configure basic WordPress settings
 - ✅ Install Elementor page builder
 - ✅ Install security plugins (Wordfence)
@@ -250,7 +261,9 @@
 ## PENDING ITEMS (Not Version-Specific)
 
 ### Domain & Accounts
-- ⏳ Purchase testselector.com domain from Namecheap/GoDaddy
+- ✅ Purchase testselector.com domain (COMPLETE)
+- ✅ Configure DNS: testselector.com → WordPress/Hostinger (COMPLETE)
+- ✅ Configure subdomain: quiz.testselector.com → EC2 18.136.193.4 (COMPLETE)
 - ⏳ Purchase testselector.io and testselector.net for brand protection
 - ⏳ Set up CloudFlare account for CDN
 - ⏳ Set up SendGrid/Mailgun for email services

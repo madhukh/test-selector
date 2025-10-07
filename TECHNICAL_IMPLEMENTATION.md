@@ -17,27 +17,35 @@ TestSelector.com is a lead generation platform that captures high-intent users t
 
 ```
 User Journey Flow:
-[WordPress Page] → [Inline Quiz Component] → [AJAX Calls] → [FastAPI JSON API]
-       ↓                    ↓                      ↓                 ↓
-  SEO Content      JavaScript Rendering    Session/Redis      Business Logic
+[WordPress Page at testselector.com] → [Inline Quiz Component] → [AJAX Calls] → [FastAPI at quiz.testselector.com]
+       ↓                                        ↓                       ↓                      ↓
+  SEO Content                        JavaScript Rendering         Session/Redis        Business Logic
 
 Data Flow:
 User Action → JavaScript Event → fetch() API Call → FastAPI Endpoint → JSON Response → DOM Update
 
 Infrastructure Layer:
-[CloudFront CDN] → [WordPress/Hostinger] (quiz-app.js, quiz.css)
-                   [FastAPI/EC2 18.136.193.4] (API endpoints only)
+[CloudFront CDN] → [WordPress/Hostinger at testselector.com] (quiz-app.js, quiz.css)
+                   [FastAPI/EC2 18.136.193.4 at quiz.testselector.com] (API endpoints only)
                    [PostgreSQL on EC2] (persistent data - migrate from SQLite)
                    [Redis on EC2] (sessions)
+
+Domain Configuration:
+- testselector.com → WordPress/Hostinger (primary site)
+- quiz.testselector.com → EC2 18.136.193.4 (FastAPI backend)
+- cdn.testselector.com → CloudFlare CDN (static assets - future)
 ```
 
 ### Component Responsibilities
 
-**WordPress (Hostinger) - Content & Landing**
-- SEO-optimized content pages for organic traffic
-- Simple script tag inclusion for quiz: `<script src="cdn.testselector.com/quiz-app.js"></script>`
-- Blog and resource content management
-- Landing pages for paid campaigns
+**WordPress (testselector.com on Hostinger) - Content & Landing**
+- Homepage with hero section and CTA button to quiz.testselector.com
+- SEO-optimized content pages for organic traffic (About, Privacy, Terms, Contact)
+- Test comparison content (TOEFL vs IELTS vs PTE)
+- Blog and resource content management (future)
+- Landing pages for paid campaigns (future)
+- Simple script tag inclusion for quiz: `<script src="cdn.testselector.com/quiz-app.js"></script>` (future inline version)
+- **Current v0.5**: Homepage CTA opens quiz.testselector.com in new tab
 - NO PHP quiz logic, NO WordPress plugin
 
 **JavaScript Quiz Component (Vanilla JS/React) - Frontend**
@@ -48,7 +56,7 @@ Infrastructure Layer:
 - Renders results with partner courses
 - Styled with Tailwind CSS
 
-**FastAPI Backend (Railway/Render) - JSON API Only**
+**FastAPI Backend (quiz.testselector.com on EC2 18.136.193.4) - JSON API Only**
 - Pure JSON endpoints (NO HTML rendering)
 - Quiz logic engine with adaptive questioning
 - Session management via Redis
@@ -56,17 +64,26 @@ Infrastructure Layer:
 - Lead capture and validation
 - Partner course matching
 - Click tracking
+- **Current v0.5**: Running with SQLite, basic quiz flow working at quiz.testselector.com
 
 **Data Layer**
-- **PostgreSQL (RDS)**: Persistent data (leads, requirements, partner courses)
-- **Redis (ElastiCache)**: Session management and caching
-- **CloudFlare CDN**: Static assets (quiz-app.js, quiz.css)
-- **S3**: Database backups only
+- **PostgreSQL (on EC2)**: Persistent data (leads, requirements, partner courses) - *Migration from SQLite pending*
+- **Redis (on EC2)**: Session management and caching - *Setup pending*
+- **CloudFlare CDN**: Static assets (quiz-app.js, quiz.css) - *Future*
+- **S3**: Database backups only - *Future*
 
-### Critical User Flow (Seamless Single-Page Experience)
+### Critical User Flow
 
+**Current v0.5 Flow (Temporary - During Backend Refactor):**
+1. **Discovery**: User lands on testselector.com (WordPress homepage)
+2. **CTA Click**: "Take The Free Quiz" button opens quiz.testselector.com in new tab
+3. **Quiz Flow**: User completes existing quiz on EC2 subdomain
+4. **Lead Capture**: Email + mobile captured (current implementation)
+5. **Results**: Test recommendations displayed
+
+**Target v1.0 Flow (After Refactor - Seamless Single-Page):**
 1. **Discovery**: User lands on WordPress page (SEO-optimized content)
-2. **Quiz Loads**: JavaScript component initializes inline (no iframe)
+2. **Quiz Loads**: JavaScript component initializes inline (no iframe, no new tab)
 3. **Engagement**: User answers 7-10 adaptive questions (AJAX per question)
 4. **Lead Capture Wall**: Modal blocks results until email + mobile provided
 5. **Results Render**: Recommendations + partner courses display on same page
