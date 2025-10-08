@@ -91,6 +91,51 @@ Domain Configuration:
 
 **Key Advantage**: User never leaves WordPress domain, entire quiz feels native to the site.
 
+### WordPress Implementation Details (v0.5 - Current)
+
+**WordPress Setup on Hostinger**
+- Domain: testselector.com
+- Theme: Twenty Twenty-Five (default WordPress theme)
+- Custom blank template: `wp-custom-template-custom-template-blank`
+- Content delivery: Gutenberg HTML blocks wrapped in `<!-- wp:html -->` tags
+
+**Pages Implemented:**
+1. **Homepage** (ID: 47)
+   - Hero section with gradient text and CTA
+   - Test comparison cards (TOEFL, IELTS, PTE, Duolingo)
+   - Full-width Tailwind CSS styling
+   - External link to quiz.testselector.com
+
+2. **Privacy Policy** (ID: 49)
+   - Comprehensive legal content
+   - Simple text-based layout with clear headings
+   - GDPR-compliant information collection disclosure
+   - Contact: privacy@testselector.com
+
+3. **Terms of Service** (ID: 50)
+   - Detailed legal disclaimers
+   - User responsibilities and limitations of liability
+   - Simple text-based layout
+   - Contact: legal@testselector.com
+
+**Technical Implementation:**
+- **Nuclear CSS Strategy**: Aggressive CSS overrides to hide all WordPress theme elements (header, footer, navigation, titles)
+- **Gutenberg HTML Blocks**: All content wrapped in `<!-- wp:html -->` blocks to prevent wpautop filter from corrupting HTML structure
+- **Tailwind CSS**: Loaded via CDN for consistent styling
+- **Custom Header/Footer**: Injected via wrapper function with TestSelector branding
+- **Full-Width Layout**: Forced via CSS overrides to remove WordPress container constraints
+
+**Scripts:**
+- `create_blank_template.py`: Core wrapper function with nuclear CSS and Tailwind setup
+- `update_all_pages_nuclear.py`: Batch update script for all pages
+- `assign_blank_template_auto.py`: Template assignment via REST API
+
+**WordPress REST API Usage:**
+- Authentication: HTTP Basic Auth with application password
+- Page updates: POST to `/wp-json/wp/v2/pages/{id}`
+- Template assignment: Separate API call to set custom template
+- Settings updates: POST to `/wp-json/wp/v2/settings` for homepage configuration
+
 ## 2. AWS Infrastructure Design (Budget-Conscious)
 
 ### Infrastructure Components & Costs

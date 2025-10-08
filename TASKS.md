@@ -1,5 +1,5 @@
 # Tasks Checklist - TestSelector.com
-# Living Document - Last Updated: 2025-09-17
+# Living Document - Last Updated: 2025-10-08
 
 ## 🎯 VERSION STRATEGY
 
@@ -33,15 +33,18 @@
 
 ## v1.0 PRODUCTION MVP - PRIORITY TASKS
 
-### 🔴 CRITICAL: WordPress Content & Pages (IN PROGRESS)
+### 🔴 CRITICAL: WordPress Content & Pages (✅ COMPLETE)
 **Goal**: Live site with meaningful content while backend is refactored
-- [ ] Create homepage with hero section and quiz CTA button
-- [ ] Add TOEFL/IELTS/PTE comparison cards to homepage
-- [ ] Create About page (mission, founder story, why TestSelector)
-- [ ] Create Privacy Policy page (GDPR-compliant)
-- [ ] Create Terms of Service page
-- [ ] Create Contact page with email form
-- [ ] Configure homepage CTA to open quiz.testselector.com in new tab
+- [x] Create homepage with hero section and quiz CTA button
+- [x] Add TOEFL/IELTS/PTE comparison cards to homepage
+- [x] ~~Create About page~~ - REMOVED (keeping site minimal)
+- [x] Create Privacy Policy page (comprehensive legal content)
+- [x] Create Terms of Service page (with proper disclaimers)
+- [x] ~~Create Contact page~~ - REMOVED (keeping site minimal)
+- [x] Configure homepage CTA to open quiz.testselector.com in new tab
+- [x] Create custom blank WordPress template to remove theme elements
+- [x] Implement nuclear CSS overrides for clean rendering
+- [x] Use Gutenberg HTML blocks to prevent wpautop corruption
 
 ### 🔴 CRITICAL: Frontend Architecture Change
 **NEW APPROACH: JavaScript/AJAX instead of iframe**
