@@ -26,7 +26,21 @@ NUCLEAR_CSS = """
     display: none !important;
 }
 
-/* WordPress Theme Header - NUCLEAR REMOVAL */
+/* WordPress Theme Template Parts - ABSOLUTE COLLAPSE */
+.wp-block-template-part,
+header.wp-block-template-part,
+footer.wp-block-template-part {
+    display: none !important;
+    position: absolute !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+    left: -9999px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* WordPress Theme Header - NUCLEAR REMOVAL (but keep .testselector-header) */
 .site-header,
 header.site-header,
 .header,
@@ -42,7 +56,7 @@ nav.navbar,
 #site-navigation,
 .main-navigation,
 /* Twenty Twenty-Five theme specific */
-.wp-site-blocks > header,
+.wp-site-blocks > header:not(.testselector-header),
 body > div > header:not(.testselector-header) {
     display: none !important;
     visibility: hidden !important;
@@ -50,13 +64,36 @@ body > div > header:not(.testselector-header) {
     margin: 0 !important;
     padding: 0 !important;
     overflow: hidden !important;
+    position: absolute !important;
+    left: -9999px !important;
 }
 
-/* WordPress Theme Footer - Keep Our Custom Footer Only */
-.site-footer:not(.testselector-footer),
-footer.site-footer:not(.testselector-footer),
-#colophon:not(.testselector-footer) {
+/* Ensure our header is visible */
+header.testselector-header {
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* WordPress Theme Footer - NUCLEAR REMOVAL (but keep .testselector-footer) */
+.site-footer,
+footer.site-footer,
+footer:not(.testselector-footer),
+#colophon,
+.wp-site-blocks > footer:not(.testselector-footer),
+body > div > footer:not(.testselector-footer) {
     display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: absolute !important;
+    left: -9999px !important;
+}
+
+/* Ensure our footer is visible */
+footer.testselector-footer {
+    display: block !important;
+    visibility: visible !important;
 }
 
 /* WordPress Page Titles - COMPLETE REMOVAL */
@@ -88,6 +125,19 @@ article > h1:first-child,
     padding: 0 !important;
     position: absolute !important;
     left: -9999px !important;
+}
+
+/* Remove WordPress Theme Wrapper Spacing */
+.wp-site-blocks {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+main.wp-block-group {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
 }
 
 /* Force Full Width - Remove ALL Container Constraints */
@@ -181,7 +231,12 @@ def wrap_with_nuclear_override(content_html: str) -> str:
     Wrap content with nuclear CSS override and full Tailwind setup
     CRITICAL: Wrap in Gutenberg HTML block to prevent wpautop from mangling HTML
     """
-    full_html = f'''<!-- Tailwind CSS -->
+    full_html = f'''<!-- Favicon (updated compass with cardinal points) -->
+<link rel="icon" type="image/png" sizes="32x32" href="https://testselector.com/wp-content/uploads/2025/10/favicon-32x32-3.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://testselector.com/wp-content/uploads/2025/10/favicon-16x16-3.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://testselector.com/wp-content/uploads/2025/10/apple-touch-icon-2.png">
+
+<!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
 
 <!-- Tailwind Config -->
@@ -204,43 +259,8 @@ def wrap_with_nuclear_override(content_html: str) -> str:
 
 {NUCLEAR_CSS}
 
-<!-- TestSelector Content Wrapper -->
-<div id="testselector-content">
-
-  <!-- Custom Header -->
-  <header class="testselector-header sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
-    <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
-      <div class="flex items-center justify-between">
-        <a href="/" class="text-2xl font-extrabold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-          TestSelector
-        </a>
-        <nav class="flex items-center gap-8">
-          <a href="https://quiz.testselector.com" target="_blank"
-             class="rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:from-blue-700 hover:to-indigo-700 transition">
-            Take Quiz
-          </a>
-        </nav>
-      </div>
-    </div>
-  </header>
-
-  <!-- Page Content -->
-  {content_html}
-
-  <!-- Custom Footer -->
-  <footer class="testselector-footer bg-gradient-to-b from-white to-gray-50 border-t border-gray-200 mt-20">
-    <div class="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-      <div class="flex flex-wrap justify-center gap-8 mb-8 text-sm">
-        <a href="/terms-of-service" class="text-gray-600 hover:text-blue-600 font-medium transition">Terms of Service</a>
-        <a href="/privacy-policy" class="text-gray-600 hover:text-blue-600 font-medium transition">Privacy Policy</a>
-      </div>
-      <p class="text-center text-sm text-gray-500">
-        &copy; 2025 TestSelector. All rights reserved.
-      </p>
-    </div>
-  </footer>
-
-</div>'''
+<!-- TestSelector Content (NO wrapper header/footer) -->
+{content_html}'''
 
     # Wrap entire HTML in Gutenberg HTML block to prevent wpautop processing
     return f'<!-- wp:html -->\n{full_html}\n<!-- /wp:html -->'
@@ -253,7 +273,7 @@ def update_page_with_nuclear_option(page_id: int, title: str, content_html: str)
         "title": title,
         "content": full_content,
         "status": "publish",
-        "template": ""  # Use default template
+        "template": "wp-custom-template-custom-template-blank"
     }
 
     response = requests.post(

@@ -53,7 +53,7 @@
 ### v0.6 - Homepage Redesign & SEO Foundation (🚧 ACTIVE - NEW)
 **Goal**: Transform homepage from static test comparison to anxiety-reducing decision tool
 **Timeline**: Week 1 (7 days)
-**Status**: 0% complete (planning complete, ready for execution)
+**Status**: 40% complete (WordPress infrastructure complete, branding assets created)
 **Deliverables**: Redesigned homepage, 4 test guide pages, SEO foundation
 
 ### v0.7 - Quiz Backend Refactor (📋 NEXT)
@@ -82,22 +82,29 @@
 **Reference**: See LOGO_FAVICON_SPECS.md
 
 #### Logo Creation
-- [ ] **Day 1**: Hire designer on Fiverr/99designs OR use Looka.com
-- [ ] Create 3 logo concepts (compass+checkmark, path+destination, letter T)
-- [ ] Select final design
-- [ ] Export all required formats (SVG, PNG at multiple sizes)
-- [ ] Create logo variations (full color, white, black, monochrome)
+- [x] **Day 1**: Use Updated_Logo.jpg provided by user
+- [x] Generate logo variants (header versions at multiple sizes)
+- [x] Export all required formats (PNG at multiple sizes)
+- [x] Upload logo to WordPress media library
+- [x] Location: `/Users/sriram/galvanize_projects/elt-selector/assets/`
+  - Updated_Logo.jpg (source: 1392x752px)
+  - logo-header.png (300x65px)
+  - logo-header@2x.png (600x130px)
 
 #### Favicon Generation
-- [ ] Create simplified icon version (for small sizes)
-- [ ] Generate all required sizes: 16x16, 32x32, 48x48, 180x180, 192x192, 512x512
-- [ ] Create .ico multi-resolution file
-- [ ] Create site.webmanifest
-- [ ] Test favicon on multiple browsers
-- [ ] Upload to WordPress root directory
+- [x] Create compass-only favicon from Updated_Logo.jpg
+- [x] Generate 192x192 PNG favicon
+- [x] Upload to WordPress and set as site icon
+- [x] Test favicon on multiple browsers
+- [x] Location: `assets/favicon.jpeg` converted to `favicon-192x192.png`
 
 #### Brand Assets
-- [ ] Document color palette in WordPress (CSS variables)
+- [x] Document color palette extracted from logo
+- [x] Primary: #222f40 (dark navy blue)
+- [x] Accent: #3498db (bright blue for CTAs)
+- [x] Success: #27ae60 (green)
+- [x] Neutrals: #f8f9fa, #dee2e6, #6c757d
+- [x] Updated PRODUCT_REQUIREMENTS_DOCUMENT.md with complete palette
 - [ ] Create reusable CSS components (buttons, cards, sections)
 - [ ] Set up typography scale
 - [ ] Create brand guidelines PDF for future reference
@@ -184,22 +191,33 @@
 - [ ] **How It Works** (/how-it-works/) - Already specified in SITE_ARCHITECTURE.md
 - [ ] **About** (/about/) - Mission, origin story, values
 - [ ] **Contact** (/contact/) - Email addresses by department
-- [ ] Review/update Privacy Policy (already exists)
-- [ ] Review/update Terms of Service (already exists)
+- [x] **Privacy Policy** - Updated with header/footer, date corrected to Oct 8, 2025
+- [x] **Terms of Service** - Updated with header/footer, date corrected to Oct 8, 2025
 
 ### 💻 Technical Implementation
 
 #### WordPress Setup (Day 4-5)
-- [ ] Upload logo files to WordPress media library
-- [ ] Upload favicon files to WordPress root via FTP/cPanel
-- [ ] Add favicon HTML tags to theme header
+- [x] Upload logo files to WordPress media library
+- [x] Upload favicon to WordPress and set as site icon
+- [x] Custom blank template created and assigned to all pages
+- [x] Template ID: `wp-custom-template-custom-template-blank`
+- [x] Nuclear CSS strategy implemented to hide WordPress theme elements
+- [x] Scripts created:
+  - `create_blank_template.py` - Core wrapper with nuclear CSS
+  - `update_all_pages_nuclear.py` - Batch page update utility
+  - `assign_blank_template_auto.py` - Template assignment automation
 - [ ] Update site title and tagline
 - [ ] Configure permalink structure (/page-name/ format)
 
 #### Homepage Build
-- [ ] Create new WordPress page "Homepage v2"
-- [ ] Assign custom blank template (already exists)
-- [ ] Build Section 1: Hero
+- [x] Homepage v1 built with basic structure
+- [x] Custom header with logo and "Take Quiz" CTA button
+- [x] Hero section with gradient background and brand colors
+- [x] Test comparison cards (TOEFL, IELTS, PTE)
+- [x] Custom footer with Privacy/Terms links
+- [x] Full Tailwind CSS integration via CDN
+- [x] Assigned custom blank template
+- [ ] Build Section 1: Hero (redesign with new messaging)
   - Add H1 with gradient text styling
   - Add subhead paragraphs
   - Create prominent CTA button (links to quiz.testselector.com)

@@ -1,0 +1,15 @@
+{
+  "primary": "#222f40",
+  "primary_dark": "#1a2430",
+  "primary_light": "#2d3f56",
+  "accent": "#3498db",
+  "success": "#27ae60",
+  "warning": "#f39c12",
+  "danger": "#e74c3c",
+  "neutral_50": "#f8f9fa",
+  "neutral_100": "#e9ecef",
+  "neutral_200": "#dee2e6",
+  "neutral_600": "#6c757d",
+  "neutral_800": "#343a40",
+  "neutral_900": "#212529"
+}

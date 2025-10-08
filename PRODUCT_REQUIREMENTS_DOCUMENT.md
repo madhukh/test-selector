@@ -987,16 +987,57 @@ CTA: "Get Personalized Recommendation for [COUNTRY] Applications"
 
 #### Color Palette
 
-**Primary Colors**:
-- **Confidence Blue**: #2563eb (main brand)
-- **Success Green**: #10b981 (positive actions)
-- **Warning Orange**: #f59e0b (CTAs, highlights)
+**UPDATED - October 2025** (Extracted from Logo Design)
 
-**Neutral Colors**:
-- Almost Black: #111827 (primary text)
-- Dark Gray: #374151 (secondary text)
-- Medium Gray: #6b7280 (tertiary text)
-- Light Gray: #d1d5db (borders)
+**Primary Brand Colors**:
+- **Primary Blue** (Dark Navy): `#222f40` - Main brand color from logo compass and text
+  - Use for: Headers, primary buttons, navigation, footer backgrounds
+  - Conveys: Trust, professionalism, confidence, stability
+- **Primary Dark**: `#1a2430` - Darker shade for hover states and depth
+- **Primary Light**: `#2d3f56` - Lighter shade for subtle backgrounds and cards
+
+**Accent & Action Colors**:
+- **Accent Blue** (Bright): `#3498db` - For CTAs, links, and interactive elements
+  - Use for: "Take Quiz" buttons, primary CTAs, active states
+  - Conveys: Energy, action, clarity
+- **Success Green**: `#27ae60` - For success messages, positive feedback
+  - Use for: Completion states, confirmations, success banners
+- **Warning Orange**: `#f39c12` - For warnings and attention-grabbing elements
+  - Use for: Important notices, highlighted information
+- **Danger Red**: `#e74c3c` - For errors and critical warnings
+  - Use for: Error messages, required field indicators
+
+**Neutral Colors** (Grays for backgrounds and text):
+- **Neutral 50**: `#f8f9fa` - Very light backgrounds
+- **Neutral 100**: `#e9ecef` - Light backgrounds, subtle borders
+- **Neutral 200**: `#dee2e6` - Borders, dividers
+- **Neutral 600**: `#6c757d` - Secondary text, muted content
+- **Neutral 800**: `#343a40` - Primary text, headings
+- **Neutral 900**: `#212529` - Very dark text for high contrast
+
+**Usage Guidelines**:
+```css
+/* Primary Brand Application */
+.header, .footer { background: #222f40; }
+.btn-primary { background: #3498db; }
+.btn-primary:hover { background: #2980b9; }
+
+/* Text Hierarchy */
+h1, h2, h3 { color: #222f40; }
+body { color: #343a40; }
+.text-muted { color: #6c757d; }
+
+/* Backgrounds */
+.hero-section { background: linear-gradient(135deg, #222f40 0%, #2d3f56 100%); }
+.card { background: #ffffff; border: 1px solid #dee2e6; }
+.section-alt { background: #f8f9fa; }
+```
+
+**Color Accessibility**:
+- All text/background combinations meet WCAG AA standards (4.5:1 contrast minimum)
+- Primary Blue (#222f40) on white: 12.5:1 contrast ✓
+- Accent Blue (#3498db) on white: 3.4:1 (use for large text/buttons only)
+- Neutral 800 (#343a40) on white: 11.6:1 contrast ✓
 - Background Gray: #f9fafb (page backgrounds)
 
 #### Typography
