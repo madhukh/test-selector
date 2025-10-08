@@ -107,99 +107,321 @@ RDS Read Replicas: (Future enhancement)
   Add when: Daily active users > 10,000
 ```
 
-## 3. Database Schema Design
+## 3. Unified Database Schema Design
+
+### Schema Overview
+
+The TestSelector.com database uses a **normalized relational schema** with PostgreSQL to support the recommendation engine. The core design uses a **many-to-many relationship** between organizations and tests via the `org_test_acceptance` bridge table, enabling accurate matching of institutions to their accepted tests.
+
+**Key Architectural Decisions**:
+- **PostgreSQL 15+** for ACID compliance and JSONB support
+- **Many-to-many relationships** for organization-test acceptance
+- **Canonical organization table** merging data from 4 test providers (TOEFL, IELTS, PTE, Duolingo)
+- **JSONB fields** for flexible metadata storage
+- **Separate tables** for qualitative test criteria and visa rules
 
 ### Core Tables Structure
 
 ```sql
--- Quiz and Lead Management
-quiz_sessions (
-  id UUID PRIMARY KEY,
-  started_at TIMESTAMP,
-  completed_at TIMESTAMP,
-  answers JSONB,  -- {q1: 'answer1', q2: 'answer2', ...}
-  user_agent TEXT,
-  ip_address INET,
-  referrer TEXT
-)
-
-leads (
-  id SERIAL PRIMARY KEY,
-  quiz_session_id UUID REFERENCES quiz_sessions,
-  email VARCHAR(255) UNIQUE NOT NULL,
-  mobile_number VARCHAR(20) NOT NULL,  -- E.164 format
-  country_code VARCHAR(3),
-  whatsapp_consent BOOLEAN DEFAULT false,
-  marketing_consent BOOLEAN DEFAULT true,
+-- 1. Organizations (Canonical Institution Database)
+-- Merged from TOEFL (14,749), IELTS, PTE, Duolingo (4,018) datasets
+CREATE TABLE organizations (
+  org_id SERIAL PRIMARY KEY,
+  canonical_name VARCHAR(500) NOT NULL,
+  org_type VARCHAR(50),  -- 'university', 'government_body', 'employer', 'professional_body'
+  country VARCHAR(100) NOT NULL,
+  region VARCHAR(100),  -- 'North America', 'Europe', 'Asia Pacific'
+  website VARCHAR(500),
+  verified_status BOOLEAN DEFAULT false,
+  data_sources JSONB,  -- {'toefl': true, 'ielts': false, 'pte': true, 'duolingo': true}
+  raw_names JSONB,  -- {'toefl': 'Stanford Univ', 'duolingo': 'Stanford University'}
+  metadata JSONB,  -- Flexible field for institution-specific data
   created_at TIMESTAMP DEFAULT NOW(),
-  lead_score INTEGER,  -- 0-100 based on quiz responses
-  goal_type VARCHAR(50)  -- 'education', 'immigration', 'professional'
-)
+  updated_at TIMESTAMP DEFAULT NOW()
+);
 
-recommendations (
-  id SERIAL PRIMARY KEY,
-  lead_id INTEGER REFERENCES leads,
-  primary_test VARCHAR(50),  -- 'TOEFL', 'IELTS', etc.
-  secondary_test VARCHAR(50),
-  confidence_score DECIMAL(3,2),  -- 0.00-1.00
-  reasons JSONB,  -- Array of reason strings
+CREATE INDEX idx_organizations_country ON organizations(country);
+CREATE INDEX idx_organizations_type ON organizations(org_type);
+CREATE INDEX idx_organizations_canonical_name ON organizations USING gin(to_tsvector('english', canonical_name));
+
+-- 2. Tests (Test Metadata)
+CREATE TABLE tests (
+  test_id SERIAL PRIMARY KEY,
+  test_name VARCHAR(50) UNIQUE NOT NULL,  -- 'TOEFL iBT', 'IELTS Academic', 'PTE Academic', 'Duolingo English Test'
+  test_category VARCHAR(50),  -- 'academic', 'general', 'professional'
+  delivery_modes JSONB,  -- ['computer', 'paper', 'online_proctored']
+  cost_by_country JSONB,  -- {'USA': 195, 'India': 185, 'UK': 200}
+  turnaround_time_days INTEGER,  -- Days to receive results
+  validity_years INTEGER DEFAULT 2,
+  score_range JSONB,  -- {'min': 0, 'max': 120} or {'min': 0, 'max': 9}
+  official_website VARCHAR(500),
+  description TEXT,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+-- 3. Organization-Test Acceptance (Many-to-Many Bridge Table)
+-- Links organizations to tests they accept
+CREATE TABLE org_test_acceptance (
+  acceptance_id SERIAL PRIMARY KEY,
+  org_id INTEGER NOT NULL REFERENCES organizations(org_id) ON DELETE CASCADE,
+  test_id INTEGER NOT NULL REFERENCES tests(test_id) ON DELETE CASCADE,
+  acceptance_status VARCHAR(20) DEFAULT 'accepted',  -- 'accepted', 'preferred', 'conditional'
+  minimum_score JSONB,  -- {'overall': 80, 'speaking': 20, 'writing': 20}
+  program_specific_requirements JSONB,  -- Different scores for different programs
+  last_verified_date DATE,
+  source_url VARCHAR(500),
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW(),
+  UNIQUE(org_id, test_id)  -- Prevent duplicate relationships
+);
+
+CREATE INDEX idx_org_test_acceptance_org ON org_test_acceptance(org_id);
+CREATE INDEX idx_org_test_acceptance_test ON org_test_acceptance(test_id);
+
+-- 4. Test Criteria (Qualitative Test Properties)
+-- One-to-one with tests table
+CREATE TABLE test_criteria (
+  criteria_id SERIAL PRIMARY KEY,
+  test_id INTEGER UNIQUE NOT NULL REFERENCES tests(test_id) ON DELETE CASCADE,
+  difficulty_level DECIMAL(3,2),  -- 0.00-1.00 (normalized difficulty)
+  suitability_scores JSONB,  -- {'academic': 0.95, 'immigration': 0.80, 'professional': 0.60}
+  speaking_mode VARCHAR(50),  -- 'human_examiner', 'ai_recorded', 'video_interview'
+  test_duration_minutes INTEGER,
+  preparation_time_recommended_hours INTEGER,
+  ai_scoring BOOLEAN DEFAULT false,
+  same_day_results BOOLEAN DEFAULT false,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- 5. Visa Rules (Immigration Eligibility)
+CREATE TABLE visa_rules (
+  rule_id SERIAL PRIMARY KEY,
+  country VARCHAR(100) NOT NULL,
+  visa_type VARCHAR(100) NOT NULL,  -- 'Skilled Worker', 'Student Visa', 'Express Entry'
+  accepted_tests JSONB,  -- [1, 2, 4] (test_ids)
+  minimum_scores JSONB,  -- {'IELTS': {'overall': 6.5}, 'TOEFL': {'overall': 90}}
+  point_values JSONB,  -- Points awarded for different score bands
+  special_requirements TEXT,
+  effective_date DATE,
+  expiration_date DATE,
+  source_url VARCHAR(500),
+  created_at TIMESTAMP DEFAULT NOW(),
+  UNIQUE(country, visa_type)
+);
+
+CREATE INDEX idx_visa_rules_country ON visa_rules(country);
+
+-- 6. User Profiles (Quiz Data Capture)
+CREATE TABLE user_profiles (
+  profile_id SERIAL PRIMARY KEY,
+  quiz_session_id UUID UNIQUE NOT NULL,
+  lead_id INTEGER REFERENCES leads(id),  -- Links to existing leads table
+  goal_type VARCHAR(50),  -- 'education', 'immigration', 'professional'
+  destination_country VARCHAR(100),
+  timeline_months INTEGER,
+  budget_usd INTEGER,
+  english_level VARCHAR(20),  -- 'beginner', 'intermediate', 'advanced'
+  preferences JSONB,  -- {'format': 'computer', 'speed': 'fast_results', 'difficulty': 'moderate'}
+  target_institutions JSONB,  -- [org_id, org_id, ...] if user specified
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- 7. Recommendations (Results & Analytics)
+CREATE TABLE recommendations (
+  recommendation_id SERIAL PRIMARY KEY,
+  profile_id INTEGER REFERENCES user_profiles(profile_id),
+  ranked_tests JSONB,  -- [{'test_id': 1, 'rank': 1, 'score': 0.92}, {'test_id': 2, 'rank': 2, 'score': 0.85}]
+  confidence_scores JSONB,  -- Confidence per test recommendation
+  rationale JSONB,  -- Explanation for each test recommendation
+  institutions_matched INTEGER,  -- Count of institutions accepting recommended test
   partner_courses_shown JSONB,  -- IDs of partner courses displayed
   created_at TIMESTAMP DEFAULT NOW()
-)
+);
 
--- Partner Management
-partner_courses (
-  id SERIAL PRIMARY KEY,
-  partner_name VARCHAR(100),  -- 'Galvanize', 'ETS'
-  course_name VARCHAR(255),
-  test_type VARCHAR(50),
-  price DECIMAL(10,2),
-  discount_percentage INTEGER,
-  commission_rate DECIMAL(4,2),  -- 0.20 for 20%
-  landing_url TEXT,
-  features JSONB,  -- ['Live Classes', 'Mock Tests', ...]
-  is_active BOOLEAN DEFAULT true
-)
+CREATE INDEX idx_recommendations_profile ON recommendations(profile_id);
 
-partner_clicks (
-  id SERIAL PRIMARY KEY,
-  lead_id INTEGER REFERENCES leads,
-  partner_course_id INTEGER REFERENCES partner_courses,
-  clicked_at TIMESTAMP DEFAULT NOW(),
-  converted BOOLEAN DEFAULT false,
-  commission_earned DECIMAL(10,2)
-)
+-- 8. Integration Partners (CRM & Analytics)
+CREATE TABLE integration_partners (
+  partner_id SERIAL PRIMARY KEY,
+  partner_name VARCHAR(100) NOT NULL,  -- 'Galvanize', 'ETS', 'British Council'
+  partner_type VARCHAR(50),  -- 'test_prep', 'test_provider', 'university_placement'
+  api_endpoint VARCHAR(500),
+  api_key_encrypted TEXT,
+  commission_structure JSONB,  -- {'type': 'percentage', 'rate': 0.25} or {'type': 'flat', 'amount': 10}
+  courses JSONB,  -- Course offerings with pricing and features
+  is_active BOOLEAN DEFAULT true,
+  created_at TIMESTAMP DEFAULT NOW()
+);
 
--- Test and Requirements Data
-tests (
-  id SERIAL PRIMARY KEY,
-  name VARCHAR(50),  -- 'TOEFL', 'IELTS'
-  current_version VARCHAR(20),
-  format_options JSONB,  -- ['iBT', 'Home Edition', 'Paper']
-  pricing_range VARCHAR(50),  -- '$195-245'
-  validity_years INTEGER DEFAULT 2
-)
-
-test_requirements (
-  id SERIAL PRIMARY KEY,
-  country VARCHAR(100),
-  purpose VARCHAR(50),  -- 'education', 'immigration', 'professional'
-  test_id INTEGER REFERENCES tests,
-  minimum_score JSONB,  -- {overall: 80, speaking: 20, ...}
-  notes TEXT
-)
+-- Supporting Tables (Existing)
+-- quiz_sessions, leads, partner_clicks remain unchanged
+-- These tables support the lead capture and conversion tracking workflow
 ```
 
 ### Indexing Strategy
 
 ```sql
--- Performance-critical indexes
+-- Performance-critical indexes for unified schema
+CREATE INDEX idx_organizations_country ON organizations(country);
+CREATE INDEX idx_organizations_type ON organizations(org_type);
+CREATE INDEX idx_organizations_canonical_name ON organizations USING gin(to_tsvector('english', canonical_name));
+CREATE INDEX idx_org_test_acceptance_org ON org_test_acceptance(org_id);
+CREATE INDEX idx_org_test_acceptance_test ON org_test_acceptance(test_id);
+CREATE INDEX idx_visa_rules_country ON visa_rules(country);
+CREATE INDEX idx_recommendations_profile ON recommendations(profile_id);
+
+-- Legacy indexes (for existing lead capture workflow)
 CREATE INDEX idx_leads_email ON leads(email);
 CREATE INDEX idx_leads_created ON leads(created_at DESC);
 CREATE INDEX idx_quiz_sessions_completed ON quiz_sessions(completed_at);
 CREATE INDEX idx_partner_clicks_lead ON partner_clicks(lead_id);
-CREATE INDEX idx_recommendations_lead ON recommendations(lead_id);
 ```
+
+### ETL Pipeline for Data Unification
+
+The database is populated via an ETL (Extract-Transform-Load) pipeline that merges institution data from 4 test providers into the canonical `organizations` and `org_test_acceptance` tables.
+
+**ETL Pipeline Stages:**
+
+```python
+# Stage 1: Extract - Load raw scraped data
+def load_raw_datasets():
+    """
+    Load institution data from 4 test providers (ALL COMPLETED ✅)
+    Sources:
+    - TOEFL: outputs/toefl_di_programs_fy26_successful.csv (14,749 records)
+    - IELTS: outputs/ielts_orgs_canonical.csv (12,608 records)
+    - Duolingo: outputs/duolingo_orgs_canonical.csv (4,018 records)
+    - PTE: outputs/pte_organizations.csv (3,894 records)
+    Total: 35,269 raw records
+    """
+    datasets = {
+        'toefl': pd.read_csv('outputs/toefl_di_programs_fy26_successful.csv'),
+        'ielts': pd.read_csv('outputs/ielts_orgs_canonical.csv'),
+        'duolingo': pd.read_csv('outputs/duolingo_orgs_canonical.csv'),
+        'pte': pd.read_csv('outputs/pte_organizations.csv')
+    }
+
+    logger.info(f"Loaded datasets:")
+    logger.info(f"  TOEFL: {len(datasets['toefl'])} records")
+    logger.info(f"  IELTS: {len(datasets['ielts'])} records")
+    logger.info(f"  Duolingo: {len(datasets['duolingo'])} records")
+    logger.info(f"  PTE: {len(datasets['pte'])} records")
+    logger.info(f"  Total: {sum(len(df) for df in datasets.values())} records")
+
+    return datasets
+
+# Stage 2: Transform - Fuzzy match and deduplicate
+def merge_institution_names(datasets):
+    """
+    Use fuzzy matching to identify same institutions across datasets
+    Techniques:
+    - Levenshtein distance for name similarity
+    - Country-based grouping to reduce false matches
+    - Manual review for ambiguous cases (e.g., "MIT" vs "Manipal Institute of Technology")
+
+    Output: Canonical organization list with source mappings
+    """
+    from fuzzywuzzy import fuzz
+
+    # Group by country first
+    all_institutions = []
+    for source, df in datasets.items():
+        for _, row in df.iterrows():
+            all_institutions.append({
+                'source': source,
+                'raw_name': row['organisation_name'],
+                'country': row.get('country', row.get('location_text'))
+            })
+
+    # Fuzzy match within same country
+    canonical_orgs = fuzzy_deduplicate(all_institutions, threshold=85)
+    return canonical_orgs
+
+# Stage 3: Load - Populate organizations table
+def populate_organizations_table(canonical_orgs):
+    """
+    Insert deduplicated organizations into database
+    """
+    for org in canonical_orgs:
+        db.execute("""
+            INSERT INTO organizations (
+                canonical_name, country, data_sources, raw_names, org_type
+            ) VALUES (%s, %s, %s, %s, %s)
+        """, [
+            org['canonical_name'],
+            org['country'],
+            json.dumps(org['sources']),  # {'toefl': true, 'duolingo': true}
+            json.dumps(org['raw_names']),  # {'toefl': 'Stanford Univ', 'duolingo': 'Stanford University'}
+            infer_org_type(org['canonical_name'])
+        ])
+
+# Stage 4: Populate org_test_acceptance bridge table
+def populate_test_acceptance():
+    """
+    Create many-to-many relationships
+    If institution appears in TOEFL dataset → accepts TOEFL
+    If institution appears in IELTS dataset → accepts IELTS
+    """
+    for org_id, sources in org_source_mappings.items():
+        for test_source in sources:
+            test_id = get_test_id(test_source)  # TOEFL → 1, IELTS → 2, etc.
+            db.execute("""
+                INSERT INTO org_test_acceptance (org_id, test_id, acceptance_status)
+                VALUES (%s, %s, 'accepted')
+            """, [org_id, test_id])
+
+# Stage 5: Populate test metadata
+def populate_test_metadata():
+    """
+    Insert 4 major tests with metadata
+    """
+    tests = [
+        {
+            'name': 'TOEFL iBT',
+            'category': 'academic',
+            'delivery_modes': ['computer', 'online_proctored'],
+            'cost_by_country': {'USA': 195, 'India': 185, 'global': 195},
+            'turnaround_days': 6,
+            'score_range': {'min': 0, 'max': 120}
+        },
+        {
+            'name': 'IELTS Academic',
+            'category': 'academic',
+            'delivery_modes': ['computer', 'paper'],
+            'cost_by_country': {'USA': 245, 'India': 225, 'UK': 200},
+            'turnaround_days': 13,
+            'score_range': {'min': 0, 'max': 9}
+        },
+        # ... PTE, Duolingo
+    ]
+    for test in tests:
+        db.insert_test(test)
+
+# Stage 6: Validation and quality checks
+def validate_etl_results():
+    """
+    Ensure data quality after ETL
+    """
+    checks = [
+        ('organizations count', 'SELECT COUNT(*) FROM organizations'),
+        ('acceptance relationships', 'SELECT COUNT(*) FROM org_test_acceptance'),
+        ('orphaned records', 'SELECT COUNT(*) FROM org_test_acceptance WHERE org_id NOT IN (SELECT org_id FROM organizations)'),
+        ('coverage check', 'SELECT test_id, COUNT(*) FROM org_test_acceptance GROUP BY test_id')
+    ]
+    run_quality_checks(checks)
+```
+
+**ETL Output Metrics**:
+- **Total raw records**: 35,269 (TOEFL 14,749 + IELTS 12,608 + Duolingo 4,018 + PTE 3,894)
+- **Expected unique organizations**: ~25,000-28,000 (after deduplication via fuzzy matching)
+- **Expected acceptance relationships**: ~35,000+ (each org accepts 1-4 tests on average)
+- **TOEFL coverage**: 14,749 institutions
+- **IELTS coverage**: 12,608 organizations (Education, Employer, Government)
+- **Duolingo coverage**: 4,018 institutions
+- **PTE coverage**: 3,894 institutions
 
 ## 4. API Design & Endpoints
 
@@ -372,46 +594,196 @@ function embedZohoForm(sessionId) {
 }
 ```
 
-### Recommendation Algorithm with Partner Matching
+### Recommendation Algorithm Using Unified Schema
+
+The recommendation engine queries the unified database schema to generate personalized test recommendations based on user profile data and institutional acceptance patterns.
 
 ```python
-def generate_recommendations(session_data, lead_data):
-    # Calculate test scores
+def generate_recommendations(user_profile: UserProfile) -> List[TestRecommendation]:
+    """
+    Generate test recommendations using unified database schema
+
+    Scoring Algorithm (Composite Score from 6 factors):
+    1. Coverage Score (40%): Percentage of target institutions accepting test
+    2. Eligibility Score (25%): Immigration point optimization
+    3. Speed Score (15%): Results turnaround vs timeline
+    4. Cost Score (10%): Test fees vs budget
+    5. Difficulty Score (5%): Test difficulty vs English level
+    6. Format Score (5%): Match between test format and preference
+    """
+
+    # Stage 1: Fetch user's target institutions
+    target_orgs = get_target_institutions(
+        country=user_profile.destination_country,
+        goal_type=user_profile.goal_type
+    )
+
+    # Stage 2: Calculate Coverage Score for each test
     test_scores = {}
-    for test in AVAILABLE_TESTS:
-        score = calculate_test_score(test, session_data)
-        test_scores[test] = score
+    for test in get_all_tests():
+        # Query org_test_acceptance bridge table
+        institutions_accepting = db.execute("""
+            SELECT COUNT(DISTINCT ota.org_id)
+            FROM org_test_acceptance ota
+            JOIN organizations o ON ota.org_id = o.org_id
+            WHERE ota.test_id = %s
+              AND o.country = %s
+              AND o.org_type = 'university'
+        """, [test.test_id, user_profile.destination_country])
 
-    # Sort by score
-    ranked_tests = sorted(test_scores.items(), key=lambda x: x[1], reverse=True)
+        coverage_score = institutions_accepting / len(target_orgs) if target_orgs else 0
 
-    # Get top 2 recommendations
-    recommendations = []
-    for test_name, score in ranked_tests[:2]:
-        # Find matching partner courses
-        partner_courses = find_partner_courses(
-            test=test_name,
-            budget=session_data.get('budget'),
-            timeline=session_data.get('timeline')
+        # Stage 3: Calculate Eligibility Score (visa/immigration)
+        eligibility_score = calculate_eligibility_score(
+            test_id=test.test_id,
+            country=user_profile.destination_country,
+            goal_type=user_profile.goal_type
         )
 
-        # Optimize partner selection for revenue
-        optimized_courses = optimize_partner_selection(
-            courses=partner_courses,
-            lead_score=lead_data.lead_score,
-            max_courses=3
+        # Stage 4: Calculate Speed Score
+        test_criteria = get_test_criteria(test.test_id)
+        speed_score = calculate_speed_score(
+            turnaround_days=test.turnaround_time_days,
+            timeline_months=user_profile.timeline_months
+        )
+
+        # Stage 5: Calculate Cost Score
+        test_cost = test.cost_by_country.get(user_profile.destination_country, test.cost_by_country.get('global'))
+        cost_score = calculate_cost_score(test_cost, user_profile.budget_usd)
+
+        # Stage 6: Calculate Difficulty Score
+        difficulty_score = calculate_difficulty_score(
+            test_difficulty=test_criteria.difficulty_level,
+            user_english_level=user_profile.english_level
+        )
+
+        # Stage 7: Calculate Format Score
+        format_score = calculate_format_score(
+            delivery_modes=test.delivery_modes,
+            user_preference=user_profile.preferences.get('format')
+        )
+
+        # Composite Score (weighted average)
+        composite_score = (
+            0.40 * coverage_score +
+            0.25 * eligibility_score +
+            0.15 * speed_score +
+            0.10 * cost_score +
+            0.05 * difficulty_score +
+            0.05 * format_score
+        )
+
+        test_scores[test] = {
+            'composite_score': composite_score,
+            'coverage_score': coverage_score,
+            'institutions_matched': institutions_accepting,
+            'breakdown': {
+                'coverage': coverage_score,
+                'eligibility': eligibility_score,
+                'speed': speed_score,
+                'cost': cost_score,
+                'difficulty': difficulty_score,
+                'format': format_score
+            }
+        }
+
+    # Stage 8: Rank tests by composite score
+    ranked_tests = sorted(
+        test_scores.items(),
+        key=lambda x: x[1]['composite_score'],
+        reverse=True
+    )
+
+    # Stage 9: Generate rationale for top 2 tests
+    recommendations = []
+    for test, scores in ranked_tests[:2]:
+        rationale = generate_rationale(
+            test=test,
+            scores=scores,
+            user_profile=user_profile
+        )
+
+        # Stage 10: Find matching partner courses
+        partner_courses = find_partner_courses(
+            test_id=test.test_id,
+            budget=user_profile.budget_usd,
+            timeline=user_profile.timeline_months
         )
 
         recommendations.append({
-            'test': test_name,
-            'confidence': score,
-            'reasons': generate_reasons(test_name, session_data),
-            'partner_courses': optimized_courses
+            'test': test,
+            'confidence': scores['composite_score'],
+            'institutions_matched': scores['institutions_matched'],
+            'rationale': rationale,
+            'score_breakdown': scores['breakdown'],
+            'partner_courses': optimize_partner_selection(partner_courses, max_courses=3)
         })
 
     return recommendations
 
-def optimize_partner_selection(courses, lead_score, max_courses=3):
+
+def calculate_eligibility_score(test_id: int, country: str, goal_type: str) -> float:
+    """
+    Calculate eligibility score based on visa rules
+    """
+    if goal_type != 'immigration':
+        return 0.5  # Neutral score for non-immigration goals
+
+    # Query visa_rules table
+    visa_rules = db.execute("""
+        SELECT accepted_tests, point_values
+        FROM visa_rules
+        WHERE country = %s
+          AND visa_type LIKE %s
+    """, [country, f'%{goal_type}%'])
+
+    if not visa_rules:
+        return 0.5  # No specific rules found
+
+    # Check if test is in accepted list
+    if test_id in visa_rules.accepted_tests:
+        # Higher score if test awards more points
+        point_value = visa_rules.point_values.get(str(test_id), 0)
+        max_points = max(visa_rules.point_values.values())
+        return 0.5 + (0.5 * (point_value / max_points))  # 0.5-1.0 range
+
+    return 0.0  # Test not accepted for this visa type
+
+
+def generate_rationale(test, scores, user_profile) -> List[str]:
+    """
+    Generate transparent explanation for recommendation
+    """
+    rationale = []
+
+    # Coverage reason
+    if scores['coverage_score'] > 0.7:
+        rationale.append(
+            f"Accepted by {scores['institutions_matched']} universities in {user_profile.destination_country}"
+        )
+
+    # Eligibility reason
+    if scores['breakdown']['eligibility'] > 0.7 and user_profile.goal_type == 'immigration':
+        rationale.append(
+            f"Preferred for {user_profile.destination_country} immigration applications"
+        )
+
+    # Speed reason
+    if scores['breakdown']['speed'] > 0.7:
+        rationale.append(
+            f"Results available in {test.turnaround_time_days} days - fits your {user_profile.timeline_months}-month timeline"
+        )
+
+    # Cost reason
+    if scores['breakdown']['cost'] > 0.7:
+        rationale.append(
+            f"Within your budget at ${test.cost_by_country.get(user_profile.destination_country, 'N/A')}"
+        )
+
+    return rationale
+
+
+def optimize_partner_selection(courses: List[PartnerCourse], max_courses: int = 3) -> List[PartnerCourse]:
     """
     Balance relevance with commission rate for revenue optimization
     """
@@ -421,14 +793,16 @@ def optimize_partner_selection(courses, lead_score, max_courses=3):
         commission_weight = 0.4
 
         course['optimization_score'] = (
-            relevance_weight * course['relevance_score'] +
-            commission_weight * course['commission_rate']
+            relevance_weight * course.get('relevance_score', 0.5) +
+            commission_weight * (course.get('commission_rate', 0) / 0.3)  # Normalize to 0-1
         )
 
     # Sort by optimization score and return top courses
-    return sorted(courses,
-                 key=lambda x: x['optimization_score'],
-                 reverse=True)[:max_courses]
+    return sorted(
+        courses,
+        key=lambda x: x['optimization_score'],
+        reverse=True
+    )[:max_courses]
 ```
 
 ## 6. WordPress Integration
@@ -809,9 +1183,45 @@ Tier 3 - Emerging Markets:
   - Sweden: Work permits
 ```
 
-### Data Collection Pipeline (IMPLEMENTED ✅)
+### Data Collection Pipeline (EXPANDED ✅)
 
 ```python
+# scripts/duolingo_scrape_accepting_institutions.py - PRODUCTION READY
+class DuolingoScraper:
+    """
+    Production web scraper for Duolingo English Test accepting institutions
+
+    COMPLETED: October 2025
+    - 4,018 unique institutions extracted
+    - 100% success rate (all 403 pages scraped)
+    - Playwright-based with pagination handling
+    - Rate limiting: 2-4 second delays between page clicks
+    - Output: JSONL and CSV files with deduplication
+    - Execution Time: 44.8 minutes for full scrape
+    """
+    BASE_URL = "https://englishtest.duolingo.com/test_takers/accepting_institutions"
+    DELAY_MIN = 2
+    DELAY_MAX = 4
+
+    def __init__(self, pilot_mode=False, pilot_scrolls=10, manual_selectors=None):
+        self.crawl_run_id = str(uuid.uuid4())
+        self.seen_institutions = set()
+        self.manual_selectors = manual_selectors or {
+            'card': 'div._2uvgE',
+            'name': 'h3._2PQ62',
+            'location': 'p.MXncZ'
+        }
+
+    def click_next_page(self):
+        """
+        Click pagination button to load next page
+        - 403 total pages
+        - Right arrow SVG detection
+        - Automatic wait after click
+        """
+        # Implementation in scripts/duolingo_scrape_accepting_institutions.py
+        pass
+
 # stagehand-workflow/ets_scraper.py - PRODUCTION READY
 class TOEFLScraper:
     """
@@ -846,15 +1256,16 @@ class TOEFLScraper:
         # Implementation details in stagehand-workflow/ets_scraper.py
         pass
 
-# Automated scraping infrastructure (EXPANDED)
+# Automated scraping infrastructure (ALL 4 TESTS COMPLETED ✅)
 class DataCollector:
     def __init__(self):
         self.scrapers = {
             'toefl': TOEFLScraper(),        # ✅ COMPLETED - 14,749 records
-            'ielts': IELTSScraper(),        # 🚧 IN PROGRESS
-            'universities': UniversityScraper(),  # PLANNED
-            'immigration': ImmigrationScraper()   # PLANNED
+            'ielts': IELTSScraper(),        # ✅ COMPLETED - 12,608 records
+            'duolingo': DuolingoScraper(),  # ✅ COMPLETED - 4,018 records
+            'pte': PTEScraper(),            # ✅ COMPLETED - 3,894 records
         }
+        # Total: 35,269 raw records across 4 test providers
 
     def collect_all(self):
         """Daily automated collection"""
@@ -871,7 +1282,7 @@ class DataCollector:
         pass
 ```
 
-**Data Collection Infrastructure**:
+**Data Collection Infrastructure** (ALL COMPLETED ✅):
 
 1. **TOEFL Scraper (stagehand-workflow/ets_scraper.py)** ✅
    - **Status**: Production-ready, completed October 2025
@@ -886,22 +1297,58 @@ class DataCollector:
    - **Output Format**: CSV with DI Code, Org Name, Type, Country, Official ETS Name
    - **Execution Time**: ~40 hours for complete dataset
 
-2. **Batch Merger (stagehand-workflow/merge_batches.py)** ✅
-   - Combines 16 individual batch files
+2. **Duolingo Scraper (scripts/duolingo_scrape_accepting_institutions.py)** ✅
+   - **Status**: Production-ready, completed October 2025
+   - **Records**: 4,018 unique institutions
+   - **Technology**: Playwright + pagination handling
+   - **Features**:
+     - Pagination-based scraping (403 pages)
+     - Obfuscated CSS class handling
+     - Manual selector override capability
+     - Deduplication by (name, location) tuple
+     - JSONL and CSV output formats
+     - Pilot mode for testing
+   - **Output Files**:
+     - `outputs/duolingo_orgs_canonical.csv` (4,018 deduplicated records)
+     - `outputs/mappings/duolingo_orgs_raw.jsonl` (raw scrape data)
+     - `outputs/mappings/duolingo_orgs_raw.csv` (raw scrape data)
+   - **Execution Time**: 44.8 minutes for full scrape (all 403 pages)
+
+3. **IELTS Scraper (scripts/ielts_scrape_who_accepts.py)** ✅
+   - **Status**: Production-ready, completed October 2025
+   - **Records**: 12,608 unique organizations
+   - **Technology**: Playwright + pagination handling
+   - **Features**:
+     - Pagination-based scraping (1,577 pages, 8 cards per page)
+     - Organization type classification (Education, Employer, Government)
+     - Comprehensive location parsing (city, state, country)
+     - Retry logic (3 attempts per page)
+     - Rate limiting (2-4 second delays)
+     - JSONL and CSV output formats
+   - **Output Files**:
+     - `outputs/ielts_orgs_canonical.csv` (12,608 deduplicated records)
+     - `outputs/mappings/ielts_orgs_raw.jsonl` (raw scrape data)
+     - `outputs/mappings/ielts_orgs_raw.csv` (raw scrape data)
+   - **CSS Selectors**: `.organisation-card`, `.organisation-card__title`, `.organisation-card__address-wrapper-*`
+
+4. **PTE Scraper** ✅
+   - **Status**: Completed October 2025
+   - **Records**: 3,894 organizations
+   - **Output Files**:
+     - `outputs/pte_organizations.csv` (3,894 records)
+   - **Coverage**: Global institutions (AUS, GBR, USA, CAN, FIN, NZL, etc.)
+
+5. **Batch Merger (stagehand-workflow/merge_batches.py)** ✅
+   - Combines 16 individual batch files (TOEFL)
    - Splits into successful/failed records
    - Generates data quality reports
    - Logs: Timestamp, record counts, success rates
 
-3. **Progress Monitor (stagehand-workflow/check_progress.sh)** ✅
+6. **Progress Monitor (stagehand-workflow/check_progress.sh)** ✅
    - Real-time batch progress tracking
    - ETA calculations based on current pace
    - Success rate monitoring
    - Batch-specific regex patterns
-
-4. **IELTS Analyzer (stagehand-workflow/ielts_analyzer.py)** 🚧
-   - Page structure analysis for IELTS.org
-   - Preparation for IELTS organization scraping
-   - Similar approach to ETS scraper
 
 ### Test Format Change Management
 

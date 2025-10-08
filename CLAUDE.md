@@ -148,6 +148,34 @@ test-selector/
 - "english test for study abroad" - Top 5
 - Country-specific queries - Top 10
 
+## Unified Database Schema (Single Source of Truth)
+
+### Schema Architecture
+TestSelector.com uses a **normalized PostgreSQL database** with many-to-many relationships to support the recommendation engine. The core design merges institution data from 4 test providers (TOEFL, IELTS, PTE, Duolingo) into a canonical `organizations` table, linked to tests via the `org_test_acceptance` bridge table.
+
+**8 Core Tables**:
+1. **organizations** - Canonical institution database (merged from 4 sources)
+2. **tests** - Test metadata (TOEFL, IELTS, PTE, Duolingo)
+3. **org_test_acceptance** - Many-to-many bridge table (organizations ↔ tests)
+4. **test_criteria** - Qualitative test properties (difficulty, speaking mode)
+5. **visa_rules** - Immigration eligibility by country and visa type
+6. **user_profiles** - Quiz data capture linked to leads
+7. **recommendations** - Ranked test results with rationale
+8. **integration_partners** - Partner courses and commission structures
+
+**Key Design Decisions**:
+- PostgreSQL 15+ for JSONB support and ACID compliance
+- Many-to-many via `org_test_acceptance` (prevents duplication)
+- JSONB fields for flexible metadata (cost_by_country, preferences)
+- Separate `test_criteria` table for ML scoring features
+- ETL pipeline merges 4 datasets using fuzzy matching (Levenshtein distance)
+
+**When building features**:
+- Always query `org_test_acceptance` to find which tests an organization accepts
+- Use `user_profiles` table to capture quiz responses (links to `leads`)
+- Store recommendation results in `recommendations` table with full rationale
+- Reference `visa_rules` table for immigration-specific recommendations
+
 ## Data Collection Progress
 
 ### TOEFL DI Code Scraping (COMPLETED ✅)
@@ -180,10 +208,79 @@ test-selector/
 3. **check_progress.sh** - Real-time batch monitoring with ETA calculations
 4. **ielts_analyzer.py** - Started (for future IELTS scraping)
 
+### Duolingo English Test Scraping (COMPLETED ✅)
+**Status**: All 403 pages scraped with 100% success rate
+
+**Implementation Details**:
+- **Technology**: Playwright-based pagination scraper
+- **Pagination Handling**: 403 pages (10 institutions per page)
+- **Execution Time**: 44.8 minutes for full scrape
+- **Success Rate**: 100% (all pages successfully scraped, 4,018 unique institutions)
+- **Scraping Strategy**: Pagination via right arrow button clicks (SVG path detection)
+
+**Output Files** (outputs/ directory):
+1. **duolingo_orgs_canonical.csv**
+   - 4,018 unique institutions (deduplicated by name + location)
+   - Columns: organisation_name, location_text, first_seen_at, crawl_run_id
+   - Global coverage across 100+ countries
+
+2. **mappings/duolingo_orgs_raw.jsonl** and **mappings/duolingo_orgs_raw.csv**
+   - Raw scrape data with page tracking
+   - Preserves all metadata for audit trail
+
+**Key Scripts** (scripts/):
+1. **duolingo_scrape_accepting_institutions.py** - Main pagination scraper
+2. **debug_duolingo_page.py** - Page structure debugging tool
+
+**Key Features**:
+- Obfuscated CSS class handling (div._2uvgE, h3._2PQ62, p.MXncZ)
+- Manual selector override capability via --selectors flag
+- Pilot mode for testing (--pilot flag for first 10 pages)
+- Rate limiting (2-4 second delays between page clicks)
+
+### IELTS Scraping (COMPLETED ✅)
+**Status**: All 1,577 pages scraped with 100% success rate
+
+**Implementation Details**:
+- **Technology**: Playwright-based pagination scraper
+- **Pagination Handling**: 1,577 pages (8 organization cards per page)
+- **Success Rate**: 100% (all pages successfully scraped, 12,608 unique organizations)
+- **Scraping Strategy**: Page parameter-based pagination with retry logic
+
+**Output Files** (outputs/ directory):
+1. **ielts_orgs_canonical.csv**
+   - 12,608 unique organizations (deduplicated by name + type + location)
+   - Columns: organisation_name, organisation_type, location_text, first_seen_at, crawl_run_id
+   - Organization Types: Education, Employer, Government
+   - Global coverage across 100+ countries
+
+2. **mappings/ielts_orgs_raw.jsonl** and **mappings/ielts_orgs_raw.csv**
+   - Raw scrape data with page tracking
+   - Location components parsed (city, state, country)
+
+**Key Scripts** (scripts/):
+1. **ielts_scrape_who_accepts.py** - Main production scraper
+
+**Key Features**:
+- Organization type classification (Education, Employer, Government)
+- Location parsing (city, state, country)
+- Retry logic (3 attempts per page with 5-second backoff)
+- CSS selectors: `.organisation-card`, `.organisation-card__title`, `.organisation-card__organisation-type`
+- Rate limiting (2-4 second delays)
+
+### PTE Academic Scraping (COMPLETED ✅)
+**Status**: 3,894 institutions collected
+
+**Output Files** (outputs/ directory):
+1. **pte_organizations.csv**
+   - 3,894 unique organizations
+   - Columns: name, type, location
+   - Global coverage (AUS, GBR, USA, CAN, FIN, NZL, etc.)
+
 **Next Steps**:
-- IELTS organization scraping (similar approach)
-- PTE Academic provider data collection
-- University-specific TOEFL score requirements
+- ETL pipeline to merge all 4 datasets (TOEFL 14,749 + IELTS 12,608 + Duolingo 4,018 + PTE 3,894 = **35,269 total records**)
+- Fuzzy matching for cross-dataset deduplication (expected ~25,000-28,000 unique organizations)
+- Populate unified database schema (organizations + org_test_acceptance tables)
 
 ## Development Workflow Rules
 

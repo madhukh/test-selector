@@ -60,15 +60,50 @@
 
 ### Day 3: Database Schema & Data Pipeline Setup
 
-#### PostgreSQL Database Design
+#### Unified PostgreSQL Database Schema
+**Core Schema (Normalized with Many-to-Many Relationships)**:
+- 🔴 Create organizations table (canonical institution database)
+  - ⏳ Fields: org_id, canonical_name, org_type, country, region, website
+  - ⏳ JSONB fields: data_sources, raw_names, metadata
+  - ⏳ Indexes: country, org_type, full-text search on canonical_name
+- 🔴 Create tests table (test metadata)
+  - ⏳ Fields: test_id, test_name, test_category, delivery_modes
+  - ⏳ JSONB fields: cost_by_country, score_range
+  - ⏳ Fields: turnaround_time_days, validity_years
+- 🔴 Create org_test_acceptance table (many-to-many bridge)
+  - ⏳ Fields: acceptance_id, org_id, test_id, acceptance_status
+  - ⏳ JSONB fields: minimum_score, program_specific_requirements
+  - ⏳ Unique constraint: (org_id, test_id)
+  - ⏳ Indexes: org_id, test_id
+- 🔴 Create test_criteria table (qualitative properties)
+  - ⏳ Fields: criteria_id, test_id, difficulty_level, speaking_mode
+  - ⏳ JSONB field: suitability_scores
+  - ⏳ Fields: test_duration_minutes, preparation_time_recommended_hours
+- 🔴 Create visa_rules table (immigration eligibility)
+  - ⏳ Fields: rule_id, country, visa_type, effective_date
+  - ⏳ JSONB fields: accepted_tests, minimum_scores, point_values
+  - ⏳ Index: country
+- 🔴 Create user_profiles table (quiz data capture)
+  - ⏳ Fields: profile_id, quiz_session_id, lead_id, goal_type
+  - ⏳ Fields: destination_country, timeline_months, budget_usd
+  - ⏳ JSONB fields: preferences, target_institutions
+- 🔴 Create recommendations table (results & analytics)
+  - ⏳ Fields: recommendation_id, profile_id, institutions_matched
+  - ⏳ JSONB fields: ranked_tests, confidence_scores, rationale, partner_courses_shown
+- 🔴 Create integration_partners table (CRM & analytics)
+  - ⏳ Fields: partner_id, partner_name, partner_type, api_endpoint
+  - ⏳ JSONB fields: commission_structure, courses
+
+**Legacy Tables (Existing Lead Capture Workflow)**:
 - 🔴 Create quiz_sessions table with JSONB answers field
 - 🔴 Create leads table with email, mobile_number, whatsapp_consent
-- 🔴 Create recommendations table with partner_courses_shown tracking
 - 🔴 Create partner_courses table with commission rates
 - 🔴 Create partner_clicks table for conversion tracking
-- 🔴 Create test_requirements table for country/purpose mapping
-- ⏳ Set up database indexes for performance
+
+**Database Administration**:
+- ⏳ Set up all database indexes for performance
 - ⏳ Create database backup procedures
+- ⏳ Configure PostgreSQL 15+ with JSONB support
 
 #### Data Collection Infrastructure
 - ✅ Implement TOEFL scraper (including Jan 2025 format changes)
@@ -78,14 +113,61 @@
   - ✅ Output files in outputs/ directory
   - ✅ Merge script (merge_batches.py) completed
   - ✅ Progress monitoring (check_progress.sh)
-- 🚧 Implement IELTS scraper (Academic vs General)
-  - ✅ Page structure analyzer (ielts_analyzer.py) created
-  - ⏳ Full scraper implementation pending
-- ⏳ Implement PTE Academic scraper
-- ⏳ Implement Duolingo English Test scraper
+- ✅ Implement Duolingo English Test scraper
+  - ✅ Production scraper in scripts/duolingo_scrape_accepting_institutions.py
+  - ✅ Pagination handling (403 pages scraped)
+  - ✅ 100% success rate (4,018 unique institutions)
+  - ✅ Deduplication by (name, location) tuple
+  - ✅ JSONL and CSV output formats
+  - ✅ Pilot mode and manual selector override capability
+  - ✅ Execution time: 44.8 minutes for full scrape
+- ✅ Implement IELTS scraper (Academic vs General)
+  - ✅ Production scraper in scripts/ielts_scrape_who_accepts.py
+  - ✅ Pagination handling (1,577 pages scraped, 8 cards per page)
+  - ✅ 100% success rate (12,608 unique organizations)
+  - ✅ Organization type classification (Education, Employer, Government)
+  - ✅ Location parsing (city, state, country)
+  - ✅ JSONL and CSV output formats
+  - ✅ Retry logic and rate limiting
+- ✅ Implement PTE Academic scraper
+  - ✅ 3,894 organizations collected
+  - ✅ Output file: outputs/pte_organizations.csv
+  - ✅ Global coverage (AUS, GBR, USA, CAN, FIN, NZL, etc.)
 - 🔴 Create test_format_versions table for tracking changes
 - ⏳ Set up daily automated scraping cron jobs
 - ✅ Implement data validation pipeline (built into scrapers)
+
+#### ETL Pipeline Implementation
+**Data Unification Pipeline (Merge 4 Test Datasets)** - ALL DATA COLLECTED ✅:
+- ⏳ Stage 1: Extract - Load raw scraped data
+  - ✅ TOEFL dataset ready (14,749 records)
+  - ✅ IELTS dataset ready (12,608 records)
+  - ✅ Duolingo dataset ready (4,018 records)
+  - ✅ PTE dataset ready (3,894 records)
+  - **Total raw records**: 35,269
+- ⏳ Stage 2: Transform - Fuzzy match and deduplicate
+  - ⏳ Implement Levenshtein distance matching (threshold: 85%)
+  - ⏳ Group by country to reduce false matches
+  - ⏳ Manual review for ambiguous cases (e.g., "MIT" variants)
+  - ⏳ Generate canonical organization names
+- ⏳ Stage 3: Load - Populate organizations table
+  - ⏳ Insert deduplicated organizations with source mappings
+  - ⏳ Set data_sources JSONB field (which tests accept each org)
+  - ⏳ Set raw_names JSONB field (preserve original names)
+  - ⏳ Infer org_type (university, government_body, etc.)
+- ⏳ Stage 4: Populate org_test_acceptance bridge table
+  - ⏳ Create many-to-many relationships
+  - ⏳ Map organizations to accepted tests
+  - ⏳ Estimated ~18,767+ acceptance relationships
+- ⏳ Stage 5: Populate test metadata
+  - ⏳ Insert 4 major tests (TOEFL, IELTS, PTE, Duolingo)
+  - ⏳ Add cost_by_country, turnaround times, score ranges
+  - ⏳ Populate test_criteria table with suitability scores
+- ⏳ Stage 6: Validation and quality checks
+  - ⏳ Run orphaned records check
+  - ⏳ Verify coverage per test
+  - ⏳ Generate data quality reports
+  - ⏳ Document deduplication statistics
 
 ### Day 4: WordPress Configuration
 
@@ -772,10 +854,147 @@
 - Primarily F-series codes (ADEA-PASS dental) not in ETS TOEFL database
 - Data validated against official ETS source
 
+---
+
+### Duolingo English Test Accepting Institutions (October 2025) ✅
+
+**Achievement**: Successfully scraped 4,018 unique Duolingo-accepting institutions from official website
+
+**Technical Implementation**:
+- **Tool**: Playwright-based pagination scraper (Python)
+- **Location**: scripts/duolingo_scrape_accepting_institutions.py
+- **Pagination**: 403 pages scraped (10 institutions per page)
+- **Execution**: 44.8 minutes total runtime
+- **Success Rate**: 100% (all 403 pages successfully scraped)
+
+**Deliverables**:
+1. **outputs/duolingo_orgs_canonical.csv** (canonical deduplicated file)
+   - 4,018 unique institution records
+   - Fields: organisation_name, location_text, first_seen_at, crawl_run_id
+   - Global coverage across 100+ countries
+
+2. **outputs/mappings/duolingo_orgs_raw.jsonl** (raw scrape data)
+   - Complete scrape history with page tracking
+   - Preserves all metadata for audit trail
+
+3. **outputs/mappings/duolingo_orgs_raw.csv** (raw scrape data in CSV format)
+   - Same data as JSONL for easier analysis
+
+**Supporting Scripts**:
+- `scripts/duolingo_scrape_accepting_institutions.py` - Main production scraper
+- `scripts/debug_duolingo_page.py` - Page structure debugging tool
+
+**Key Features**:
+- Pagination handling (403 pages via right arrow button clicks)
+- Obfuscated CSS class detection (div._2uvgE, h3._2PQ62, p.MXncZ)
+- Manual selector override capability
+- Deduplication by (name, location) tuple
+- JSONL and CSV dual output formats
+- Pilot mode for testing (--pilot flag)
+- Rate limiting (2-4 second delays between pages)
+- Comprehensive logging (outputs/logs/duolingo_full_scrape.log)
+
+**Data Quality**:
+- 100% page coverage (all 403 pages scraped)
+- 4,018 unique institutions after deduplication
+- Zero errors during full scrape
+- Proper handling of obfuscated CSS classes
+- Location text extracted for country mapping
+
+**Scraper Execution**:
+```bash
+# Pilot mode (first 10 pages)
+python3 scripts/duolingo_scrape_accepting_institutions.py --pilot --selectors 'div._2uvgE,h3._2PQ62,p.MXncZ'
+
+# Full scrape (all 403 pages) - background execution
+nohup python3 scripts/duolingo_scrape_accepting_institutions.py --selectors 'div._2uvgE,h3._2PQ62,p.MXncZ' > outputs/logs/duolingo_full_scrape.log 2>&1 &
+```
+
 **Next Steps**:
-- IELTS organization scraping (similar methodology)
-- PTE Academic provider data collection
-- University-specific score requirements integration
+- ETL pipeline to merge all 4 datasets (TOEFL + IELTS + Duolingo + PTE)
+- Fuzzy matching for deduplication
+- Populate unified database schema
+
+---
+
+### IELTS Accepting Organizations (October 2025) ✅
+
+**Achievement**: Successfully scraped 12,608 unique IELTS-accepting organizations from official website
+
+**Technical Implementation**:
+- **Tool**: Playwright-based pagination scraper (Python)
+- **Location**: scripts/ielts_scrape_who_accepts.py
+- **Pagination**: 1,577 pages scraped (8 organization cards per page)
+- **Success Rate**: 100% (all pages successfully scraped)
+
+**Deliverables**:
+1. **outputs/ielts_orgs_canonical.csv** (canonical deduplicated file)
+   - 12,608 unique organization records
+   - Fields: organisation_name, organisation_type, location_text, first_seen_at, crawl_run_id
+   - Global coverage across 100+ countries
+
+2. **outputs/mappings/ielts_orgs_raw.jsonl** (raw scrape data)
+   - Complete scrape history with page tracking
+   - Preserves all metadata for audit trail
+
+3. **outputs/mappings/ielts_orgs_raw.csv** (raw scrape data in CSV format)
+   - Same data as JSONL for easier analysis
+
+**Key Features**:
+- Pagination handling (1,577 pages via page parameter)
+- Organization type classification (Education, Employer, Government)
+- Comprehensive location parsing (city, state, country)
+- Retry logic (3 attempts per page with 5-second backoff)
+- Rate limiting (2-4 second delays between pages)
+- JSONL and CSV dual output formats
+- Deduplication by (name, type, location) tuple
+
+**CSS Selectors**:
+- Container: `.organisation-card`
+- Name: `.organisation-card__title`
+- Type: `.organisation-card__organisation-type`
+- Location components: `.organisation-card__address-wrapper-city`, `__state`, `__country`
+
+**Data Quality**:
+- 100% page coverage (all 1,577 pages scraped)
+- 12,608 unique organizations after deduplication
+- Zero errors during full scrape
+- Proper handling of multi-part locations (city, state, country)
+
+**Scraper Execution**:
+```bash
+# Pilot mode (first 3 pages)
+python3 scripts/ielts_scrape_who_accepts.py --pilot --pages 3
+
+# Full scrape (all 1,577 pages)
+python3 scripts/ielts_scrape_who_accepts.py --full
+```
+
+---
+
+### PTE Academic Accepting Institutions (October 2025) ✅
+
+**Achievement**: Successfully collected 3,894 PTE Academic-accepting institutions
+
+**Technical Implementation**:
+- **Records**: 3,894 organizations
+- **Global Coverage**: Australia (AUS), United Kingdom (GBR), United States (USA), Canada (CAN), Finland (FIN), New Zealand (NZL), and more
+
+**Deliverables**:
+1. **outputs/pte_organizations.csv**
+   - 3,894 institution records
+   - Fields: name, type, location
+   - Global distribution across multiple countries
+
+**Data Quality**:
+- 3,894 unique institutions
+- Organization type: Primarily education institutions
+- Location format: "City, Country Code"
+
+**Next Steps**:
+- ETL pipeline to merge all 4 datasets (TOEFL + IELTS + Duolingo + PTE = 35,269 raw records)
+- Fuzzy matching for cross-dataset deduplication
+- Populate unified database schema
 
 ---
 

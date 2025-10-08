@@ -261,30 +261,52 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 9. **LEAD CAPTURE WALL** (Email + Mobile required)
 10. **RESULTS PAGE** (Recommendations + Partner Links)
 
-### Recommendation Algorithm
-**Core Logic Engine**:
-- Multi-factor scoring system weighing user responses
-- Test availability and scheduling considerations
-- Current test format compatibility (TOEFL 2025 changes)
-- Immigration point optimization for relevant users
-- Professional body requirements integration
+### Recommendation Engine Architecture
+**Intelligent Four-Stage System**:
 
-**Scoring Weights** [INITIAL ESTIMATES - needs A/B testing]:
-- Test acceptance (40% weight)
-- Timeline feasibility (30% weight)
-- Cost optimization (20% weight)
-- Format preference (10% weight)
+The TestSelector recommendation engine employs a sophisticated four-component architecture that transforms user inputs into personalized, data-backed test recommendations:
+
+**1. User Profile Builder**
+- **Captures**: User type (student, professional, immigrant), study destination, purpose, preferences, budget, timeline, and English comfort level
+- **Validates**: Input consistency and completeness before processing
+- **Structures**: Profile data into standardized format for downstream processing
+- **Stores**: Profile in session for real-time recommendations and in database for future personalization
+
+**2. Feature Matcher**
+- **Analyzes**: User preferences against 4 major English test attributes (TOEFL, IELTS, PTE, Duolingo)
+- **Filters**: Tests by eligibility (e.g., IELTS UKVI for UK immigration, OET for healthcare professionals)
+- **Maps**: User requirements to test capabilities (computer vs paper format, score validity periods, test center availability)
+- **Generates**: Candidate test list with initial suitability flags
+
+**3. Scoring Algorithm**
+- **Computes**: Multi-dimensional suitability scores per test based on:
+  - **Coverage Score** (40% weight): Percentage of target institutions accepting the test
+  - **Eligibility Score** (25% weight): Immigration point optimization or visa acceptance
+  - **Speed Score** (15% weight): Results turnaround time vs user timeline
+  - **Cost Score** (10% weight): Test fees vs stated budget
+  - **Difficulty Score** (5% weight): Test difficulty vs user English level
+  - **Format Score** (5% weight): Match between test format and user preference
+- **Normalizes**: All scores to 0-100 scale for fair comparison
+- **Calculates**: Weighted composite score for each candidate test
+
+**4. Ranking & Filtering Engine**
+- **Ranks**: Tests by composite score (highest to lowest)
+- **Generates**: Transparent rationale for each recommendation (e.g., "IELTS Academic recommended because 95% of UK universities accept it, meets your 3-month timeline, and offers both computer and paper formats")
+- **Applies**: Optional user filters (max cost, visa eligibility only, test mode preference)
+- **Optimizes**: Partner course matching for top-ranked tests
+- **Returns**: Final ranked list (typically 2-3 tests) with detailed reasoning and integrated partner offerings
 
 **Recommendation Output**:
-- Primary recommendation with confidence score
-- Alternative option with comparison rationale
+- Primary recommendation with confidence score (0-100%)
+- Secondary alternatives with comparative rationale
+- Transparent scoring breakdown showing why each test was selected
 - Integrated partner links and courses:
   - "Top Recommended Courses" section
   - Partner course cards with pricing and features
   - "Exclusive Offer" badges for special discounts
   - Direct enrollment CTAs ("Start Free Trial", "Get 20% Off")
 - Clear next steps with partner solutions
-- Timeline recommendations for test taking
+- Timeline recommendations for test registration and preparation
 
 ### Test Version Management System
 **TOEFL 2025 Format Tracking**:
@@ -408,27 +430,77 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 - API rate limiting (100 requests/minute)
 - Regular security audits
 
-## Data Requirements
+## Data Requirements & Unified Database Architecture
 
-### Test Information Database
-**Core Test Data**:
-- TOEFL (including 2025 format changes) [✅ COMPLETED - 14,749 institutions validated]
-- IELTS Academic & General Training [IN PROGRESS - scraper development started]
-- PTE Academic [PLANNED]
-- Duolingo English Test [PLANNED]
-- Cambridge English (C1 Advanced, C2 Proficiency) [PLANNED]
-- OET (healthcare professionals) [PLANNED]
-- TOEIC (business English) [PLANNED]
-- CELPIP (Canada-specific) [PLANNED]
+### Centralized Acceptance Matrix
+TestSelector.com employs a **unified database architecture** that combines acceptance data from all four major English language tests into a single, normalized data model. This centralized acceptance matrix enables powerful cross-test comparisons, personalized recommendations, and comprehensive coverage analysis.
 
-**Data Points per Test**:
-- Formats and versions available
-- Pricing by country [TO BE RESEARCHED - 15 countries × 8 tests]
-- Test center locations [TO BE RESEARCHED]
-- Score validity periods
-- Format change schedules [TO BE MONITORED]
+**Core Database Schema**:
 
-**TOEFL Data Collection (COMPLETED ✅)**:
+**1. Organizations Table** (Canonical Institution Database)
+- **Purpose**: Single source of truth for all accepting institutions
+- **Sources**: Merged from TOEFL, IELTS, PTE, and Duolingo datasets
+- **Categorization**: Each organization classified as:
+  - `university` - Higher education institutions (14,749 from TOEFL, 4,018 from Duolingo)
+  - `government_body` - Immigration and visa authorities
+  - `employer` - Corporate organizations requiring English proficiency
+  - `professional_body` - Licensing and regulatory organizations (medical, engineering, etc.)
+- **Deduplication**: Fuzzy matching and normalization across all test datasets
+- **Fields**: org_id, canonical_name, org_type, country, region, website, verified_status
+
+**2. Tests Table** (Test Metadata)
+- **Coverage**: TOEFL, IELTS, PTE Academic, Duolingo English Test
+- **Attributes per Test**:
+  - Test name and variants (Academic, General, UKVI, etc.)
+  - Delivery modes (Computer, Paper, Home Edition)
+  - Cost per country (15 target markets)
+  - Result turnaround time (24 hours - 2 weeks)
+  - Score validity period (typically 2 years)
+  - Score range and band mapping
+  - Format change tracking (TOEFL Jan 2025)
+
+**3. Org_Test_Acceptance Table** (Many-to-Many Bridge)
+- **Purpose**: Acceptance matrix connecting organizations to tests
+- **Relationship**: organizations ↔ tests (many-to-many)
+- **Fields**: acceptance_id, org_id, test_id, acceptance_status, minimum_score, program_specific, last_verified
+- **Coverage**: ~18,767+ organization-test relationships (growing)
+- **Enables**: Coverage scoring, institutional filtering, test comparison
+
+**4. Test_Criteria Table** (Qualitative Properties)
+- **One-to-one** with tests table
+- **Attributes**:
+  - Difficulty level (beginner-friendly to advanced)
+  - Suitability scores (students: 95%, professionals: 80%, immigrants: 90%)
+  - Speaking mode (live examiner vs computer)
+  - Test duration and section breakdown
+  - Preparation time typically required
+  - Scoring transparency and predictability
+- **Powers**: Feature matching in recommendation engine
+
+**5. Visa_Rules Table** (Immigration Eligibility)
+- **Purpose**: Country and visa-specific test acceptance rules
+- **Fields**: country, visa_type, accepted_tests[], minimum_scores, point_values, special_requirements
+- **Coverage**: 15 target countries × multiple visa types
+- **Enables**: Eligibility filtering, immigration point optimization
+
+**6. User_Profiles Table** (Quiz Data Capture)
+- **Linked to**: quiz_sessions and leads tables
+- **Fields**: user_id, goal_type, destination_country, program_type, timeline, budget, preferences, english_level
+- **Purpose**: Powers personalized recommendations and analytics
+
+**7. Recommendations Table** (Results & Analytics)
+- **Linked to**: user_profiles (one-to-many)
+- **Fields**: recommendation_id, user_id, ranked_tests[], confidence_scores[], rationale[], partner_courses_matched[], created_at
+- **Purpose**: Stores recommendation history, enables personalization, tracks accuracy
+
+**8. Integration_Partners Table** (CRM & Analytics)
+- **Partners**: Galvanize (sister company), ETS, future prep providers
+- **Fields**: partner_id, partner_name, api_endpoint, commission_structure, tracking_config
+- **Integrations**: CRM (lead handoff), analytics (conversion tracking), partner APIs
+
+**Data Collection Status**:
+
+✅ **TOEFL Data Collection (COMPLETED)**
 - **Source**: ETS official destination search database
 - **Records Collected**: 15,147 total (14,749 successful validations)
 - **Success Rate**: 97.4%
@@ -440,12 +512,46 @@ TestSelector.com is the definitive English proficiency test recommendation platf
 - **Coverage**: Global institutions accepting TOEFL scores
 - **Update Frequency**: Quarterly (scrapers in stagehand-workflow/)
 
-### University Requirements Database
-[✅ BASE DATA COLLECTED - 14,749 TOEFL-accepting institutions]
-- Top global universities validated against ETS database
-- Test preferences confirmed through ETS official data
-- Program-specific requirements [TO BE RESEARCHED]
-- Conditional admission policies [TO BE RESEARCHED]
+✅ **Duolingo Data Collection (COMPLETED)**
+- **Source**: englishtest.duolingo.com/test_takers/accepting_institutions
+- **Records Collected**: 4,018 unique institutions
+- **Success Rate**: 100% (all 403 pages scraped)
+- **Data Fields**: Organization Name, Location/Country
+- **Technology**: Playwright-based pagination scraper
+- **Output Files**:
+  - outputs/duolingo_orgs_canonical.csv (4,018 deduplicated records)
+  - outputs/mappings/duolingo_orgs_raw.jsonl, .csv
+- **Execution Time**: 44.8 minutes (403 pages)
+- **Coverage**: Global universities accepting Duolingo English Test
+
+✅ **IELTS Data Collection (COMPLETED)**
+- **Source**: ielts.org/take-a-test/why-choose-ielts/who-accepts-ielts
+- **Records Collected**: 12,608 unique organizations
+- **Success Rate**: 100% (all 1,577 pages scraped)
+- **Data Fields**: Organization Name, Organization Type, Location/Country
+- **Technology**: Playwright-based pagination scraper (8 cards per page)
+- **Output Files**:
+  - outputs/ielts_orgs_canonical.csv (12,608 deduplicated records)
+  - outputs/mappings/ielts_orgs_raw.jsonl, .csv
+- **Coverage**: Global institutions accepting IELTS (Education, Employer, Government)
+- **Scraper**: scripts/ielts_scrape_who_accepts.py
+
+✅ **PTE Academic Data Collection (COMPLETED)**
+- **Source**: PTE Academic accepting institutions database
+- **Records Collected**: 3,894 organizations
+- **Data Fields**: Organization Name, Type, Location
+- **Output Files**:
+  - outputs/pte_organizations.csv (3,894 records)
+- **Coverage**: Global institutions accepting PTE Academic (AUS, GBR, USA, CAN, FIN, NZL, etc.)
+
+### ETL Pipeline for Unified Database
+**Merge & Normalization Process**:
+1. **Organization Deduplication**: Fuzzy matching across all 4 test datasets (TOEFL 14,749 + IELTS 12,608 + Duolingo 4,018 + PTE 3,894 = **~35,269 total records**)
+2. **Canonical Naming**: Standardize institution names, resolve aliases
+3. **Categorization**: Classify each organization into university, government_body, employer, professional_body
+4. **Relationship Mapping**: Populate org_test_acceptance bridge table
+5. **Data Validation**: Verify country codes, eliminate invalid records
+6. **Freshness Tracking**: Timestamp last_verified for quarterly updates
 
 ### Immigration Requirements Database
 **15 Target Countries with Specific Requirements**:
