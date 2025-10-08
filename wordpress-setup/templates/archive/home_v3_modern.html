@@ -1,0 +1,591 @@
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Fonts: Inter (modern, clean) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Custom Brand Colors Configuration for Tailwind -->
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'brand-navy': '#222f40',
+          'brand-navy-dark': '#1a2430',
+          'brand-navy-light': '#2d3f56',
+          'brand-blue': '#3498db',
+          'brand-blue-dark': '#2980b9',
+          'brand-green': '#27ae60',
+        },
+        fontFamily: {
+          'sans': ['Inter', 'system-ui', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  * {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+</style>
+
+<!-- Home Page v3 - Modern UI/UX -->
+<div class="min-h-screen bg-white">
+  <!-- Header -->
+  <header class="testselector-header sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+    <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
+      <div class="flex items-center justify-between">
+        <a href="/" class="flex items-center gap-3">
+          <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png" alt="TestSelector" class="h-10 w-auto">
+        </a>
+        <nav class="flex items-center gap-8">
+          <a href="http://quiz.testselector.com"
+             class="bg-brand-blue hover:bg-brand-blue-dark text-white font-semibold px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+            Take Quiz →
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Hero -->
+  <section class="relative py-24 px-4 overflow-hidden bg-gradient-to-br from-brand-navy via-brand-navy-light to-brand-navy">
+    <!-- Animated background pattern -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 50px 50px;"></div>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto text-center">
+      <div class="inline-block px-4 py-2 bg-blue-500/20 backdrop-blur-sm rounded-full border border-blue-400/30 mb-8">
+        <span class="text-blue-200 text-sm font-medium">Join 10,000+ students who found their perfect test</span>
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-black mb-8 leading-tight tracking-tight">
+        <span class="text-white">Confused About</span><br>
+        <span class="text-white">Which </span>
+        <span class="bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-200 bg-clip-text text-transparent">English Test</span>
+        <span class="text-white"> to Take?</span>
+      </h1>
+
+      <div class="max-w-3xl mx-auto space-y-4 mb-12">
+        <p class="text-xl md:text-2xl text-blue-100 leading-relaxed">
+          You've spent hours comparing TOEFL, IELTS, PTE, and Duolingo.<br>
+          <span class="text-white font-semibold">You still don't know which one is right for YOU.</span>
+        </p>
+        <p class="text-lg text-blue-200">
+          Generic comparisons ignore what matters most: <span class="text-white font-semibold">your specific situation</span>.
+        </p>
+      </div>
+
+      <p class="text-xl text-white font-medium mb-12 max-w-2xl mx-auto">
+        Get a personalized recommendation based on YOUR destination, timeline, and requirements—then explore test prep options from trusted partners.
+      </p>
+
+      <a href="http://quiz.testselector.com"
+         class="inline-flex items-center gap-3 bg-white text-brand-navy text-xl font-bold px-10 py-5 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 mb-8">
+        Find Your Perfect Test
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
+      </a>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 text-blue-200 text-sm">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-brand-green" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span>Takes 3 minutes</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-brand-green" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span>Free forever</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-brand-green" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          <span>Instant results + prep course recommendations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Why You're Still Confused - REDESIGNED -->
+  <section class="py-24 px-4 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl md:text-6xl font-black text-brand-navy mb-6">
+          Why You're Still Confused
+        </h2>
+        <p class="text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          Most advice relies on <span class="text-red-500 font-bold">myths</span> that don't consider YOUR situation
+        </p>
+      </div>
+
+      <!-- Large single-column myth busting with icons -->
+      <div class="space-y-6 mb-12">
+        <!-- Myth 1 -->
+        <div class="group relative bg-white border-l-4 border-red-500 p-8 rounded-xl shadow-md hover:shadow-2xl transition-all duration-300">
+          <div class="flex items-start gap-6">
+            <div class="flex-shrink-0">
+              <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-3xl">
+                ❌
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-brand-navy mb-3 group-hover:text-red-600 transition-colors">
+                "TOEFL is only for USA applications"
+              </h3>
+              <div class="flex items-start gap-3">
+                <span class="inline-block mt-1 px-3 py-1 bg-green-100 text-brand-green text-sm font-bold rounded-full">REALITY</span>
+                <p class="text-lg text-gray-700 leading-relaxed flex-1">
+                  UK, Australia, and Canadian universities widely accept TOEFL. The "TOEFL for USA" myth ignores <strong class="text-brand-navy">thousands of global institutions</strong> accepting it.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Myth 2 -->
+        <div class="group relative bg-white border-l-4 border-red-500 p-8 rounded-xl shadow-md hover:shadow-2xl transition-all duration-300">
+          <div class="flex items-start gap-6">
+            <div class="flex-shrink-0">
+              <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-3xl">
+                ❌
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-brand-navy mb-3 group-hover:text-red-600 transition-colors">
+                "IELTS is easier than TOEFL"
+              </h3>
+              <div class="flex items-start gap-3">
+                <span class="inline-block mt-1 px-3 py-1 bg-green-100 text-brand-green text-sm font-bold rounded-full">REALITY</span>
+                <p class="text-lg text-gray-700 leading-relaxed flex-1">
+                  "Easier" depends on <strong class="text-brand-navy">your test-taking style</strong>. Strong typists prefer TOEFL. People comfortable with face-to-face conversation prefer IELTS.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Myth 3 -->
+        <div class="group relative bg-white border-l-4 border-red-500 p-8 rounded-xl shadow-md hover:shadow-2xl transition-all duration-300">
+          <div class="flex items-start gap-6">
+            <div class="flex-shrink-0">
+              <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-3xl">
+                ❌
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-brand-navy mb-3 group-hover:text-red-600 transition-colors">
+                "Choose by destination country"
+              </h3>
+              <div class="flex items-start gap-3">
+                <span class="inline-block mt-1 px-3 py-1 bg-green-100 text-brand-green text-sm font-bold rounded-full">REALITY</span>
+                <p class="text-lg text-gray-700 leading-relaxed flex-1">
+                  Within the same country, different universities require different tests. <strong class="text-brand-navy">Stanford accepts TOEFL/IELTS. MIT requires TOEFL.</strong> Same country, different rules.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Myth 4 -->
+        <div class="group relative bg-white border-l-4 border-red-500 p-8 rounded-xl shadow-md hover:shadow-2xl transition-all duration-300">
+          <div class="flex items-start gap-6">
+            <div class="flex-shrink-0">
+              <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-3xl">
+                ❌
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-brand-navy mb-3 group-hover:text-red-600 transition-colors">
+                "Compare test features first"
+              </h3>
+              <div class="flex items-start gap-3">
+                <span class="inline-block mt-1 px-3 py-1 bg-green-100 text-brand-green text-sm font-bold rounded-full">REALITY</span>
+                <p class="text-lg text-gray-700 leading-relaxed flex-1">
+                  Your situation matters more than test features. <strong class="text-brand-navy">2-month timeline? PTE's weekly testing matters more than section format.</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Truth Statement - Prominent -->
+      <div class="relative bg-gradient-to-br from-blue-600 to-brand-blue-dark p-10 rounded-2xl shadow-2xl text-center">
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+          <div class="bg-white rounded-full p-4 shadow-xl">
+            <svg class="w-12 h-12 text-brand-green" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pt-8">
+          <p class="text-3xl md:text-4xl font-black text-white mb-4">
+            The Truth
+          </p>
+          <p class="text-xl md:text-2xl text-blue-100 leading-relaxed max-w-3xl mx-auto">
+            <strong class="text-white">Context Matters More Than Test Features.</strong><br>
+            That's why our quiz asks about YOUR destination, timeline, preferences, and institutional requirements.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: How It Works -->
+  <section class="py-24 px-4 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl md:text-6xl font-black text-brand-navy mb-6">
+          How It Works
+        </h2>
+        <p class="text-2xl text-gray-600">
+          Three simple steps to find your perfect test match
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-12 mb-16">
+        <!-- Step 1 -->
+        <div class="text-center group">
+          <div class="relative mb-8">
+            <div class="w-24 h-24 bg-gradient-to-br from-brand-blue to-brand-blue-dark text-white text-3xl font-black rounded-3xl flex items-center justify-center mx-auto shadow-xl group-hover:shadow-2xl group-hover:scale-110 transition-all duration-300">
+              1
+            </div>
+            <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 px-4 py-1 bg-blue-100 rounded-full">
+              <span class="text-brand-blue text-sm font-bold">30 seconds</span>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4">
+            📍 Tell Us Your Situation
+          </h3>
+          <p class="text-lg text-gray-700 leading-relaxed">
+            Destination, program level, timeline. We start with YOUR specific context.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="text-center group">
+          <div class="relative mb-8">
+            <div class="w-24 h-24 bg-gradient-to-br from-brand-blue to-brand-blue-dark text-white text-3xl font-black rounded-3xl flex items-center justify-center mx-auto shadow-xl group-hover:shadow-2xl group-hover:scale-110 transition-all duration-300">
+              2
+            </div>
+            <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 px-4 py-1 bg-blue-100 rounded-full">
+              <span class="text-brand-blue text-sm font-bold">60 seconds</span>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4">
+            ⚙️ Share Your Preferences
+          </h3>
+          <p class="text-lg text-gray-700 leading-relaxed">
+            Test format, speaking style, budget. Your comfort matters.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="text-center group">
+          <div class="relative mb-8">
+            <div class="w-24 h-24 bg-gradient-to-br from-brand-green to-green-600 text-white text-3xl font-black rounded-3xl flex items-center justify-center mx-auto shadow-xl group-hover:shadow-2xl group-hover:scale-110 transition-all duration-300">
+              3
+            </div>
+            <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 px-4 py-1 bg-green-100 rounded-full">
+              <span class="text-brand-green text-sm font-bold">90 seconds</span>
+            </div>
+          </div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4">
+            ✅ Get Your Match + Resources
+          </h3>
+          <p class="text-lg text-gray-700 leading-relaxed">
+            Personalized recommendation with reasoning, plus curated prep courses from our partners.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <div class="inline-block bg-blue-50 px-8 py-4 rounded-full mb-8">
+          <p class="text-2xl font-bold text-brand-navy">
+            Takes 3 minutes. Saves weeks of research.
+          </p>
+        </div>
+        <br>
+        <a href="http://quiz.testselector.com"
+           class="inline-flex items-center gap-3 bg-brand-blue hover:bg-brand-blue-dark text-white text-lg font-bold px-10 py-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+          Start Your Personalized Quiz
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: What Makes Us Different -->
+  <section class="py-24 px-4 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl md:text-6xl font-black text-brand-navy mb-6">
+          What Makes Us Different
+        </h2>
+        <p class="text-2xl text-gray-600">
+          Honest recommendations + trusted prep resources
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Feature 1 -->
+        <div class="bg-white p-10 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-brand-blue">
+          <div class="text-5xl mb-6">🎯</div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4">
+            Context-Based Matching
+          </h3>
+          <p class="text-lg text-gray-700 leading-relaxed">
+            Recommendations specific to YOUR destination, timeline, and institutional requirements. Not generic "TOEFL vs IELTS" comparisons.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-white p-10 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-brand-blue">
+          <div class="text-5xl mb-6">🏫</div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4">
+            Institution-Specific Data
+          </h3>
+          <p class="text-lg text-gray-700 leading-relaxed">
+            Real university requirements from thousands of institutions worldwide. Know exactly which tests YOUR target schools accept.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-white p-10 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-brand-blue">
+          <div class="text-5xl mb-6">🤝</div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4">
+            Transparent Partner Recommendations
+          </h3>
+          <p class="text-lg text-gray-700 leading-relaxed">
+            After your test recommendation, we'll show prep courses from trusted partners. We may earn a commission, but recommendations stay honest.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="bg-white p-10 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-brand-blue">
+          <div class="text-5xl mb-6">⚡</div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4">
+            Fast & Free Forever
+          </h3>
+          <p class="text-lg text-gray-700 leading-relaxed">
+            3-minute quiz. Free forever. We ask for your email to send your personalized results and optional prep resources.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Social Proof -->
+  <section class="py-24 px-4 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl md:text-6xl font-black text-brand-navy mb-6">
+          Join 10,000+ Students
+        </h2>
+        <p class="text-2xl text-gray-600">
+          Real students, real results, real confidence
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 mb-16">
+        <!-- Testimonial 1 -->
+        <div class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200">
+          <div class="text-yellow-400 text-2xl mb-4">⭐⭐⭐⭐⭐</div>
+          <p class="text-gray-800 italic mb-6 leading-relaxed text-lg">
+            "Pointed me to PTE because of my tight timeline—got results in 48 hours and submitted my application on time."
+          </p>
+          <p class="text-brand-navy font-bold text-lg">
+            Priya S.
+          </p>
+          <p class="text-gray-600">
+            India → Australia | PTE, Score: 79
+          </p>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200">
+          <div class="text-yellow-400 text-2xl mb-4">⭐⭐⭐⭐⭐</div>
+          <p class="text-gray-800 italic mb-6 leading-relaxed text-lg">
+            "Showed me IELTS fit my style better (bad at typing fast). Scored 7.5, got into my top 3 UK universities."
+          </p>
+          <p class="text-brand-navy font-bold text-lg">
+            Carlos M.
+          </p>
+          <p class="text-gray-600">
+            Brazil → UK | IELTS, Band 7.5
+          </p>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200">
+          <div class="text-yellow-400 text-2xl mb-4">⭐⭐⭐⭐⭐</div>
+          <p class="text-gray-800 italic mb-6 leading-relaxed text-lg">
+            "Considered my budget and at-home testing preference—Duolingo saved me $140 and worked perfectly."
+          </p>
+          <p class="text-brand-navy font-bold text-lg">
+            Yuki T.
+          </p>
+          <p class="text-gray-600">
+            Japan → USA | Duolingo, Score: 130
+          </p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="bg-gradient-to-r from-brand-blue to-brand-blue-dark py-16 px-8 rounded-3xl shadow-2xl">
+        <div class="grid md:grid-cols-3 gap-12 text-center text-white">
+          <div>
+            <p class="text-6xl font-black mb-3">10,000+</p>
+            <p class="text-xl opacity-90">Students matched with their test</p>
+          </div>
+          <div>
+            <p class="text-6xl font-black mb-3">3 min</p>
+            <p class="text-xl opacity-90">Average completion time</p>
+          </div>
+          <div>
+            <p class="text-6xl font-black mb-3">85%</p>
+            <p class="text-xl opacity-90">Found it "very helpful"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: FAQ -->
+  <section class="py-24 px-4 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-5xl md:text-6xl font-black text-brand-navy mb-6">
+          Common Questions
+        </h2>
+        <p class="text-2xl text-gray-600">
+          Quick answers to help you decide
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- FAQ 1 -->
+        <details class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-brand-blue">
+          <summary class="text-xl font-bold text-brand-navy cursor-pointer flex items-center justify-between">
+            Which English test is easiest?
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-lg text-gray-700 leading-relaxed">
+            There's no universally "easiest" test—it depends on your strengths. Computer-comfortable typists prefer TOEFL/PTE. Face-to-face conversationalists prefer IELTS. Duolingo is shorter but has fewer practice resources. Our quiz matches test format to YOUR abilities.
+          </p>
+        </details>
+
+        <!-- FAQ 2 -->
+        <details class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-brand-blue">
+          <summary class="text-xl font-bold text-brand-navy cursor-pointer flex items-center justify-between">
+            Is TOEFL harder than IELTS?
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-lg text-gray-700 leading-relaxed">
+            Not necessarily. TOEFL is entirely computer-based with typed responses. IELTS has face-to-face speaking with a human examiner. Strong typists find TOEFL easier. People preferring personal interaction prefer IELTS. Both assess the same language skills.
+          </p>
+        </details>
+
+        <!-- FAQ 3 -->
+        <details class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-brand-blue">
+          <summary class="text-xl font-bold text-brand-navy cursor-pointer flex items-center justify-between">
+            Do I need IELTS or TOEFL for studying abroad?
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-lg text-gray-700 leading-relaxed">
+            Most universities in USA, UK, Canada, Australia, and New Zealand accept BOTH tests. However, individual institutions may have preferences or specific score requirements. Some UK visa programs require IELTS UKVI specifically. Our quiz considers institutional acceptance data for YOUR target schools.
+          </p>
+        </details>
+
+        <!-- FAQ 4 -->
+        <details class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-brand-blue">
+          <summary class="text-xl font-bold text-brand-navy cursor-pointer flex items-center justify-between">
+            Can I switch tests if I don't hit my target score?
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-lg text-gray-700 leading-relaxed">
+            Absolutely. No penalty for switching. Many students try TOEFL, realize the format doesn't suit them, and switch to IELTS (or vice versa). However, switching requires learning a new format, so choosing correctly initially saves time—which is where our quiz helps.
+          </p>
+        </details>
+
+        <!-- FAQ 5 -->
+        <details class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-brand-blue">
+          <summary class="text-xl font-bold text-brand-navy cursor-pointer flex items-center justify-between">
+            How long to prepare for an English test?
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-lg text-gray-700 leading-relaxed">
+            Most students need 2-3 months of consistent prep (10-15 hours/week) to hit target scores. Strong English users might need only 4-6 weeks to learn test format. Building foundational skills takes 3-6 months. Your timeline affects test choice—PTE offers weekly dates and 48-hour results, crucial for tight deadlines.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Final CTA -->
+  <section class="py-24 px-4 bg-gradient-to-br from-brand-navy via-brand-navy-light to-brand-navy">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl md:text-6xl font-black text-white mb-8 leading-tight">
+        Stop Researching.<br>
+        Start Deciding.
+      </h2>
+
+      <p class="text-2xl text-blue-100 mb-12 max-w-2xl mx-auto leading-relaxed">
+        You've done enough research. Get a clear, personalized answer based on YOUR situation—then explore prep options to nail your test.
+      </p>
+
+      <a href="http://quiz.testselector.com"
+         class="inline-flex items-center gap-4 bg-white text-brand-navy text-2xl font-black px-16 py-6 rounded-full shadow-2xl hover:shadow-3xl hover:bg-gray-50 transition-all duration-300 transform hover:scale-105 mb-10">
+        Take the 3-Minute Quiz
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
+      </a>
+
+      <div class="text-blue-200 text-lg space-y-2">
+        <p class="font-semibold text-white text-xl">
+          Free • Takes 3 minutes • Instant results
+        </p>
+        <p class="opacity-90">
+          We'll ask for your email to send personalized results
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 bg-gray-900 border-t border-gray-800">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="flex flex-wrap justify-center gap-8 mb-6 text-sm">
+        <a href="/terms-of-service" class="text-gray-400 hover:text-white font-medium transition-colors">Terms of Service</a>
+        <a href="/privacy-policy" class="text-gray-400 hover:text-white font-medium transition-colors">Privacy Policy</a>
+      </div>
+      <p class="text-center text-sm text-gray-500">
+        © 2025 TestSelector. All rights reserved.
+      </p>
+    </div>
+  </footer>
+</div>

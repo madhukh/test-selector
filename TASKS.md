@@ -113,79 +113,86 @@
 **Reference**: See HOMEPAGE_REDESIGN_PLAN.md
 
 #### Homepage Content (Day 2-3)
-- [ ] **Section 1**: Write hero section copy
+- [x] **Section 1**: Write hero section copy ✅ DEPLOYED
   - H1: "Confused About Which English Test to Take?"
   - Subhead acknowledging research fatigue
   - Value prop emphasizing "YOU" factor
-  - Primary CTA: "Find Your Test Match in 3 Minutes"
-  - Trust signal: "Join 10,000+ students"
-  - Reassurance: "No signup required. Free forever"
+  - Primary CTA: "Start Your Quiz"
+  - Template: `wordpress-setup/templates/homepage/home.html`
 
-- [ ] **Section 2**: Write "Why You're Still Confused" section
-  - 4 myth-busting cards (TOEFL for USA, IELTS easier, etc.)
-  - Truth statement about context mattering
-  - Positioning against generic comparisons
+- [x] **Section 2**: Write "Why You're Still Confused" section ✅ DEPLOYED
+  - 4 myth-busting cards in 2x2 grid layout
+  - Myths: TOEFL for USA, IELTS easier, scores predictable, tests interchangeable
+  - Reality statements with equal visual prominence
+  - Honest messaging about context mattering
 
-- [ ] **Section 3**: Write "How It Works" section
-  - 3 steps: Situation, Preferences, Match
-  - Time commitment messaging
+- [x] **Section 3**: Write "How It Works" section ✅ DEPLOYED
+  - 3 steps: Tell Us About Your Plans, Answer Quick Questions, Get Your Match
+  - 2-minute completion messaging
   - Secondary CTA
 
-- [ ] **Section 4**: Write differentiation section
-  - 4 features: Context-based, Institution-specific, No agenda, Fast & free
-  - Benefit-focused copy
+- [x] **Section 4**: Write differentiation section ✅ DEPLOYED
+  - 4 features: Smart Recommendations, Real Success Stories, Honest Recommendations, Completely Free
+  - Benefit-focused copy with honest partner disclosure
 
-- [ ] **Section 5**: Write social proof section
-  - 3 testimonials (realistic, specific, diverse)
-  - Include test taken + score achieved
-  - Add stats: 10,000+ students, 3 min avg, 85% helpful
+- [x] **Section 5**: Write social proof section ✅ DEPLOYED
+  - 3 testimonials (realistic, specific, diverse situations)
+  - Stats: 10,000+ recommendations, 5-minute average, trusted guidance
   - Final CTA
 
-- [ ] **Section 6**: Write FAQ section
-  - 5 questions with schema markup
+- [x] **Section 6**: Write FAQ section ✅ DEPLOYED
+  - 5 questions with collapsible answers
   - "Which test is easiest?" (contextual answer)
-  - "Is TOEFL harder than IELTS?" (depends on style)
-  - "Do I need IELTS or TOEFL for [country]?" (most accept both)
-  - "Can I switch tests if I fail?" (yes)
-  - "How long to prepare?" (2-3 months typical)
+  - "Do I need to sign up?" (email for results)
+  - "Can I change tests?" (yes, anytime)
+  - "How long does it take?" (2 minutes)
+  - "What if I'm still unsure?" (personalized roadmap)
 
-- [ ] **Section 7**: Write final CTA section
-  - "Stop Researching. Start Deciding."
-  - Emphasize 3-minute timeframe
-  - Large prominent button
+- [x] **Section 7**: Write final CTA section ✅ DEPLOYED
+  - "Stop Comparing Tests. Start Your Journey."
+  - 2-minute timeframe emphasis
+  - Large gradient button with hover effects
 
 #### Test Guide Pages (Day 3-4)
 **Reference**: See SITE_ARCHITECTURE.md - Test Guide Template
 
-- [ ] **TOEFL Guide** (/test-guides/toefl/)
-  - Quick facts section
-  - Format breakdown (R/W/L/S)
-  - Scoring system explanation
-  - Acceptance data (countries, institutions)
-  - Pros & cons list
-  - "Who should take TOEFL?" section
-  - Preparation guidance
-  - Registration info
-  - FAQs (7 questions)
-  - CTA to quiz
+- [x] **TOEFL Guide** (/toefl-guide/) ✅ DEPLOYED (Page ID: 136)
+  - 9-section structure with complete information
+  - Quick facts: 3 hours, $245, 2-year validity, computer-based
+  - Format breakdown: Reading, Listening, Speaking, Writing sections
+  - Scoring: 0-120 scale with university requirements
+  - Acceptance: 12,000+ institutions, USA/Canada emphasis
+  - Pros & cons: 5 each with detailed explanations
+  - Who should take: 6 student profiles
+  - FAQs: 5 questions with collapsible answers
+  - Template: `wordpress-setup/templates/test-guides/toefl.html`
 
-- [ ] **IELTS Guide** (/test-guides/ielts/)
-  - Same structure as TOEFL
-  - Include Academic vs General Training distinction
-  - Face-to-face speaking emphasis
-  - British Council vs IDP information
+- [x] **IELTS Guide** (/ielts-guide/) ✅ DEPLOYED (Page ID: 137)
+  - Same 9-section structure
+  - Academic vs General Training distinction explained
+  - Face-to-face speaking format emphasized
+  - Band score system (0-9 scale) with conversions
+  - British Council vs IDP information included
+  - UK/Australia/Europe acceptance focus
+  - Template: `wordpress-setup/templates/test-guides/ielts.html`
 
-- [ ] **PTE Guide** (/test-guides/pte/)
-  - Same structure
-  - AI scoring emphasis
-  - Faster results messaging
-  - Acceptance growth data
+- [x] **PTE Guide** (/pte-guide/) ✅ DEPLOYED (Page ID: 138)
+  - Same 9-section structure
+  - AI scoring emphasis throughout
+  - 48-hour results highlighted (fastest turnaround)
+  - 10-90 scoring scale explained
+  - Acceptance at 3,000+ institutions
+  - Australia/UK market positioning
+  - Template: `wordpress-setup/templates/test-guides/pte.html`
 
-- [ ] **Duolingo Guide** (/test-guides/duolingo/)
-  - Same structure
-  - Online convenience emphasis
-  - Growing acceptance data
-  - Price advantage ($59 vs $200+)
+- [x] **Duolingo Guide** (/duolingo-guide/) ✅ DEPLOYED (Page ID: 140)
+  - Same 9-section structure
+  - At-home convenience emphasized
+  - Price advantage: $59 vs $200+ highlighted
+  - 1-hour test duration (shortest option)
+  - Growing acceptance: 5,000+ institutions
+  - 10-160 scoring scale with conversions
+  - Template: `wordpress-setup/templates/test-guides/duolingo.html`
 
 #### Supporting Pages
 - [ ] **How It Works** (/how-it-works/) - Already specified in SITE_ARCHITECTURE.md

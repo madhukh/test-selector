@@ -1,0 +1,392 @@
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'brand-navy': '#222f40',
+          'brand-blue': '#3498db',
+          'brand-blue-dark': '#2980b9',
+          'brand-green': '#27ae60',
+        },
+        fontFamily: { 'sans': ['Nunito', 'system-ui', 'sans-serif'] }
+      }
+    }
+  }
+</script>
+<style>* { font-family: 'Nunito', system-ui, sans-serif; }</style>
+
+<div class="min-h-screen bg-white">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm">
+    <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
+      <div class="flex items-center justify-between">
+        <a href="/" class="flex items-center gap-3">
+          <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png" alt="TestSelector" class="h-10 w-auto">
+        </a>
+        <nav class="flex items-center gap-8">
+          <a href="/" class="text-gray-600 hover:text-brand-navy font-semibold">Home</a>
+          <a href="http://quiz.testselector.com"
+             class="bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-[1.02]">
+            Take Quiz →
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="py-16 px-4 bg-gradient-to-br from-brand-navy to-brand-blue">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full mb-6">
+        <span class="text-blue-100 text-sm font-bold uppercase tracking-wide">Test Guide</span>
+      </div>
+      <h1 class="text-5xl md:text-6xl font-black text-white mb-6">
+        IELTS Academic Complete Guide 2025
+      </h1>
+      <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+        Everything you need to know about the International English Language Testing System
+      </p>
+    </div>
+  </section>
+
+  <!-- Quick Facts -->
+  <section class="py-16 px-4 bg-gray-100">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Quick Facts</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-gray-200">
+          <div class="text-3xl mb-3">⏱️</div>
+          <h3 class="text-lg font-bold text-brand-navy mb-2">Duration</h3>
+          <p class="text-gray-700">2 hours 45 minutes<br>(including speaking)</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-gray-200">
+          <div class="text-3xl mb-3">💰</div>
+          <h3 class="text-lg font-bold text-brand-navy mb-2">Cost</h3>
+          <p class="text-gray-700">$215-$250 USD<br>(varies by location)</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-gray-200">
+          <div class="text-3xl mb-3">📅</div>
+          <h3 class="text-lg font-bold text-brand-navy mb-2">Score Validity</h3>
+          <p class="text-gray-700">2 years from test date</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-gray-200">
+          <div class="text-3xl mb-3">📝</div>
+          <h3 class="text-lg font-bold text-brand-navy mb-2">Format</h3>
+          <p class="text-gray-700">Paper or computer-based<br>+ face-to-face speaking</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Test Format Breakdown -->
+  <section class="py-16 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Test Format Breakdown</h2>
+      <div class="space-y-6">
+        <div class="bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-2xl p-8 hover:border-brand-blue transition-all">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">🎧</div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-brand-navy mb-3">Listening (30 minutes)</h3>
+              <p class="text-lg text-gray-700 mb-3">4 sections: everyday social context, training context, conversation, academic monologue</p>
+              <p class="text-gray-600">40 questions total. Variety of question types including multiple choice, matching, labeling.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-2xl p-8 hover:border-brand-blue transition-all">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">📖</div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-brand-navy mb-3">Reading (60 minutes)</h3>
+              <p class="text-lg text-gray-700 mb-3">3 long passages from books, journals, newspapers with 40 questions</p>
+              <p class="text-gray-600">Skills tested: Reading for gist, main ideas, detail, understanding argument, writer's opinion</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-2xl p-8 hover:border-brand-blue transition-all">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">✍️</div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-brand-navy mb-3">Writing (60 minutes)</h3>
+              <p class="text-lg text-gray-700 mb-3">Task 1: Describe visual data (150 words). Task 2: Essay responding to argument (250 words)</p>
+              <p class="text-gray-600">Can choose paper or computer-based. Both tasks must be completed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-2xl p-8 hover:border-brand-blue transition-all">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">🗣️</div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-brand-navy mb-3">Speaking (11-14 minutes)</h3>
+              <p class="text-lg text-gray-700 mb-3">Face-to-face with examiner: Introduction, short speech on topic, discussion</p>
+              <p class="text-gray-600">3 parts: Personal questions, individual long turn (2 min), two-way discussion</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 bg-blue-50 border-l-4 border-brand-blue p-6 rounded-lg">
+        <p class="text-lg text-gray-800"><strong>Note:</strong> IELTS Academic vs General Training - Academic is for university admissions, General Training is for immigration/work. This guide focuses on Academic.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scoring System -->
+  <section class="py-16 px-4 bg-gray-100">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Scoring System</h2>
+      <div class="bg-white p-10 rounded-2xl shadow-lg border-2 border-gray-200">
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+          <div>
+            <h3 class="text-2xl font-bold text-brand-navy mb-4">Band Score Range</h3>
+            <p class="text-lg text-gray-700 mb-4">Each section: <strong>Band 1-9</strong></p>
+            <p class="text-lg text-gray-700">Overall band: <strong>1-9 (average of 4 sections)</strong></p>
+            <p class="text-gray-600 mt-2">Scores reported in whole and half bands (e.g., 6.5, 7.0, 7.5)</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-brand-navy mb-4">Typical Requirements</h3>
+            <p class="text-gray-700 mb-2"><strong>Undergraduate:</strong> 6.0-6.5</p>
+            <p class="text-gray-700 mb-2"><strong>Graduate:</strong> 6.5-7.5</p>
+            <p class="text-gray-700"><strong>Top universities:</strong> 7.0-8.0</p>
+          </div>
+        </div>
+        <div class="border-t-2 border-gray-200 pt-6">
+          <p class="text-gray-700 text-lg"><strong>Results available:</strong> 3-13 days depending on test format (computer results faster than paper)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where It's Accepted -->
+  <section class="py-16 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Where IELTS is Accepted</h2>
+      <div class="bg-gradient-to-br from-blue-50 to-white p-10 rounded-2xl shadow-lg border-2 border-brand-blue mb-8">
+        <p class="text-2xl font-bold text-brand-navy mb-6 text-center">Accepted by 11,000+ institutions in 140+ countries</p>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy mb-3">🇬🇧 United Kingdom</h3>
+            <p class="text-gray-700">100% UK university acceptance. IELTS UKVI required for some visa types.</p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy mb-3">🇦🇺 Australia</h3>
+            <p class="text-gray-700">Preferred test for Australian universities and immigration (PR applications).</p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy mb-3">🇨🇦 Canada</h3>
+            <p class="text-gray-700">Accepted by all universities. Required for Express Entry immigration.</p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy mb-3">🇺🇸 United States</h3>
+            <p class="text-gray-700">Widely accepted. Over 3,400 US institutions accept IELTS.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pros & Cons -->
+  <section class="py-16 px-4 bg-gray-100">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Pros & Cons</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white p-8 rounded-2xl shadow-lg border-2 border-green-200">
+          <h3 class="text-2xl font-bold text-brand-green mb-6 flex items-center gap-3">
+            <span class="text-3xl">✅</span> Pros
+          </h3>
+          <ul class="space-y-4 text-gray-700 text-lg">
+            <li class="flex items-start gap-3">
+              <span class="text-brand-green font-bold">•</span>
+              <span>Face-to-face speaking (more natural conversation)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-brand-green font-bold">•</span>
+              <span>Choice of paper or computer-based</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-brand-green font-bold">•</span>
+              <span>Widely accepted for UK, Australia, Canada</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-brand-green font-bold">•</span>
+              <span>Accepted for immigration/PR applications</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-brand-green font-bold">•</span>
+              <span>Shorter than TOEFL (focused tasks)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl shadow-lg border-2 border-red-200">
+          <h3 class="text-2xl font-bold text-red-600 mb-6 flex items-center gap-3">
+            <span class="text-3xl">⚠️</span> Cons
+          </h3>
+          <ul class="space-y-4 text-gray-700 text-lg">
+            <li class="flex items-start gap-3">
+              <span class="text-red-600 font-bold">•</span>
+              <span>Speaking with examiner can be nerve-wracking</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-600 font-bold">•</span>
+              <span>Paper version requires handwriting (legibility matters)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-600 font-bold">•</span>
+              <span>British spelling and vocabulary preferred</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-600 font-bold">•</span>
+              <span>Less frequent test dates than TOEFL in some locations</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-600 font-bold">•</span>
+              <span>Results take longer if choosing paper-based</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who Should Take IELTS -->
+  <section class="py-16 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Who Should Take IELTS?</h2>
+      <div class="bg-gradient-to-br from-brand-blue to-brand-blue-dark p-10 rounded-2xl shadow-2xl text-white">
+        <p class="text-2xl font-bold mb-8 text-center">IELTS is the best choice if you:</p>
+        <div class="grid md:grid-cols-2 gap-6 text-lg">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">✓</span>
+            <span>Are applying to UK, Australia, or Canada</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">✓</span>
+            <span>Prefer face-to-face speaking interaction</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">✓</span>
+            <span>Want the option of paper-based testing</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">✓</span>
+            <span>Feel more comfortable with human examiners</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">✓</span>
+            <span>Need test for immigration/PR applications</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">✓</span>
+            <span>Prefer British English spelling and usage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="py-16 px-4 bg-gray-100">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all border-2 border-gray-200 hover:border-brand-blue">
+          <summary class="text-xl font-bold text-brand-navy cursor-pointer flex items-center justify-between">
+            IELTS Academic vs General Training: What's the difference?
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-gray-700 leading-relaxed">
+            Academic is for university admissions (undergraduate and postgraduate). General Training is for immigration (Canada PR, UK skilled worker visa) and work purposes. The Listening and Speaking sections are the same; Reading and Writing differ in content focus.
+          </p>
+        </details>
+
+        <details class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all border-2 border-gray-200 hover:border-brand-blue">
+          <summary class="text-xl font-bold text-brand-navy cursor-pointer flex items-center justify-between">
+            Should I take paper-based or computer-based IELTS?
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-gray-700 leading-relaxed">
+            Computer-based results come faster (3-5 days vs 13 days) and typing is easier for many. Paper-based lets you underline, make notes directly, and may feel more natural. Both have identical scoring. Choose based on your comfort with typing vs handwriting.
+          </p>
+        </details>
+
+        <details class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all border-2 border-gray-200 hover:border-brand-blue">
+          <summary class="text-xl font-bold text-brand-navy cursor-pointer flex items-center justify-between">
+            What's a good IELTS score?
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-gray-700 leading-relaxed">
+            It depends on your goal. University undergraduate: 6.0-6.5. Graduate programs: 6.5-7.5. Top universities (Oxbridge, Ivy League): 7.0-8.0. Canada PR Express Entry: 8777 (CLB 9) for maximum points. Always check your specific institution's requirements.
+          </p>
+        </details>
+
+        <details class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all border-2 border-gray-200 hover:border-brand-blue">
+          <summary class="text-xl font-bold text-brand-navy cursor-pointer flex items-center justify-between">
+            How long should I prepare for IELTS?
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-gray-700 leading-relaxed">
+            Most students need 2-3 months of consistent preparation (10-15 hours/week). If your English is already strong (CEFR B2 level), 4-6 weeks focused on test format may be enough. For significant score improvements, allow 3-6 months.
+          </p>
+        </details>
+
+        <details class="group bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all border-2 border-gray-200 hover:border-brand-blue">
+          <summary class="text-xl font-bold text-brand-navy cursor-pointer flex items-center justify-between">
+            British Council vs IDP: Which IELTS test center is better?
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-gray-700 leading-relaxed">
+            Both are official IELTS test providers with identical tests and scoring. Choose based on convenience (location, test dates, availability). Scores from both are equally accepted worldwide. No difference in difficulty or recognition.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 px-4 bg-gradient-to-br from-brand-navy to-brand-blue">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
+        Not Sure if IELTS is Right for You?
+      </h2>
+      <p class="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+        Our quiz considers YOUR destination, timeline, and preferences to recommend the best test for YOUR situation.
+      </p>
+      <a href="http://quiz.testselector.com"
+         class="inline-flex items-center gap-3 bg-white hover:bg-gray-50 text-brand-navy text-xl font-black px-12 py-5 rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-[1.02]">
+        Take the Free Quiz
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 bg-gray-900">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="flex flex-wrap justify-center gap-8 mb-6 text-sm">
+        <a href="/" class="text-gray-400 hover:text-white font-semibold">Home</a>
+        <a href="/terms-of-service" class="text-gray-400 hover:text-white font-semibold">Terms</a>
+        <a href="/privacy-policy" class="text-gray-400 hover:text-white font-semibold">Privacy</a>
+      </div>
+      <p class="text-center text-sm text-gray-500">© 2025 TestSelector. All rights reserved.</p>
+    </div>
+  </footer>
+</div>

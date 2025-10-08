@@ -96,10 +96,18 @@ elt-selector/
 │   ├── create_blank_template.py       # Core wrapper with nuclear CSS
 │   ├── update_all_pages_nuclear.py    # Batch page update utility
 │   ├── assign_blank_template_auto.py  # Template assignment via REST API
-│   ├── templates/            # Page HTML templates
-│   │   ├── home.html         # Homepage content
-│   │   ├── privacy.html      # Privacy Policy
-│   │   └── terms.html        # Terms of Service
+│   ├── templates/            # Organized page HTML templates
+│   │   ├── homepage/         # Homepage templates
+│   │   │   └── home.html     # Production homepage (v4)
+│   │   ├── test-guides/      # Test guide pages
+│   │   │   ├── toefl.html    # TOEFL Academic guide
+│   │   │   ├── ielts.html    # IELTS Academic guide
+│   │   │   ├── pte.html      # PTE Academic guide
+│   │   │   └── duolingo.html # Duolingo English Test guide
+│   │   ├── supporting-pages/ # Legal and info pages
+│   │   │   ├── privacy.html  # Privacy Policy
+│   │   │   └── terms.html    # Terms of Service
+│   │   └── archive/          # Historical versions and deprecated files
 │   ├── .wp-credentials       # WordPress API credentials (gitignored)
 │   └── README.md             # WordPress setup documentation
 │
@@ -167,24 +175,66 @@ elt-selector/
 - `wordpress-setup/update_all_pages_nuclear.py` - Batch page update utility
 - `wordpress-setup/assign_blank_template_auto.py` - Template assignment automation
 
-### 🚧 ACTIVE: v0.6 Homepage Redesign & SEO Foundation
+### ✅ COMPLETED: v0.6 Homepage Redesign & Core Content (October 2025)
 **Goal**: Transform homepage from static test comparison to anxiety-reducing decision tool
 **Timeline**: Week 1 (7 days)
-**Status**: Planning complete, ready for execution
-**Key Deliverables**:
-- Logo and favicon creation
-- Redesigned 7-section homepage (emotional positioning)
-- 4 test guide pages (TOEFL, IELTS, PTE, Duolingo)
-- SEO foundation (meta tags, schema markup, internal linking)
-- Analytics setup (Google Analytics 4, Search Console)
+**Status**: ✅ COMPLETED - All pages deployed to production
 
-**Strategic Positioning** (NEW):
-- **Competitor Approach** (PrepScholar): Fear amplifier ("Choose wrong and fail")
-- **Our Approach**: Confidence builder ("There's a right test for YOUR situation")
-- **Core Message**: Context matters more than test features
-- **Homepage Focus**: Address anxiety first, quiz second
+**Completed Deliverables**:
+1. ✅ **Homepage Redesign** (Page ID: 47) - https://testselector.com
+   - 7-section emotional positioning layout
+   - Nunito font, modern gradient buttons, strong section contrast
+   - Myth-busting cards with 2x2 grid layout
+   - Honest messaging about email collection and partner courses
+   - Template: `wordpress-setup/templates/homepage/home.html`
 
-**Reference**: See PRODUCT_REQUIREMENTS_DOCUMENT.md § Marketing Strategy & Implementation
+2. ✅ **Test Guide Pages** (All deployed with complete 9-section structure):
+   - **TOEFL Guide** (Page ID: 136) - https://testselector.com/toefl-guide/
+   - **IELTS Guide** (Page ID: 137) - https://testselector.com/ielts-guide/
+   - **PTE Guide** (Page ID: 138) - https://testselector.com/pte-guide/
+   - **Duolingo Guide** (Page ID: 140) - https://testselector.com/duolingo-guide/
+   - Templates: `wordpress-setup/templates/test-guides/`
+
+3. ✅ **Supporting Pages**:
+   - Privacy Policy (Page ID: 49)
+   - Terms of Service (Page ID: 50)
+   - Templates: `wordpress-setup/templates/supporting-pages/`
+
+**Test Guide Structure** (9 sections each):
+- Header with hero messaging
+- Quick Facts (duration, cost, validity, format)
+- Test Format Breakdown (section-by-section details)
+- Scoring System (scale, requirements, conversions)
+- Where It's Accepted (countries, institutions, immigration)
+- Pros & Cons (5 each with detailed explanations)
+- Who Should Take This Test (6 student profiles)
+- FAQs (5 test-specific questions with collapsible answers)
+- Final CTA (link to quiz with email collection notice)
+
+**Design System**:
+- Nunito font from Google Fonts
+- Brand colors: Navy (#222f40), Blue (#3498db), Green (#27ae60)
+- Modern gradient buttons with hover effects
+- Responsive Tailwind CSS with md: breakpoints
+- Consistent card patterns across all pages
+
+**Strategic Positioning**:
+- Confidence builder approach vs competitor fear tactics
+- Context-driven recommendations over feature comparisons
+- Honest about email collection and partner course recommendations
+- Anxiety-reducing messaging throughout
+
+### 🚧 NEXT: v0.6 SEO Implementation (Week 1, Days 5-7)
+**Remaining Tasks**:
+- Meta descriptions for all pages (150-160 chars with keywords)
+- Schema.org JSON-LD markup (Article, FAQPage, Course schemas)
+- Internal linking strategy between test guides
+- Target keyword optimization
+- Google Analytics 4 installation
+- Google Search Console verification
+- XML sitemap submission
+
+**Reference**: See TASKS.md lines 276-301 for detailed SEO checklist
 
 ### 📋 NEXT: v0.7 Quiz Backend Refactor
 **Goal**: FastAPI JSON-only API, no HTML rendering
@@ -417,7 +467,10 @@ response = requests.post(
 
 **Always Preserve:**
 - `wordpress-setup/.wp-credentials` - WordPress API credentials (gitignored)
-- `wordpress-setup/templates/*.html` - Page content templates
+- `wordpress-setup/templates/homepage/home.html` - Production homepage
+- `wordpress-setup/templates/test-guides/*.html` - 4 test guide pages
+- `wordpress-setup/templates/supporting-pages/*.html` - Privacy/Terms pages
+- `wordpress-setup/templates/archive/` - Historical versions (reference only)
 - `wordpress-setup/create_blank_template.py` - Core wrapper function
 - `wordpress-setup/update_all_pages_nuclear.py` - Batch update utility
 - `wordpress-setup/assign_blank_template_auto.py` - Template assignment script
