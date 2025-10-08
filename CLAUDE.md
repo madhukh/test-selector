@@ -9,29 +9,48 @@
 3. `TASKS.md` - Granular task checklist with daily breakdowns
 4. `CLAUDE.md` - This file (project constraints and guidance)
 
-### Project Folders (Preserve Existing Structure)
+### Project Folders (Clean Structure - October 2025)
 ```
 elt-selector/
-├── backend/              # EXISTING - FastAPI application (DO NOT DELETE)
-│   ├── main.py
-│   ├── recommendation_engine.py
-│   └── requirements.txt
-├── static/              # EXISTING - Frontend assets (DO NOT DELETE)
-├── database/            # EXISTING - Schema files (DO NOT DELETE)
-├── data/               # EXISTING - Test acceptance data (DO NOT DELETE)
-├── tests/              # EXISTING - Test suite (DO NOT DELETE)
-├── wordpress-setup/    # ✅ COMPLETE - WordPress implementation scripts
+│
+├── quiz_application/         # 🎯 Complete quiz system (backend + frontend)
+│   ├── backend/              # FastAPI application (quiz.testselector.com)
+│   │   ├── main.py           # FastAPI app with quiz endpoints
+│   │   ├── recommendation_engine.py  # Quiz logic and recommendations
+│   │   └── requirements.txt  # Python dependencies
+│   ├── static/               # Frontend assets (HTML/CSS/JS)
+│   ├── database/             # Database schema files
+│   ├── data/                 # Test requirements data
+│   ├── tests/                # Test suite
+│   ├── scripts/              # Deployment and utility scripts
+│   └── run-tests.sh          # Test runner
+│
+├── wordpress-setup/          # ✅ WordPress site management
 │   ├── create_blank_template.py       # Core wrapper with nuclear CSS
 │   ├── update_all_pages_nuclear.py    # Batch page update utility
 │   ├── assign_blank_template_auto.py  # Template assignment via REST API
-│   ├── templates/                     # Page HTML templates
-│   │   ├── home.html                  # Homepage content
-│   │   ├── privacy.html               # Privacy Policy
-│   │   └── terms.html                 # Terms of Service
-│   ├── .wp-credentials                # WordPress API credentials
-│   └── README.md                      # WordPress setup documentation
-└── scripts/            # TO CREATE - Deployment utilities
+│   ├── templates/            # Page HTML templates
+│   │   ├── home.html         # Homepage content
+│   │   ├── privacy.html      # Privacy Policy
+│   │   └── terms.html        # Terms of Service
+│   ├── .wp-credentials       # WordPress API credentials (gitignored)
+│   └── README.md             # WordPress setup documentation
+│
+├── .gitignore                # Git ignore rules
+├── CLAUDE.md                 # This file - Project context and constraints
+├── PRODUCT_REQUIREMENTS_DOCUMENT.md  # Business requirements
+├── TASKS.md                  # Task checklist and progress
+├── TECHNICAL_IMPLEMENTATION.md       # Technical architecture
+└── venv/                     # Python virtual environment (gitignored)
 ```
+
+**Clean Two-Folder Structure:**
+1. **quiz_application/** - Everything related to the quiz system (backend, frontend, data, tests)
+2. **wordpress-setup/** - Everything related to WordPress site management
+
+**Removed (Deprecated):**
+- ~~`wordpress-plugin/`~~ - Old iframe-based plugin approach (NO LONGER USED)
+- ~~`wordpress-integration.html`~~ - Old iframe embed code (deprecated)
 
 **CRITICAL RULES:**
 - **DO NOT delete any existing folders** - They contain working code
@@ -83,11 +102,13 @@ elt-selector/
 
 ### 🚧 IN PROGRESS: Backend Quiz System
 **Backend URL**: http://quiz.testselector.com (EC2: 18.136.193.4)
+**Backend Location**: `quiz_application/backend/`
 **Status**: Basic quiz flow working with SQLite
 **Next Steps**:
 - Migrate from SQLite to PostgreSQL
 - Refactor endpoints to return JSON only (remove HTML rendering)
 - Add Redis for session management
+**Note**: After restructuring, backend is now in `quiz_application/backend/` instead of root
 
 ### 📋 PENDING: JavaScript Quiz Component
 **Goal**: Inline quiz embedded on WordPress pages via AJAX
