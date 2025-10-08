@@ -5,8 +5,14 @@ from pydantic import BaseModel
 from typing import Optional, Dict, Any, List
 import logging
 import json
+import sys
+from pathlib import Path
+
+# Add parent directory to path to import from quiz_application root
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
 from database import get_db_manager
-from recommendation_engine import RecommendationEngine
+from backend.recommendation_engine import RecommendationEngine
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -23,9 +29,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mount static files
-app.mount("/static", StaticFiles(directory="static"), name="static")
-app.mount("/data", StaticFiles(directory="data"), name="data")
+# Mount static files (using paths relative to backend directory)
+BACKEND_DIR = Path(__file__).parent
+QUIZ_APP_DIR = BACKEND_DIR.parent
+app.mount("/static", StaticFiles(directory=str(QUIZ_APP_DIR / "static")), name="static")
+app.mount("/data", StaticFiles(directory=str(QUIZ_APP_DIR / "data")), name="data")
 
 # Initialize database and recommendation engine
 db_manager = get_db_manager()
