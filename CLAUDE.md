@@ -1,5 +1,72 @@
 # CLAUDE.md - TestSelector.com Project Constraints
 
+## Table of Contents
+
+1. [Critical: Folder Structure Rules](#critical-folder-structure-rules)
+   - Documentation Files (Root Level)
+   - Project Folders (Clean Structure)
+
+2. [Current Implementation Status (v0.6)](#-current-implementation-status-v06---october-2025)
+   - WordPress Site Status
+   - Backend Quiz System Status
+   - Next Phase: Homepage Redesign
+
+3. [Project Identity](#project-identity)
+
+4. [Technology Stack (Final Decision)](#technology-stack-final-decision)
+   - Architecture: WordPress Frontend + FastAPI Backend
+   - Integration Method
+   - Why This Architecture
+
+5. [Budget Constraints](#budget-constraints)
+   - One-time Costs
+   - Monthly Costs
+
+6. [Development Timeline](#development-timeline)
+
+7. [Key Business Metrics](#key-business-metrics-non-negotiable)
+
+8. [Partner Integrations](#partner-integrations)
+   - Confirmed Partners
+   - Target Partners
+
+9. [Quiz Specifications](#quiz-specifications-7-steps)
+
+10. [Content Strategy](#content-strategy)
+    - Initial Launch Content
+    - Ongoing Content Production
+
+11. [SEO Requirements](#seo-requirements)
+    - Technical SEO
+    - Target Rankings
+
+12. [Development Workflow Rules](#development-workflow-rules)
+
+13. [Common Mistakes to Avoid](#common-mistakes-to-avoid)
+
+14. [WordPress-Specific Lessons Learned](#wordpress-specific-lessons-learned)
+    - Critical Issues Solved
+    - WordPress REST API Patterns
+    - Key WordPress Files
+
+15. [Quality Standards](#quality-standards)
+    - Code Quality
+    - Performance Standards
+
+16. [Security Requirements](#security-requirements)
+    - WordPress Security
+    - API Security
+
+17. [AI Agent Usage Guidelines](#ai-agent-usage-guidelines)
+    - When to Use Specialized Agents
+    - Data Integrity Rules
+
+18. [Communication Style](#communication-style)
+
+19. [Success Criteria](#success-criteria)
+
+---
+
 ## CRITICAL: Folder Structure Rules
 
 ### Documentation Files (Root Level)
@@ -57,9 +124,9 @@ elt-selector/
 - **DO NOT create additional documentation** - Use only the 4 root files
 - **DO NOT reorganize existing code** - Preserve current structure
 
-## 🎯 Current Implementation Status (v0.5 - October 2025)
+## 🎯 Current Implementation Status (v0.6 - October 2025)
 
-### ✅ COMPLETED: WordPress Site (testselector.com)
+### ✅ COMPLETED: WordPress Site Foundation (testselector.com)
 **Live Site**: https://testselector.com
 **Status**: Production-ready content pages
 
@@ -100,19 +167,37 @@ elt-selector/
 - `wordpress-setup/update_all_pages_nuclear.py` - Batch page update utility
 - `wordpress-setup/assign_blank_template_auto.py` - Template assignment automation
 
-### 🚧 IN PROGRESS: Backend Quiz System
+### 🚧 ACTIVE: v0.6 Homepage Redesign & SEO Foundation
+**Goal**: Transform homepage from static test comparison to anxiety-reducing decision tool
+**Timeline**: Week 1 (7 days)
+**Status**: Planning complete, ready for execution
+**Key Deliverables**:
+- Logo and favicon creation
+- Redesigned 7-section homepage (emotional positioning)
+- 4 test guide pages (TOEFL, IELTS, PTE, Duolingo)
+- SEO foundation (meta tags, schema markup, internal linking)
+- Analytics setup (Google Analytics 4, Search Console)
+
+**Strategic Positioning** (NEW):
+- **Competitor Approach** (PrepScholar): Fear amplifier ("Choose wrong and fail")
+- **Our Approach**: Confidence builder ("There's a right test for YOUR situation")
+- **Core Message**: Context matters more than test features
+- **Homepage Focus**: Address anxiety first, quiz second
+
+**Reference**: See PRODUCT_REQUIREMENTS_DOCUMENT.md § Marketing Strategy & Implementation
+
+### 📋 NEXT: v0.7 Quiz Backend Refactor
+**Goal**: FastAPI JSON-only API, no HTML rendering
+**Timeline**: Week 2
+**Status**: Not started
 **Backend URL**: http://quiz.testselector.com (EC2: 18.136.193.4)
 **Backend Location**: `quiz_application/backend/`
-**Status**: Basic quiz flow working with SQLite
-**Next Steps**:
+**Current State**: Basic quiz flow working with SQLite
+**Planned Changes**:
 - Migrate from SQLite to PostgreSQL
 - Refactor endpoints to return JSON only (remove HTML rendering)
 - Add Redis for session management
-**Note**: After restructuring, backend is now in `quiz_application/backend/` instead of root
-
-### 📋 PENDING: JavaScript Quiz Component
-**Goal**: Inline quiz embedded on WordPress pages via AJAX
-**Status**: Not started - requires backend JSON API refactor first
+- Build standalone JavaScript quiz component for WordPress integration
 
 ## Project Identity
 

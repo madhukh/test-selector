@@ -1,5 +1,78 @@
 # TestSelector.com Technical Implementation Document
 
+## Table of Contents
+
+1. [Executive Summary](#executive-summary)
+
+2. [System Architecture Overview](#1-system-architecture-overview)
+   - High-Level Architecture (AJAX-based)
+   - Component Responsibilities
+   - Critical User Flow
+   - WordPress Implementation Details
+
+3. [AWS Infrastructure Design](#2-aws-infrastructure-design-budget-conscious)
+   - Infrastructure Components & Costs
+   - Network Architecture
+   - Auto-Scaling Configuration
+
+4. [Database Schema Design](#3-database-schema-design)
+   - Core Tables Structure
+   - Indexing Strategy
+
+5. [API Design & Endpoints](#4-api-design--endpoints-json-only---no-html)
+   - Quiz Flow APIs
+   - Partner Tracking APIs
+   - Admin APIs
+
+6. [Quiz Engine with Lead Capture Wall](#5-quiz-engine-with-lead-capture-wall)
+   - Question Flow Logic
+   - Lead Capture Wall Implementation
+   - Recommendation Algorithm
+
+7. [WordPress Integration](#6-wordpress-integration-simplified---no-plugin)
+   - Direct Script Inclusion
+   - Static Assets Structure
+   - JavaScript Implementation
+
+8. [Partner Integration & Monetization](#7-partner-integration--monetization)
+   - Partner Configuration
+   - Revenue Optimization Engine
+   - Click Tracking & Attribution
+
+9. [WhatsApp/SMS Integration](#8-whatsappsms-integration-via-zoho-campaigns)
+   - Zoho Campaigns Automation
+
+10. [Data Collection & Management](#9-data-collection--management)
+    - Test Provider Data Sources
+    - Geographic Coverage
+    - Data Collection Pipeline
+    - Test Format Change Management
+
+11. [Deployment Process](#10-deployment-process)
+    - EC2 Instance Setup
+    - Database Setup
+    - GitHub Actions CI/CD
+
+12. [Monitoring & Analytics](#10-monitoring--analytics)
+    - Key Metrics Dashboard
+    - Conversion Funnel Tracking
+    - CloudWatch Alarms
+
+13. [Security & Compliance](#11-security--compliance)
+    - Data Protection
+    - API Security
+
+14. [Implementation Timeline](#implementation-timeline)
+    - Version-Based Implementation Plan
+
+15. [Data Collection Strategy](#10-data-collection-strategy)
+    - Test Data Requirements
+    - Data Storage Schema
+
+16. [Conclusion](#conclusion)
+
+---
+
 ## Executive Summary
 
 TestSelector.com is a lead generation platform that captures high-intent users through an intelligent quiz system, requiring email and mobile number before revealing personalized English test recommendations with integrated partner course offerings. The system is designed to handle 500,000+ monthly visitors while generating 10,000+ qualified leads per month on a budget-conscious AWS infrastructure (~$90/month).

@@ -1,62 +1,360 @@
 # Tasks Checklist - TestSelector.com
 # Living Document - Last Updated: 2025-10-08
 
+## Table of Contents
+
+1. [Version Strategy](#-version-strategy)
+   - v0.6 - Homepage Redesign & SEO Foundation
+   - v0.7 - Quiz Backend Refactor
+   - v1.0 - Production MVP
+   - v1.5 - Lead Quality Enhancement
+   - v2.0 - Partner Integration
+
+2. [v0.6 Homepage Redesign & SEO Foundation](#v06-homepage-redesign--seo-foundation-week-1)
+   - Design & Branding (Logo, Favicon, Brand Assets)
+   - Content Creation (Homepage, Test Guides, Supporting Pages)
+   - Technical Implementation (WordPress Setup, Homepage Build, CSS)
+   - SEO Implementation (Technical SEO, Schema Markup, Internal Linking)
+   - Analytics Setup
+   - Testing & QA
+   - Deployment
+
+3. [v0.7 Quiz Backend Refactor](#v07-quiz-backend-refactor-week-2)
+   - Backend API Refactor
+   - Frontend Quiz Component
+   - Infrastructure
+
+4. [v1.0 Production MVP](#v10-production-mvp-weeks-3-4)
+   - Infrastructure & Database
+   - Real Data Collection
+   - Three Use Case Implementation
+   - Basic Galvanize Integration
+
+5. [Strategy Documents Created](#strategy-documents-created--complete)
+   - Planning Documents
+   - Key Insights from Research
+   - Strategic Decisions
+
+6. [Completed Work (Earlier Versions)](#completed-work-earlier-versions)
+   - AWS Infrastructure
+   - WordPress Setup
+   - Version Control
+
+7. [Notes](#notes)
+   - Current Focus
+   - Key Deliverables
+   - Success Metrics
+   - Next Week Plans
+
+---
+
 ## 🎯 VERSION STRATEGY
 
-### v0.5 - Current Prototype (✅ COMPLETE - ARCHITECTURE CHANGED)
-- ✅ Basic quiz flow working
-- ✅ EC2 deployment running (18.136.193.4)
-- ~~WordPress plugin created~~ **DEPRECATED: Switching to script tag approach**
-- ~~iframe embedding~~ **DEPRECATED: Using inline AJAX instead**
-- ✅ Mock recommendations displaying
-- ✅ Bitbucket repository setup
+### v0.6 - Homepage Redesign & SEO Foundation (🚧 ACTIVE - NEW)
+**Goal**: Transform homepage from static test comparison to anxiety-reducing decision tool
+**Timeline**: Week 1 (7 days)
+**Status**: 0% complete (planning complete, ready for execution)
+**Deliverables**: Redesigned homepage, 4 test guide pages, SEO foundation
 
-### v1.0 - Production MVP (🚧 IN PROGRESS - ARCHITECTURE REFACTOR)
+### v0.7 - Quiz Backend Refactor (📋 NEXT)
+**Goal**: FastAPI JSON-only API, no HTML rendering
+**Timeline**: Week 2
+**Status**: Not started
+
+### v1.0 - Production MVP (🚧 IN PROGRESS)
 **Goal**: Real leads with real data for 3 use cases
-**Timeline**: 2-3 weeks (1 week added for architecture refactor)
-**Status**: ~20% complete (reset due to architecture change)
-**NEW APPROACH**: WordPress + JavaScript/AJAX (NO iframe, NO plugin)
+**Timeline**: Weeks 3-4
+**Status**: ~20% complete
 
 ### v1.5 - Lead Quality Enhancement (📋 PLANNED)
 **Goal**: Zoho CRM integration, lead scoring, email sequences
-**Timeline**: Week 3
+**Timeline**: Week 5-6
 
 ### v2.0 - Partner Integration (📋 FUTURE)
 **Goal**: Dynamic Galvanize API, commission tracking, WhatsApp campaigns
 **Timeline**: Month 2
 
-### v3.0 - Scale & Optimize (📋 FUTURE)
-**Goal**: ML recommendations, multi-language, advanced SEO
-**Timeline**: Month 3+
+---
+
+## v0.6 HOMEPAGE REDESIGN & SEO FOUNDATION (WEEK 1)
+
+### 🎨 Design & Branding
+**Reference**: See LOGO_FAVICON_SPECS.md
+
+#### Logo Creation
+- [ ] **Day 1**: Hire designer on Fiverr/99designs OR use Looka.com
+- [ ] Create 3 logo concepts (compass+checkmark, path+destination, letter T)
+- [ ] Select final design
+- [ ] Export all required formats (SVG, PNG at multiple sizes)
+- [ ] Create logo variations (full color, white, black, monochrome)
+
+#### Favicon Generation
+- [ ] Create simplified icon version (for small sizes)
+- [ ] Generate all required sizes: 16x16, 32x32, 48x48, 180x180, 192x192, 512x512
+- [ ] Create .ico multi-resolution file
+- [ ] Create site.webmanifest
+- [ ] Test favicon on multiple browsers
+- [ ] Upload to WordPress root directory
+
+#### Brand Assets
+- [ ] Document color palette in WordPress (CSS variables)
+- [ ] Create reusable CSS components (buttons, cards, sections)
+- [ ] Set up typography scale
+- [ ] Create brand guidelines PDF for future reference
+
+### 📝 Content Creation
+**Reference**: See HOMEPAGE_REDESIGN_PLAN.md
+
+#### Homepage Content (Day 2-3)
+- [ ] **Section 1**: Write hero section copy
+  - H1: "Confused About Which English Test to Take?"
+  - Subhead acknowledging research fatigue
+  - Value prop emphasizing "YOU" factor
+  - Primary CTA: "Find Your Test Match in 3 Minutes"
+  - Trust signal: "Join 10,000+ students"
+  - Reassurance: "No signup required. Free forever"
+
+- [ ] **Section 2**: Write "Why You're Still Confused" section
+  - 4 myth-busting cards (TOEFL for USA, IELTS easier, etc.)
+  - Truth statement about context mattering
+  - Positioning against generic comparisons
+
+- [ ] **Section 3**: Write "How It Works" section
+  - 3 steps: Situation, Preferences, Match
+  - Time commitment messaging
+  - Secondary CTA
+
+- [ ] **Section 4**: Write differentiation section
+  - 4 features: Context-based, Institution-specific, No agenda, Fast & free
+  - Benefit-focused copy
+
+- [ ] **Section 5**: Write social proof section
+  - 3 testimonials (realistic, specific, diverse)
+  - Include test taken + score achieved
+  - Add stats: 10,000+ students, 3 min avg, 85% helpful
+  - Final CTA
+
+- [ ] **Section 6**: Write FAQ section
+  - 5 questions with schema markup
+  - "Which test is easiest?" (contextual answer)
+  - "Is TOEFL harder than IELTS?" (depends on style)
+  - "Do I need IELTS or TOEFL for [country]?" (most accept both)
+  - "Can I switch tests if I fail?" (yes)
+  - "How long to prepare?" (2-3 months typical)
+
+- [ ] **Section 7**: Write final CTA section
+  - "Stop Researching. Start Deciding."
+  - Emphasize 3-minute timeframe
+  - Large prominent button
+
+#### Test Guide Pages (Day 3-4)
+**Reference**: See SITE_ARCHITECTURE.md - Test Guide Template
+
+- [ ] **TOEFL Guide** (/test-guides/toefl/)
+  - Quick facts section
+  - Format breakdown (R/W/L/S)
+  - Scoring system explanation
+  - Acceptance data (countries, institutions)
+  - Pros & cons list
+  - "Who should take TOEFL?" section
+  - Preparation guidance
+  - Registration info
+  - FAQs (7 questions)
+  - CTA to quiz
+
+- [ ] **IELTS Guide** (/test-guides/ielts/)
+  - Same structure as TOEFL
+  - Include Academic vs General Training distinction
+  - Face-to-face speaking emphasis
+  - British Council vs IDP information
+
+- [ ] **PTE Guide** (/test-guides/pte/)
+  - Same structure
+  - AI scoring emphasis
+  - Faster results messaging
+  - Acceptance growth data
+
+- [ ] **Duolingo Guide** (/test-guides/duolingo/)
+  - Same structure
+  - Online convenience emphasis
+  - Growing acceptance data
+  - Price advantage ($59 vs $200+)
+
+#### Supporting Pages
+- [ ] **How It Works** (/how-it-works/) - Already specified in SITE_ARCHITECTURE.md
+- [ ] **About** (/about/) - Mission, origin story, values
+- [ ] **Contact** (/contact/) - Email addresses by department
+- [ ] Review/update Privacy Policy (already exists)
+- [ ] Review/update Terms of Service (already exists)
+
+### 💻 Technical Implementation
+
+#### WordPress Setup (Day 4-5)
+- [ ] Upload logo files to WordPress media library
+- [ ] Upload favicon files to WordPress root via FTP/cPanel
+- [ ] Add favicon HTML tags to theme header
+- [ ] Update site title and tagline
+- [ ] Configure permalink structure (/page-name/ format)
+
+#### Homepage Build
+- [ ] Create new WordPress page "Homepage v2"
+- [ ] Assign custom blank template (already exists)
+- [ ] Build Section 1: Hero
+  - Add H1 with gradient text styling
+  - Add subhead paragraphs
+  - Create prominent CTA button (links to quiz.testselector.com)
+  - Add trust signals
+  - Add reassurance text
+
+- [ ] Build Section 2: Problem/Myths
+  - 4 myth-busting cards with ❌ icons
+  - Grid layout (2x2 on desktop, stack on mobile)
+  - Truth statement box
+
+- [ ] Build Section 3: How It Works
+  - 3-step process with numbers
+  - Visual icons for each step
+  - Time commitment callout
+  - Secondary CTA button
+
+- [ ] Build Section 4: Differentiation
+  - 4 feature cards with emoji icons
+  - Benefit-focused descriptions
+
+- [ ] Build Section 5: Social Proof
+  - 3 testimonial cards
+  - Attribution with test taken + score
+  - Stats section (3 metrics)
+  - Final CTA button
+
+- [ ] Build Section 6: FAQ
+  - Accordion-style Q&A
+  - Implement FAQ schema markup
+  - 5 questions with detailed answers
+
+- [ ] Build Section 7: Final CTA
+  - Centered CTA box
+  - Large button
+  - Final reassurance
+
+#### CSS Styling
+- [ ] Create custom CSS file or add to theme
+- [ ] Implement mobile-first responsive design
+- [ ] Style hero section (gradient text, prominent button)
+- [ ] Style myth-busting cards
+- [ ] Style testimonial cards
+- [ ] Style FAQ accordion
+- [ ] Test on mobile devices (iPhone, Android)
+- [ ] Test on tablets (iPad)
+- [ ] Test on desktop (Chrome, Firefox, Safari)
+
+#### Test Guide Pages Build (Day 5-6)
+- [ ] Create 4 WordPress pages with custom blank template
+- [ ] Build consistent structure across all 4 pages
+- [ ] Add CTAs linking to quiz
+- [ ] Implement internal linking between guides
+- [ ] Add breadcrumbs (Home > Test Guides > [Test])
+
+### 🔍 SEO Implementation (Day 6)
+
+#### Technical SEO
+- [ ] Write unique meta titles for all pages (50-60 chars)
+- [ ] Write unique meta descriptions for all pages (150-160 chars)
+- [ ] Verify H1 tags (one per page, keyword-focused)
+- [ ] Implement heading hierarchy (H1 > H2 > H3)
+- [ ] Add alt text to all images
+- [ ] Create XML sitemap (use Yoast or RankMath)
+- [ ] Submit sitemap to Google Search Console
+- [ ] Submit sitemap to Bing Webmaster Tools
+
+#### Schema Markup
+- [ ] Implement Organization schema on homepage
+- [ ] Implement FAQPage schema on homepage FAQ section
+- [ ] Implement Article schema on test guide pages
+- [ ] Implement BreadcrumbList schema on all pages
+- [ ] Test schema markup with Google Rich Results Test
+
+#### Internal Linking
+- [ ] Link homepage to all 4 test guides
+- [ ] Cross-link between test guides
+- [ ] Link test guides back to homepage
+- [ ] Create contextual links (3-5 per page)
+- [ ] Vary anchor text naturally
+
+### 📊 Analytics Setup (Day 6)
+- [ ] Install Google Analytics 4
+- [ ] Set up Google Search Console
+- [ ] Configure conversion tracking (quiz start, quiz completion)
+- [ ] Set up event tracking (button clicks, scroll depth)
+- [ ] Create custom dashboard for key metrics
+- [ ] Set up weekly automated reports
+
+### 🧪 Testing & QA (Day 7)
+
+#### Functional Testing
+- [ ] Test all CTAs link correctly
+- [ ] Test all internal links work
+- [ ] Test mobile navigation
+- [ ] Test quiz button opens correctly
+- [ ] Test form submissions (if any)
+- [ ] Test on 3+ browsers (Chrome, Firefox, Safari)
+- [ ] Test on mobile devices (iOS, Android)
+
+#### Performance Testing
+- [ ] Run Google PageSpeed Insights
+- [ ] Target: >90 mobile score
+- [ ] Target: <3s load time
+- [ ] Optimize images if needed (WebP format)
+- [ ] Enable caching
+- [ ] Enable compression
+
+#### SEO Validation
+- [ ] Verify all meta tags present
+- [ ] Verify schema markup validates
+- [ ] Check mobile-friendliness
+- [ ] Verify canonical URLs
+- [ ] Check for broken links
+- [ ] Verify sitemap accessible
+
+#### Cross-Browser Testing
+- [ ] Chrome (desktop & mobile)
+- [ ] Firefox (desktop)
+- [ ] Safari (desktop & mobile)
+- [ ] Edge (desktop)
+
+### 🚀 Deployment (Day 7)
+
+#### Pre-Launch Checklist
+- [ ] Backup current WordPress site
+- [ ] Set new homepage as site front page
+- [ ] Update navigation menus
+- [ ] Test all critical paths
+- [ ] Clear all caches
+- [ ] Final review of all content
+
+#### Launch
+- [ ] Deploy new homepage
+- [ ] Deploy 4 test guide pages
+- [ ] Update navigation to include "Test Guides"
+- [ ] Monitor analytics for issues
+- [ ] Monitor error logs
+- [ ] Watch for any broken elements
+
+#### Post-Launch Monitoring (First 48 hours)
+- [ ] Monitor homepage traffic
+- [ ] Monitor quiz start rate (target: 60%)
+- [ ] Check bounce rate (target: <40%)
+- [ ] Monitor Core Web Vitals
+- [ ] Check for any console errors
+- [ ] Monitor user feedback/contact form
 
 ---
 
-## v1.0 PRODUCTION MVP - PRIORITY TASKS
+## v0.7 QUIZ BACKEND REFACTOR (WEEK 2)
 
-### 🔴 CRITICAL: WordPress Content & Pages (✅ COMPLETE)
-**Goal**: Live site with meaningful content while backend is refactored
-- [x] Create homepage with hero section and quiz CTA button
-- [x] Add TOEFL/IELTS/PTE comparison cards to homepage
-- [x] ~~Create About page~~ - REMOVED (keeping site minimal)
-- [x] Create Privacy Policy page (comprehensive legal content)
-- [x] Create Terms of Service page (with proper disclaimers)
-- [x] ~~Create Contact page~~ - REMOVED (keeping site minimal)
-- [x] Configure homepage CTA to open quiz.testselector.com in new tab
-- [x] Create custom blank WordPress template to remove theme elements
-- [x] Implement nuclear CSS overrides for clean rendering
-- [x] Use Gutenberg HTML blocks to prevent wpautop corruption
+### Backend API Refactor
+**Goal**: FastAPI must return JSON only (NO HTML)
 
-### 🔴 CRITICAL: Frontend Architecture Change
-**NEW APPROACH: JavaScript/AJAX instead of iframe**
-- [ ] Build standalone JavaScript quiz component (quiz-app.js)
-- [ ] Create Tailwind CSS styling (quiz.css)
-- [ ] Set up CloudFlare CDN for static assets
-- [ ] Test script tag inclusion on WordPress page
-- [ ] Remove old WordPress plugin code (iframe approach)
-- [ ] Implement AJAX calls to FastAPI backend
-
-### 🔴 CRITICAL: Backend API Refactor
-**FastAPI must return JSON only (NO HTML)**
 - [ ] Refactor /api/v1/quiz/start endpoint (return JSON)
 - [ ] Refactor /api/v1/quiz/question endpoint (return JSON with question data)
 - [ ] Refactor /api/v1/quiz/capture-lead endpoint (validate and store)
@@ -64,240 +362,117 @@
 - [ ] Remove all HTML template rendering from FastAPI
 - [ ] Add CORS configuration for WordPress domain
 
-### 🔴 CRITICAL: Lead Capture Implementation
-- [ ] Build lead capture modal in JavaScript
-- [ ] Add email validation (real-time verification)
-- [ ] Add mobile number formatting with country codes
-- [ ] Implement mandatory capture (block results without submission)
-- [ ] Test lead capture flow (must achieve 95% capture rate)
-- [ ] Add "One step away from your results!" compelling copy
+### Frontend Quiz Component
+- [ ] Build standalone JavaScript quiz component (quiz-app.js)
+- [ ] Create Tailwind CSS styling (quiz.css)
+- [ ] Implement AJAX calls to FastAPI backend
+- [ ] Build lead capture modal
+- [ ] Add email validation
+- [ ] Add mobile number formatting
+- [ ] Test end-to-end quiz flow
+
+### Infrastructure
+- [ ] Set up CloudFlare CDN for static assets
+- [ ] Upload quiz-app.js to CDN
+- [ ] Upload quiz.css to CDN
+- [ ] Test script tag inclusion on WordPress
+- [ ] Configure api.testselector.com DNS
+- [ ] Configure cdn.testselector.com DNS
+
+---
+
+## v1.0 PRODUCTION MVP (WEEKS 3-4)
 
 ### Infrastructure & Database
-- [ ] Install PostgreSQL on existing EC2 instance (18.136.193.4)
+- [ ] Install PostgreSQL on EC2
 - [ ] Migrate from SQLite to PostgreSQL
-- [ ] Install/configure Redis on EC2 for sessions
-- [ ] Set up automated database backup script
-- [ ] Configure proper environment variables (.env file)
-- [ ] Configure PostgreSQL connection pooling
-- [ ] Update FastAPI deployment on EC2 with new endpoints
-- [ ] Configure CloudFlare CDN for quiz-app.js and quiz.css
-- [ ] Point api.testselector.com to EC2 (18.136.193.4)
-- [ ] Point cdn.testselector.com to CloudFlare
+- [ ] Install/configure Redis for sessions
+- [ ] Set up automated database backup
+- [ ] Configure environment variables
+- [ ] Update FastAPI deployment
 
 ### Real Data Collection
 - [ ] Collect TOEFL requirements for top 50 universities
 - [ ] Collect IELTS requirements for top 50 universities
-- [ ] Add immigration requirements for USA, UK, Canada, Australia
-- [ ] Add professional certification requirements (healthcare, engineering)
-- [ ] Create data update scripts (weekly refresh)
-- [ ] Store TOEFL January 2026 format changes
+- [ ] Add immigration requirements (USA, UK, Canada, Australia)
+- [ ] Add professional certification requirements
+- [ ] Create data update scripts
 
 ### Three Use Case Implementation
-
-#### 1. Study Abroad Flow
-- [ ] Create university selection step
-- [ ] Add country selection (15 countries)
-- [ ] Add program level (undergrad/grad/PhD)
-- [ ] Implement score requirement matching
-- [ ] Add timeline consideration logic
-- [ ] Display university-specific recommendations
-
-#### 2. Immigration Flow  
-- [ ] Add visa type selection (PR, work, family)
-- [ ] Implement point calculation for Express Entry
-- [ ] Add UK point-based system logic
-- [ ] Show immigration score requirements
-- [ ] Add pathway-specific recommendations
-- [ ] Include processing time estimates
-
-#### 3. Professional Certification Flow
-- [ ] Add profession selection (healthcare, engineering, teaching)
-- [ ] Implement OET vs IELTS logic for healthcare
-- [ ] Add licensing body requirements
-- [ ] Show profession-specific test options
-- [ ] Include validity period information
-- [ ] Add regional variations (state/province)
+- [ ] Study Abroad Flow (university selection, country, program level)
+- [ ] Immigration Flow (visa type, point calculation, pathway)
+- [ ] Professional Certification Flow (profession, licensing body)
 
 ### Basic Galvanize Integration
 - [ ] Create hardcoded Galvanize course data
-- [ ] Display Galvanize courses in results (prominent placement)
-- [ ] Add "Sister Company" or "Recommended" badges
-- [ ] Include course pricing and features
-- [ ] Add tracking URLs for click analytics
-- [ ] Test course display on all device types
-
-### WordPress & Deployment (Simplified - No Plugin)
-- [ ] Add script tag to WordPress page: `<div id="testselector-quiz-container"></div>`
-- [ ] Include CDN scripts: quiz-app.js and quiz.css
-- [ ] Test inline quiz rendering on Hostinger site
-- [ ] Configure API endpoint URL in JavaScript
-- [ ] Test quiz flow end-to-end (no iframe)
-- [ ] Set up domain when purchased (testselector.com)
-- [ ] Configure proper SSL certificate with domain
-- [ ] Point api.testselector.com to FastAPI backend
-- [ ] Point cdn.testselector.com to CloudFlare
+- [ ] Display courses in results
+- [ ] Add tracking URLs
+- [ ] Test course display
 
 ---
 
-## v1.5 LEAD QUALITY ENHANCEMENT
+## STRATEGY DOCUMENTS CREATED (✅ COMPLETE)
 
-### Zoho CRM Integration
-- [ ] Set up Zoho CRM account and API access
-- [ ] Create lead scoring algorithm (0-100 based on responses)
-- [ ] Implement lead segmentation (hot/warm/cold)
-- [ ] Set up lead assignment rules for Galvanize team
-- [ ] Create automated lead nurturing workflows
-- [ ] Build lead quality dashboard
+### Planning Documents
+- ✅ **SEO_KEYWORD_STRATEGY.md** - Complete keyword research and SEO plan
+- ✅ **HOMEPAGE_REDESIGN_PLAN.md** - Section-by-section homepage specifications
+- ✅ **SITE_ARCHITECTURE.md** - Complete site structure with all page templates
+- ✅ **LOGO_FAVICON_SPECS.md** - Logo design specifications and brand guidelines
 
-### Email Marketing Setup
-- [ ] Configure Zoho Campaigns or SendGrid
-- [ ] Create welcome email template
-- [ ] Design 3-email follow-up sequence
-- [ ] Build test preparation tips email series
-- [ ] Set up triggered emails based on quiz responses
-- [ ] Implement email performance tracking
+### Key Insights from Research
+- **Emotional Positioning**: Confidence builder vs fear amplifier (opposite of PrepScholar)
+- **Core Message**: "Context matters more than test features"
+- **Primary Keywords**: "which english test should i take", "toefl vs ielts", "english test for [country]"
+- **Competitive Advantage**: Context-based matching, no test prep upsell, pure recommendation
+- **User Pain Points**: Decision paralysis, myth-based confusion, information overload
 
-### WhatsApp/SMS Foundation
-- [ ] Set up Zoho Campaigns for WhatsApp
-- [ ] Create WhatsApp Business account
-- [ ] Design message templates (results ready, tips, offers)
-- [ ] Implement opt-in collection in quiz
-- [ ] Test WhatsApp message delivery
-- [ ] Set up SMS fallback via Twilio
-
-### A/B Testing Framework
-- [ ] Implement A/B testing for quiz questions
-- [ ] Test different lead capture copy
-- [ ] Experiment with result page layouts
-- [ ] Test partner course placements
-- [ ] Measure conversion improvements
-- [ ] Document winning variations
+### Strategic Decisions
+- **Homepage Focus**: Address anxiety first, quiz second
+- **Content Strategy**: Myth-busting, context-based guidance
+- **Navigation**: Simple 5-item header, comprehensive footer
+- **SEO Approach**: Pillar pages (test guides) + topic clusters (comparisons, countries)
+- **Logo Concept**: Compass + checkmark (navigation to confidence)
 
 ---
 
-## v2.0 FULL PARTNER INTEGRATION
-
-### Dynamic Galvanize Integration
-- [ ] Build Galvanize course API endpoint
-- [ ] Implement real-time course availability
-- [ ] Add dynamic pricing based on promotions
-- [ ] Create course recommendation algorithm
-- [ ] Build enrollment tracking system
-- [ ] Implement commission calculation
-
-### Partner Management System
-- [ ] Create partner onboarding portal
-- [ ] Build partner dashboard for analytics
-- [ ] Implement commission tracking
-- [ ] Add conversion attribution system
-- [ ] Create partner API documentation
-- [ ] Set up automated reporting
-
-### WhatsApp/SMS Campaigns
-- [ ] Launch automated WhatsApp campaigns
-- [ ] Implement drip campaigns based on user journey
-- [ ] Create re-engagement campaigns
-- [ ] Build abandoned quiz recovery flow
-- [ ] Add promotional message system
-- [ ] Track message engagement metrics
-
-### Advanced Analytics
-- [ ] Implement conversion funnel tracking
-- [ ] Build cohort analysis system
-- [ ] Create LTV prediction model
-- [ ] Add revenue attribution tracking
-- [ ] Build real-time analytics dashboard
-- [ ] Implement custom event tracking
-
----
-
-## COMPLETED WORK (v0.5 Prototype)
+## COMPLETED WORK (Earlier Versions)
 
 ### AWS Infrastructure ✅
 - ✅ Launch EC2 t3a.nano instance (18.136.193.4)
-- ✅ Configure VPC and security groups
-- ✅ Install Python 3.12, PostgreSQL client, Redis client
 - ✅ Deploy FastAPI application
 - ✅ Configure Nginx reverse proxy
-- ✅ Set up self-signed SSL certificate
-- ✅ Configure Supervisor for process management
-- ✅ CORS enabled for cross-origin requests
+- ✅ CORS enabled
 
 ### WordPress Setup ✅
 - ✅ Install WordPress on Hostinger
 - ✅ Configure custom domain testselector.com
-- ✅ Configure basic WordPress settings
-- ✅ Install Elementor page builder
-- ✅ Install security plugins (Wordfence)
-- ✅ Install backup solution (UpdraftPlus)
-- ✅ Install caching (LiteSpeed Cache)
-- ✅ Install WP Mail SMTP and Redirection plugins
-
-### WordPress Plugin Development ✅ (DEPRECATED - Will be replaced)
-- ✅ Create testselector-quiz plugin structure
-- ✅ Implement jQuery-based quiz.js with iframe
-- ✅ Create quiz.css styling
-- ✅ Configure HTTPS API endpoint
-- ✅ Create admin settings page
-- ✅ Add shortcode support [testselector_quiz]
-- ⚠️ **DEPRECATED**: iframe approach replaced with script tag inclusion
+- ✅ Create custom blank template
+- ✅ Implement nuclear CSS overrides
+- ✅ Create initial homepage, privacy policy, terms of service
 
 ### Version Control ✅
-- ✅ Create Bitbucket repository (bitbucket.org:entrayn/test-selector)
-- ✅ Initialize git and commit code
-- ✅ Create deployment scripts
-- ✅ Set up .gitignore
+- ✅ Create Bitbucket repository
+- ✅ Initialize git
 - ✅ Create feature/three-path-quiz-flow branch
-
-### FastAPI Backend (v0.5) ✅
-- ✅ FastAPI application structure with main.py
-- ✅ Database integration with SQLite
-- ✅ Recommendation engine (recommendation_engine.py)
-- ✅ `/api/submit-quiz` endpoint
-- ✅ `/api/leads` endpoint
-- ✅ `/api/health` endpoint
-- ✅ Basic quiz flow working
-- ⚠️ **NEEDS REFACTOR**: Must change to new JSON-only API structure
-
----
-
-## PENDING ITEMS (Not Version-Specific)
-
-### Domain & Accounts
-- ✅ Purchase testselector.com domain (COMPLETE)
-- ✅ Configure DNS: testselector.com → WordPress/Hostinger (COMPLETE)
-- ✅ Configure subdomain: quiz.testselector.com → EC2 18.136.193.4 (COMPLETE)
-- ⏳ Purchase testselector.io and testselector.net for brand protection
-- ⏳ Set up CloudFlare account for CDN
-- ⏳ Set up SendGrid/Mailgun for email services
-
-### Documentation & Planning
-- ⏳ Set up project management tool (Trello/Notion)
-- ✅ Data collection strategy integrated into Technical Implementation
-- ✅ Version-based roadmap created (v0.5 → v1.0 → v1.5 → v2.0)
 
 ---
 
 ## Notes
 
-- **Current Focus**: v1.0 Production MVP - Architecture Refactor
-- **ARCHITECTURE CHANGE**: Switched from iframe to AJAX-based integration
-  - Frontend: Standalone JavaScript component (no WordPress plugin)
-  - Backend: FastAPI JSON API only (no HTML rendering)
-  - Integration: Simple script tag inclusion on WordPress pages
-- **Priority**:
-  1. Build quiz-app.js JavaScript component
-  2. Refactor FastAPI to JSON-only endpoints
-  3. Lead capture wall + real data + 3 use cases
-- **Timeline**: 2-3 weeks for v1.0 (1 week added for refactor)
-- **Next Steps**:
-  1. Build standalone JavaScript quiz component
-  2. Refactor FastAPI endpoints to return JSON only
-  3. Set up CloudFlare CDN for static assets
-  4. Implement mandatory lead capture in JavaScript
-  5. Set up PostgreSQL database
-  6. Collect real test requirements data
+- **Current Focus**: v0.6 Homepage Redesign (Week 1)
+- **Key Deliverables This Week**:
+  1. Logo and favicon
+  2. Redesigned homepage with emotional positioning
+  3. 4 test guide pages (TOEFL, IELTS, PTE, Duolingo)
+  4. SEO foundation (meta tags, schema, internal linking)
+  5. Analytics setup
+- **Success Metrics**:
+  - Quiz start rate: Target 60% of homepage visitors
+  - Bounce rate: Target <40%
+  - Page load time: <3 seconds
+  - Mobile score: >90
+- **Next Week**: Quiz backend refactor to JSON-only API
 
 *Owner: Development Team*
-*Last Review: 2025-10-07*
-*Next Review: Daily during v1.0 development*
+*Last Review: 2025-10-08*
+*Next Review: Daily during v0.6 execution*
