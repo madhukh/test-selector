@@ -12,16 +12,25 @@
 ### Project Folders (Preserve Existing Structure)
 ```
 elt-selector/
-├── backend/          # EXISTING - FastAPI application (DO NOT DELETE)
+├── backend/              # EXISTING - FastAPI application (DO NOT DELETE)
 │   ├── main.py
 │   ├── recommendation_engine.py
 │   └── requirements.txt
-├── static/          # EXISTING - Frontend assets (DO NOT DELETE)
-├── database/        # EXISTING - Schema files (DO NOT DELETE)
-├── data/           # EXISTING - Test acceptance data (DO NOT DELETE)
-├── tests/          # EXISTING - Test suite (DO NOT DELETE)
-├── wordpress/      # TO CREATE in Week 2 - Custom plugin
-└── scripts/        # TO CREATE - Deployment utilities
+├── static/              # EXISTING - Frontend assets (DO NOT DELETE)
+├── database/            # EXISTING - Schema files (DO NOT DELETE)
+├── data/               # EXISTING - Test acceptance data (DO NOT DELETE)
+├── tests/              # EXISTING - Test suite (DO NOT DELETE)
+├── wordpress-setup/    # ✅ COMPLETE - WordPress implementation scripts
+│   ├── create_blank_template.py       # Core wrapper with nuclear CSS
+│   ├── update_all_pages_nuclear.py    # Batch page update utility
+│   ├── assign_blank_template_auto.py  # Template assignment via REST API
+│   ├── templates/                     # Page HTML templates
+│   │   ├── home.html                  # Homepage content
+│   │   ├── privacy.html               # Privacy Policy
+│   │   └── terms.html                 # Terms of Service
+│   ├── .wp-credentials                # WordPress API credentials
+│   └── README.md                      # WordPress setup documentation
+└── scripts/            # TO CREATE - Deployment utilities
 ```
 
 **CRITICAL RULES:**
@@ -29,10 +38,65 @@ elt-selector/
 - **DO NOT create additional documentation** - Use only the 4 root files
 - **DO NOT reorganize existing code** - Preserve current structure
 
+## 🎯 Current Implementation Status (v0.5 - October 2025)
+
+### ✅ COMPLETED: WordPress Site (testselector.com)
+**Live Site**: https://testselector.com
+**Status**: Production-ready content pages
+
+**Implemented Pages:**
+1. **Homepage** (Page ID: 47) - https://testselector.com
+   - Hero section with gradient text "Find Your Perfect English Test in 60 Seconds"
+   - Test comparison cards: TOEFL, IELTS, PTE, Duolingo English Test
+   - "Take Quiz" CTA button linking to quiz.testselector.com
+   - Full-width Tailwind CSS styling
+
+2. **Privacy Policy** (Page ID: 49) - https://testselector.com/privacy-policy
+   - Comprehensive GDPR-compliant privacy policy
+   - Simple text-based layout with clear headings
+   - Contact: privacy@testselector.com
+
+3. **Terms of Service** (Page ID: 50) - https://testselector.com/terms-of-service
+   - Detailed legal disclaimers and user responsibilities
+   - Limitation of liability and affiliate disclosures
+   - Contact: legal@testselector.com
+
+**Technical Implementation:**
+- **WordPress Theme**: Twenty Twenty-Five (default)
+- **Custom Template**: `wp-custom-template-custom-template-blank` (created via WordPress admin)
+- **Nuclear CSS Strategy**: Aggressive CSS overrides to completely hide WordPress theme elements
+- **Gutenberg HTML Blocks**: All content wrapped in `<!-- wp:html -->` blocks to prevent wpautop corruption
+- **Tailwind CSS**: Loaded via CDN (https://cdn.tailwindcss.com)
+- **Custom Header**: Sticky header with TestSelector branding and "Take Quiz" button
+- **Custom Footer**: Minimal footer with Privacy/Terms links and copyright
+
+**WordPress REST API Integration:**
+- Authentication: HTTP Basic Auth with WordPress application password
+- Page updates: `POST /wp-json/wp/v2/pages/{id}` with content and template
+- Template assignment: Separate API call to assign custom blank template
+- Settings updates: `POST /wp-json/wp/v2/settings` for homepage configuration
+
+**Scripts for WordPress Management:**
+- `wordpress-setup/create_blank_template.py` - Core wrapper function with nuclear CSS
+- `wordpress-setup/update_all_pages_nuclear.py` - Batch page update utility
+- `wordpress-setup/assign_blank_template_auto.py` - Template assignment automation
+
+### 🚧 IN PROGRESS: Backend Quiz System
+**Backend URL**: http://quiz.testselector.com (EC2: 18.136.193.4)
+**Status**: Basic quiz flow working with SQLite
+**Next Steps**:
+- Migrate from SQLite to PostgreSQL
+- Refactor endpoints to return JSON only (remove HTML rendering)
+- Add Redis for session management
+
+### 📋 PENDING: JavaScript Quiz Component
+**Goal**: Inline quiz embedded on WordPress pages via AJAX
+**Status**: Not started - requires backend JSON API refactor first
+
 ## Project Identity
 
 - **Product Name**: TestSelector.com (NOT GlobalTestHub or any other name)
-- **Domain**: testselector.com (to be purchased from Namecheap/GoDaddy)
+- **Domain**: testselector.com (✅ PURCHASED and configured)
 - **Purpose**: English Language Test recommendation quiz for lead generation and SEO
 
 ## Technology Stack (FINAL DECISION)
@@ -175,6 +239,82 @@ elt-selector/
 4. **DO NOT** exceed the 4-week timeline
 5. **DO NOT** use iframe embedding - use direct script tag inclusion
 6. **DO NOT** render HTML from FastAPI - return JSON only
+
+## WordPress-Specific Lessons Learned
+
+### Critical Issues Solved
+
+**1. WordPress wpautop Filter Corruption**
+- **Problem**: WordPress wpautop filter automatically wraps HTML in `<p>` tags and adds `<br>` tags, breaking clean HTML structure
+- **Solution**: Wrap ALL content in Gutenberg HTML blocks: `<!-- wp:html -->content<!-- /wp:html -->`
+- **Impact**: Without this, custom HTML gets mangled with paragraph tags
+
+**2. Theme Element Interference**
+- **Problem**: WordPress themes (Twenty Twenty-Five) inject headers, footers, navigation, and page titles
+- **Solution**: Nuclear CSS strategy with aggressive `!important` overrides to hide ALL theme elements
+- **Key Classes to Hide**: `.site-header`, `header:not(.testselector-header)`, `.entry-title`, `.wp-block-post-title`
+
+**3. Custom Template Creation**
+- **Problem**: Cannot upload PHP files via REST API
+- **Solution**: Create custom template via WordPress admin Theme Editor, assign via REST API
+- **Template ID**: `wp-custom-template-custom-template-blank` (WordPress prepends `wp-custom-template-`)
+- **Template Content**: Single line `<!-- wp:post-content /-->` to render page content
+
+**4. Full-Width Layout Enforcement**
+- **Problem**: WordPress themes constrain content width with containers
+- **Solution**: CSS overrides forcing `max-width: 100% !important` and `width: 100% !important` on all containers
+- **Target Elements**: `.site-content`, `#content`, `.content-area`, `main`, `article`, `.entry-content`
+
+### WordPress REST API Patterns
+
+**Authentication:**
+```python
+from requests.auth import HTTPBasicAuth
+auth = HTTPBasicAuth("username", "application_password")
+```
+
+**Update Page Content:**
+```python
+response = requests.post(
+    f"{WP_URL}/wp-json/wp/v2/pages/{page_id}",
+    json={
+        "title": "Page Title",
+        "content": "<!-- wp:html -->\n{html_content}\n<!-- /wp:html -->",
+        "status": "publish"
+    },
+    auth=auth
+)
+```
+
+**Assign Custom Template:**
+```python
+response = requests.post(
+    f"{WP_URL}/wp-json/wp/v2/pages/{page_id}",
+    json={"template": "wp-custom-template-custom-template-blank"},
+    auth=auth
+)
+```
+
+**Set Homepage:**
+```python
+response = requests.post(
+    f"{WP_URL}/wp-json/wp/v2/settings",
+    json={
+        "show_on_front": "page",
+        "page_on_front": 47  # Homepage page ID
+    },
+    auth=auth
+)
+```
+
+### Key WordPress Files
+
+**Always Preserve:**
+- `wordpress-setup/.wp-credentials` - WordPress API credentials (gitignored)
+- `wordpress-setup/templates/*.html` - Page content templates
+- `wordpress-setup/create_blank_template.py` - Core wrapper function
+- `wordpress-setup/update_all_pages_nuclear.py` - Batch update utility
+- `wordpress-setup/assign_blank_template_auto.py` - Template assignment script
 
 ## Quality Standards
 
