@@ -213,6 +213,10 @@
   - `create_blank_template.py` - Core wrapper with nuclear CSS
   - `update_all_pages_nuclear.py` - Batch page update utility
   - `assign_blank_template_auto.py` - Template assignment automation
+- [x] **Site Structure Consistency Fixed** (Oct 8, 2025):
+  - Fixed PTE and Duolingo pages (removed HTML DOCTYPE wrappers)
+  - Added consistent header with logo and "Home" navigation to all pages
+  - Verified footer consistency across all 7 pages
 - [ ] Update site title and tagline
 - [ ] Configure permalink structure (/page-name/ format)
 
@@ -284,7 +288,18 @@
 
 #### Technical SEO
 - [ ] Write unique meta titles for all pages (50-60 chars)
-- [ ] Write unique meta descriptions for all pages (150-160 chars)
+- [x] **Write unique meta descriptions for all pages (150-160 chars)** - ✅ COMPLETED (Oct 8, 2025):
+  - Homepage: 155 chars
+  - TOEFL Guide: 153 chars
+  - IELTS Guide: 151 chars
+  - PTE Guide: 152 chars
+  - Duolingo Guide: 154 chars
+  - Privacy Policy: 159 chars
+  - Terms of Service: 157 chars
+- [x] **IMPLEMENT meta descriptions via WordPress REST API** - ✅ COMPLETED (Oct 8, 2025):
+  - Created `add_meta_descriptions.py` script
+  - Successfully updated all 7 pages via WordPress REST API
+  - Meta descriptions now visible in page excerpts
 - [ ] Verify H1 tags (one per page, keyword-focused)
 - [ ] Implement heading hierarchy (H1 > H2 > H3)
 - [ ] Add alt text to all images
@@ -293,16 +308,27 @@
 - [ ] Submit sitemap to Bing Webmaster Tools
 
 #### Schema Markup
-- [ ] Implement Organization schema on homepage
-- [ ] Implement FAQPage schema on homepage FAQ section
-- [ ] Implement Article schema on test guide pages
+- [x] **Implement Organization schema on homepage** - ✅ COMPLETED (Oct 8, 2025)
+- [x] **Implement FAQPage schema on homepage FAQ section** - ✅ COMPLETED (Oct 8, 2025)
+- [x] **Implement Article schema on test guide pages** - ✅ COMPLETED (Oct 8, 2025):
+  - TOEFL Guide: Article schema with datePublished, dateModified
+  - IELTS Guide: Article schema with complete metadata
+  - PTE Guide: Article schema with publisher info
+  - Duolingo Guide: Article schema with complete structure
 - [ ] Implement BreadcrumbList schema on all pages
 - [ ] Test schema markup with Google Rich Results Test
 
 #### Internal Linking
-- [ ] Link homepage to all 4 test guides
-- [ ] Cross-link between test guides
-- [ ] Link test guides back to homepage
+- [x] **Link homepage to all 4 test guides** - ✅ COMPLETED (Oct 8, 2025):
+  - Homepage footer has all 4 test guide links
+  - Test comparison section links to individual guides
+- [x] **Cross-link between test guides** - ✅ COMPLETED (Oct 8, 2025):
+  - Added "Related Test Guides" section to all 4 test guides
+  - Each guide links to the other 3 guides
+  - 3-card grid layout with emoji icons and descriptions
+- [x] **Link test guides back to homepage** - ✅ COMPLETED (Oct 8, 2025):
+  - All test guides have "Home" link in header navigation
+  - Footer on all pages links back to homepage
 - [ ] Create contextual links (3-5 per page)
 - [ ] Vary anchor text naturally
 

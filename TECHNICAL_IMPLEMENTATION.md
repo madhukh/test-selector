@@ -8,7 +8,6 @@
    - High-Level Architecture (AJAX-based)
    - Component Responsibilities
    - Critical User Flow
-   - WordPress Implementation Details
 
 3. [AWS Infrastructure Design](#2-aws-infrastructure-design-budget-conscious)
    - Infrastructure Components & Costs
@@ -29,10 +28,11 @@
    - Lead Capture Wall Implementation
    - Recommendation Algorithm
 
-7. [WordPress Integration](#6-wordpress-integration-simplified---no-plugin)
-   - Direct Script Inclusion
-   - Static Assets Structure
-   - JavaScript Implementation
+7. [WordPress Integration & Custom Page Development](#6-wordpress-integration--custom-page-development)
+   - 7.1 Creating Custom HTML Pages in WordPress
+   - 7.2 WordPress Quiz Integration
+   - Header/Footer Template Management
+   - SEO Implementation
 
 8. [Partner Integration & Monetization](#7-partner-integration--monetization)
    - Partner Configuration
@@ -46,30 +46,25 @@
     - Test Provider Data Sources
     - Geographic Coverage
     - Data Collection Pipeline
-    - Test Format Change Management
 
 11. [Deployment Process](#10-deployment-process)
     - EC2 Instance Setup
     - Database Setup
     - GitHub Actions CI/CD
 
-12. [Monitoring & Analytics](#10-monitoring--analytics)
+12. [Monitoring & Analytics](#11-monitoring--analytics)
     - Key Metrics Dashboard
     - Conversion Funnel Tracking
     - CloudWatch Alarms
 
-13. [Security & Compliance](#11-security--compliance)
+13. [Security & Compliance](#12-security--compliance)
     - Data Protection
     - API Security
 
-14. [Implementation Timeline](#implementation-timeline)
+14. [Implementation Timeline](#13-implementation-timeline)
     - Version-Based Implementation Plan
 
-15. [Data Collection Strategy](#10-data-collection-strategy)
-    - Test Data Requirements
-    - Data Storage Schema
-
-16. [Conclusion](#conclusion)
+15. [Conclusion](#14-conclusion)
 
 ---
 
@@ -592,7 +587,668 @@ def optimize_partner_selection(courses, lead_score, max_courses=3):
                  reverse=True)[:max_courses]
 ```
 
-## 6. WordPress Integration (Simplified - NO Plugin)
+## 6. WordPress Integration & Custom Page Development
+
+### 6.1 Creating Custom HTML Pages in WordPress (Complete Guide)
+
+This section documents the complete workflow for creating fully custom HTML pages in WordPress that bypass theme styling and render custom Tailwind CSS-based designs.
+
+#### The WordPress Challenge
+
+WordPress themes automatically inject:
+- Theme headers, footers, and navigation
+- Page titles and meta elements
+- Container wrappers that constrain width
+- Theme-specific CSS that conflicts with custom designs
+- The `wpautop` filter that corrupts clean HTML
+
+#### Solution Architecture: Nuclear CSS + Gutenberg HTML Blocks
+
+**Strategy**: Use WordPress REST API to create pages with custom HTML wrapped in Gutenberg HTML blocks, protected by aggressive CSS overrides.
+
+#### Step 1: Create Custom Blank Template (One-Time Setup)
+
+**File**: `create_blank_template.py`
+
+```python
+#!/usr/bin/env python3
+import requests
+from requests.auth import HTTPBasicAuth
+
+WP_URL = "https://testselector.com"
+USERNAME = "your-username"
+PASSWORD = "your-app-password"  # WordPress Application Password
+
+auth = HTTPBasicAuth(USERNAME, PASSWORD)
+
+# Nuclear CSS to hide all WordPress theme elements
+NUCLEAR_CSS = """
+<style id="testselector-override">
+/* Hide WordPress admin bar */
+#wpadminbar { display: none !important; }
+
+/* Hide WordPress theme headers (but preserve .testselector-header) */
+.site-header,
+header.site-header,
+header:not(.testselector-header),
+#masthead,
+.wp-block-navigation,
+.wp-site-blocks > header:not(.testselector-header) {
+    display: none !important;
+    visibility: hidden !important;
+    position: absolute !important;
+    left: -9999px !important;
+}
+
+/* Show our custom header */
+header.testselector-header {
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Hide WordPress theme footers (but preserve .testselector-footer) */
+.site-footer,
+footer:not(.testselector-footer),
+#colophon,
+.wp-site-blocks > footer:not(.testselector-footer) {
+    display: none !important;
+    visibility: hidden !important;
+    position: absolute !important;
+    left: -9999px !important;
+}
+
+/* Show our custom footer */
+footer.testselector-footer {
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Hide WordPress auto-generated page titles */
+.entry-title,
+.page-title,
+.wp-block-post-title,
+h1.entry-title,
+article > h1:first-child {
+    display: none !important;
+    position: absolute !important;
+    left: -9999px !important;
+}
+
+/* Force full width - remove ALL container constraints */
+.site-content,
+#content,
+.content-area,
+main,
+article,
+.entry-content,
+.container,
+.wrap {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Force body full width */
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Hide sidebars */
+.sidebar,
+.widget-area,
+aside {
+    display: none !important;
+}
+</style>
+"""
+
+def wrap_with_nuclear_override(content_html: str) -> str:
+    """
+    Wrap content with nuclear CSS override and Tailwind setup.
+    CRITICAL: Wrap in Gutenberg HTML block to prevent wpautop corruption.
+    """
+    full_html = f'''<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Tailwind Config -->
+<script>
+  tailwind.config = {{
+    theme: {{
+      extend: {{
+        colors: {{
+          'brand-navy': '#222f40',
+          'brand-blue': '#3498db',
+          'brand-green': '#27ae60',
+        }},
+        fontFamily: {{
+          sans: ['Nunito', 'system-ui', 'sans-serif'],
+        }}
+      }}
+    }}
+  }}
+</script>
+
+<!-- Google Fonts: Nunito -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+{NUCLEAR_CSS}
+
+<!-- Custom Content -->
+{content_html}'''
+
+    # Wrap in Gutenberg HTML block to prevent wpautop processing
+    return f'<!-- wp:html -->\n{full_html}\n<!-- /wp:html -->'
+
+def update_page_with_nuclear_option(page_id: int, title: str, content_html: str) -> bool:
+    """Update WordPress page with nuclear CSS override"""
+    full_content = wrap_with_nuclear_override(content_html)
+
+    page_data = {
+        "title": title,
+        "content": full_content,
+        "status": "publish",
+        "template": "wp-custom-template-custom-template-blank"  # Custom blank template
+    }
+
+    response = requests.post(
+        f"{WP_URL}/wp-json/wp/v2/pages/{page_id}",
+        json=page_data,
+        auth=auth
+    )
+
+    return response.status_code == 200
+```
+
+**Key Insights**:
+
+1. **Gutenberg HTML Block Wrapper**: `<!-- wp:html -->content<!-- /wp:html -->` prevents WordPress `wpautop` filter from adding unwanted `<p>` and `<br>` tags.
+
+2. **Nuclear CSS Strategy**: Use `:not(.testselector-header)` and `:not(.testselector-footer)` selectors to hide all WordPress theme headers/footers while preserving custom ones.
+
+3. **Custom Template**: Must be created via WordPress admin (Appearance > Editor > Templates). Template content is simply `<!-- wp:post-content /-->`.
+
+#### Step 2: Create HTML Template Files
+
+**Directory Structure**:
+```
+wordpress-setup/
+├── templates/
+│   ├── homepage/
+│   │   └── home.html
+│   ├── test-guides/
+│   │   ├── toefl.html
+│   │   ├── ielts.html
+│   │   ├── pte.html
+│   │   └── duolingo.html
+│   └── supporting-pages/
+│       ├── privacy.html
+│       └── terms.html
+└── scripts/
+    ├── create_blank_template.py
+    └── update_all_pages_nuclear.py
+```
+
+**Template HTML Structure** (e.g., `toefl.html`):
+
+```html
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Fonts: Nunito -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Tailwind Config -->
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'brand-navy': '#222f40',
+          'brand-blue': '#3498db',
+          'brand-green': '#27ae60',
+        },
+        fontFamily: { 'sans': ['Nunito', 'system-ui', 'sans-serif'] }
+      }
+    }
+  }
+</script>
+
+<!-- Schema.org Article Markup (for SEO) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "TOEFL iBT Complete Guide 2025",
+  "description": "Complete TOEFL guide...",
+  "author": {
+    "@type": "Organization",
+    "name": "TestSelector"
+  },
+  "datePublished": "2025-10-08",
+  "dateModified": "2025-10-08"
+}
+</script>
+
+<div class="min-h-screen bg-white">
+  <!-- CRITICAL: Use testselector-header class to bypass nuclear CSS -->
+  <header class="testselector-header sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200">
+    <div class="mx-auto max-w-7xl px-6 py-4">
+      <div class="flex items-center justify-between">
+        <a href="/" class="flex items-center gap-3">
+          <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png"
+               alt="TestSelector" class="h-10 w-auto">
+        </a>
+        <nav class="flex items-center gap-8">
+          <a href="/" class="text-gray-600 hover:text-brand-navy font-semibold">Home</a>
+          <a href="http://quiz.testselector.com"
+             class="bg-gradient-to-r from-brand-blue to-blue-500 text-white font-bold px-8 py-3 rounded-xl">
+            Take Quiz →
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="py-16 px-4 bg-gradient-to-br from-brand-navy to-brand-blue">
+    <div class="max-w-5xl mx-auto text-center">
+      <h1 class="text-5xl md:text-6xl font-black text-white mb-6">
+        TOEFL iBT Complete Guide 2025
+      </h1>
+      <p class="text-xl text-blue-100">
+        Everything you need to know about the TOEFL test
+      </p>
+    </div>
+  </section>
+
+  <!-- Content sections... -->
+
+  <!-- CRITICAL: Use testselector-footer class to bypass nuclear CSS -->
+  <footer class="testselector-footer py-16 bg-gray-900 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-8">
+        <!-- Footer content -->
+      </div>
+    </div>
+  </footer>
+</div>
+```
+
+**Critical Requirements**:
+
+1. **Header Class**: `<header class="testselector-header ...">` - MUST include this class or header will be hidden
+2. **Footer Class**: `<footer class="testselector-footer ...">` - MUST include this class or footer will be hidden
+3. **No HTML Wrappers**: Don't include `<!DOCTYPE>`, `<html>`, `<head>`, `<body>` - WordPress handles these
+4. **Tailwind Config**: Include inline to ensure custom colors are available
+5. **Schema Markup**: Add JSON-LD structured data for SEO
+
+#### Step 3: Batch Deployment Script
+
+**File**: `update_all_pages_nuclear.py`
+
+```python
+#!/usr/bin/env python3
+import requests
+from requests.auth import HTTPBasicAuth
+
+# Import nuclear CSS wrapper from create_blank_template
+exec(open('create_blank_template.py').read())
+
+# All pages to update
+PAGES = [
+    (47, "Home", "templates/homepage/home.html"),
+    (136, "TOEFL Guide", "templates/test-guides/toefl.html"),
+    (137, "IELTS Guide", "templates/test-guides/ielts.html"),
+    (138, "PTE Guide", "templates/test-guides/pte.html"),
+    (140, "Duolingo Guide", "templates/test-guides/duolingo.html"),
+    (49, "Privacy Policy", "templates/supporting-pages/privacy.html"),
+    (50, "Terms of Service", "templates/supporting-pages/terms.html"),
+]
+
+for page_id, title, template_file in PAGES:
+    print(f"📄 Updating: {title} (ID: {page_id})")
+
+    # Read template
+    with open(template_file, 'r') as f:
+        content = f.read()
+
+    # Update page
+    if update_page_with_nuclear_option(page_id, title, content):
+        print(f"   ✅ Success!")
+    else:
+        print(f"   ❌ Failed")
+```
+
+#### Step 4: SEO Implementation
+
+**Meta Descriptions** (via WordPress REST API):
+
+```python
+#!/usr/bin/env python3
+import requests
+from requests.auth import HTTPBasicAuth
+
+WP_URL = "https://testselector.com"
+auth = HTTPBasicAuth(USERNAME, PASSWORD)
+
+META_DESCRIPTIONS = {
+    47: "Find your perfect English test in 3 minutes. Get personalized TOEFL, IELTS, PTE or Duolingo recommendations.",
+    136: "Complete TOEFL iBT guide 2025: test format, scoring, acceptance, prep tips.",
+    # ... more pages
+}
+
+for page_id, meta_description in META_DESCRIPTIONS.items():
+    response = requests.post(
+        f"{WP_URL}/wp-json/wp/v2/pages/{page_id}",
+        json={"excerpt": meta_description},  # WordPress uses excerpt for meta description
+        auth=auth
+    )
+```
+
+#### Common Pitfalls & Solutions
+
+**Problem 1: wpautop Filter Corruption**
+- **Symptom**: Random `<p>` and `<br>` tags appear in HTML
+- **Solution**: Wrap all content in `<!-- wp:html -->content<!-- /wp:html -->`
+
+**Problem 2: Headers/Footers Not Visible**
+- **Symptom**: Custom headers/footers don't appear on page
+- **Solution**: Ensure classes are `testselector-header` and `testselector-footer`
+
+**Problem 3: Page Titles Appear Above Content**
+- **Symptom**: WordPress shows auto-generated H1 title
+- **Solution**: Nuclear CSS hides `.entry-title`, `.wp-block-post-title`, etc.
+
+**Problem 4: Content Width Constrained**
+- **Symptom**: Content doesn't extend full width
+- **Solution**: Nuclear CSS forces `max-width: 100% !important` on all containers
+
+**Problem 5: Theme Styles Bleeding Through**
+- **Symptom**: Unexpected colors, fonts, spacing
+- **Solution**: Load Tailwind CSS and custom fonts, use `!important` in nuclear CSS
+
+#### Testing Checklist
+
+After deploying pages, verify:
+
+- [ ] Header visible with logo and navigation
+- [ ] Footer visible with all links
+- [ ] No WordPress theme header/footer visible
+- [ ] No auto-generated page title above content
+- [ ] Content extends full width (no containers)
+- [ ] Tailwind classes working correctly
+- [ ] Custom fonts loaded (Nunito)
+- [ ] Schema markup present in page source
+- [ ] Meta descriptions visible in page source (`<meta name="description">`)
+- [ ] No unexpected `<p>` or `<br>` tags in HTML structure
+
+#### WordPress REST API Reference
+
+**Update Page Content**:
+```bash
+curl -X POST "https://testselector.com/wp-json/wp/v2/pages/47" \
+  -u "username:app-password" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Home",
+    "content": "<!-- wp:html -->...<!-- /wp:html -->",
+    "status": "publish"
+  }'
+```
+
+**Assign Custom Template**:
+```bash
+curl -X POST "https://testselector.com/wp-json/wp/v2/pages/47" \
+  -u "username:app-password" \
+  -H "Content-Type: application/json" \
+  -d '{"template": "wp-custom-template-custom-template-blank"}'
+```
+
+**Set Homepage**:
+```bash
+curl -X POST "https://testselector.com/wp-json/wp/v2/settings" \
+  -u "username:app-password" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "show_on_front": "page",
+    "page_on_front": 47
+  }'
+```
+
+---
+
+### 6.2 Header/Footer Template Management (DRY Approach)
+
+**Problem**: Maintaining consistent headers and footers across multiple pages requires updating each file individually when changes are needed.
+
+**Solution**: Use a template-based approach with Python script to inject shared header/footer components.
+
+#### Directory Structure
+
+```
+wordpress-setup/
+├── templates/
+│   ├── components/
+│   │   ├── header.html          # Shared header component
+│   │   └── footer.html          # Shared footer component
+│   ├── homepage/
+│   │   └── home-content.html    # Homepage-specific content only
+│   ├── test-guides/
+│   │   ├── toefl-content.html   # TOEFL-specific content only
+│   │   ├── ielts-content.html
+│   │   ├── pte-content.html
+│   │   └── duolingo-content.html
+│   └── generated/               # Final pages with header/footer injected
+│       ├── home.html
+│       ├── toefl.html
+│       ├── ielts.html
+│       ├── pte.html
+│       └── duolingo.html
+└── scripts/
+    ├── build_pages.py           # Combines components + content
+    └── deploy_pages.py          # Deploys to WordPress
+```
+
+#### Shared Header Component
+
+**File**: `templates/components/header.html`
+
+```html
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Fonts: Nunito -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Tailwind Config -->
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'brand-navy': '#222f40',
+          'brand-blue': '#3498db',
+          'brand-green': '#27ae60',
+        },
+        fontFamily: { 'sans': ['Nunito', 'system-ui', 'sans-serif'] }
+      }
+    }
+  }
+</script>
+
+<style>* { font-family: 'Nunito', system-ui, sans-serif; }</style>
+
+<div class="min-h-screen bg-white">
+  <!-- CRITICAL: testselector-header class required -->
+  <header class="testselector-header sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm">
+    <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
+      <div class="flex items-center justify-between">
+        <a href="/" class="flex items-center gap-3">
+          <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png"
+               alt="TestSelector" class="h-10 w-auto">
+        </a>
+        <nav class="flex items-center gap-8">
+          <a href="/" class="text-gray-600 hover:text-brand-navy font-semibold">Home</a>
+          <a href="http://quiz.testselector.com"
+             class="bg-gradient-to-r from-brand-blue to-blue-500 text-white font-bold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-[1.02]">
+            Take Quiz →
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+```
+
+#### Shared Footer Component
+
+**File**: `templates/components/footer.html`
+
+```html
+  <!-- CRITICAL: testselector-footer class required -->
+  <footer class="testselector-footer py-16 bg-gray-900 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-8 mb-12">
+        <!-- Brand -->
+        <div>
+          <a href="/" class="flex items-center gap-3 mb-4">
+            <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png"
+                 alt="TestSelector" class="h-10 w-auto brightness-200">
+          </a>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Helping students find the right English proficiency test based on their unique situation and goals.
+          </p>
+        </div>
+
+        <!-- Test Guides -->
+        <div>
+          <h3 class="text-white font-bold text-lg mb-4">Test Guides</h3>
+          <ul class="space-y-2">
+            <li><a href="/toefl-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">TOEFL Guide</a></li>
+            <li><a href="/ielts-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">IELTS Guide</a></li>
+            <li><a href="/pte-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">PTE Guide</a></li>
+            <li><a href="/duolingo-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Duolingo English Test</a></li>
+          </ul>
+        </div>
+
+        <!-- Tools -->
+        <div>
+          <h3 class="text-white font-bold text-lg mb-4">Tools</h3>
+          <ul class="space-y-2">
+            <li><a href="http://quiz.testselector.com" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Test Selector Quiz</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h3 class="text-white font-bold text-lg mb-4">Company</h3>
+          <ul class="space-y-2">
+            <li><a href="/privacy-policy/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Privacy Policy</a></li>
+            <li><a href="/terms-of-service/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Terms of Service</a></li>
+            <li><a href="mailto:support@testselector.com" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="border-t border-gray-800 pt-8 text-center">
+        <p class="text-sm text-gray-500">
+          © 2025 TestSelector. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+</div>
+```
+
+#### Build Script (Combines Components + Content)
+
+**File**: `scripts/build_pages.py`
+
+```python
+#!/usr/bin/env python3
+"""
+Build final page HTML by combining header + content + footer components.
+This ensures consistent header/footer across all pages.
+"""
+
+from pathlib import Path
+
+# Load shared components
+HEADER = Path('templates/components/header.html').read_text()
+FOOTER = Path('templates/components/footer.html').read_text()
+
+# Pages to build
+PAGES = [
+    ('homepage/home-content.html', 'generated/home.html', None),
+    ('test-guides/toefl-content.html', 'generated/toefl.html', 'toefl-schema.json'),
+    ('test-guides/ielts-content.html', 'generated/ielts.html', 'ielts-schema.json'),
+    ('test-guides/pte-content.html', 'generated/pte.html', 'pte-schema.json'),
+    ('test-guides/duolingo-content.html', 'generated/duolingo.html', 'duolingo-schema.json'),
+]
+
+def build_page(content_file: str, output_file: str, schema_file: str = None):
+    """Combine header + schema + content + footer into final page"""
+
+    # Load page-specific content
+    content = Path(f'templates/{content_file}').read_text()
+
+    # Load schema markup if provided
+    schema = ''
+    if schema_file:
+        schema_data = Path(f'templates/schemas/{schema_file}').read_text()
+        schema = f'<script type="application/ld+json">\n{schema_data}\n</script>\n\n'
+
+    # Combine components
+    full_page = f"{HEADER}\n\n{schema}{content}\n\n{FOOTER}"
+
+    # Write to generated folder
+    output_path = Path(f'templates/{output_file}')
+    output_path.parent.mkdir(exist_ok=True)
+    output_path.write_text(full_page)
+
+    print(f"✅ Built: {output_file}")
+
+# Build all pages
+print("Building pages from components...\n")
+for content_file, output_file, schema_file in PAGES:
+    build_page(content_file, output_file, schema_file)
+
+print("\n✅ All pages built successfully!")
+print("Deploy with: python3 scripts/deploy_pages.py")
+```
+
+#### Deployment Workflow
+
+```bash
+# Step 1: Make changes to header or footer
+vim templates/components/header.html
+
+# Step 2: Rebuild all pages with new header/footer
+python3 scripts/build_pages.py
+
+# Step 3: Deploy to WordPress
+python3 update_all_pages_nuclear.py
+```
+
+**Benefits**:
+
+1. **Single Source of Truth**: Header/footer maintained in one file each
+2. **Instant Updates**: Change header once, rebuild, deploy to all pages
+3. **Version Control**: Easy to track header/footer changes in git
+4. **Consistency Guaranteed**: Impossible to have mismatched headers/footers
+5. **Schema Management**: Keep schema markup separate and organized
+
+**Current Implementation Note**:
+
+As of v0.6 (October 2025), headers and footers are currently maintained inline in each page template. The component-based approach described above is **recommended for v0.7+** to improve maintainability.
+
+---
+
+## 6.3 WordPress Quiz Integration (Simplified - NO Plugin)
 
 ### Direct Script Inclusion (Recommended Approach)
 

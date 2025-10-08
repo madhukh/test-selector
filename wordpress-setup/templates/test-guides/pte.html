@@ -1,524 +1,435 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PTE Academic Guide | TestSelector.com</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'brand-navy': '#222f40',
-                        'brand-blue': '#3498db',
-                        'brand-blue-dark': '#2980b9',
-                        'brand-green': '#27ae60',
-                    },
-                    fontFamily: {
-                        'sans': ['Nunito', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="font-sans antialiased">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Header -->
-    <section class="bg-gradient-to-br from-brand-navy via-brand-navy to-gray-900 text-white py-20">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center">
-                <div class="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full mb-6">
-                    <span class="text-sm font-bold uppercase tracking-wider">Complete PTE Academic Guide</span>
-                </div>
-                <h1 class="text-5xl md:text-6xl font-black mb-6 leading-tight">
-                    PTE Academic:<br/>
-                    <span class="text-brand-blue">Fast, Fair & AI-Powered</span>
-                </h1>
-                <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
-                    The world's first fully AI-scored English test. Get results in 48 hours with completely unbiased scoring.
-                </p>
-                <a href="http://quiz.testselector.com"
-                   class="inline-flex items-center gap-3 bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white text-lg font-bold px-10 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
-                    Not Sure? Take Our Quiz
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                    </svg>
-                </a>
-            </div>
+<!-- Google Fonts: Nunito -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'brand-navy': '#222f40',
+          'brand-blue': '#3498db',
+          'brand-blue-dark': '#2980b9',
+          'brand-green': '#27ae60',
+        },
+        fontFamily: { 'sans': ['Nunito', 'system-ui', 'sans-serif'] }
+      }
+    }
+  }
+</script>
+
+<style>* { font-family: 'Nunito', system-ui, sans-serif; }</style>
+
+<!-- Schema.org Article Markup -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "PTE Academic Complete Guide 2025",
+  "description": "Complete PTE Academic guide: AI-powered scoring, 48-hour results, test format breakdown. Fast, fair English proficiency test for Australia, UK and New Zealand universities.",
+  "author": {
+    "@type": "Organization",
+    "name": "TestSelector"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TestSelector",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png"
+    }
+  },
+  "datePublished": "2025-10-08",
+  "dateModified": "2025-10-08",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://testselector.com/pte-guide/"
+  }
+}
+</script>
+
+<div class="min-h-screen bg-white">
+  <!-- Header -->
+  <header class="testselector-header sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm">
+    <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
+      <div class="flex items-center justify-between">
+        <a href="/" class="flex items-center gap-3">
+          <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png" alt="TestSelector" class="h-10 w-auto">
+        </a>
+        <nav class="flex items-center gap-8">
+          <a href="/" class="text-gray-600 hover:text-brand-navy font-semibold">Home</a>
+          <a href="http://quiz.testselector.com"
+             class="bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-[1.02]">
+            Take Quiz →
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="py-16 px-4 bg-gradient-to-br from-brand-navy to-brand-blue">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full mb-6">
+        <span class="text-blue-100 text-sm font-bold uppercase tracking-wide">Test Guide</span>
+      </div>
+      <h1 class="text-5xl md:text-6xl font-black text-white mb-6">
+        PTE Academic Complete Guide 2025
+      </h1>
+      <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+        The world's first fully AI-scored English test. Get results in 48 hours with completely unbiased scoring.
+      </p>
+    </div>
+  </section>
+
+  <!-- Rest of content stays the same as original PTE file, starting from Quick Facts section -->
+  <!-- I'll continue with the content from line 56 onwards of the original file -->
+
+  <!-- Quick Facts -->
+  <section class="py-16 px-4 bg-gray-100">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Quick Facts</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-gray-200">
+          <div class="text-3xl mb-3">⏱️</div>
+          <h3 class="text-lg font-bold text-brand-navy mb-2">Duration</h3>
+          <p class="text-gray-700">About 3 hours</p>
         </div>
-    </section>
-
-    <!-- Quick Facts -->
-    <section class="bg-white py-16">
-        <div class="max-w-5xl mx-auto px-6">
-            <h2 class="text-4xl font-black text-brand-navy mb-12 text-center">Quick Facts</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-gradient-to-br from-blue-50 to-white border-2 border-blue-200 rounded-2xl p-8 text-center hover:border-brand-blue transition-all duration-300">
-                    <div class="text-4xl mb-4">⏱️</div>
-                    <div class="text-3xl font-black text-brand-navy mb-2">3 hours</div>
-                    <div class="text-gray-600 font-semibold">Total Duration</div>
-                </div>
-                <div class="bg-gradient-to-br from-green-50 to-white border-2 border-green-200 rounded-2xl p-8 text-center hover:border-brand-green transition-all duration-300">
-                    <div class="text-4xl mb-4">💰</div>
-                    <div class="text-3xl font-black text-brand-navy mb-2">$215</div>
-                    <div class="text-gray-600 font-semibold">Test Fee</div>
-                </div>
-                <div class="bg-gradient-to-br from-purple-50 to-white border-2 border-purple-200 rounded-2xl p-8 text-center hover:border-purple-500 transition-all duration-300">
-                    <div class="text-4xl mb-4">📅</div>
-                    <div class="text-3xl font-black text-brand-navy mb-2">2 years</div>
-                    <div class="text-gray-600 font-semibold">Score Validity</div>
-                </div>
-                <div class="bg-gradient-to-br from-orange-50 to-white border-2 border-orange-200 rounded-2xl p-8 text-center hover:border-orange-500 transition-all duration-300">
-                    <div class="text-4xl mb-4">💻</div>
-                    <div class="text-3xl font-black text-brand-navy mb-2">Computer</div>
-                    <div class="text-gray-600 font-semibold">Test Format</div>
-                </div>
-            </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-gray-200">
+          <div class="text-3xl mb-3">💰</div>
+          <h3 class="text-lg font-bold text-brand-navy mb-2">Cost</h3>
+          <p class="text-gray-700">$215 USD<br>(varies by location)</p>
         </div>
-    </section>
-
-    <!-- Test Format Breakdown -->
-    <section class="bg-gray-100 py-16">
-        <div class="max-w-5xl mx-auto px-6">
-            <h2 class="text-4xl font-black text-brand-navy mb-12 text-center">Test Format Breakdown</h2>
-            <div class="space-y-6">
-                <!-- Speaking & Writing -->
-                <div class="bg-white rounded-2xl p-8 border-l-8 border-brand-blue shadow-lg">
-                    <div class="flex items-start gap-6">
-                        <div class="flex-shrink-0 w-16 h-16 bg-brand-blue rounded-xl flex items-center justify-center">
-                            <span class="text-3xl">🗣️</span>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex items-center gap-4 mb-3">
-                                <h3 class="text-2xl font-black text-brand-navy">Speaking & Writing</h3>
-                                <span class="px-3 py-1 bg-brand-blue/10 text-brand-blue text-sm font-bold rounded-full">54-67 mins</span>
-                            </div>
-                            <p class="text-gray-700 mb-4 leading-relaxed">Combined section with personal introduction, read aloud, repeat sentence, describe image, re-tell lecture, answer short questions, summarize written text, and essay writing.</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg">Personal Introduction</span>
-                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg">Read Aloud</span>
-                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg">Repeat Sentence</span>
-                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg">Describe Image</span>
-                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg">Essay Writing</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Reading -->
-                <div class="bg-white rounded-2xl p-8 border-l-8 border-green-500 shadow-lg">
-                    <div class="flex items-start gap-6">
-                        <div class="flex-shrink-0 w-16 h-16 bg-green-500 rounded-xl flex items-center justify-center">
-                            <span class="text-3xl">📖</span>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex items-center gap-4 mb-3">
-                                <h3 class="text-2xl font-black text-brand-navy">Reading</h3>
-                                <span class="px-3 py-1 bg-green-500/10 text-green-600 text-sm font-bold rounded-full">29-30 mins</span>
-                            </div>
-                            <p class="text-gray-700 mb-4 leading-relaxed">Multiple-choice questions, re-order paragraphs, fill in the blanks, and reading & writing fill in the blanks based on academic texts.</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg">Multiple Choice</span>
-                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg">Re-order Paragraphs</span>
-                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg">Fill in Blanks</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Listening -->
-                <div class="bg-white rounded-2xl p-8 border-l-8 border-purple-500 shadow-lg">
-                    <div class="flex items-start gap-6">
-                        <div class="flex-shrink-0 w-16 h-16 bg-purple-500 rounded-xl flex items-center justify-center">
-                            <span class="text-3xl">🎧</span>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex items-center gap-4 mb-3">
-                                <h3 class="text-2xl font-black text-brand-navy">Listening</h3>
-                                <span class="px-3 py-1 bg-purple-500/10 text-purple-600 text-sm font-bold rounded-full">30-43 mins</span>
-                            </div>
-                            <p class="text-gray-700 mb-4 leading-relaxed">Summarize spoken text, multiple-choice questions, fill in the blanks, highlight correct summary, select missing word, highlight incorrect words, and write from dictation.</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg">Summarize Spoken Text</span>
-                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg">Multiple Choice</span>
-                                <span class="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-semibold rounded-lg">Write from Dictation</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-gray-200">
+          <div class="text-3xl mb-3">📅</div>
+          <h3 class="text-lg font-bold text-brand-navy mb-2">Score Validity</h3>
+          <p class="text-gray-700">2 years from test date</p>
         </div>
-    </section>
-
-    <!-- Scoring System -->
-    <section class="bg-white py-16">
-        <div class="max-w-5xl mx-auto px-6">
-            <h2 class="text-4xl font-black text-brand-navy mb-12 text-center">Scoring System</h2>
-            <div class="bg-gradient-to-br from-gray-50 to-white border-2 border-gray-200 rounded-2xl p-10 mb-8">
-                <div class="text-center mb-8">
-                    <div class="inline-block px-6 py-3 bg-brand-blue/10 rounded-xl mb-4">
-                        <span class="text-brand-blue text-xl font-black">10-90 Scale</span>
-                    </div>
-                    <p class="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
-                        PTE Academic uses a unique <strong class="text-brand-navy">10-90 scoring scale</strong> for overall and skill scores. Completely <strong class="text-brand-navy">AI-scored</strong> with no human bias.
-                    </p>
-                </div>
-                <div class="grid md:grid-cols-4 gap-6">
-                    <div class="text-center p-6 bg-white rounded-xl border-2 border-gray-200">
-                        <div class="text-3xl font-black text-brand-navy mb-2">50-58</div>
-                        <div class="text-sm font-bold text-gray-600 uppercase tracking-wide">Competent</div>
-                    </div>
-                    <div class="text-center p-6 bg-white rounded-xl border-2 border-gray-200">
-                        <div class="text-3xl font-black text-brand-navy mb-2">59-75</div>
-                        <div class="text-sm font-bold text-gray-600 uppercase tracking-wide">Good</div>
-                    </div>
-                    <div class="text-center p-6 bg-white rounded-xl border-2 border-gray-200">
-                        <div class="text-3xl font-black text-brand-navy mb-2">76-84</div>
-                        <div class="text-sm font-bold text-gray-600 uppercase tracking-wide">Very Good</div>
-                    </div>
-                    <div class="text-center p-6 bg-white rounded-xl border-2 border-brand-blue">
-                        <div class="text-3xl font-black text-brand-blue mb-2">85-90</div>
-                        <div class="text-sm font-bold text-brand-blue uppercase tracking-wide">Expert</div>
-                    </div>
-                </div>
-            </div>
-            <div class="bg-blue-50 border-2 border-brand-blue rounded-2xl p-8">
-                <h3 class="text-2xl font-black text-brand-navy mb-4">Typical Score Requirements</h3>
-                <div class="space-y-3 text-gray-700">
-                    <div class="flex items-start gap-3">
-                        <span class="text-brand-blue text-xl">✓</span>
-                        <p><strong class="text-brand-navy">Undergraduate:</strong> 50-65 overall (varies by institution)</p>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="text-brand-blue text-xl">✓</span>
-                        <p><strong class="text-brand-navy">Graduate programs:</strong> 60-75 overall</p>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="text-brand-blue text-xl">✓</span>
-                        <p><strong class="text-brand-navy">Immigration (Australia):</strong> 65 overall for skilled migration</p>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <span class="text-brand-blue text-xl">✓</span>
-                        <p><strong class="text-brand-navy">Professional registration:</strong> 65-79 depending on field</p>
-                    </div>
-                </div>
-            </div>
+        <div class="bg-white p-6 rounded-2xl shadow-lg border-2 border-gray-200">
+          <div class="text-3xl mb-3">💻</div>
+          <h3 class="text-lg font-bold text-brand-navy mb-2">Format</h3>
+          <p class="text-gray-700">100% computer-based<br>(at test center or home)</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Where It's Accepted -->
-    <section class="bg-gray-100 py-16">
-        <div class="max-w-5xl mx-auto px-6">
-            <h2 class="text-4xl font-black text-brand-navy mb-12 text-center">Where It's Accepted</h2>
-            <div class="grid md:grid-cols-2 gap-8 mb-10">
-                <div class="bg-white rounded-2xl p-8 shadow-lg">
-                    <div class="w-16 h-16 bg-brand-blue/10 rounded-xl flex items-center justify-center mb-6">
-                        <span class="text-4xl">🌍</span>
-                    </div>
-                    <h3 class="text-2xl font-black text-brand-navy mb-4">Global Recognition</h3>
-                    <div class="space-y-3 text-gray-700">
-                        <div class="flex items-start gap-3">
-                            <span class="text-brand-blue text-xl">✓</span>
-                            <p><strong class="text-brand-navy">3,000+ institutions worldwide</strong></p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-brand-blue text-xl">✓</span>
-                            <p>Australia, UK, USA, Canada, New Zealand</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-brand-blue text-xl">✓</span>
-                            <p>Growing acceptance in Europe and Asia</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-8 shadow-lg">
-                    <div class="w-16 h-16 bg-green-500/10 rounded-xl flex items-center justify-center mb-6">
-                        <span class="text-4xl">🇦🇺</span>
-                    </div>
-                    <h3 class="text-2xl font-black text-brand-navy mb-4">Immigration</h3>
-                    <div class="space-y-3 text-gray-700">
-                        <div class="flex items-start gap-3">
-                            <span class="text-brand-green text-xl">✓</span>
-                            <p><strong class="text-brand-navy">Australian immigration</strong> (all visa types)</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-brand-green text-xl">✓</span>
-                            <p>New Zealand immigration and work visas</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-brand-green text-xl">✓</span>
-                            <p>UK visa applications (some categories)</p>
-                        </div>
-                    </div>
-                </div>
+  <!-- Test Format Breakdown -->
+  <section class="py-16 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Test Format Breakdown</h2>
+      <div class="space-y-6">
+        <div class="bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-2xl p-8 hover:border-brand-blue transition-all">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">🗣️</div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-brand-navy mb-3">Speaking & Writing (54-67 minutes)</h3>
+              <p class="text-lg text-gray-700 mb-3">Combined section with personal introduction, read aloud, repeat sentence, describe image, re-tell lecture, answer short questions, summarize written text, and essay writing.</p>
+              <p class="text-gray-600">AI-scored for pronunciation, fluency, grammar, and content</p>
             </div>
-            <div class="bg-gradient-to-br from-brand-navy to-gray-900 text-white rounded-2xl p-10 text-center">
-                <div class="text-5xl mb-4">🚀</div>
-                <h3 class="text-3xl font-black mb-4">Fastest Growing Acceptance</h3>
-                <p class="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
-                    PTE Academic acceptance has <strong>doubled in the last 5 years</strong>, especially popular for Australian and UK university applications.
-                </p>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-2xl p-8 hover:border-brand-blue transition-all">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">📖</div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-brand-navy mb-3">Reading (29-30 minutes)</h3>
+              <p class="text-lg text-gray-700 mb-3">Multiple-choice questions, re-order paragraphs, fill in the blanks based on academic texts</p>
+              <p class="text-gray-600">Skills tested: Understanding main ideas, details, vocabulary, and organization</p>
             </div>
+          </div>
         </div>
-    </section>
 
-    <!-- Pros and Cons -->
-    <section class="bg-white py-16">
-        <div class="max-w-5xl mx-auto px-6">
-            <h2 class="text-4xl font-black text-brand-navy mb-12 text-center">Pros & Cons</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <!-- Pros -->
-                <div class="bg-gradient-to-br from-green-50 to-white border-2 border-green-200 rounded-2xl p-8">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-14 h-14 bg-green-500 rounded-xl flex items-center justify-center flex-shrink-0">
-                            <span class="text-3xl">✅</span>
-                        </div>
-                        <h3 class="text-3xl font-black text-brand-navy">Advantages</h3>
-                    </div>
-                    <div class="space-y-4">
-                        <div class="flex items-start gap-3">
-                            <span class="text-brand-green text-xl flex-shrink-0 mt-1">•</span>
-                            <p class="text-gray-700 leading-relaxed"><strong class="text-brand-navy">Fast results:</strong> Scores in 48 hours (vs 13 days for TOEFL/IELTS)</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-brand-green text-xl flex-shrink-0 mt-1">•</span>
-                            <p class="text-gray-700 leading-relaxed"><strong class="text-brand-navy">Unbiased AI scoring:</strong> No human subjectivity, completely consistent</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-brand-green text-xl flex-shrink-0 mt-1">•</span>
-                            <p class="text-gray-700 leading-relaxed"><strong class="text-brand-navy">Flexible test dates:</strong> Multiple times per week at most centers</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-brand-green text-xl flex-shrink-0 mt-1">•</span>
-                            <p class="text-gray-700 leading-relaxed"><strong class="text-brand-navy">Free score reports:</strong> Unlimited score sending to institutions</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-brand-green text-xl flex-shrink-0 mt-1">•</span>
-                            <p class="text-gray-700 leading-relaxed"><strong class="text-brand-navy">Integrated skills:</strong> Tests real-world language use</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cons -->
-                <div class="bg-gradient-to-br from-red-50 to-white border-2 border-red-200 rounded-2xl p-8">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-14 h-14 bg-red-500 rounded-xl flex items-center justify-center flex-shrink-0">
-                            <span class="text-3xl">⚠️</span>
-                        </div>
-                        <h3 class="text-3xl font-black text-brand-navy">Challenges</h3>
-                    </div>
-                    <div class="space-y-4">
-                        <div class="flex items-start gap-3">
-                            <span class="text-red-500 text-xl flex-shrink-0 mt-1">•</span>
-                            <p class="text-gray-700 leading-relaxed"><strong class="text-brand-navy">Less familiar format:</strong> Different from traditional English tests</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-red-500 text-xl flex-shrink-0 mt-1">•</span>
-                            <p class="text-gray-700 leading-relaxed"><strong class="text-brand-navy">Computer-only:</strong> No paper option available</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-red-500 text-xl flex-shrink-0 mt-1">•</span>
-                            <p class="text-gray-700 leading-relaxed"><strong class="text-brand-navy">Speaking to computer:</strong> No human interaction, can feel impersonal</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-red-500 text-xl flex-shrink-0 mt-1">•</span>
-                            <p class="text-gray-700 leading-relaxed"><strong class="text-brand-navy">Noise during test:</strong> Other test-takers speaking simultaneously</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <span class="text-red-500 text-xl flex-shrink-0 mt-1">•</span>
-                            <p class="text-gray-700 leading-relaxed"><strong class="text-brand-navy">Acceptance still growing:</strong> Not as universally recognized as TOEFL/IELTS</p>
-                        </div>
-                    </div>
-                </div>
+        <div class="bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-2xl p-8 hover:border-brand-blue transition-all">
+          <div class="flex items-start gap-4">
+            <div class="text-4xl">🎧</div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold text-brand-navy mb-3">Listening (30-43 minutes)</h3>
+              <p class="text-lg text-gray-700 mb-3">Summarize spoken text, multiple-choice, fill in blanks, highlight summary, write from dictation</p>
+              <p class="text-gray-600">Tests understanding of lectures, conversations, and academic discussions</p>
             </div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Who Should Take -->
-    <section class="bg-gray-100 py-16">
-        <div class="max-w-5xl mx-auto px-6">
-            <h2 class="text-4xl font-black text-brand-navy mb-6 text-center">Who Should Take PTE Academic?</h2>
-            <p class="text-xl text-gray-600 text-center mb-12 max-w-3xl mx-auto">
-                PTE Academic is perfect for specific situations and student profiles:
-            </p>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div class="w-16 h-16 bg-brand-blue/10 rounded-xl flex items-center justify-center mb-6">
-                        <span class="text-4xl">⚡</span>
-                    </div>
-                    <h3 class="text-xl font-black text-brand-navy mb-3">Need Results Fast</h3>
-                    <p class="text-gray-700 leading-relaxed">
-                        Approaching application deadlines and need scores within 48 hours
-                    </p>
-                </div>
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div class="w-16 h-16 bg-purple-500/10 rounded-xl flex items-center justify-center mb-6">
-                        <span class="text-4xl">🤖</span>
-                    </div>
-                    <h3 class="text-xl font-black text-brand-navy mb-3">Prefer AI Scoring</h3>
-                    <p class="text-gray-700 leading-relaxed">
-                        Want completely unbiased scoring without human subjectivity
-                    </p>
-                </div>
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div class="w-16 h-16 bg-green-500/10 rounded-xl flex items-center justify-center mb-6">
-                        <span class="text-4xl">💻</span>
-                    </div>
-                    <h3 class="text-xl font-black text-brand-navy mb-3">Tech-Comfortable</h3>
-                    <p class="text-gray-700 leading-relaxed">
-                        Comfortable with computers and prefer digital testing format
-                    </p>
-                </div>
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div class="w-16 h-16 bg-orange-500/10 rounded-xl flex items-center justify-center mb-6">
-                        <span class="text-4xl">🇦🇺</span>
-                    </div>
-                    <h3 class="text-xl font-black text-brand-navy mb-3">Australia/NZ Bound</h3>
-                    <p class="text-gray-700 leading-relaxed">
-                        Applying to Australian or New Zealand universities or immigration
-                    </p>
-                </div>
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div class="w-16 h-16 bg-red-500/10 rounded-xl flex items-center justify-center mb-6">
-                        <span class="text-4xl">📅</span>
-                    </div>
-                    <h3 class="text-xl font-black text-brand-navy mb-3">Need Flexibility</h3>
-                    <p class="text-gray-700 leading-relaxed">
-                        Want multiple test dates per week and ability to retake quickly
-                    </p>
-                </div>
-                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300">
-                    <div class="w-16 h-16 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6">
-                        <span class="text-4xl">🎯</span>
-                    </div>
-                    <h3 class="text-xl font-black text-brand-navy mb-3">Integrated Skills</h3>
-                    <p class="text-gray-700 leading-relaxed">
-                        Prefer tasks that combine multiple skills like real-world use
-                    </p>
-                </div>
+  <!-- Scoring System -->
+  <section class="py-16 px-4 bg-gray-100">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Scoring System</h2>
+      <div class="bg-white p-10 rounded-2xl shadow-lg border-2 border-gray-200 mb-8">
+        <div class="text-center mb-6">
+          <div class="text-5xl font-black text-brand-blue mb-2">10-90 Scale</div>
+          <p class="text-lg text-gray-700">Completely AI-scored with no human bias</p>
+        </div>
+        <div class="grid md:grid-cols-4 gap-4 text-center">
+          <div class="p-4 bg-gray-50 rounded-xl">
+            <div class="text-2xl font-bold text-brand-navy mb-1">50-58</div>
+            <div class="text-sm text-gray-600">Competent</div>
+          </div>
+          <div class="p-4 bg-gray-50 rounded-xl">
+            <div class="text-2xl font-bold text-brand-navy mb-1">59-75</div>
+            <div class="text-sm text-gray-600">Good</div>
+          </div>
+          <div class="p-4 bg-gray-50 rounded-xl">
+            <div class="text-2xl font-bold text-brand-navy mb-1">76-84</div>
+            <div class="text-sm text-gray-600">Very Good</div>
+          </div>
+          <div class="p-4 bg-blue-50 rounded-xl border-2 border-brand-blue">
+            <div class="text-2xl font-bold text-brand-blue mb-1">85-90</div>
+            <div class="text-sm text-brand-blue">Expert</div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-blue-50 border-2 border-brand-blue rounded-2xl p-8">
+        <h3 class="text-2xl font-bold text-brand-navy mb-4">Typical Score Requirements</h3>
+        <ul class="space-y-2 text-gray-700">
+          <li><strong class="text-brand-navy">Undergraduate:</strong> 50-65 overall</li>
+          <li><strong class="text-brand-navy">Graduate programs:</strong> 60-75 overall</li>
+          <li><strong class="text-brand-navy">Immigration (Australia):</strong> 65 overall for skilled migration</li>
+          <li><strong class="text-brand-navy">Professional registration:</strong> 65-79 depending on field</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where It's Accepted -->
+  <section class="py-16 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Where It's Accepted</h2>
+      <div class="grid md:grid-cols-2 gap-8 mb-8">
+        <div class="bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-2xl p-8 hover:shadow-lg transition-all">
+          <div class="text-4xl mb-4">🌍</div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4">Global Recognition</h3>
+          <ul class="space-y-2 text-gray-700">
+            <li>✓ <strong>3,000+ institutions worldwide</strong></li>
+            <li>✓ Australia, UK, USA, Canada, New Zealand</li>
+            <li>✓ Growing acceptance in Europe and Asia</li>
+          </ul>
+        </div>
+        <div class="bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-2xl p-8 hover:shadow-lg transition-all">
+          <div class="text-4xl mb-4">🇦🇺</div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4">Immigration</h3>
+          <ul class="space-y-2 text-gray-700">
+            <li>✓ <strong>Australian immigration</strong> (all visa types)</li>
+            <li>✓ New Zealand immigration and work visas</li>
+            <li>✓ UK visa applications (some categories)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-gradient-to-r from-brand-blue to-brand-blue-dark text-white p-10 rounded-2xl text-center">
+        <div class="text-5xl mb-4">🚀</div>
+        <h3 class="text-3xl font-black mb-4">Fastest Growing Acceptance</h3>
+        <p class="text-xl">PTE Academic acceptance has <strong>doubled in the last 5 years</strong>, especially popular for Australian and UK university applications.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pros and Cons -->
+  <section class="py-16 px-4 bg-gray-100">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Pros & Cons</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Pros -->
+        <div class="bg-gradient-to-br from-green-50 to-white border-2 border-green-200 rounded-2xl p-8">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 bg-brand-green rounded-xl flex items-center justify-center">
+              <span class="text-2xl">✅</span>
             </div>
+            <h3 class="text-2xl font-black text-brand-navy">Advantages</h3>
+          </div>
+          <ul class="space-y-3 text-gray-700">
+            <li>• <strong>Fast results:</strong> Scores in 48 hours (vs 13 days for TOEFL/IELTS)</li>
+            <li>• <strong>Unbiased AI scoring:</strong> No human subjectivity</li>
+            <li>• <strong>Flexible test dates:</strong> Multiple times per week</li>
+            <li>• <strong>Free score reports:</strong> Unlimited sending</li>
+            <li>• <strong>Integrated skills:</strong> Tests real-world language use</li>
+          </ul>
         </div>
-    </section>
 
-    <!-- FAQs -->
-    <section class="bg-white py-16">
-        <div class="max-w-4xl mx-auto px-6">
-            <h2 class="text-4xl font-black text-brand-navy mb-12 text-center">Frequently Asked Questions</h2>
-            <div class="space-y-4">
-                <details class="bg-gray-50 rounded-2xl border-2 border-gray-200 hover:border-brand-blue transition-all duration-300 group">
-                    <summary class="cursor-pointer p-6 font-bold text-lg text-brand-navy flex items-center justify-between">
-                        <span>How is PTE Academic scored compared to IELTS or TOEFL?</span>
-                        <svg class="w-6 h-6 text-brand-blue transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-gray-700 leading-relaxed">
-                        <p class="mb-3">PTE uses a 10-90 scale, while IELTS uses 0-9 bands and TOEFL uses 0-120. Rough conversions:</p>
-                        <ul class="space-y-2 ml-4">
-                            <li>• <strong>PTE 65</strong> ≈ IELTS 7.0 ≈ TOEFL 94</li>
-                            <li>• <strong>PTE 79</strong> ≈ IELTS 8.0 ≈ TOEFL 110</li>
-                            <li>• <strong>PTE 50</strong> ≈ IELTS 5.5 ≈ TOEFL 60</li>
-                        </ul>
-                        <p class="mt-3">The biggest difference is that PTE is entirely AI-scored, eliminating human subjectivity in speaking and writing sections.</p>
-                    </div>
-                </details>
-
-                <details class="bg-gray-50 rounded-2xl border-2 border-gray-200 hover:border-brand-blue transition-all duration-300 group">
-                    <summary class="cursor-pointer p-6 font-bold text-lg text-brand-navy flex items-center justify-between">
-                        <span>Can I really get my results in 48 hours?</span>
-                        <svg class="w-6 h-6 text-brand-blue transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-gray-700 leading-relaxed">
-                        <p>Yes! This is one of PTE's biggest advantages. Most test-takers receive scores within 48 hours, and some get them even faster (24 hours). This is possible because the entire test is AI-scored with no human involvement. Compare this to 4-13 days for TOEFL or 13 days for IELTS.</p>
-                    </div>
-                </details>
-
-                <details class="bg-gray-50 rounded-2xl border-2 border-gray-200 hover:border-brand-blue transition-all duration-300 group">
-                    <summary class="cursor-pointer p-6 font-bold text-lg text-brand-navy flex items-center justify-between">
-                        <span>Is AI scoring as fair as human scoring?</span>
-                        <svg class="w-6 h-6 text-brand-blue transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-gray-700 leading-relaxed">
-                        <p class="mb-3">Many test-takers find AI scoring <strong>more fair</strong> because it eliminates human bias and inconsistency. The AI evaluates your response based on objective criteria like:</p>
-                        <ul class="space-y-2 ml-4">
-                            <li>• Content accuracy and relevance</li>
-                            <li>• Pronunciation clarity and fluency</li>
-                            <li>• Grammar and vocabulary range</li>
-                            <li>• Organization and coherence</li>
-                        </ul>
-                        <p class="mt-3">The same response will always get the same score, regardless of the time of day, the examiner's mood, or any other external factors.</p>
-                    </div>
-                </details>
-
-                <details class="bg-gray-50 rounded-2xl border-2 border-gray-200 hover:border-brand-blue transition-all duration-300 group">
-                    <summary class="cursor-pointer p-6 font-bold text-lg text-brand-navy flex items-center justify-between">
-                        <span>How many times can I take PTE Academic?</span>
-                        <svg class="w-6 h-6 text-brand-blue transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-gray-700 leading-relaxed">
-                        <p>You can take PTE Academic as many times as you want, but you must wait at least 5 days between test attempts. With test dates available multiple times per week, you could theoretically take it twice per week if needed. The fast turnaround time (48 hours for results) makes this practical.</p>
-                    </div>
-                </details>
-
-                <details class="bg-gray-50 rounded-2xl border-2 border-gray-200 hover:border-brand-blue transition-all duration-300 group">
-                    <summary class="cursor-pointer p-6 font-bold text-lg text-brand-navy flex items-center justify-between">
-                        <span>Which universities accept PTE Academic?</span>
-                        <svg class="w-6 h-6 text-brand-blue transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                        </svg>
-                    </summary>
-                    <div class="px-6 pb-6 text-gray-700 leading-relaxed">
-                        <p class="mb-3">Over 3,000 institutions worldwide accept PTE Academic, including:</p>
-                        <ul class="space-y-2 ml-4">
-                            <li>• <strong>All Australian universities</strong> (extremely popular choice)</li>
-                            <li>• <strong>Most UK universities</strong> including Russell Group institutions</li>
-                            <li>• <strong>Many US universities</strong> (growing acceptance)</li>
-                            <li>• <strong>Canadian universities</strong> and immigration programs</li>
-                            <li>• <strong>New Zealand universities</strong> and immigration</li>
-                        </ul>
-                        <p class="mt-3">Always verify with your specific institution that they accept PTE scores before registering for the test.</p>
-                    </div>
-                </details>
+        <!-- Cons -->
+        <div class="bg-gradient-to-br from-red-50 to-white border-2 border-red-200 rounded-2xl p-8">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center">
+              <span class="text-2xl">⚠️</span>
             </div>
+            <h3 class="text-2xl font-black text-brand-navy">Challenges</h3>
+          </div>
+          <ul class="space-y-3 text-gray-700">
+            <li>• <strong>Less familiar format:</strong> Different from traditional tests</li>
+            <li>• <strong>Computer-only:</strong> No paper option</li>
+            <li>• <strong>Speaking to computer:</strong> No human interaction</li>
+            <li>• <strong>Noise during test:</strong> Other test-takers speaking simultaneously</li>
+            <li>• <strong>Acceptance still growing:</strong> Not as universal as TOEFL/IELTS</li>
+          </ul>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Final CTA -->
-    <section class="bg-gradient-to-br from-brand-navy via-brand-navy to-gray-900 text-white py-20">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <div class="text-5xl mb-6">🤔</div>
-            <h2 class="text-4xl md:text-5xl font-black mb-6 leading-tight">
-                Still Not Sure If PTE Is Right for You?
-            </h2>
-            <p class="text-xl text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto">
-                Take our 2-minute quiz to get a personalized recommendation based on your study timeline, budget, and target universities.
-            </p>
-            <a href="http://quiz.testselector.com"
-               class="inline-flex items-center gap-3 bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white text-xl font-bold px-12 py-5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-[1.02]">
-                Take the Quiz Now
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                </svg>
-            </a>
-            <p class="text-sm text-gray-400 mt-6">
-                We'll ask for your email to send personalized results
-            </p>
+  <!-- Who Should Take -->
+  <section class="py-16 px-4 bg-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-6 text-center">Who Should Take PTE Academic?</h2>
+      <p class="text-xl text-gray-600 text-center mb-10 max-w-3xl mx-auto">
+        PTE Academic is perfect for specific situations and student profiles:
+      </p>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-gray-50 p-8 rounded-2xl border-2 border-gray-200 hover:border-brand-blue transition-all">
+          <div class="text-4xl mb-4">⚡</div>
+          <h3 class="text-xl font-bold text-brand-navy mb-3">Need Results Fast</h3>
+          <p class="text-gray-700">Approaching application deadlines and need scores within 48 hours</p>
         </div>
-    </section>
+        <div class="bg-gray-50 p-8 rounded-2xl border-2 border-gray-200 hover:border-brand-blue transition-all">
+          <div class="text-4xl mb-4">🤖</div>
+          <h3 class="text-xl font-bold text-brand-navy mb-3">Prefer AI Scoring</h3>
+          <p class="text-gray-700">Want completely unbiased scoring without human subjectivity</p>
+        </div>
+        <div class="bg-gray-50 p-8 rounded-2xl border-2 border-gray-200 hover:border-brand-blue transition-all">
+          <div class="text-4xl mb-4">💻</div>
+          <h3 class="text-xl font-bold text-brand-navy mb-3">Tech-Comfortable</h3>
+          <p class="text-gray-700">Comfortable with computers and prefer digital testing format</p>
+        </div>
+        <div class="bg-gray-50 p-8 rounded-2xl border-2 border-gray-200 hover:border-brand-blue transition-all">
+          <div class="text-4xl mb-4">🇦🇺</div>
+          <h3 class="text-xl font-bold text-brand-navy mb-3">Australia/NZ Bound</h3>
+          <p class="text-gray-700">Applying to Australian or New Zealand universities or immigration</p>
+        </div>
+        <div class="bg-gray-50 p-8 rounded-2xl border-2 border-gray-200 hover:border-brand-blue transition-all">
+          <div class="text-4xl mb-4">📅</div>
+          <h3 class="text-xl font-bold text-brand-navy mb-3">Need Flexibility</h3>
+          <p class="text-gray-700">Want multiple test dates per week and ability to retake quickly</p>
+        </div>
+        <div class="bg-gray-50 p-8 rounded-2xl border-2 border-gray-200 hover:border-brand-blue transition-all">
+          <div class="text-4xl mb-4">🎯</div>
+          <h3 class="text-xl font-bold text-brand-navy mb-3">Integrated Skills</h3>
+          <p class="text-gray-700">Prefer tasks that combine multiple skills like real-world use</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- TestSelector.com Custom Footer - Consistent across all pages -->
-<footer class="py-16 bg-gray-900 border-t border-gray-800">
+  <!-- FAQs -->
+  <section class="py-16 px-4 bg-gray-100">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-black text-brand-navy mb-10 text-center">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="bg-white p-6 rounded-2xl shadow-md border-2 border-gray-200 hover:border-brand-blue transition-all group">
+          <summary class="font-bold text-lg text-brand-navy cursor-pointer flex items-center justify-between">
+            <span>How is PTE Academic scored compared to IELTS or TOEFL?</span>
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-gray-700 leading-relaxed">
+            PTE uses a 10-90 scale, while IELTS uses 0-9 bands and TOEFL uses 0-120. Rough conversions: <strong>PTE 65</strong> ≈ IELTS 7.0 ≈ TOEFL 94 | <strong>PTE 79</strong> ≈ IELTS 8.0 ≈ TOEFL 110 | <strong>PTE 50</strong> ≈ IELTS 5.5 ≈ TOEFL 60. The biggest difference is that PTE is entirely AI-scored, eliminating human subjectivity.
+          </p>
+        </details>
+
+        <details class="bg-white p-6 rounded-2xl shadow-md border-2 border-gray-200 hover:border-brand-blue transition-all group">
+          <summary class="font-bold text-lg text-brand-navy cursor-pointer flex items-center justify-between">
+            <span>Can I really get my results in 48 hours?</span>
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-gray-700 leading-relaxed">
+            Yes! This is one of PTE's biggest advantages. Most test-takers receive scores within 48 hours, and some get them even faster (24 hours). This is possible because the entire test is AI-scored with no human involvement. Compare this to 4-13 days for TOEFL or 13 days for IELTS.
+          </p>
+        </details>
+
+        <details class="bg-white p-6 rounded-2xl shadow-md border-2 border-gray-200 hover:border-brand-blue transition-all group">
+          <summary class="font-bold text-lg text-brand-navy cursor-pointer flex items-center justify-between">
+            <span>Is AI scoring as fair as human scoring?</span>
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-gray-700 leading-relaxed">
+            Many test-takers find AI scoring <strong>more fair</strong> because it eliminates human bias and inconsistency. The AI evaluates based on objective criteria like content accuracy, pronunciation, grammar, and organization. The same response will always get the same score, regardless of external factors.
+          </p>
+        </details>
+
+        <details class="bg-white p-6 rounded-2xl shadow-md border-2 border-gray-200 hover:border-brand-blue transition-all group">
+          <summary class="font-bold text-lg text-brand-navy cursor-pointer flex items-center justify-between">
+            <span>How many times can I take PTE Academic?</span>
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-gray-700 leading-relaxed">
+            You can take PTE Academic as many times as you want, but you must wait at least 5 days between test attempts. With test dates available multiple times per week, you could theoretically take it twice per week if needed. The fast turnaround time (48 hours for results) makes this practical.
+          </p>
+        </details>
+
+        <details class="bg-white p-6 rounded-2xl shadow-md border-2 border-gray-200 hover:border-brand-blue transition-all group">
+          <summary class="font-bold text-lg text-brand-navy cursor-pointer flex items-center justify-between">
+            <span>Which universities accept PTE Academic?</span>
+            <svg class="w-6 h-6 text-brand-blue transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p class="mt-4 text-gray-700 leading-relaxed">
+            Over 3,000 institutions worldwide accept PTE Academic, including: <strong>All Australian universities</strong>, most UK universities including Russell Group institutions, many US universities (growing acceptance), Canadian universities and immigration programs, and New Zealand universities and immigration. Always verify with your specific institution before registering.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Test Guides Section -->
+  <section class="py-16 px-4 bg-white border-t-2 border-gray-200">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-black text-brand-navy mb-8 text-center">Compare with Other Tests</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <a href="/toefl-guide/" class="group bg-gradient-to-br from-gray-50 to-white border-2 border-gray-200 hover:border-brand-blue rounded-2xl p-6 transition-all duration-300 hover:shadow-lg">
+          <div class="text-3xl mb-3">🎓</div>
+          <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-brand-blue transition-colors">TOEFL Guide</h3>
+          <p class="text-gray-600 text-sm">Internet-based test, all computer format. Top choice for USA university applications.</p>
+        </a>
+        <a href="/ielts-guide/" class="group bg-gradient-to-br from-gray-50 to-white border-2 border-gray-200 hover:border-brand-blue rounded-2xl p-6 transition-all duration-300 hover:shadow-lg">
+          <div class="text-3xl mb-3">📝</div>
+          <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-brand-blue transition-colors">IELTS Guide</h3>
+          <p class="text-gray-600 text-sm">Face-to-face speaking, paper or computer format. Popular for UK, Australia applications.</p>
+        </a>
+        <a href="/duolingo-guide/" class="group bg-gradient-to-br from-gray-50 to-white border-2 border-gray-200 hover:border-brand-blue rounded-2xl p-6 transition-all duration-300 hover:shadow-lg">
+          <div class="text-3xl mb-3">🏠</div>
+          <h3 class="text-xl font-bold text-brand-navy mb-2 group-hover:text-brand-blue transition-colors">Duolingo Test</h3>
+          <p class="text-gray-600 text-sm">At-home, 1 hour, $59. Most affordable option with growing acceptance.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16 px-4 bg-gradient-to-br from-brand-navy to-brand-blue">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="text-5xl mb-6">🤔</div>
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
+        Still Not Sure If PTE Is Right for You?
+      </h2>
+      <p class="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
+        Take our 3-minute quiz to get a personalized recommendation based on your study timeline, budget, and target universities.
+      </p>
+      <a href="http://quiz.testselector.com"
+         class="inline-flex items-center gap-3 bg-white hover:bg-gray-50 text-brand-navy text-xl font-bold px-12 py-5 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-[1.02]">
+        Take the Quiz Now
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+        </svg>
+      </a>
+      <p class="text-sm text-blue-200 mt-6">
+        We'll ask for your email to send personalized results
+      </p>
+    </div>
+  </section>
+
+  <!-- TestSelector.com Custom Footer - Consistent across all pages -->
+<footer class="testselector-footer py-16 bg-gray-900 border-t border-gray-800">
     <div class="max-w-7xl mx-auto px-6">
         <div class="grid md:grid-cols-4 gap-8 mb-12">
             <!-- Brand -->
@@ -570,5 +481,4 @@
     </div>
 </footer>
 
-</body>
-</html>
+</div>

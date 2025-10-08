@@ -284,23 +284,5 @@ def update_page_with_nuclear_option(page_id: int, title: str, content_html: str)
 
     return response.status_code == 200
 
-# Update homepage
-print("="*60)
-print("Updating Pages with Nuclear CSS Override")
-print("="*60)
-
-# Read home template
-with open('templates/home.html', 'r') as f:
-    home_content = f.read()
-
-print("\n🏠 Updating homepage...")
-if update_page_with_nuclear_option(47, "Home", home_content):
-    print("✅ Homepage updated!")
-else:
-    print("❌ Homepage update failed")
-
-print("\n" + "="*60)
-print("✅ Nuclear Option Deployed!")
-print("="*60)
-print("\nView updated page at: https://testselector.com/home")
-print("\nThis should now render without WordPress theme interference.")
+# This file now only contains the helper functions
+# Use update_all_pages_nuclear.py to actually deploy pages

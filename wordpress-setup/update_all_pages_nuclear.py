@@ -16,11 +16,15 @@ auth = HTTPBasicAuth(USERNAME, PASSWORD)
 # Import nuclear CSS wrapper from create_blank_template
 exec(open('create_blank_template.py').read())
 
-# Pages to update (About and Contact have been deleted)
+# All pages to update
 PAGES = [
-    (47, "Home", "templates/home.html"),
-    (49, "Privacy Policy", "templates/privacy.html"),
-    (50, "Terms of Service", "templates/terms.html"),
+    (47, "Home", "templates/homepage/home.html"),
+    (136, "TOEFL Guide", "templates/test-guides/toefl.html"),
+    (137, "IELTS Guide", "templates/test-guides/ielts.html"),
+    (138, "PTE Guide", "templates/test-guides/pte.html"),
+    (140, "Duolingo Guide", "templates/test-guides/duolingo.html"),
+    (49, "Privacy Policy", "templates/supporting-pages/privacy.html"),
+    (50, "Terms of Service", "templates/supporting-pages/terms.html"),
 ]
 
 print("="*60)
@@ -46,9 +50,11 @@ print("="*60)
 print("✅ ALL PAGES UPDATED!")
 print("="*60)
 print("\nPages updated:")
-print("  - https://testselector.com/home")
-print("  - https://testselector.com/about")
-print("  - https://testselector.com/privacy-policy")
-print("  - https://testselector.com/terms-of-service")
-print("  - https://testselector.com/contact")
-print("\nWordPress theme elements should now be completely hidden.")
+print("  - https://testselector.com/")
+print("  - https://testselector.com/toefl-guide/")
+print("  - https://testselector.com/ielts-guide/")
+print("  - https://testselector.com/pte-guide/")
+print("  - https://testselector.com/duolingo-guide/")
+print("  - https://testselector.com/privacy-policy/")
+print("  - https://testselector.com/terms-of-service/")
+print("\nAll pages deployed with unified header, footer, schema markup, and internal linking.")
