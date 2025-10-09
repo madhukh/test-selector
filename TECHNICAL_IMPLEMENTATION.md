@@ -1021,11 +1021,16 @@ curl -X POST "https://testselector.com/wp-json/wp/v2/settings" \
 
 ---
 
-### 6.2 Header/Footer Template Management (DRY Approach)
+### 6.2 Header/Footer Template Management (Component-Based System - IMPLEMENTED)
 
 **Problem**: Maintaining consistent headers and footers across multiple pages requires updating each file individually when changes are needed.
 
-**Solution**: Use a template-based approach with Python script to inject shared header/footer components.
+**Solution**: Centralized component files with automated update scripts that inject changes across all pages.
+
+**Status**: ✅ IMPLEMENTED (October 2025)
+- Component files created in `templates/_components/`
+- Update scripts `update_headers_consistent.py` and `update_footers_consistent.py` operational
+- All 7 pages now using shared header and footer components
 
 #### Directory Structure
 
@@ -1244,7 +1249,53 @@ python3 update_all_pages_nuclear.py
 
 **Current Implementation Note**:
 
-As of v0.6 (October 2025), headers and footers are currently maintained inline in each page template. The component-based approach described above is **recommended for v0.7+** to improve maintainability.
+~~As of v0.6 (October 2025), headers and footers are currently maintained inline in each page template. The component-based approach described above is **recommended for v0.7+** to improve maintainability.~~
+
+**UPDATE - October 9, 2025**: ✅ **Component-based system NOW IMPLEMENTED**
+
+**Actual Implementation**:
+
+1. **Component Files Created**:
+   - `templates/_components/header.html` - PRD-compliant navigation with dropdown menus
+   - `templates/_components/footer.html` - 4-column footer structure per PRD
+
+2. **Update Scripts Created**:
+   - `update_headers_consistent.py` - Finds and replaces headers in all pages
+   - `update_footers_consistent.py` - Finds and replaces footers in all pages
+
+3. **Workflow**:
+   ```bash
+   # 1. Edit component file
+   vi templates/_components/header.html
+
+   # 2. Run update script to inject into all pages
+   python3 update_headers_consistent.py
+
+   # 3. Deploy to WordPress
+   python3 update_all_pages_nuclear.py
+   ```
+
+4. **Regex Patterns Used**:
+   ```python
+   # Header pattern
+   HEADER_PATTERN = re.compile(
+       r'(?:<!--[^>]*[Hh]eader[^>]*-->\s*)?<header[^>]*testselector-header[^>]*>.*?</header>(?:\s*<!--.*?-->)?(?:\s*<script>.*?</script>)?',
+       re.DOTALL
+   )
+
+   # Footer pattern
+   FOOTER_PATTERN = re.compile(
+       r'<footer[^>]*testselector-footer[^>]*>.*?</footer>',
+       re.DOTALL
+   )
+   ```
+
+5. **Benefits Realized**:
+   - ✅ Single source of truth for header/footer
+   - ✅ One-command update across all 7 pages
+   - ✅ Header updated with PRD navigation (dropdowns, mobile menu)
+   - ✅ Footer updated with 4-column PRD structure (Test Guides, By Country, Resources, Legal + Social)
+   - ✅ Deployed to production October 9, 2025
 
 ---
 

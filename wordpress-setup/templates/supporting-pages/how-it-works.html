@@ -1,0 +1,465 @@
+<!-- CRITICAL: NO DOCTYPE, NO <html>, NO <head> - WordPress handles these -->
+<!-- This is a page content template that gets inserted into WordPress page body -->
+
+<!-- Load Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'brand-navy': '#222f40',
+          'brand-blue': '#3498db',
+          'brand-green': '#27ae60',
+          'brand-blue-dark': '#2980b9',
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Header Component - PRD Navigation Structure -->
+<!-- CRITICAL: testselector-header class required for nuclear CSS -->
+<header class="testselector-header sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm">
+  <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3">
+        <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png" alt="TestSelector" class="h-10 w-auto">
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/how-it-works/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">How It Works</a>
+
+        <!-- Test Guides Dropdown -->
+        <div class="relative group">
+          <button class="text-gray-600 hover:text-brand-navy font-semibold transition-colors flex items-center gap-1">
+            Test Guides
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            <a href="/toefl-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">TOEFL Guide</a>
+            <a href="/ielts-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">IELTS Guide</a>
+            <a href="/pte-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">PTE Guide</a>
+            <a href="/duolingo-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">Duolingo Guide</a>
+          </div>
+        </div>
+
+        <a href="/by-country/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">By Country</a>
+        <a href="/blog/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">Blog</a>
+
+        <!-- CTA Button -->
+        <a href="http://quiz.testselector.com"
+           class="bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-[1.02]">
+          Take Quiz →
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-brand-navy">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu (Hidden by default) -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white">
+    <div class="px-6 py-4 space-y-3">
+      <a href="/how-it-works/" class="block text-gray-700 hover:text-brand-navy font-semibold">How It Works</a>
+
+      <div class="space-y-2">
+        <div class="text-gray-500 text-sm font-bold uppercase tracking-wide">Test Guides</div>
+        <a href="/toefl-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">TOEFL Guide</a>
+        <a href="/ielts-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">IELTS Guide</a>
+        <a href="/pte-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">PTE Guide</a>
+        <a href="/duolingo-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">Duolingo Guide</a>
+      </div>
+
+      <a href="/by-country/" class="block text-gray-700 hover:text-brand-navy font-semibold">By Country</a>
+      <a href="/blog/" class="block text-gray-700 hover:text-brand-navy font-semibold">Blog</a>
+
+      <a href="http://quiz.testselector.com"
+         class="block text-center bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg">
+        Take Quiz →
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Toggle Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const menuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (menuButton && mobileMenu) {
+      menuButton.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  });
+</script>
+
+<!-- Main Content -->
+<main class="bg-white">
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-brand-navy via-brand-navy to-gray-800 text-white py-20">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-6">How TestSelector Works</h1>
+      <p class="text-xl md:text-2xl text-gray-200 leading-relaxed">
+        Finding your perfect English test takes just 3 simple steps. No signup required, completely free, instant results.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3-Step Process Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-12">
+        <!-- Step 1 -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
+          <div class="flex items-center justify-center w-16 h-16 bg-gradient-to-r from-brand-blue to-blue-500 rounded-full text-white text-2xl font-bold mb-6 mx-auto">
+            1
+          </div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4 text-center">Tell Us Your Plans</h3>
+          <p class="text-gray-600 text-center leading-relaxed">
+            Share your study destination, program type, and timeline. We need to know where you're going and when to give you accurate recommendations.
+          </p>
+          <ul class="mt-6 space-y-2 text-gray-700">
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Study destination country</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Degree level or program type</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Application timeline</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
+          <div class="flex items-center justify-center w-16 h-16 bg-gradient-to-r from-brand-blue to-blue-500 rounded-full text-white text-2xl font-bold mb-6 mx-auto">
+            2
+          </div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4 text-center">Answer Quick Questions</h3>
+          <p class="text-gray-600 text-center leading-relaxed">
+            Share your test format preferences, budget considerations, and English strengths. This helps us match you with tests that suit YOUR abilities.
+          </p>
+          <ul class="mt-6 space-y-2 text-gray-700">
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Test format preference (computer vs paper)</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Speaking style (independent vs conversational)</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Budget and preparation time</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow">
+          <div class="flex items-center justify-center w-16 h-16 bg-gradient-to-r from-brand-blue to-blue-500 rounded-full text-white text-2xl font-bold mb-6 mx-auto">
+            3
+          </div>
+          <h3 class="text-2xl font-bold text-brand-navy mb-4 text-center">Get Your Match</h3>
+          <p class="text-gray-600 text-center leading-relaxed">
+            Receive a personalized test recommendation with clear reasoning, next steps, and links to preparation resources. All based on YOUR specific situation.
+          </p>
+          <ul class="mt-6 space-y-2 text-gray-700">
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Personalized test recommendation</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Clear reasoning for the match</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Preparation resources and next steps</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Time Commitment Callout -->
+      <div class="mt-16 bg-gradient-to-r from-brand-blue to-blue-500 rounded-2xl p-8 text-white text-center">
+        <p class="text-3xl font-bold mb-2">Takes 2 minutes. Saves weeks of research.</p>
+        <p class="text-xl text-blue-100">Join thousands of students who found clarity through TestSelector</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why TestSelector Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-brand-navy text-center mb-12">Why Use TestSelector?</h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0">
+            <svg class="w-8 h-8 text-brand-blue" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838l-2.727 1.17 1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy mb-2">Context-Based Matching</h3>
+            <p class="text-gray-600">Unlike generic comparison articles, we consider YOUR destination, timeline, preferences, and institutional requirements.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0">
+            <svg class="w-8 h-8 text-brand-blue" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy mb-2">No Hidden Agenda</h3>
+            <p class="text-gray-600">We're a pure recommendation tool. No test prep courses to sell, no bias toward any specific test.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0">
+            <svg class="w-8 h-8 text-brand-blue" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy mb-2">Fast & Free</h3>
+            <p class="text-gray-600">Complete the quiz in 2 minutes. No signup required, no spam, no credit card. Instant results, forever free.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0">
+            <svg class="w-8 h-8 text-brand-blue" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-brand-navy mb-2">Institution-Specific Data</h3>
+            <p class="text-gray-600">We provide real university requirements, not generalizations. Know exactly which tests your target schools accept.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparency Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-brand-navy text-center mb-8">Our Approach: Honest & Transparent</h2>
+
+      <div class="bg-white rounded-2xl p-8 shadow-lg">
+        <div class="prose prose-lg max-w-none">
+          <h3 class="text-xl font-bold text-brand-navy mb-4">What We Do With Your Information</h3>
+          <p class="text-gray-600 mb-6">
+            To show you your personalized recommendation, we'll ask for your email address. Here's exactly what happens:
+          </p>
+
+          <ul class="space-y-3 text-gray-700">
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span><strong>We send you your results</strong> via email so you can reference them later</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span><strong>We may show you relevant test prep courses</strong> from our partner Galvanize Test Prep</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-brand-green mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span><strong>We may send occasional helpful emails</strong> about test updates and study tips (you can unsubscribe anytime)</span>
+            </li>
+          </ul>
+
+          <p class="text-gray-600 mt-6">
+            <strong>We don't:</strong> Sell your data, spam you, or share your information with third parties beyond our test prep partner. Read our <a href="/privacy-policy/" class="text-brand-blue hover:underline">Privacy Policy</a> for complete details.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="py-20 bg-gradient-to-br from-brand-navy via-brand-navy to-gray-800 text-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Find Your Perfect Test?</h2>
+      <p class="text-xl text-gray-200 mb-10 leading-relaxed">
+        Stop researching. Start deciding. Get your personalized recommendation in 2 minutes.
+      </p>
+
+      <a href="http://quiz.testselector.com"
+         class="inline-block bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-10 py-4 rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-200 transform hover:scale-105 text-lg">
+        Take the Quiz Now →
+      </a>
+
+      <p class="mt-6 text-sm text-gray-300">
+        Free • No signup • Instant results
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- Footer Component - PRD 4-Column Structure -->
+<!-- CRITICAL: testselector-footer class required for nuclear CSS -->
+<footer class="testselector-footer py-16 bg-gray-900 border-t border-gray-800">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-8 mb-12">
+      <!-- Column 1: Test Guides -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Test Guides</h3>
+        <ul class="space-y-2">
+          <li><a href="/toefl-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">TOEFL</a></li>
+          <li><a href="/ielts-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">IELTS</a></li>
+          <li><a href="/pte-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">PTE</a></li>
+          <li><a href="/duolingo-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Duolingo</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2: By Country -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">By Country</h3>
+        <ul class="space-y-2">
+          <li><a href="/by-country/usa/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">USA</a></li>
+          <li><a href="/by-country/canada/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Canada</a></li>
+          <li><a href="/by-country/uk/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">UK</a></li>
+          <li><a href="/by-country/australia/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Australia</a></li>
+          <li><a href="/by-country/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm font-medium">View All →</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Resources -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Resources</h3>
+        <ul class="space-y-2">
+          <li><a href="/how-it-works/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">How It Works</a></li>
+          <li><a href="/comparisons/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Comparisons</a></li>
+          <li><a href="/blog/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Blog</a></li>
+          <li><a href="/about/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">About</a></li>
+          <li><a href="/contact/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Legal + Social Links -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Legal</h3>
+        <ul class="space-y-2 mb-6">
+          <li><a href="/privacy-policy/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Terms</a></li>
+          <li><a href="/cookie-policy/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Cookie Policy</a></li>
+        </ul>
+
+        <!-- Social Links -->
+        <div class="flex gap-4">
+          <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors" aria-label="Twitter">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors" aria-label="LinkedIn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-gray-800 pt-8 text-center">
+      <p class="text-sm text-gray-500">
+        © 2025 TestSelector. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Nuclear CSS to hide ALL WordPress theme elements -->
+<style>
+  /* CRITICAL: Hide ALL WordPress theme elements with maximum specificity */
+  .site-header,
+  header:not(.testselector-header),
+  .site-footer,
+  footer:not(.testselector-footer),
+  .site-branding,
+  .site-navigation,
+  nav:not(.testselector-header nav),
+  .entry-header,
+  .entry-title,
+  .entry-meta,
+  .wp-block-post-title,
+  .wp-block-post-date,
+  .wp-block-post-author,
+  .wp-site-blocks > header,
+  .wp-site-blocks > footer {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Force full-width layout */
+  .site-content,
+  #content,
+  .content-area,
+  main,
+  article,
+  .entry-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Remove all default spacing and styling */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Ensure custom header and footer are visible */
+  .testselector-header,
+  .testselector-footer {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+</style>

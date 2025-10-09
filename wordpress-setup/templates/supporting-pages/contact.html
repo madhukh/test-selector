@@ -1,0 +1,387 @@
+<!-- CRITICAL: NO DOCTYPE, NO <html>, NO <head> - WordPress handles these -->
+<!-- This is a page content template that gets inserted into WordPress page body -->
+
+<!-- Load Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'brand-navy': '#222f40',
+          'brand-blue': '#3498db',
+          'brand-green': '#27ae60',
+          'brand-blue-dark': '#2980b9',
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Header Component - PRD Navigation Structure -->
+<!-- CRITICAL: testselector-header class required for nuclear CSS -->
+<header class="testselector-header sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm">
+  <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3">
+        <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png" alt="TestSelector" class="h-10 w-auto">
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/how-it-works/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">How It Works</a>
+
+        <!-- Test Guides Dropdown -->
+        <div class="relative group">
+          <button class="text-gray-600 hover:text-brand-navy font-semibold transition-colors flex items-center gap-1">
+            Test Guides
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            <a href="/toefl-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">TOEFL Guide</a>
+            <a href="/ielts-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">IELTS Guide</a>
+            <a href="/pte-guide/" class="block px-4 py-3 text-gray-700 hover:text-brand-navy font-medium">PTE Guide</a>
+            <a href="/duolingo-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">Duolingo Guide</a>
+          </div>
+        </div>
+
+        <a href="/by-country/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">By Country</a>
+        <a href="/blog/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">Blog</a>
+
+        <!-- CTA Button -->
+        <a href="http://quiz.testselector.com"
+           class="bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-[1.02]">
+          Take Quiz →
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-brand-navy">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu (Hidden by default) -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white">
+    <div class="px-6 py-4 space-y-3">
+      <a href="/how-it-works/" class="block text-gray-700 hover:text-brand-navy font-semibold">How It Works</a>
+
+      <div class="space-y-2">
+        <div class="text-gray-500 text-sm font-bold uppercase tracking-wide">Test Guides</div>
+        <a href="/toefl-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">TOEFL Guide</a>
+        <a href="/ielts-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">IELTS Guide</a>
+        <a href="/pte-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">PTE Guide</a>
+        <a href="/duolingo-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">Duolingo Guide</a>
+      </div>
+
+      <a href="/by-country/" class="block text-gray-700 hover:text-brand-navy font-semibold">By Country</a>
+      <a href="/blog/" class="block text-gray-700 hover:text-brand-navy font-semibold">Blog</a>
+
+      <a href="http://quiz.testselector.com"
+         class="block text-center bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg">
+        Take Quiz →
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Toggle Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const menuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (menuButton && mobileMenu) {
+      menuButton.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  });
+</script>
+
+<!-- Main Content -->
+<main class="bg-white">
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-brand-navy via-brand-navy to-gray-800 text-white py-20">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-6">Get in Touch</h1>
+      <p class="text-xl md:text-2xl text-gray-200 leading-relaxed">
+        Have questions? Feedback? Partnership inquiries? We'd love to hear from you.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Information Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-12 text-center">Contact Information</h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- General Inquiries -->
+        <div class="bg-gray-50 p-8 rounded-2xl">
+          <div class="flex items-center mb-4">
+            <svg class="w-8 h-8 text-brand-blue mr-3" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+            </svg>
+            <h3 class="text-xl font-bold text-brand-navy">General Inquiries</h3>
+          </div>
+          <p class="text-gray-600 mb-4">Questions about the quiz, recommendations, or our service</p>
+          <a href="mailto:hello@testselector.com" class="text-brand-blue hover:underline font-semibold">hello@testselector.com</a>
+        </div>
+
+        <!-- Technical Support -->
+        <div class="bg-gray-50 p-8 rounded-2xl">
+          <div class="flex items-center mb-4">
+            <svg class="w-8 h-8 text-brand-blue mr-3" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-2 0c0 .993-.241 1.929-.668 2.754l-1.524-1.525a3.997 3.997 0 00.078-2.183l1.562-1.562C15.802 8.249 16 9.1 16 10zm-5.165 3.913l1.58 1.58A5.98 5.98 0 0110 16a5.976 5.976 0 01-2.516-.552l1.562-1.562a4.006 4.006 0 001.789.027zm-4.677-2.796a4.002 4.002 0 01-.041-2.08l-.08.08-1.53-1.533A5.98 5.98 0 004 10c0 .954.223 1.856.619 2.657l1.54-1.54zm1.088-6.45A5.974 5.974 0 0110 4c.954 0 1.856.223 2.657.619l-1.54 1.54a4.002 4.002 0 00-2.346.033L7.246 4.668zM12 10a2 2 0 11-4 0 2 2 0 014 0z" clip-rule="evenodd"/>
+            </svg>
+            <h3 class="text-xl font-bold text-brand-navy">Technical Support</h3>
+          </div>
+          <p class="text-gray-600 mb-4">Issues with the quiz, website errors, or technical problems</p>
+          <a href="mailto:support@testselector.com" class="text-brand-blue hover:underline font-semibold">support@testselector.com</a>
+        </div>
+
+        <!-- Partnerships -->
+        <div class="bg-gray-50 p-8 rounded-2xl">
+          <div class="flex items-center mb-4">
+            <svg class="w-8 h-8 text-brand-blue mr-3" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/>
+            </svg>
+            <h3 class="text-xl font-bold text-brand-navy">Partnerships</h3>
+          </div>
+          <p class="text-gray-600 mb-4">Test prep companies, universities, or educational organizations</p>
+          <a href="mailto:partnerships@testselector.com" class="text-brand-blue hover:underline font-semibold">partnerships@testselector.com</a>
+        </div>
+
+        <!-- Privacy & Legal -->
+        <div class="bg-gray-50 p-8 rounded-2xl">
+          <div class="flex items-center mb-4">
+            <svg class="w-8 h-8 text-brand-blue mr-3" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            <h3 class="text-xl font-bold text-brand-navy">Privacy & Legal</h3>
+          </div>
+          <p class="text-gray-600 mb-4">Data privacy requests, legal questions, or compliance matters</p>
+          <a href="mailto:privacy@testselector.com" class="text-brand-blue hover:underline font-semibold">privacy@testselector.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-8 text-center">Common Questions</h2>
+
+      <div class="space-y-6">
+        <!-- Question 1 -->
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+          <h3 class="text-xl font-bold text-brand-navy mb-3">How quickly can I expect a response?</h3>
+          <p class="text-gray-600">
+            We typically respond to general inquiries within 24-48 hours on business days. Technical support requests are prioritized and usually answered within 12-24 hours.
+          </p>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+          <h3 class="text-xl font-bold text-brand-navy mb-3">Can you help me choose a test?</h3>
+          <p class="text-gray-600">
+            Absolutely! While our quiz is designed to give you personalized recommendations automatically, feel free to email us at <a href="mailto:hello@testselector.com" class="text-brand-blue hover:underline">hello@testselector.com</a> with specific questions about your situation.
+          </p>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+          <h3 class="text-xl font-bold text-brand-navy mb-3">Do you offer test preparation services?</h3>
+          <p class="text-gray-600">
+            TestSelector itself doesn't offer test prep, but we partner with <strong>Galvanize Test Prep</strong>, which has been helping students prepare for English proficiency tests since 2012. After completing our quiz, we may recommend relevant courses based on your test choice.
+          </p>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+          <h3 class="text-xl font-bold text-brand-navy mb-3">How can I report a bug or issue with the website?</h3>
+          <p class="text-gray-600">
+            Please email <a href="mailto:support@testselector.com" class="text-brand-blue hover:underline">support@testselector.com</a> with details about the issue, including:
+          </p>
+          <ul class="mt-2 ml-6 list-disc text-gray-600 space-y-1">
+            <li>What you were trying to do</li>
+            <li>What happened instead</li>
+            <li>Your browser and device</li>
+            <li>Any error messages you saw</li>
+          </ul>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+          <h3 class="text-xl font-bold text-brand-navy mb-3">I want to delete my data. How do I request this?</h3>
+          <p class="text-gray-600">
+            We respect your privacy rights. To request data deletion, email <a href="mailto:privacy@testselector.com" class="text-brand-blue hover:underline">privacy@testselector.com</a> with your email address and we'll process your request within 30 days in accordance with GDPR/CCPA requirements.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Office Information (Optional - for credibility) -->
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-6">Our Parent Company</h2>
+      <p class="text-gray-700 text-lg mb-4">
+        TestSelector is a product of <strong>Galvanize Global Education</strong>
+      </p>
+      <p class="text-gray-600">
+        Headquartered in Singapore, serving students worldwide since 2012
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-gradient-to-br from-brand-navy via-brand-navy to-gray-800 text-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Haven't Taken the Quiz Yet?</h2>
+      <p class="text-xl text-gray-200 mb-10 leading-relaxed">
+        Get your personalized test recommendation in just 2 minutes.
+      </p>
+
+      <a href="http://quiz.testselector.com"
+         class="inline-block bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-10 py-4 rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-200 transform hover:scale-105 text-lg">
+        Take the Quiz Now →
+      </a>
+
+      <p class="mt-6 text-sm text-gray-300">
+        Free • No signup • Instant results
+      </p>
+    </div>
+  </section>
+</main>
+
+<!-- Footer Component - PRD 4-Column Structure -->
+<!-- CRITICAL: testselector-footer class required for nuclear CSS -->
+<footer class="testselector-footer py-16 bg-gray-900 border-t border-gray-800">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-8 mb-12">
+      <!-- Column 1: Test Guides -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Test Guides</h3>
+        <ul class="space-y-2">
+          <li><a href="/toefl-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">TOEFL</a></li>
+          <li><a href="/ielts-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">IELTS</a></li>
+          <li><a href="/pte-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">PTE</a></li>
+          <li><a href="/duolingo-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Duolingo</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2: By Country -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">By Country</h3>
+        <ul class="space-y-2">
+          <li><a href="/by-country/usa/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">USA</a></li>
+          <li><a href="/by-country/canada/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Canada</a></li>
+          <li><a href="/by-country/uk/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">UK</a></li>
+          <li><a href="/by-country/australia/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Australia</a></li>
+          <li><a href="/by-country/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm font-medium">View All →</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Resources -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Resources</h3>
+        <ul class="space-y-2">
+          <li><a href="/how-it-works/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">How It Works</a></li>
+          <li><a href="/comparisons/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Comparisons</a></li>
+          <li><a href="/blog/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Blog</a></li>
+          <li><a href="/about/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">About</a></li>
+          <li><a href="/contact/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Legal + Social Links -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Legal</h3>
+        <ul class="space-y-2 mb-6">
+          <li><a href="/privacy-policy/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Terms</a></li>
+          <li><a href="/cookie-policy/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Cookie Policy</a></li>
+        </ul>
+
+        <!-- Social Links -->
+        <div class="flex gap-4">
+          <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors" aria-label="Twitter">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors" aria-label="LinkedIn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-gray-800 pt-8 text-center">
+      <p class="text-sm text-gray-500">
+        © 2025 TestSelector. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Nuclear CSS to hide ALL WordPress theme elements -->
+<style>
+  /* CRITICAL: Hide ALL WordPress theme elements with maximum specificity */
+  .site-header,
+  header:not(.testselector-header),
+  .site-footer,
+  footer:not(.testselector-footer),
+  .site-branding,
+  .site-navigation,
+  nav:not(.testselector-header nav),
+  .entry-header,
+  .entry-title,
+  .entry-meta,
+  .wp-block-post-title,
+  .wp-block-post-date,
+  .wp-block-post-author,
+  .wp-site-blocks > header,
+  .wp-site-blocks > footer {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Force full-width layout */
+  .site-content,
+  #content,
+  .content-area,
+  main,
+  article,
+  .entry-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Remove all default spacing and styling */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Ensure custom header and footer are visible */
+  .testselector-header,
+  .testselector-footer {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+</style>

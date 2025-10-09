@@ -23,6 +23,9 @@ PAGES = [
     (137, "IELTS Guide", "templates/test-guides/ielts.html"),
     (138, "PTE Guide", "templates/test-guides/pte.html"),
     (140, "Duolingo Guide", "templates/test-guides/duolingo.html"),
+    (168, "How It Works", "templates/supporting-pages/how-it-works.html"),
+    (170, "About", "templates/supporting-pages/about.html"),
+    (172, "Contact", "templates/supporting-pages/contact.html"),
     (49, "Privacy Policy", "templates/supporting-pages/privacy.html"),
     (50, "Terms of Service", "templates/supporting-pages/terms.html"),
 ]
@@ -55,6 +58,9 @@ print("  - https://testselector.com/toefl-guide/")
 print("  - https://testselector.com/ielts-guide/")
 print("  - https://testselector.com/pte-guide/")
 print("  - https://testselector.com/duolingo-guide/")
+print("  - https://testselector.com/how-it-works/")
+print("  - https://testselector.com/about/")
+print("  - https://testselector.com/contact/")
 print("  - https://testselector.com/privacy-policy/")
 print("  - https://testselector.com/terms-of-service/")
 print("\nAll pages deployed with unified header, footer, schema markup, and internal linking.")

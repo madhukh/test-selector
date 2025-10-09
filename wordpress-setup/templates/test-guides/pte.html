@@ -51,25 +51,93 @@
 </script>
 
 <div class="min-h-screen bg-white">
-  <!-- Header -->
-  <header class="testselector-header sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm">
-    <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
-      <div class="flex items-center justify-between">
-        <a href="/" class="flex items-center gap-3">
-          <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png" alt="TestSelector" class="h-10 w-auto">
-        </a>
-        <nav class="flex items-center gap-8">
-          <a href="/" class="text-gray-600 hover:text-brand-navy font-semibold">Home</a>
-          <a href="http://quiz.testselector.com"
-             class="bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-[1.02]">
-            Take Quiz →
-          </a>
-        </nav>
-      </div>
-    </div>
-  </header>
+  <!-- Header Component - PRD Navigation Structure -->
+<!-- CRITICAL: testselector-header class required for nuclear CSS -->
+<header class="testselector-header sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm">
+  <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3">
+        <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png" alt="TestSelector" class="h-10 w-auto">
+      </a>
 
-  <!-- Hero Section -->
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/how-it-works/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">How It Works</a>
+
+        <!-- Test Guides Dropdown -->
+        <div class="relative group">
+          <button class="text-gray-600 hover:text-brand-navy font-semibold transition-colors flex items-center gap-1">
+            Test Guides
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            <a href="/toefl-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">TOEFL Guide</a>
+            <a href="/ielts-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">IELTS Guide</a>
+            <a href="/pte-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">PTE Guide</a>
+            <a href="/duolingo-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">Duolingo Guide</a>
+          </div>
+        </div>
+
+        <a href="/by-country/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">By Country</a>
+        <a href="/blog/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">Blog</a>
+
+        <!-- CTA Button -->
+        <a href="http://quiz.testselector.com"
+           class="bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-[1.02]">
+          Take Quiz →
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-brand-navy">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu (Hidden by default) -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white">
+    <div class="px-6 py-4 space-y-3">
+      <a href="/how-it-works/" class="block text-gray-700 hover:text-brand-navy font-semibold">How It Works</a>
+
+      <div class="space-y-2">
+        <div class="text-gray-500 text-sm font-bold uppercase tracking-wide">Test Guides</div>
+        <a href="/toefl-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">TOEFL Guide</a>
+        <a href="/ielts-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">IELTS Guide</a>
+        <a href="/pte-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">PTE Guide</a>
+        <a href="/duolingo-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">Duolingo Guide</a>
+      </div>
+
+      <a href="/by-country/" class="block text-gray-700 hover:text-brand-navy font-semibold">By Country</a>
+      <a href="/blog/" class="block text-gray-700 hover:text-brand-navy font-semibold">Blog</a>
+
+      <a href="http://quiz.testselector.com"
+         class="block text-center bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg">
+        Take Quiz →
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Toggle Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const menuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (menuButton && mobileMenu) {
+      menuButton.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  });
+</script>
+
   <section class="py-16 px-4 bg-gradient-to-br from-brand-navy to-brand-blue">
     <div class="max-w-5xl mx-auto text-center">
       <div class="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full mb-6">
@@ -429,56 +497,75 @@
   </section>
 
   <!-- TestSelector.com Custom Footer - Consistent across all pages -->
+<!-- Footer Component - PRD 4-Column Structure -->
+<!-- CRITICAL: testselector-footer class required for nuclear CSS -->
 <footer class="testselector-footer py-16 bg-gray-900 border-t border-gray-800">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-4 gap-8 mb-12">
-            <!-- Brand -->
-            <div>
-                <a href="/" class="flex items-center gap-3 mb-4">
-                    <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png" alt="TestSelector" class="h-10 w-auto brightness-200">
-                </a>
-                <p class="text-sm text-gray-400 leading-relaxed">
-                    Helping students find the right English proficiency test based on their unique situation and goals.
-                </p>
-            </div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-8 mb-12">
+      <!-- Column 1: Test Guides -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Test Guides</h3>
+        <ul class="space-y-2">
+          <li><a href="/toefl-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">TOEFL</a></li>
+          <li><a href="/ielts-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">IELTS</a></li>
+          <li><a href="/pte-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">PTE</a></li>
+          <li><a href="/duolingo-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Duolingo</a></li>
+        </ul>
+      </div>
 
-            <!-- Test Guides -->
-            <div>
-                <h3 class="text-white font-bold text-lg mb-4">Test Guides</h3>
-                <ul class="space-y-2">
-                    <li><a href="/toefl-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">TOEFL Guide</a></li>
-                    <li><a href="/ielts-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">IELTS Guide</a></li>
-                    <li><a href="/pte-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">PTE Guide</a></li>
-                    <li><a href="/duolingo-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Duolingo English Test</a></li>
-                </ul>
-            </div>
+      <!-- Column 2: By Country -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">By Country</h3>
+        <ul class="space-y-2">
+          <li><a href="/by-country/usa/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">USA</a></li>
+          <li><a href="/by-country/canada/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Canada</a></li>
+          <li><a href="/by-country/uk/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">UK</a></li>
+          <li><a href="/by-country/australia/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Australia</a></li>
+          <li><a href="/by-country/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm font-medium">View All →</a></li>
+        </ul>
+      </div>
 
-            <!-- Tools -->
-            <div>
-                <h3 class="text-white font-bold text-lg mb-4">Tools</h3>
-                <ul class="space-y-2">
-                    <li><a href="http://quiz.testselector.com" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Test Selector Quiz</a></li>
-                </ul>
-            </div>
+      <!-- Column 3: Resources -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Resources</h3>
+        <ul class="space-y-2">
+          <li><a href="/how-it-works/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">How It Works</a></li>
+          <li><a href="/comparisons/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Comparisons</a></li>
+          <li><a href="/blog/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Blog</a></li>
+          <li><a href="/about/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">About</a></li>
+          <li><a href="/contact/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Contact</a></li>
+        </ul>
+      </div>
 
-            <!-- Legal -->
-            <div>
-                <h3 class="text-white font-bold text-lg mb-4">Company</h3>
-                <ul class="space-y-2">
-                    <li><a href="/privacy-policy/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Privacy Policy</a></li>
-                    <li><a href="/terms-of-service/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Terms of Service</a></li>
-                    <li><a href="mailto:support@testselector.com" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Contact Us</a></li>
-                </ul>
-            </div>
+      <!-- Column 4: Legal + Social Links -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Legal</h3>
+        <ul class="space-y-2 mb-6">
+          <li><a href="/privacy-policy/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Terms</a></li>
+          <li><a href="/cookie-policy/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Cookie Policy</a></li>
+        </ul>
+
+        <!-- Social Links -->
+        <div class="flex gap-4">
+          <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors" aria-label="Twitter">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors" aria-label="LinkedIn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
         </div>
-
-        <!-- Copyright -->
-        <div class="border-t border-gray-800 pt-8 text-center">
-            <p class="text-sm text-gray-500">
-                © 2025 TestSelector. All rights reserved.
-            </p>
-        </div>
+      </div>
     </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-gray-800 pt-8 text-center">
+      <p class="text-sm text-gray-500">
+        © 2025 TestSelector. All rights reserved.
+      </p>
+    </div>
+  </div>
 </footer>
+
 
 </div>

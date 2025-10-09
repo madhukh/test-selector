@@ -1,23 +1,91 @@
 <div class="min-h-screen">
-  <!-- Header -->
-  <header class="testselector-header sticky top-0 z-50 bg-white shadow-sm" style="border-bottom: 1px solid #dee2e6;">
-    <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
-      <div class="flex items-center justify-between">
-        <a href="/" class="flex items-center gap-3">
-          <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png" alt="TestSelector" style="height: 40px; width: auto;">
-        </a>
-        <nav class="flex items-center gap-8">
-          <a href="https://quiz.testselector.com" target="_blank"
-             style="background-color: #3498db;"
-             class="rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:opacity-90 transition">
-            Take Quiz
-          </a>
-        </nav>
-      </div>
-    </div>
-  </header>
+  <!-- Header Component - PRD Navigation Structure -->
+<!-- CRITICAL: testselector-header class required for nuclear CSS -->
+<header class="testselector-header sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm">
+  <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3">
+        <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png" alt="TestSelector" class="h-10 w-auto">
+      </a>
 
-  <!-- Content -->
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/how-it-works/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">How It Works</a>
+
+        <!-- Test Guides Dropdown -->
+        <div class="relative group">
+          <button class="text-gray-600 hover:text-brand-navy font-semibold transition-colors flex items-center gap-1">
+            Test Guides
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            <a href="/toefl-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">TOEFL Guide</a>
+            <a href="/ielts-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">IELTS Guide</a>
+            <a href="/pte-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">PTE Guide</a>
+            <a href="/duolingo-guide/" class="block px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-brand-navy font-medium">Duolingo Guide</a>
+          </div>
+        </div>
+
+        <a href="/by-country/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">By Country</a>
+        <a href="/blog/" class="text-gray-600 hover:text-brand-navy font-semibold transition-colors">Blog</a>
+
+        <!-- CTA Button -->
+        <a href="http://quiz.testselector.com"
+           class="bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-[1.02]">
+          Take Quiz →
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-brand-navy">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu (Hidden by default) -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white">
+    <div class="px-6 py-4 space-y-3">
+      <a href="/how-it-works/" class="block text-gray-700 hover:text-brand-navy font-semibold">How It Works</a>
+
+      <div class="space-y-2">
+        <div class="text-gray-500 text-sm font-bold uppercase tracking-wide">Test Guides</div>
+        <a href="/toefl-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">TOEFL Guide</a>
+        <a href="/ielts-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">IELTS Guide</a>
+        <a href="/pte-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">PTE Guide</a>
+        <a href="/duolingo-guide/" class="block pl-4 text-gray-700 hover:text-brand-navy font-medium">Duolingo Guide</a>
+      </div>
+
+      <a href="/by-country/" class="block text-gray-700 hover:text-brand-navy font-semibold">By Country</a>
+      <a href="/blog/" class="block text-gray-700 hover:text-brand-navy font-semibold">Blog</a>
+
+      <a href="http://quiz.testselector.com"
+         class="block text-center bg-gradient-to-r from-brand-blue to-blue-500 hover:from-brand-blue-dark hover:to-blue-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg">
+        Take Quiz →
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Toggle Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const menuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (menuButton && mobileMenu) {
+      menuButton.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  });
+</script>
+
   <div class="mx-auto max-w-4xl px-6 py-16">
   <h1 class="text-4xl font-bold text-gray-900 mb-4">Privacy Policy</h1>
   <p class="text-gray-600 mb-12">Last Updated: October 8, 2025</p>

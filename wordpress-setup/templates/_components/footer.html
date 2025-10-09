@@ -1,52 +1,69 @@
-<!-- TestSelector.com Custom Footer - Consistent across all pages -->
-<footer class="py-16 bg-gray-900 border-t border-gray-800">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-4 gap-8 mb-12">
-            <!-- Brand -->
-            <div>
-                <a href="/" class="flex items-center gap-3 mb-4">
-                    <img src="https://testselector.com/wp-content/uploads/2025/10/logo-header-1.png" alt="TestSelector" class="h-10 w-auto brightness-200">
-                </a>
-                <p class="text-sm text-gray-400 leading-relaxed">
-                    Helping students find the right English proficiency test based on their unique situation and goals.
-                </p>
-            </div>
+<!-- Footer Component - PRD 4-Column Structure -->
+<!-- CRITICAL: testselector-footer class required for nuclear CSS -->
+<footer class="testselector-footer py-16 bg-gray-900 border-t border-gray-800">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-8 mb-12">
+      <!-- Column 1: Test Guides -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Test Guides</h3>
+        <ul class="space-y-2">
+          <li><a href="/toefl-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">TOEFL</a></li>
+          <li><a href="/ielts-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">IELTS</a></li>
+          <li><a href="/pte-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">PTE</a></li>
+          <li><a href="/duolingo-guide/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Duolingo</a></li>
+        </ul>
+      </div>
 
-            <!-- Test Guides -->
-            <div>
-                <h3 class="text-white font-bold text-lg mb-4">Test Guides</h3>
-                <ul class="space-y-2">
-                    <li><a href="/toefl-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">TOEFL Guide</a></li>
-                    <li><a href="/ielts-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">IELTS Guide</a></li>
-                    <li><a href="/pte-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">PTE Guide</a></li>
-                    <li><a href="/duolingo-guide/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Duolingo English Test</a></li>
-                </ul>
-            </div>
+      <!-- Column 2: By Country -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">By Country</h3>
+        <ul class="space-y-2">
+          <li><a href="/by-country/usa/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">USA</a></li>
+          <li><a href="/by-country/canada/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Canada</a></li>
+          <li><a href="/by-country/uk/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">UK</a></li>
+          <li><a href="/by-country/australia/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Australia</a></li>
+          <li><a href="/by-country/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm font-medium">View All →</a></li>
+        </ul>
+      </div>
 
-            <!-- Tools -->
-            <div>
-                <h3 class="text-white font-bold text-lg mb-4">Tools</h3>
-                <ul class="space-y-2">
-                    <li><a href="http://quiz.testselector.com" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Test Selector Quiz</a></li>
-                </ul>
-            </div>
+      <!-- Column 3: Resources -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Resources</h3>
+        <ul class="space-y-2">
+          <li><a href="/how-it-works/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">How It Works</a></li>
+          <li><a href="/comparisons/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Comparisons</a></li>
+          <li><a href="/blog/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Blog</a></li>
+          <li><a href="/about/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">About</a></li>
+          <li><a href="/contact/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Contact</a></li>
+        </ul>
+      </div>
 
-            <!-- Legal -->
-            <div>
-                <h3 class="text-white font-bold text-lg mb-4">Company</h3>
-                <ul class="space-y-2">
-                    <li><a href="/privacy-policy/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Privacy Policy</a></li>
-                    <li><a href="/terms-of-service/" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Terms of Service</a></li>
-                    <li><a href="mailto:support@testselector.com" class="text-gray-400 hover:text-blue-400 transition-colors text-sm">Contact Us</a></li>
-                </ul>
-            </div>
+      <!-- Column 4: Legal + Social Links -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-4">Legal</h3>
+        <ul class="space-y-2 mb-6">
+          <li><a href="/privacy-policy/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Terms</a></li>
+          <li><a href="/cookie-policy/" class="text-gray-400 hover:text-brand-blue transition-colors text-sm">Cookie Policy</a></li>
+        </ul>
+
+        <!-- Social Links -->
+        <div class="flex gap-4">
+          <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors" aria-label="Twitter">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-brand-blue transition-colors" aria-label="LinkedIn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
         </div>
-
-        <!-- Copyright -->
-        <div class="border-t border-gray-800 pt-8 text-center">
-            <p class="text-sm text-gray-500">
-                © 2025 TestSelector. All rights reserved.
-            </p>
-        </div>
+      </div>
     </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-gray-800 pt-8 text-center">
+      <p class="text-sm text-gray-500">
+        © 2025 TestSelector. All rights reserved.
+      </p>
+    </div>
+  </div>
 </footer>

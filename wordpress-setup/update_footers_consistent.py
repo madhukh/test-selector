@@ -14,7 +14,7 @@ with open(footer_component_path, 'r') as f:
 
 # Pattern to match existing footer sections
 FOOTER_PATTERN = re.compile(
-    r'<!-- Footer -->.*?</footer>',
+    r'<footer[^>]*testselector-footer[^>]*>.*?</footer>',
     re.DOTALL
 )
 

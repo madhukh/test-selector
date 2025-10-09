@@ -224,9 +224,38 @@ elt-selector/
 - Honest about email collection and partner course recommendations
 - Anxiety-reducing messaging throughout
 
-### 🚧 NEXT: v0.6 SEO Implementation (Week 1, Days 5-7)
-**Remaining Tasks**:
-- Meta descriptions for all pages (150-160 chars with keywords)
+### ✅ COMPLETED: Site Structure Consistency (October 2025)
+**All pages now have consistent structure:**
+- Standardized header with logo and "Home" navigation
+- Consistent footer across all pages (homepage, test guides, supporting pages)
+- No HTML DOCTYPE wrappers (WordPress handles these)
+- Tailwind CSS and Nunito font loaded consistently
+
+### 🚧 ACTIVE: v0.6 SEO Implementation (Week 1, Days 5-7)
+**Meta Descriptions for All Pages** (150-160 characters, keyword-optimized):
+
+1. **Homepage** (testselector.com):
+   `"Find your perfect English test in 3 minutes. Get personalized TOEFL, IELTS, PTE or Duolingo recommendations based on your study destination, timeline and goals."`
+
+2. **TOEFL Guide** (/toefl-guide/):
+   `"Complete TOEFL iBT guide 2025: test format, scoring, acceptance, prep tips. Learn if TOEFL is right for your study abroad goals in USA, Canada, UK."`
+
+3. **IELTS Guide** (/ielts-guide/):
+   `"Complete IELTS Academic guide 2025: test format, band scores, acceptance, preparation. Perfect for UK, Australia, Canada university applications."`
+
+4. **PTE Guide** (/pte-guide/):
+   `"Complete PTE Academic guide 2025: AI scoring, 48-hour results, test format. Fast, fair English test for Australia, UK and New Zealand universities."`
+
+5. **Duolingo English Test Guide** (/duolingo-guide/):
+   `"Complete Duolingo English Test guide 2025: $59 at-home test, 1-hour duration, 48-hour results. Affordable English proficiency for study abroad."`
+
+6. **Privacy Policy** (/privacy-policy/):
+   `"TestSelector.com Privacy Policy: How we collect, use and protect your data. GDPR-compliant privacy practices for our English test recommendation quiz."`
+
+7. **Terms of Service** (/terms-of-service/):
+   `"TestSelector.com Terms of Service: User responsibilities, disclaimers and legal information for our free English test recommendation service."`
+
+**Remaining SEO Tasks**:
 - Schema.org JSON-LD markup (Article, FAQPage, Course schemas)
 - Internal linking strategy between test guides
 - Target keyword optimization
