@@ -30,17 +30,22 @@
    - Three Use Case Implementation
    - Basic Galvanize Integration
 
-5. [Strategy Documents Created](#strategy-documents-created--complete)
+5. [Data Collection & ETL Pipeline](#data-collection--etl-pipeline-from-featureimprovements)
+   - Data Collection Infrastructure (35,269 institutions - ALL COMPLETED)
+   - ETL Pipeline Implementation (IN PROGRESS)
+   - Data Quality Achievements
+
+6. [Strategy Documents Created](#strategy-documents-created--complete)
    - Planning Documents
    - Key Insights from Research
    - Strategic Decisions
 
-6. [Completed Work (Earlier Versions)](#completed-work-earlier-versions)
+7. [Completed Work (Earlier Versions)](#completed-work-earlier-versions)
    - AWS Infrastructure
    - WordPress Setup
    - Version Control
 
-7. [Notes](#notes)
+8. [Notes](#notes)
    - Current Focus
    - Key Deliverables
    - Success Metrics
@@ -501,6 +506,93 @@
 - [ ] Display courses in results
 - [ ] Add tracking URLs
 - [ ] Test course display
+
+---
+
+## DATA COLLECTION & ETL PIPELINE (FROM feature/improvements)
+
+### Data Collection Infrastructure - ALL COMPLETED ✅
+
+**TOEFL Scraper** (✅ COMPLETED)
+- ✅ Production scraper: `stagehand-workflow/ets_scraper.py`
+- ✅ Batch processing system: 16 batches, 15,147 records total
+- ✅ Success rate: 97.4% (14,749 validated records)
+- ✅ Output file: `outputs/toefl_di_programs_fy26_successful.csv`
+- ✅ Failed records: `outputs/toefl_di_programs_fy26_failed.csv` (398 dental schools)
+- ✅ Merge script: `stagehand-workflow/merge_batches.py`
+- ✅ Progress monitoring: `stagehand-workflow/check_progress.sh`
+- ✅ Execution time: ~40 hours across all batches
+
+**Duolingo English Test Scraper** (✅ COMPLETED)
+- ✅ Production scraper: `quiz_application/scripts/duolingo_scrape_accepting_institutions.py`
+- ✅ Pagination handling: 403 pages scraped
+- ✅ Success rate: 100% (4,018 unique institutions)
+- ✅ Output file: `outputs/duolingo_orgs_canonical.csv`
+- ✅ Deduplication: By (name, location) tuple
+- ✅ JSONL and CSV formats: `outputs/mappings/duolingo_orgs_raw.*`
+- ✅ Execution time: 44.8 minutes for full scrape
+- ✅ Features: Pilot mode, manual selector override, rate limiting
+
+**IELTS Scraper** (✅ COMPLETED)
+- ✅ Production scraper: `quiz_application/scripts/ielts_scrape_who_accepts.py`
+- ✅ Pagination handling: 1,577 pages scraped (8 cards per page)
+- ✅ Success rate: 100% (12,608 unique organizations)
+- ✅ Output file: `outputs/ielts_orgs_canonical.csv`
+- ✅ Organization classification: Education, Employer, Government
+- ✅ Location parsing: city, state, country components
+- ✅ JSONL and CSV formats: `outputs/mappings/ielts_orgs_raw.*`
+- ✅ Retry logic: 3 attempts with 5-second backoff
+- ✅ Rate limiting: 2-4 second delays
+
+**PTE Academic Scraper** (✅ COMPLETED)
+- ✅ 3,894 organizations collected
+- ✅ Output file: `outputs/pte_organizations.csv`
+- ✅ Global coverage: AUS, GBR, USA, CAN, FIN, NZL, etc.
+
+**Total Raw Records**: 35,269 institutions from 4 test providers
+
+### ETL Pipeline Implementation - IN PROGRESS ⏳
+
+**Stage 1: Extract** (✅ COMPLETED)
+- ✅ TOEFL dataset: 14,749 records
+- ✅ IELTS dataset: 12,608 records
+- ✅ Duolingo dataset: 4,018 records
+- ✅ PTE dataset: 3,894 records
+
+**Stage 2: Transform** (⏳ PENDING)
+- ⏳ Implement Levenshtein distance matching (threshold: 85%)
+- ⏳ Group by country to reduce false matches
+- ⏳ Manual review for ambiguous cases (e.g., "MIT" variants)
+- ⏳ Generate canonical organization names
+- **Expected output**: ~25,000-28,000 unique organizations
+
+**Stage 3: Load - Organizations Table** (⏳ PENDING)
+- ⏳ Insert deduplicated organizations with source mappings
+- ⏳ Set `data_sources` JSONB field (which tests accept each org)
+- ⏳ Set `raw_names` JSONB field (preserve original names)
+- ⏳ Infer `org_type` (university, government_body, employer, professional_body)
+
+**Stage 4: Populate Bridge Table** (⏳ PENDING)
+- ⏳ Create `org_test_acceptance` many-to-many relationships
+- ⏳ Map organizations to accepted tests
+- ⏳ Estimated ~18,767+ acceptance relationships
+
+**Stage 5: Test Metadata** (⏳ PENDING)
+- ⏳ Insert 4 major tests (TOEFL, IELTS, PTE, Duolingo) into `tests` table
+- ⏳ Add `cost_by_country`, turnaround times, score ranges
+- ⏳ Populate `test_criteria` table with suitability scores
+
+**Stage 6: Validation** (⏳ PENDING)
+- ⏳ Run orphaned records check
+- ⏳ Verify coverage per test
+- ⏳ Generate data quality reports
+- ⏳ Document deduplication statistics
+
+### Data Quality Achievements
+- **Coverage**: 35,269 institutions across 100+ countries
+- **Success Rates**: IELTS 100%, Duolingo 100%, TOEFL 97.4%, PTE 100%
+- **Data Freshness**: All scraped October 2025
+- **Source Tracking**: JSONB fields preserve original data for audit trail
 
 ---
 
