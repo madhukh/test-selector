@@ -37,10 +37,10 @@
 ### Colleague's Branch: `origin/feature/improvements`
 **Key Achievements:**
 - ✅ **Data Collection**: 35,269 institutions scraped (97-100% success rates)
-  - TOEFL: 14,749 records (`outputs/toefl_di_programs_fy26_successful.csv`)
-  - IELTS: 12,608 records (`outputs/ielts_orgs_canonical.csv`)
-  - Duolingo: 4,018 records (`outputs/duolingo_orgs_canonical.csv`)
-  - PTE: 3,894 records (`outputs/pte_organizations.csv`)
+  - TOEFL: 14,749 records (`outputs/toefl_institutions.csv`)
+  - IELTS: 12,608 records (`outputs/ielts_institutions.csv`)
+  - Duolingo: 4,018 records (`outputs/duolingo_institutions.csv`)
+  - PTE: 3,894 records (`outputs/pte_institutions.csv`)
 - ✅ **Multi-Persona Quiz**: Student/Immigration/Professional flows
 - ✅ **Unified Database Schema**: Complete PostgreSQL schema with many-to-many relationships
 - ✅ **Stagehand Workflow**: Playwright-based scrapers
@@ -294,19 +294,19 @@ Key tables:
 
 #### Data Collection Infrastructure (ALL COMPLETED ✅)
 ✅ TOEFL scraper: 14,749 records (97.4% success rate)
-  - File: outputs/toefl_di_programs_fy26_successful.csv
+  - File: outputs/toefl_institutions.csv
   - Scraper: stagehand-workflow/ets_scraper.py
 
 ✅ IELTS scraper: 12,608 records (100% success rate)
-  - File: outputs/ielts_orgs_canonical.csv
+  - File: outputs/ielts_institutions.csv
   - Scraper: scripts/ielts_scrape_who_accepts.py
 
 ✅ Duolingo scraper: 4,018 records (100% success rate)
-  - File: outputs/duolingo_orgs_canonical.csv
+  - File: outputs/duolingo_institutions.csv
   - Scraper: scripts/duolingo_scrape_accepting_institutions.py
 
 ✅ PTE scraper: 3,894 records
-  - File: outputs/pte_organizations.csv
+  - File: outputs/pte_institutions.csv
 
 **Total Raw Records**: 35,269 institutions
 
@@ -451,10 +451,10 @@ npm install
 # Confirm all scraped data is present
 ls -lh outputs/
 # Should show:
-# - toefl_di_programs_fy26_successful.csv (14,749 records)
-# - ielts_orgs_canonical.csv (12,608 records)
-# - duolingo_orgs_canonical.csv (4,018 records)
-# - pte_organizations.csv (3,894 records)
+# - toefl_institutions.csv (14,749 records)
+# - ielts_institutions.csv (12,608 records)
+# - duolingo_institutions.csv (4,018 records)
+# - pte_institutions.csv (3,894 records)
 ```
 
 ### Step 3: Update Requirements
@@ -490,10 +490,10 @@ git commit -m "feat: merge feature/improvements data and quiz logic
 - Updated documentation to reflect combined progress
 
 Data sources:
-- TOEFL: 14,749 records (outputs/toefl_di_programs_fy26_successful.csv)
-- IELTS: 12,608 records (outputs/ielts_orgs_canonical.csv)
-- Duolingo: 4,018 records (outputs/duolingo_orgs_canonical.csv)
-- PTE: 3,894 records (outputs/pte_organizations.csv)
+- TOEFL: 14,749 records (outputs/toefl_institutions.csv)
+- IELTS: 12,608 records (outputs/ielts_institutions.csv)
+- Duolingo: 4,018 records (outputs/duolingo_institutions.csv)
+- PTE: 3,894 records (outputs/pte_institutions.csv)
 
 Co-authored-by: [Colleague Name] <colleague@email.com>"
 ```

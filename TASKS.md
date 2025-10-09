@@ -517,8 +517,8 @@
 - ✅ Production scraper: `stagehand-workflow/ets_scraper.py`
 - ✅ Batch processing system: 16 batches, 15,147 records total
 - ✅ Success rate: 97.4% (14,749 validated records)
-- ✅ Output file: `outputs/toefl_di_programs_fy26_successful.csv`
-- ✅ Failed records: `outputs/toefl_di_programs_fy26_failed.csv` (398 dental schools)
+- ✅ Output file: `outputs/toefl_institutions.csv`
+- ✅ Failed records: `outputs/toefl_failed.csv` (398 dental schools)
 - ✅ Merge script: `stagehand-workflow/merge_batches.py`
 - ✅ Progress monitoring: `stagehand-workflow/check_progress.sh`
 - ✅ Execution time: ~40 hours across all batches
@@ -527,7 +527,7 @@
 - ✅ Production scraper: `quiz_application/scripts/duolingo_scrape_accepting_institutions.py`
 - ✅ Pagination handling: 403 pages scraped
 - ✅ Success rate: 100% (4,018 unique institutions)
-- ✅ Output file: `outputs/duolingo_orgs_canonical.csv`
+- ✅ Output file: `outputs/duolingo_institutions.csv`
 - ✅ Deduplication: By (name, location) tuple
 - ✅ JSONL and CSV formats: `outputs/mappings/duolingo_orgs_raw.*`
 - ✅ Execution time: 44.8 minutes for full scrape
@@ -537,7 +537,7 @@
 - ✅ Production scraper: `quiz_application/scripts/ielts_scrape_who_accepts.py`
 - ✅ Pagination handling: 1,577 pages scraped (8 cards per page)
 - ✅ Success rate: 100% (12,608 unique organizations)
-- ✅ Output file: `outputs/ielts_orgs_canonical.csv`
+- ✅ Output file: `outputs/ielts_institutions.csv`
 - ✅ Organization classification: Education, Employer, Government
 - ✅ Location parsing: city, state, country components
 - ✅ JSONL and CSV formats: `outputs/mappings/ielts_orgs_raw.*`
@@ -546,7 +546,7 @@
 
 **PTE Academic Scraper** (✅ COMPLETED)
 - ✅ 3,894 organizations collected
-- ✅ Output file: `outputs/pte_organizations.csv`
+- ✅ Output file: `outputs/pte_institutions.csv`
 - ✅ Global coverage: AUS, GBR, USA, CAN, FIN, NZL, etc.
 
 **Total Raw Records**: 35,269 institutions from 4 test providers

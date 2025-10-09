@@ -1261,6 +1261,7 @@
             align-items: center;
             text-align: center;
             padding: 24px 20px;
+            height: auto !important; /* Override fixed 61px height from .option */
             min-height: 120px;
             position: relative;
         }
@@ -1339,17 +1340,6 @@
 
         .wizard-controls .btn + .btn {
             margin-left: 12px;
-        }
-
-        /* Step text styling */
-        .step-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--gray-700);
         }
 
         .progress-bar {
@@ -1455,7 +1445,6 @@
         
         <div class="progress-bar" data-testid="progress-indicator">
             <div class="progress-fill" id="progressFill"></div>
-            <div class="step-text" id="stepText">Step 1 of 8</div>
         </div>
 
         <div class="wizard-step" id="currentStep" data-testid="wizard-step">
@@ -1464,7 +1453,6 @@
         <div class="content">
             <!-- Question 0: Persona Selection (NEW) -->
             <div class="question-container active" id="q0">
-                <div class="step-indicator">Step 1 of 8</div>
                 <div class="question">What brings you to TestSelector today?</div>
                 <div class="sub-question">Choose the option that best describes your goal:</div>
                 <div class="options">
@@ -1488,7 +1476,6 @@
 
             <!-- Question 1: Countries (Multi-Select) - STUDENT ONLY -->
             <div class="question-container" id="q1">
-                <div class="step-indicator">Step 2 of 8</div>
                 <div class="question">Which countries are you considering for your studies?</div>
                 <div class="sub-question">Select all that apply:</div>
                 <div class="checkbox-grid">
@@ -1537,7 +1524,6 @@
 
             <!-- Question 2: Universities -->
             <div class="question-container" id="q2">
-                <div class="step-indicator">Step 2 of 7</div>
                 <div class="question">Do you already know your target universities?</div>
                 <div class="options">
                     <button class="option" data-value="yes">Yes, I have specific universities in mind</button>
@@ -1547,7 +1533,6 @@
 
             <!-- Question 2b: University Names -->
             <div class="question-container" id="q2b">
-                <div class="step-indicator">Step 2b of 7</div>
                 <div class="question">Which universities are you targeting?</div>
                 <div class="sub-question">Search and select your target universities:</div>
                 
@@ -1577,7 +1562,6 @@
 
             <!-- Question 3: Timeline -->
             <div class="question-container" id="q3">
-                <div class="step-indicator">Step 3 of 7</div>
                 <div class="question">How soon do you need your test results?</div>
                 <div class="dropdown-container">
                     <select class="dropdown-select" id="timeline-select" data-question="q3">
@@ -1592,7 +1576,6 @@
 
             <!-- Question 4: Test Format -->
             <div class="question-container" id="q4">
-                <div class="step-indicator">Step 4 of 7</div>
                 <div class="question">What's your preferred test format?</div>
                 <div class="dropdown-container">
                     <select class="dropdown-select" id="format-select" data-question="q4">
@@ -1607,7 +1590,6 @@
 
             <!-- Question 5: Location Preference -->
             <div class="question-container" id="q5">
-                <div class="step-indicator">Step 5 of 7</div>
                 <div class="question">Where would you prefer to take your test?</div>
                 <div class="options">
                     <button class="option" data-value="home">At home (online proctored)</button>
@@ -1618,7 +1600,6 @@
 
             <!-- Question 5b: City Location -->
             <div class="question-container" id="q5b">
-                <div class="step-indicator">Step 5b of 7</div>
                 <div class="question">Which city are you located in?</div>
                 <div class="sub-question">This helps us recommend test centers and available test dates near you:</div>
                 <input type="text" class="input-field" id="testLocation" placeholder="Enter your city (e.g., New York, London, Toronto)">
@@ -1627,7 +1608,6 @@
             <!-- IMMIGRANT PERSONA QUESTIONS -->
             <!-- Immigrant Q1: Target Country -->
             <div class="question-container persona-question immigrant-question" id="qi1">
-                <div class="step-indicator">Step 2 of 7</div>
                 <div class="question">Which country are you planning to immigrate to?</div>
                 <div class="dropdown-container">
                     <select class="dropdown-select" id="immigrant-country-select" data-question="qi1">
@@ -1644,7 +1624,6 @@
 
             <!-- Immigrant Q2: Visa Type -->
             <div class="question-container persona-question immigrant-question" id="qi2">
-                <div class="step-indicator">Step 3 of 7</div>
                 <div class="question">What type of visa are you applying for?</div>
                 <div class="dropdown-container">
                     <select class="dropdown-select" id="visa-type-select" data-question="qi2">
@@ -1661,7 +1640,6 @@
 
             <!-- Immigrant Q3: Current Location -->
             <div class="question-container persona-question immigrant-question" id="qi3">
-                <div class="step-indicator">Step 4 of 7</div>
                 <div class="question">Which country/region are you currently in?</div>
                 <input type="text" class="input-field" id="currentCountry" placeholder="Enter your current country (e.g., India, Philippines, Nigeria)">
             </div>
@@ -1669,7 +1647,6 @@
             <!-- PROFESSIONAL PERSONA QUESTIONS -->
             <!-- Professional Q1: Profession -->
             <div class="question-container persona-question professional-question" id="qp1">
-                <div class="step-indicator">Step 2 of 7</div>
                 <div class="question">What is your profession?</div>
                 <div class="dropdown-container">
                     <select class="dropdown-select" id="profession-select" data-question="qp1">
@@ -1688,7 +1665,6 @@
 
             <!-- Professional Q2: Target State/Province -->
             <div class="question-container persona-question professional-question" id="qp2">
-                <div class="step-indicator">Step 3 of 7</div>
                 <div class="question">Which state/province do you need licensing for?</div>
                 <div class="dropdown-container">
                     <select class="dropdown-select" id="target-state-select" data-question="qp2">
@@ -1708,7 +1684,6 @@
 
             <!-- Professional Q3: Education Background -->
             <div class="question-container persona-question professional-question" id="qp3">
-                <div class="step-indicator">Step 4 of 7</div>
                 <div class="question">Where did you complete your professional education?</div>
                 <input type="text" class="input-field" id="educationCountry" placeholder="Enter your education country (e.g., India, Philippines, Pakistan)">
             </div>
@@ -1716,7 +1691,6 @@
             <!-- SHARED QUESTIONS -->
             <!-- Timeline Question (Shared) -->
             <div class="question-container shared-question" id="qs1">
-                <div class="step-indicator">Step 5 of 7</div>
                 <div class="question timeline-question">How soon do you need your test results?</div>
                 <div class="dropdown-container">
                     <select class="dropdown-select" id="shared-timeline-select" data-question="qs1">
@@ -1733,7 +1707,6 @@
 
             <!-- Test Experience Question (Shared) -->
             <div class="question-container shared-question" id="qs2">
-                <div class="step-indicator">Step 6 of 7</div>
                 <div class="question">Have you taken any English proficiency tests before?</div>
                 <div class="options">
                     <button class="option" data-value="never_taken">No, this will be my first time</button>
@@ -1745,7 +1718,6 @@
 
             <!-- Question 6: Contact Info -->
             <div class="question-container" id="q6">
-                <div class="step-indicator">Step 6 of 7</div>
                 <div class="question">Almost done! Please share your contact details to receive your personalized recommendations:</div>
                 <input type="text" class="input-field" id="userName" placeholder="Your Full Name *" required>
                 <input type="email" class="input-field" id="userEmail" placeholder="Your Email Address *" required>

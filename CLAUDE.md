@@ -128,10 +128,10 @@ elt-selector/
 │   └── README.md             # WordPress setup documentation
 │
 ├── outputs/                  # NEW (FROM feature/improvements) - Scraped data storage
-│   ├── toefl_di_programs_fy26_successful.csv  # 14,749 validated TOEFL records
-│   ├── ielts_orgs_canonical.csv               # 12,608 IELTS records
-│   ├── duolingo_orgs_canonical.csv            # 4,018 Duolingo records
-│   ├── pte_organizations.csv                  # 3,894 PTE records
+│   ├── toefl_institutions.csv  # 14,749 validated TOEFL records
+│   ├── ielts_institutions.csv  # 12,608 IELTS records
+│   ├── duolingo_institutions.csv  # 4,018 Duolingo records
+│   ├── pte_institutions.csv  # 3,894 PTE records
 │   └── logs/                 # Scraper execution logs
 │
 ├── stagehand-workflow/       # NEW (FROM feature/improvements) - Web scraping automation
@@ -265,12 +265,12 @@ elt-selector/
 - **Failed Records**: 398 (primarily F-series ADEA-PASS dental programs not in ETS database)
 
 **Output Files** (outputs/ directory):
-1. **toefl_di_programs_fy26_successful.csv** (1.4M)
+1. **toefl_institutions.csv** (1.4M)
    - 14,749 validated TOEFL-accepting institutions
    - Columns: DI Code, Organization Name, Org Type, Country, Official Name from ETS
    - Confirmed matches between Galvanize data and ETS database
 
-2. **toefl_di_programs_fy26_failed.csv** (26K)
+2. **toefl_failed.csv** (26K)
    - 398 records where DI code lookup failed
    - Most are dental schools (F-codes) not in ETS TOEFL database
    - Useful for data quality analysis
@@ -294,7 +294,7 @@ elt-selector/
 - **Scraping Strategy**: Pagination via right arrow button clicks (SVG path detection)
 
 **Output Files** (outputs/ directory):
-1. **duolingo_orgs_canonical.csv**
+1. **duolingo_institutions.csv**
    - 4,018 unique institutions (deduplicated by name + location)
    - Columns: organisation_name, location_text, first_seen_at, crawl_run_id
    - Global coverage across 100+ countries
@@ -323,7 +323,7 @@ elt-selector/
 - **Scraping Strategy**: Page parameter-based pagination with retry logic
 
 **Output Files** (outputs/ directory):
-1. **ielts_orgs_canonical.csv**
+1. **ielts_institutions.csv**
    - 12,608 unique organizations (deduplicated by name + type + location)
    - Columns: organisation_name, organisation_type, location_text, first_seen_at, crawl_run_id
    - Organization Types: Education, Employer, Government
@@ -347,7 +347,7 @@ elt-selector/
 **Status**: 3,894 institutions collected
 
 **Output Files** (outputs/ directory):
-1. **pte_organizations.csv**
+1. **pte_institutions.csv**
    - 3,894 unique organizations
    - Columns: name, type, location
    - Global coverage (AUS, GBR, USA, CAN, FIN, NZL, etc.)
