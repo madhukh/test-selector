@@ -8,6 +8,7 @@
 
 2. [Current Implementation Status (v0.6)](#-current-implementation-status-v06---october-2025)
    - WordPress Site Status
+   - Data Collection Status (FROM feature/improvements)
    - Backend Quiz System Status
    - Next Phase: Homepage Redesign
 
@@ -40,30 +41,42 @@
     - Technical SEO
     - Target Rankings
 
-12. [Development Workflow Rules](#development-workflow-rules)
+12. [Unified Database Schema](#unified-database-schema-single-source-of-truth)
+    - Schema Architecture
+    - Key Design Decisions
+    - When Building Features
 
-13. [Common Mistakes to Avoid](#common-mistakes-to-avoid)
+13. [Data Collection Progress](#data-collection-progress-from-featureimprovements)
+    - TOEFL DI Code Scraping (COMPLETED ✅)
+    - Duolingo English Test Scraping (COMPLETED ✅)
+    - IELTS Scraping (COMPLETED ✅)
+    - PTE Academic Scraping (COMPLETED ✅)
+    - Next Steps: ETL Pipeline
 
-14. [WordPress-Specific Lessons Learned](#wordpress-specific-lessons-learned)
+14. [Development Workflow Rules](#development-workflow-rules)
+
+15. [Common Mistakes to Avoid](#common-mistakes-to-avoid)
+
+16. [WordPress-Specific Lessons Learned](#wordpress-specific-lessons-learned)
     - Critical Issues Solved
     - WordPress REST API Patterns
     - Key WordPress Files
 
-15. [Quality Standards](#quality-standards)
+17. [Quality Standards](#quality-standards)
     - Code Quality
     - Performance Standards
 
-16. [Security Requirements](#security-requirements)
+18. [Security Requirements](#security-requirements)
     - WordPress Security
     - API Security
 
-17. [AI Agent Usage Guidelines](#ai-agent-usage-guidelines)
+19. [AI Agent Usage Guidelines](#ai-agent-usage-guidelines)
     - When to Use Specialized Agents
     - Data Integrity Rules
 
-18. [Communication Style](#communication-style)
+20. [Communication Style](#communication-style)
 
-19. [Success Criteria](#success-criteria)
+21. [Success Criteria](#success-criteria)
 
 ---
 
@@ -72,7 +85,7 @@
 ### Documentation Files (Root Level)
 **ONLY these 4 documentation files should exist at the root:**
 1. `PRODUCT_REQUIREMENTS_DOCUMENT.md` - Complete business requirements
-2. `TECHNICAL_IMPLEMENTATION.md` - Technical architecture and implementation details  
+2. `TECHNICAL_IMPLEMENTATION.md` - Technical architecture and implementation details
 3. `TASKS.md` - Granular task checklist with daily breakdowns
 4. `CLAUDE.md` - This file (project constraints and guidance)
 
@@ -107,21 +120,43 @@ elt-selector/
 │   │   ├── supporting-pages/ # Legal and info pages
 │   │   │   ├── privacy.html  # Privacy Policy
 │   │   │   └── terms.html    # Terms of Service
+│   │   ├── _components/      # Shared header/footer components
+│   │   │   ├── header.html   # Shared sticky header
+│   │   │   └── footer.html   # Shared footer
 │   │   └── archive/          # Historical versions and deprecated files
 │   ├── .wp-credentials       # WordPress API credentials (gitignored)
 │   └── README.md             # WordPress setup documentation
+│
+├── outputs/                  # NEW (FROM feature/improvements) - Scraped data storage
+│   ├── toefl_di_programs_fy26_successful.csv  # 14,749 validated TOEFL records
+│   ├── ielts_orgs_canonical.csv               # 12,608 IELTS records
+│   ├── duolingo_orgs_canonical.csv            # 4,018 Duolingo records
+│   ├── pte_organizations.csv                  # 3,894 PTE records
+│   └── logs/                 # Scraper execution logs
+│
+├── stagehand-workflow/       # NEW (FROM feature/improvements) - Web scraping automation
+│   ├── ets_scraper.py        # TOEFL DI code scraper (15,147 records)
+│   ├── merge_batches.py      # Batch file merger
+│   ├── ielts_analyzer.py     # IELTS page structure analyzer
+│   └── check_progress.sh     # Real-time batch progress monitor
 │
 ├── .gitignore                # Git ignore rules
 ├── CLAUDE.md                 # This file - Project context and constraints
 ├── PRODUCT_REQUIREMENTS_DOCUMENT.md  # Business requirements
 ├── TASKS.md                  # Task checklist and progress
 ├── TECHNICAL_IMPLEMENTATION.md       # Technical architecture
+├── MERGE_STRATEGY.md         # Branch merge documentation (October 2025)
+├── package.json              # Node.js dependencies for scrapers
 └── venv/                     # Python virtual environment (gitignored)
 ```
 
 **Clean Two-Folder Structure:**
 1. **quiz_application/** - Everything related to the quiz system (backend, frontend, data, tests)
 2. **wordpress-setup/** - Everything related to WordPress site management
+
+**Data Collection Infrastructure (FROM feature/improvements):**
+3. **outputs/** - All scraped institution data (35,269 records from 4 test providers)
+4. **stagehand-workflow/** - Playwright-based web scraping scripts
 
 **Removed (Deprecated):**
 - ~~`wordpress-plugin/`~~ - Old iframe-based plugin approach (NO LONGER USED)
@@ -140,62 +175,20 @@ elt-selector/
 
 **Implemented Pages:**
 1. **Homepage** (Page ID: 47) - https://testselector.com
-   - Hero section with gradient text "Find Your Perfect English Test in 60 Seconds"
-   - Test comparison cards: TOEFL, IELTS, PTE, Duolingo English Test
-   - "Take Quiz" CTA button linking to quiz.testselector.com
-   - Full-width Tailwind CSS styling
-
-2. **Privacy Policy** (Page ID: 49) - https://testselector.com/privacy-policy
-   - Comprehensive GDPR-compliant privacy policy
-   - Simple text-based layout with clear headings
-   - Contact: privacy@testselector.com
-
-3. **Terms of Service** (Page ID: 50) - https://testselector.com/terms-of-service
-   - Detailed legal disclaimers and user responsibilities
-   - Limitation of liability and affiliate disclosures
-   - Contact: legal@testselector.com
-
-**Technical Implementation:**
-- **WordPress Theme**: Twenty Twenty-Five (default)
-- **Custom Template**: `wp-custom-template-custom-template-blank` (created via WordPress admin)
-- **Nuclear CSS Strategy**: Aggressive CSS overrides to completely hide WordPress theme elements
-- **Gutenberg HTML Blocks**: All content wrapped in `<!-- wp:html -->` blocks to prevent wpautop corruption
-- **Tailwind CSS**: Loaded via CDN (https://cdn.tailwindcss.com)
-- **Custom Header**: Sticky header with TestSelector branding and "Take Quiz" button
-- **Custom Footer**: Minimal footer with Privacy/Terms links and copyright
-
-**WordPress REST API Integration:**
-- Authentication: HTTP Basic Auth with WordPress application password
-- Page updates: `POST /wp-json/wp/v2/pages/{id}` with content and template
-- Template assignment: Separate API call to assign custom blank template
-- Settings updates: `POST /wp-json/wp/v2/settings` for homepage configuration
-
-**Scripts for WordPress Management:**
-- `wordpress-setup/create_blank_template.py` - Core wrapper function with nuclear CSS
-- `wordpress-setup/update_all_pages_nuclear.py` - Batch page update utility
-- `wordpress-setup/assign_blank_template_auto.py` - Template assignment automation
-
-### ✅ COMPLETED: v0.6 Homepage Redesign & Core Content (October 2025)
-**Goal**: Transform homepage from static test comparison to anxiety-reducing decision tool
-**Timeline**: Week 1 (7 days)
-**Status**: ✅ COMPLETED - All pages deployed to production
-
-**Completed Deliverables**:
-1. ✅ **Homepage Redesign** (Page ID: 47) - https://testselector.com
    - 7-section emotional positioning layout
    - Nunito font, modern gradient buttons, strong section contrast
    - Myth-busting cards with 2x2 grid layout
    - Honest messaging about email collection and partner courses
    - Template: `wordpress-setup/templates/homepage/home.html`
 
-2. ✅ **Test Guide Pages** (All deployed with complete 9-section structure):
+2. **Test Guide Pages** (All deployed with complete 9-section structure):
    - **TOEFL Guide** (Page ID: 136) - https://testselector.com/toefl-guide/
    - **IELTS Guide** (Page ID: 137) - https://testselector.com/ielts-guide/
    - **PTE Guide** (Page ID: 138) - https://testselector.com/pte-guide/
    - **Duolingo Guide** (Page ID: 140) - https://testselector.com/duolingo-guide/
    - Templates: `wordpress-setup/templates/test-guides/`
 
-3. ✅ **Supporting Pages**:
+3. **Supporting Pages**:
    - **How It Works** (Page ID: 168) - https://testselector.com/how-it-works/
    - **About** (Page ID: 170) - https://testselector.com/about/
    - **Contact** (Page ID: 172) - https://testselector.com/contact/
@@ -203,14 +196,14 @@ elt-selector/
    - Terms of Service (Page ID: 50)
    - Templates: `wordpress-setup/templates/supporting-pages/`
 
-4. ✅ **Placeholder Pages** (for SEO structure):
+4. **Placeholder Pages** (for SEO structure):
    - **By Country** (Page ID: 174) - https://testselector.com/by-country/
    - **Comparisons** (Page ID: 175) - https://testselector.com/comparisons/
    - **Blog** (Page ID: 176) - https://testselector.com/blog/
    - **Cookie Policy** (Page ID: 177) - https://testselector.com/cookie-policy/
    - All with header/footer for consistent navigation
 
-5. ✅ **404 Page Template**:
+5. **404 Page Template**:
    - Template created: `wordpress-setup/templates/supporting-pages/404.html`
    - Ready for theme-level deployment (requires FTP access)
    - WordPress REST API limitation prevents automatic deployment
@@ -239,12 +232,130 @@ elt-selector/
 - Honest about email collection and partner course recommendations
 - Anxiety-reducing messaging throughout
 
-### ✅ COMPLETED: Site Structure Consistency (October 2025)
-**All pages now have consistent structure:**
-- Standardized header with logo and "Home" navigation
-- Consistent footer across all pages (homepage, test guides, supporting pages)
-- No HTML DOCTYPE wrappers (WordPress handles these)
-- Tailwind CSS and Nunito font loaded consistently
+**Technical Implementation:**
+- **WordPress Theme**: Twenty Twenty-Five (default)
+- **Custom Template**: `wp-custom-template-custom-template-blank` (created via WordPress admin)
+- **Nuclear CSS Strategy**: Aggressive CSS overrides to completely hide WordPress theme elements
+- **Gutenberg HTML Blocks**: All content wrapped in `<!-- wp:html -->` blocks to prevent wpautop corruption
+- **Tailwind CSS**: Loaded via CDN (https://cdn.tailwindcss.com)
+- **Custom Header/Footer**: Component-based system in `templates/_components/`
+
+**WordPress REST API Integration:**
+- Authentication: HTTP Basic Auth with WordPress application password
+- Page updates: `POST /wp-json/wp/v2/pages/{id}` with content and template
+- Template assignment: Separate API call to assign custom blank template
+- Settings updates: `POST /wp-json/wp/v2/settings` for homepage configuration
+
+**Scripts for WordPress Management:**
+- `wordpress-setup/create_blank_template.py` - Core wrapper function with nuclear CSS
+- `wordpress-setup/update_all_pages_nuclear.py` - Batch page update utility
+- `wordpress-setup/assign_blank_template_auto.py` - Template assignment automation
+
+### ✅ COMPLETED: Data Collection (FROM feature/improvements)
+**Status**: 35,269 institutions collected (97-100% success rates)
+
+#### TOEFL DI Code Scraping (COMPLETED ✅)
+**Status**: All 15,147 records processed with 97.4% success rate
+
+**Implementation Details**:
+- **Technology**: Playwright-based web scraper with JavaScript rendering support
+- **Batch Processing**: 16 parallel batches (1,000 records each, batch 16 with 147 records)
+- **Execution Time**: ~40 hours total across batches 1-16
+- **Success Rate**: 14,749 successful / 15,147 total (97.4%)
+- **Failed Records**: 398 (primarily F-series ADEA-PASS dental programs not in ETS database)
+
+**Output Files** (outputs/ directory):
+1. **toefl_di_programs_fy26_successful.csv** (1.4M)
+   - 14,749 validated TOEFL-accepting institutions
+   - Columns: DI Code, Organization Name, Org Type, Country, Official Name from ETS
+   - Confirmed matches between Galvanize data and ETS database
+
+2. **toefl_di_programs_fy26_failed.csv** (26K)
+   - 398 records where DI code lookup failed
+   - Most are dental schools (F-codes) not in ETS TOEFL database
+   - Useful for data quality analysis
+
+3. **Individual batch files** (batch_01.csv through batch_16.csv)
+   - Preserved for audit trail and incremental processing
+
+**Key Scripts** (stagehand-workflow/):
+1. **ets_scraper.py** - Main scraper with retry logic and rate limiting
+2. **merge_batches.py** - Combines all batches and splits success/failure
+3. **check_progress.sh** - Real-time batch monitoring with ETA calculations
+
+#### Duolingo English Test Scraping (COMPLETED ✅)
+**Status**: All 403 pages scraped with 100% success rate
+
+**Implementation Details**:
+- **Technology**: Playwright-based pagination scraper
+- **Pagination Handling**: 403 pages (10 institutions per page)
+- **Execution Time**: 44.8 minutes for full scrape
+- **Success Rate**: 100% (all pages successfully scraped, 4,018 unique institutions)
+- **Scraping Strategy**: Pagination via right arrow button clicks (SVG path detection)
+
+**Output Files** (outputs/ directory):
+1. **duolingo_orgs_canonical.csv**
+   - 4,018 unique institutions (deduplicated by name + location)
+   - Columns: organisation_name, location_text, first_seen_at, crawl_run_id
+   - Global coverage across 100+ countries
+
+2. **mappings/duolingo_orgs_raw.jsonl** and **mappings/duolingo_orgs_raw.csv**
+   - Raw scrape data with page tracking
+   - Preserves all metadata for audit trail
+
+**Key Scripts** (scripts/):
+1. **duolingo_scrape_accepting_institutions.py** - Main pagination scraper
+2. **debug_duolingo_page.py** - Page structure debugging tool
+
+**Key Features**:
+- Obfuscated CSS class handling (div._2uvgE, h3._2PQ62, p.MXncZ)
+- Manual selector override capability via --selectors flag
+- Pilot mode for testing (--pilot flag for first 10 pages)
+- Rate limiting (2-4 second delays between page clicks)
+
+#### IELTS Scraping (COMPLETED ✅)
+**Status**: All 1,577 pages scraped with 100% success rate
+
+**Implementation Details**:
+- **Technology**: Playwright-based pagination scraper
+- **Pagination Handling**: 1,577 pages (8 organization cards per page)
+- **Success Rate**: 100% (all pages successfully scraped, 12,608 unique organizations)
+- **Scraping Strategy**: Page parameter-based pagination with retry logic
+
+**Output Files** (outputs/ directory):
+1. **ielts_orgs_canonical.csv**
+   - 12,608 unique organizations (deduplicated by name + type + location)
+   - Columns: organisation_name, organisation_type, location_text, first_seen_at, crawl_run_id
+   - Organization Types: Education, Employer, Government
+   - Global coverage across 100+ countries
+
+2. **mappings/ielts_orgs_raw.jsonl** and **mappings/ielts_orgs_raw.csv**
+   - Raw scrape data with page tracking
+   - Location components parsed (city, state, country)
+
+**Key Scripts** (scripts/):
+1. **ielts_scrape_who_accepts.py** - Main production scraper
+
+**Key Features**:
+- Organization type classification (Education, Employer, Government)
+- Location parsing (city, state, country)
+- Retry logic (3 attempts per page with 5-second backoff)
+- CSS selectors: `.organisation-card`, `.organisation-card__title`, `.organisation-card__organisation-type`
+- Rate limiting (2-4 second delays)
+
+#### PTE Academic Scraping (COMPLETED ✅)
+**Status**: 3,894 institutions collected
+
+**Output Files** (outputs/ directory):
+1. **pte_organizations.csv**
+   - 3,894 unique organizations
+   - Columns: name, type, location
+   - Global coverage (AUS, GBR, USA, CAN, FIN, NZL, etc.)
+
+#### Next Steps: ETL Pipeline
+- Merge all 4 datasets (TOEFL 14,749 + IELTS 12,608 + Duolingo 4,018 + PTE 3,894 = **35,269 total records**)
+- Fuzzy matching for cross-dataset deduplication (expected ~25,000-28,000 unique organizations)
+- Populate unified database schema (organizations + org_test_acceptance tables)
 
 ### 🚧 ACTIVE: v0.6 SEO Implementation (Week 1, Days 5-7)
 **Meta Descriptions for All Pages** (150-160 characters, keyword-optimized):
@@ -288,10 +399,12 @@ elt-selector/
 **Backend Location**: `quiz_application/backend/`
 **Current State**: Basic quiz flow working with SQLite
 **Planned Changes**:
-- Migrate from SQLite to PostgreSQL
+- Integrate multi-persona flows (student/immigration/professional) from feature/improvements
+- Migrate from SQLite to PostgreSQL with unified schema
 - Refactor endpoints to return JSON only (remove HTML rendering)
 - Add Redis for session management
 - Build standalone JavaScript quiz component for WordPress integration
+- Populate database with 35,269 institution records from outputs/
 
 ## Project Identity
 
@@ -423,6 +536,53 @@ elt-selector/
 - "english test for study abroad" - Top 5
 - Country-specific queries - Top 10
 
+## Unified Database Schema (Single Source of Truth)
+
+### Schema Architecture
+TestSelector.com uses a **normalized PostgreSQL database** with many-to-many relationships to support the recommendation engine. The core design merges institution data from 4 test providers (TOEFL, IELTS, PTE, Duolingo) into a canonical `organizations` table, linked to tests via the `org_test_acceptance` bridge table.
+
+**8 Core Tables**:
+1. **organizations** - Canonical institution database (merged from 4 sources)
+2. **tests** - Test metadata (TOEFL, IELTS, PTE, Duolingo)
+3. **org_test_acceptance** - Many-to-many bridge table (organizations ↔ tests)
+4. **test_criteria** - Qualitative test properties (difficulty, speaking mode)
+5. **visa_rules** - Immigration eligibility by country and visa type
+6. **user_profiles** - Quiz data capture linked to leads
+7. **recommendations** - Ranked test results with rationale
+8. **integration_partners** - Partner courses and commission structures
+
+**Key Design Decisions**:
+- PostgreSQL 15+ for JSONB support and ACID compliance
+- Many-to-many via `org_test_acceptance` (prevents duplication)
+- JSONB fields for flexible metadata (cost_by_country, preferences)
+- Separate `test_criteria` table for ML scoring features
+- ETL pipeline merges 4 datasets using fuzzy matching (Levenshtein distance)
+
+**When building features**:
+- Always query `org_test_acceptance` to find which tests an organization accepts
+- Use `user_profiles` table to capture quiz responses (links to `leads`)
+- Store recommendation results in `recommendations` table with full rationale
+- Reference `visa_rules` table for immigration-specific recommendations
+
+## Data Collection Progress (FROM feature/improvements)
+
+**Summary**: All 4 test providers scraped successfully
+- **TOEFL**: 14,749 records (97.4% success rate)
+- **IELTS**: 12,608 records (100% success rate)
+- **Duolingo**: 4,018 records (100% success rate)
+- **PTE**: 3,894 records
+- **TOTAL**: 35,269 raw records collected
+- **Expected unique after ETL**: ~25,000-28,000 organizations
+
+**Data Files Location**: `outputs/` directory
+**Scraper Scripts Location**: `stagehand-workflow/` and `scripts/`
+
+**Next Steps**:
+1. ETL pipeline to deduplicate and merge all 4 datasets
+2. Fuzzy matching algorithm (Levenshtein distance) for cross-dataset matching
+3. Populate unified PostgreSQL database with canonical organization data
+4. Link organizations to tests via `org_test_acceptance` bridge table
+
 ## Development Workflow Rules
 
 1. **Check TASKS.md first** - Always review current progress
@@ -430,6 +590,7 @@ elt-selector/
 3. **No new documentation** - Update existing 4 files only
 4. **Preserve existing code** - FastAPI code in `/elt-selector/` is reference
 5. **Test everything** - Each component must be tested before marking complete
+6. **Data collection** - Use stagehand-workflow/ for scraping tasks
 
 ## Common Mistakes to Avoid
 
@@ -514,6 +675,8 @@ response = requests.post(
 - `wordpress-setup/templates/homepage/home.html` - Production homepage
 - `wordpress-setup/templates/test-guides/*.html` - 4 test guide pages
 - `wordpress-setup/templates/supporting-pages/*.html` - Privacy/Terms pages
+- `wordpress-setup/templates/_components/header.html` - Shared header
+- `wordpress-setup/templates/_components/footer.html` - Shared footer
 - `wordpress-setup/templates/archive/` - Historical versions (reference only)
 - `wordpress-setup/create_blank_template.py` - Core wrapper function
 - `wordpress-setup/update_all_pages_nuclear.py` - Batch update utility
