@@ -330,17 +330,136 @@ test_requirements (
   minimum_score JSONB,  -- {overall: 80, speaking: 20, ...}
   notes TEXT
 )
+
+-- ============================================================================
+-- RECOMMENDATION ENGINE DATA TABLES (FROM feature/improvements)
+-- ============================================================================
+-- Supporting 35,269 institutions from 4 test providers (TOEFL, IELTS, PTE, Duolingo)
+
+-- 1. Organizations (Canonical Institution Database)
+-- Merged from TOEFL (14,749), IELTS (12,608), PTE (3,894), Duolingo (4,018) datasets
+CREATE TABLE organizations (
+  org_id SERIAL PRIMARY KEY,
+  canonical_name VARCHAR(500) NOT NULL,
+  org_type VARCHAR(50),  -- 'university', 'government_body', 'employer', 'professional_body'
+  country VARCHAR(100) NOT NULL,
+  region VARCHAR(100),  -- 'North America', 'Europe', 'Asia Pacific'
+  website VARCHAR(500),
+  verified_status BOOLEAN DEFAULT false,
+  data_sources JSONB,  -- {'toefl': true, 'ielts': false, 'pte': true, 'duolingo': true}
+  raw_names JSONB,  -- {'toefl': 'Stanford Univ', 'duolingo': 'Stanford University'}
+  metadata JSONB,  -- Flexible field for institution-specific data
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+-- 2. Organization-Test Acceptance (Many-to-Many Bridge Table)
+-- Links organizations to tests they accept
+CREATE TABLE org_test_acceptance (
+  acceptance_id SERIAL PRIMARY KEY,
+  org_id INTEGER NOT NULL REFERENCES organizations(org_id) ON DELETE CASCADE,
+  test_id INTEGER NOT NULL REFERENCES tests(id) ON DELETE CASCADE,
+  acceptance_status VARCHAR(20) DEFAULT 'accepted',  -- 'accepted', 'preferred', 'conditional'
+  minimum_score JSONB,  -- {'overall': 80, 'speaking': 20, 'writing': 20}
+  program_specific_requirements JSONB,  -- Different scores for different programs
+  last_verified_date DATE,
+  source_url VARCHAR(500),
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW(),
+  UNIQUE(org_id, test_id)  -- Prevent duplicate relationships
+);
+
+-- 3. Test Criteria (Qualitative Test Properties for ML Scoring)
+CREATE TABLE test_criteria (
+  criteria_id SERIAL PRIMARY KEY,
+  test_id INTEGER UNIQUE NOT NULL REFERENCES tests(id) ON DELETE CASCADE,
+  difficulty_level DECIMAL(3,2),  -- 0.00-1.00 (normalized difficulty)
+  suitability_scores JSONB,  -- {'academic': 0.95, 'immigration': 0.80, 'professional': 0.60}
+  speaking_mode VARCHAR(50),  -- 'human_examiner', 'ai_recorded', 'video_interview'
+  test_duration_minutes INTEGER,
+  preparation_time_recommended_hours INTEGER,
+  ai_scoring BOOLEAN DEFAULT false,
+  same_day_results BOOLEAN DEFAULT false,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- 4. Visa Rules (Immigration-Specific Recommendations)
+CREATE TABLE visa_rules (
+  rule_id SERIAL PRIMARY KEY,
+  country VARCHAR(100) NOT NULL,
+  visa_type VARCHAR(100) NOT NULL,  -- 'Skilled Worker', 'Student Visa', 'Express Entry'
+  accepted_tests JSONB,  -- [1, 2, 4] (test_ids)
+  minimum_scores JSONB,  -- {'IELTS': {'overall': 6.5}, 'TOEFL': {'overall': 90}}
+  point_values JSONB,  -- Points awarded for different score bands
+  special_requirements TEXT,
+  effective_date DATE,
+  expiry_date DATE,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- 5. User Profiles (Multi-Persona Quiz Data Capture)
+CREATE TABLE user_profiles (
+  profile_id SERIAL PRIMARY KEY,
+  lead_id INTEGER REFERENCES leads(id) ON DELETE SET NULL,
+  quiz_session_id UUID REFERENCES quiz_sessions(id),
+  persona_type VARCHAR(20) NOT NULL,  -- 'student', 'immigrant', 'professional'
+
+  -- Student-specific fields
+  target_countries JSONB,  -- ['USA', 'UK', 'Canada']
+  target_universities JSONB,  -- [{'name': 'Stanford', 'program': 'CS'}]
+  study_level VARCHAR(50),  -- 'undergraduate', 'graduate', 'phd'
+
+  -- Immigrant-specific fields
+  target_country VARCHAR(100),
+  visa_type VARCHAR(100),
+  current_country VARCHAR(100),
+
+  -- Professional-specific fields
+  profession VARCHAR(100),
+  target_state VARCHAR(100),
+  licensing_body VARCHAR(100),
+  education_country VARCHAR(100),
+
+  -- Common fields
+  timeline VARCHAR(50),  -- '<1 week', '2-3 weeks', '>3 weeks'
+  test_location_preference VARCHAR(20),  -- 'home', 'center', 'either'
+  test_experience VARCHAR(50),
+  created_at TIMESTAMP DEFAULT NOW()
+);
 ```
 
 ### Indexing Strategy
 
 ```sql
--- Performance-critical indexes
+-- Performance-critical indexes (existing)
 CREATE INDEX idx_leads_email ON leads(email);
 CREATE INDEX idx_leads_created ON leads(created_at DESC);
 CREATE INDEX idx_quiz_sessions_completed ON quiz_sessions(completed_at);
 CREATE INDEX idx_partner_clicks_lead ON partner_clicks(lead_id);
 CREATE INDEX idx_recommendations_lead ON recommendations(lead_id);
+
+-- New indexes for recommendation engine (FROM feature/improvements)
+CREATE INDEX idx_organizations_country ON organizations(country);
+CREATE INDEX idx_organizations_type ON organizations(org_type);
+CREATE INDEX idx_organizations_canonical_name ON organizations USING gin(to_tsvector('english', canonical_name));
+CREATE INDEX idx_org_test_acceptance_org ON org_test_acceptance(org_id);
+CREATE INDEX idx_org_test_acceptance_test ON org_test_acceptance(test_id);
+CREATE INDEX idx_visa_rules_country_type ON visa_rules(country, visa_type);
+CREATE INDEX idx_user_profiles_persona ON user_profiles(persona_type);
+CREATE INDEX idx_user_profiles_lead ON user_profiles(lead_id);
+```
+
+### Database Relationships
+
+**Quiz Flow**: quiz_sessions → leads → user_profiles → recommendations → partner_clicks
+
+**Recommendation Engine**: user_profiles → tests (via test_criteria + visa_rules) → organizations (via org_test_acceptance)
+
+**Data Integrity**:
+- `org_test_acceptance` prevents duplicate organization-test relationships via UNIQUE constraint
+- Cascade deletes ensure referential integrity when organizations or tests are removed
+- JSONB fields provide flexibility for evolving requirements without schema migrations
 ```
 
 ## 4. API Design & Endpoints (JSON Only - NO HTML)
