@@ -49,7 +49,7 @@
 <div class="min-h-screen bg-white">
   <!-- Header Component - PRD Navigation Structure -->
 <!-- CRITICAL: testselector-header class required for nuclear CSS -->
-<header class="testselector-header sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm">
+<header class="testselector-header bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm" style="position: sticky !important; top: 0 !important; z-index: 9999 !important;">
   <div class="mx-auto max-w-7xl px-6 py-4 lg:px-8">
     <div class="flex items-center justify-between">
       <!-- Logo -->
@@ -133,6 +133,23 @@
     }
   });
 </script>
+
+<!-- Sticky Header CSS Override -->
+<style>
+  /* Force sticky positioning - override WordPress theme CSS */
+  header.testselector-header {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 9999 !important;
+  }
+
+  /* Ensure parent containers don't prevent sticky behavior */
+  body, .wp-site-blocks, .entry-content, .wp-block-post-content {
+    overflow: visible !important;
+  }
+</style>
+
 
   <section class="py-16 px-4 bg-gradient-to-br from-brand-navy to-brand-blue">
     <div class="max-w-5xl mx-auto text-center">
