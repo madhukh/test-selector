@@ -171,23 +171,56 @@
         }
 
         .question-container {
-            display: none;
+            display: none !important;
             animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 400px; /* Ensure consistent page height */
+            width: 100%;
+            position: relative;
         }
 
         .question-container.active {
-            display: block;
+            display: block !important;
+        }
+
+        /* Absolutely hide all non-active questions */
+        .question-container:not(.active) {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            overflow: hidden !important;
+            position: absolute !important;
+            top: -9999px !important;
         }
 
         @keyframes fadeIn {
-            from { 
-                opacity: 0; 
-                transform: translateX(16px) translateY(8px); 
+            from {
+                opacity: 0;
+                transform: translateX(16px) translateY(8px);
             }
-            to { 
-                opacity: 1; 
-                transform: translateX(0) translateY(0); 
+            to {
+                opacity: 1;
+                transform: translateX(0) translateY(0);
             }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(0) translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-16px) translateY(-8px);
+            }
+        }
+
+        /* Smooth transitions between questions */
+        .question-container.transitioning-out {
+            animation: fadeOut 0.3s ease-in-out forwards;
+        }
+
+        .question-container.transitioning-in {
+            animation: fadeIn 0.3s ease-in-out forwards;
         }
 
         .step-indicator {
@@ -1185,6 +1218,120 @@
             font-weight: 500;
         }
 
+        /* Persona selection styles */
+        .persona-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 24px 20px;
+            min-height: 120px;
+            position: relative;
+        }
+
+        .persona-option::before {
+            display: none; /* Hide radio button for persona options */
+        }
+
+        .persona-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .persona-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: inherit;
+        }
+
+        .persona-subtitle {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--gray-600);
+            line-height: 1.3;
+        }
+
+        .persona-option.selected .persona-subtitle {
+            color: inherit;
+        }
+
+        /* Hide persona-specific questions by default */
+        .persona-question {
+            display: none;
+        }
+
+        /* Show questions based on selected persona */
+        .student-mode .student-question,
+        .immigrant-mode .immigrant-question,
+        .professional-mode .professional-question,
+        .shared-question {
+            display: block;
+        }
+
+        /* Ensure active questions are always shown regardless of persona */
+        .question-container.active {
+            display: block !important;
+        }
+
+        /* Timeline question variations */
+        .student-mode .timeline-question::after {
+            content: " for your university applications?";
+        }
+
+        .immigrant-mode .timeline-question::after {
+            content: " for your visa application?";
+        }
+
+        .professional-mode .timeline-question::after {
+            content: " for your licensing application?";
+        }
+
+        /* Wizard Controls */
+        .wizard-controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 20px;
+            border-top: 1px solid var(--gray-200);
+            text-align: center;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .wizard-controls .btn + .btn {
+            margin-left: 12px;
+        }
+
+        /* Step text styling */
+        .step-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .progress-bar {
+            position: relative;
+        }
+
+        /* One question per page - handled above */
+
+        /* Add padding to content to account for fixed controls */
+        .content {
+            padding-bottom: 100px;
+        }
+
+        /* Results page should not show wizard controls */
+        .results.active ~ .wizard-controls {
+            display: none;
+        }
+
         .loading {
             text-align: center;
             padding: 48px;
@@ -1270,14 +1417,42 @@
             <p>Get personalized recommendations for studying abroad</p>
         </div>
         
-        <div class="progress-bar">
+        <div class="progress-bar" data-testid="progress-indicator">
             <div class="progress-fill" id="progressFill"></div>
+            <div class="step-text" id="stepText">Step 1 of 8</div>
+        </div>
+
+        <div class="wizard-step" id="currentStep" data-testid="wizard-step">
         </div>
 
         <div class="content">
-            <!-- Question 1: Countries (Multi-Select) -->
-            <div class="question-container active" id="q1">
-                <div class="step-indicator">Step 1 of 7</div>
+            <!-- Question 0: Persona Selection (NEW) -->
+            <div class="question-container active" id="q0">
+                <div class="step-indicator">Step 1 of 8</div>
+                <div class="question">What brings you to TestSelector today?</div>
+                <div class="sub-question">Choose the option that best describes your goal:</div>
+                <div class="options">
+                    <button class="option persona-option" data-value="student">
+                        <div class="persona-icon">🎓</div>
+                        <div class="persona-title">Student</div>
+                        <div class="persona-subtitle">Study abroad at a university</div>
+                    </button>
+                    <button class="option persona-option" data-value="immigrant">
+                        <div class="persona-icon">🏠</div>
+                        <div class="persona-title">Immigrant</div>
+                        <div class="persona-subtitle">Move to a new country permanently</div>
+                    </button>
+                    <button class="option persona-option" data-value="professional">
+                        <div class="persona-icon">👔</div>
+                        <div class="persona-title">Professional</div>
+                        <div class="persona-subtitle">Get licensed for work</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question 1: Countries (Multi-Select) - STUDENT ONLY -->
+            <div class="question-container" id="q1">
+                <div class="step-indicator">Step 2 of 8</div>
                 <div class="question">Which countries are you considering for your studies?</div>
                 <div class="sub-question">Select all that apply:</div>
                 <div class="checkbox-grid">
@@ -1322,7 +1497,6 @@
                         <span class="checkbox-label">Other Countries</span>
                     </label>
                 </div>
-                <button class="btn" onclick="nextQuestion()" id="nextBtn1" disabled>Continue</button>
             </div>
 
             <!-- Question 2: Universities -->
@@ -1333,8 +1507,6 @@
                     <button class="option" data-value="yes">Yes, I have specific universities in mind</button>
                     <button class="option" data-value="no">No, I'm still exploring options</button>
                 </div>
-                <button class="btn" onclick="nextQuestion()" id="nextBtn2" disabled>Continue</button>
-                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Question 2b: University Names -->
@@ -1365,8 +1537,6 @@
                     <!-- Selected universities will appear here -->
                 </div>
                 
-                <button class="btn" onclick="nextQuestion()">Continue</button>
-                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Question 3: Timeline -->
@@ -1382,8 +1552,6 @@
                     </select>
                     <div class="dropdown-arrow"></div>
                 </div>
-                <button class="btn" onclick="nextQuestion()" id="nextBtn3" disabled>Continue</button>
-                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Question 4: Test Format -->
@@ -1399,8 +1567,6 @@
                     </select>
                     <div class="dropdown-arrow"></div>
                 </div>
-                <button class="btn" onclick="nextQuestion()" id="nextBtn4" disabled>Continue</button>
-                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Question 5: Location Preference -->
@@ -1412,8 +1578,6 @@
                     <button class="option" data-value="center">At a test center</button>
                     <button class="option" data-value="either">Either option works for me</button>
                 </div>
-                <button class="btn" onclick="nextQuestion()" id="nextBtn5" disabled>Continue</button>
-                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Question 5b: City Location -->
@@ -1422,8 +1586,125 @@
                 <div class="question">Which city are you located in?</div>
                 <div class="sub-question">This helps us recommend test centers and available test dates near you:</div>
                 <input type="text" class="input-field" id="testLocation" placeholder="Enter your city (e.g., New York, London, Toronto)">
-                <button class="btn" onclick="nextQuestion()">Continue</button>
-                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
+            </div>
+
+            <!-- IMMIGRANT PERSONA QUESTIONS -->
+            <!-- Immigrant Q1: Target Country -->
+            <div class="question-container persona-question immigrant-question" id="qi1">
+                <div class="step-indicator">Step 2 of 7</div>
+                <div class="question">Which country are you planning to immigrate to?</div>
+                <div class="dropdown-container">
+                    <select class="dropdown-select" id="immigrant-country-select" data-question="qi1">
+                        <option value="">Select your target country...</option>
+                        <option value="canada">🇨🇦 Canada (Express Entry, PNP, Family)</option>
+                        <option value="australia">🇦🇺 Australia (Skilled Migration, Family)</option>
+                        <option value="uk">🇬🇧 United Kingdom (Skilled Worker Visa)</option>
+                        <option value="usa">🇺🇸 United States (EB-1, EB-2, EB-3)</option>
+                        <option value="new_zealand">🇳🇿 New Zealand (Skilled Migrant)</option>
+                    </select>
+                    <div class="dropdown-arrow"></div>
+                </div>
+            </div>
+
+            <!-- Immigrant Q2: Visa Type -->
+            <div class="question-container persona-question immigrant-question" id="qi2">
+                <div class="step-indicator">Step 3 of 7</div>
+                <div class="question">What type of visa are you applying for?</div>
+                <div class="dropdown-container">
+                    <select class="dropdown-select" id="visa-type-select" data-question="qi2">
+                        <option value="">Select your visa category...</option>
+                        <option value="express_entry">Express Entry (Federal Skilled Worker)</option>
+                        <option value="pnp">Provincial Nominee Program (PNP)</option>
+                        <option value="family_class">Family Class Sponsorship</option>
+                        <option value="skilled_worker">Skilled Worker Program</option>
+                        <option value="investor">Investor/Business Visa</option>
+                    </select>
+                    <div class="dropdown-arrow"></div>
+                </div>
+            </div>
+
+            <!-- Immigrant Q3: Current Location -->
+            <div class="question-container persona-question immigrant-question" id="qi3">
+                <div class="step-indicator">Step 4 of 7</div>
+                <div class="question">Which country/region are you currently in?</div>
+                <input type="text" class="input-field" id="currentCountry" placeholder="Enter your current country (e.g., India, Philippines, Nigeria)">
+            </div>
+
+            <!-- PROFESSIONAL PERSONA QUESTIONS -->
+            <!-- Professional Q1: Profession -->
+            <div class="question-container persona-question professional-question" id="qp1">
+                <div class="step-indicator">Step 2 of 7</div>
+                <div class="question">What is your profession?</div>
+                <div class="dropdown-container">
+                    <select class="dropdown-select" id="profession-select" data-question="qp1">
+                        <option value="">Select your profession...</option>
+                        <option value="medical_doctor">👨‍⚕️ Medical Doctor</option>
+                        <option value="registered_nurse">👩‍⚕️ Registered Nurse</option>
+                        <option value="professional_engineer">👷‍♂️ Professional Engineer</option>
+                        <option value="licensed_teacher">👩‍🏫 Licensed Teacher</option>
+                        <option value="pharmacist">💊 Pharmacist</option>
+                        <option value="dentist">🦷 Dentist</option>
+                        <option value="other_healthcare">🏥 Other Healthcare Professional</option>
+                    </select>
+                    <div class="dropdown-arrow"></div>
+                </div>
+            </div>
+
+            <!-- Professional Q2: Target State/Province -->
+            <div class="question-container persona-question professional-question" id="qp2">
+                <div class="step-indicator">Step 3 of 7</div>
+                <div class="question">Which state/province do you need licensing for?</div>
+                <div class="dropdown-container">
+                    <select class="dropdown-select" id="target-state-select" data-question="qp2">
+                        <option value="">Select your target location...</option>
+                        <option value="california">🌴 California (CGFNS, NCLEX-RN required)</option>
+                        <option value="texas">🤠 Texas (Texas Medical Board)</option>
+                        <option value="new_york">🗽 New York (NYSED, NCLEX-RN)</option>
+                        <option value="florida">🏖️ Florida (Florida Board of Nursing)</option>
+                        <option value="ontario">🍁 Ontario, Canada (CNO Registration)</option>
+                        <option value="bc">🏔️ British Columbia, Canada</option>
+                        <option value="other_state">📍 Other State/Province</option>
+                    </select>
+                    <div class="dropdown-arrow"></div>
+                </div>
+                <div class="sub-question">💡 Licensing requirements will be shown in your results</div>
+            </div>
+
+            <!-- Professional Q3: Education Background -->
+            <div class="question-container persona-question professional-question" id="qp3">
+                <div class="step-indicator">Step 4 of 7</div>
+                <div class="question">Where did you complete your professional education?</div>
+                <input type="text" class="input-field" id="educationCountry" placeholder="Enter your education country (e.g., India, Philippines, Pakistan)">
+            </div>
+
+            <!-- SHARED QUESTIONS -->
+            <!-- Timeline Question (Shared) -->
+            <div class="question-container shared-question" id="qs1">
+                <div class="step-indicator">Step 5 of 7</div>
+                <div class="question timeline-question">How soon do you need your test results?</div>
+                <div class="dropdown-container">
+                    <select class="dropdown-select" id="shared-timeline-select" data-question="qs1">
+                        <option value="">Select your timeline...</option>
+                        <option value="<1 week">Less than 1 week (urgent)</option>
+                        <option value="1-3 months">1-3 months</option>
+                        <option value="3-6 months">3-6 months</option>
+                        <option value="6-12 months">6-12 months</option>
+                        <option value=">12 months">More than 12 months</option>
+                    </select>
+                    <div class="dropdown-arrow"></div>
+                </div>
+            </div>
+
+            <!-- Test Experience Question (Shared) -->
+            <div class="question-container shared-question" id="qs2">
+                <div class="step-indicator">Step 6 of 7</div>
+                <div class="question">Have you taken any English proficiency tests before?</div>
+                <div class="options">
+                    <button class="option" data-value="never_taken">No, this will be my first time</button>
+                    <button class="option" data-value="taken_ielts_before">Yes, I've taken IELTS before</button>
+                    <button class="option" data-value="taken_toefl_before">Yes, I've taken TOEFL before</button>
+                    <button class="option" data-value="taken_other_before">Yes, I've taken other tests</button>
+                </div>
             </div>
 
             <!-- Question 6: Contact Info -->
@@ -1434,8 +1715,6 @@
                 <input type="email" class="input-field" id="userEmail" placeholder="Your Email Address *" required>
                 <input type="tel" class="input-field" id="userPhone" placeholder="Phone Number (Optional)">
                 <div class="error-message" id="contactError"></div>
-                <button class="btn" onclick="nextQuestion()" id="nextBtn6">Get My Recommendations</button>
-                <button class="btn btn-secondary" onclick="previousQuestion()">Back</button>
             </div>
 
             <!-- Loading -->
@@ -1451,6 +1730,13 @@
                 <div class="notes" id="notesSection"></div>
                 <button class="btn btn-secondary" onclick="restartQuiz()">Take Quiz Again</button>
             </div>
+
+            <!-- Global Navigation Controls -->
+            <div class="wizard-controls" id="wizardControls">
+                <button class="btn btn-secondary" id="wizardBack" data-testid="wizard-back" onclick="previousQuestion()" disabled>Back</button>
+                <button class="btn" id="wizardNext" data-testid="wizard-next" onclick="nextQuestion()" disabled>Continue</button>
+                <button class="btn" id="wizardSubmit" data-testid="wizard-submit" onclick="nextQuestion()" style="display: none;">Get My Recommendations</button>
+            </div>
         </div>
     </div>
 
@@ -1463,27 +1749,54 @@
 
         // Initialize quiz
         document.addEventListener('DOMContentLoaded', async function() {
-            quizStateMachine = new QuizStateMachine();
-            
-            // Initialize university search
-            universitySearch = new UniversitySearch();
-            await universitySearch.initialize();
-            
-            setupEventListeners();
-            setupUniversityAutocomplete();
-            quizStateMachine.updateProgress();
+            try {
+                console.log('DOM loaded, initializing quiz...'); // Debug log
+                quizStateMachine = new QuizStateMachine();
+                console.log('QuizStateMachine created'); // Debug log
+
+                // Initialize university search
+                universitySearch = new UniversitySearch();
+                await universitySearch.initialize();
+                console.log('UniversitySearch initialized'); // Debug log
+
+                setupEventListeners();
+                console.log('Event listeners setup completed'); // Debug log
+
+                setupUniversityAutocomplete();
+                console.log('University autocomplete setup completed'); // Debug log
+
+                // CRITICAL: Initialize the wizard UI properly
+                quizStateMachine.initializeWizard();
+                console.log('Wizard initialized successfully'); // Debug log
+            } catch (error) {
+                console.error('Error during initialization:', error);
+            }
         });
 
         function setupEventListeners() {
             // Option selection handlers (for radio button style questions)
-            document.querySelectorAll('.option').forEach(option => {
+            const optionElements = document.querySelectorAll('.option');
+            console.log(`Found ${optionElements.length} option elements`); // Debug log
+
+            optionElements.forEach((option, index) => {
+                console.log(`Setting up listener for option ${index}: ${option.getAttribute('data-value')}`); // Debug log
                 option.addEventListener('click', function() {
+                    console.log('Option clicked!', this.getAttribute('data-value')); // Debug log
                     const container = this.closest('.question-container');
-                    const questionId = container.id;
+                    const questionId = container ? container.id : 'NO_CONTAINER';
                     const value = this.getAttribute('data-value');
-                    
+
+                    console.log(`Calling selectOption: ${questionId} = ${value}`); // Debug log
+
                     // Use state machine for option selection
-                    quizStateMachine.selectOption(questionId, value);
+                    if (quizStateMachine) {
+                        quizStateMachine.selectOption(questionId, value);
+
+                        // Update controls after selection
+                        quizStateMachine.updateControls();
+                    } else {
+                        console.error('quizStateMachine not initialized!');
+                    }
                 });
             });
 
@@ -1492,21 +1805,33 @@
                 checkbox.addEventListener('change', function() {
                     const container = this.closest('.question-container');
                     const questionId = container.id;
-                    
+
                     // Use state machine for checkbox selection
                     quizStateMachine.toggleCheckbox(questionId, this);
+
+                    // Update controls after selection
+                    quizStateMachine.updateControls();
                 });
             });
-
-            // Labels are now properly associated with checkboxes via for/id attributes
 
             // Dropdown selection handlers
             document.querySelectorAll('.dropdown-select').forEach(dropdown => {
                 dropdown.addEventListener('change', function() {
                     const questionId = this.getAttribute('data-question');
-                    
+
                     // Use state machine for dropdown selection
                     quizStateMachine.handleDropdownChange(questionId, this);
+
+                    // Update controls after selection
+                    quizStateMachine.updateControls();
+                });
+            });
+
+            // Input field handlers for text inputs
+            document.querySelectorAll('.input-field').forEach(input => {
+                input.addEventListener('input', function() {
+                    // Update controls when user types
+                    quizStateMachine.updateControls();
                 });
             });
         }
@@ -1514,13 +1839,23 @@
         // Removed - now handled by state machine
 
         async function nextQuestion() {
+            console.log('nextQuestion called!'); // Debug log
             // Use state machine for navigation
-            await quizStateMachine.next();
+            if (quizStateMachine) {
+                await quizStateMachine.next();
+            } else {
+                console.error('quizStateMachine not available in nextQuestion!');
+            }
         }
 
         function previousQuestion() {
+            console.log('previousQuestion called!'); // Debug log
             // Use state machine for back navigation
-            quizStateMachine.previous();
+            if (quizStateMachine) {
+                quizStateMachine.previous();
+            } else {
+                console.error('quizStateMachine not available in previousQuestion!');
+            }
         }
 
         // Removed - now handled by state machine
