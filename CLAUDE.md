@@ -196,9 +196,24 @@ elt-selector/
    - Templates: `wordpress-setup/templates/test-guides/`
 
 3. ✅ **Supporting Pages**:
+   - **How It Works** (Page ID: 168) - https://testselector.com/how-it-works/
+   - **About** (Page ID: 170) - https://testselector.com/about/
+   - **Contact** (Page ID: 172) - https://testselector.com/contact/
    - Privacy Policy (Page ID: 49)
    - Terms of Service (Page ID: 50)
    - Templates: `wordpress-setup/templates/supporting-pages/`
+
+4. ✅ **Placeholder Pages** (for SEO structure):
+   - **By Country** (Page ID: 174) - https://testselector.com/by-country/
+   - **Comparisons** (Page ID: 175) - https://testselector.com/comparisons/
+   - **Blog** (Page ID: 176) - https://testselector.com/blog/
+   - **Cookie Policy** (Page ID: 177) - https://testselector.com/cookie-policy/
+   - All with header/footer for consistent navigation
+
+5. ✅ **404 Page Template**:
+   - Template created: `wordpress-setup/templates/supporting-pages/404.html`
+   - Ready for theme-level deployment (requires FTP access)
+   - WordPress REST API limitation prevents automatic deployment
 
 **Test Guide Structure** (9 sections each):
 - Header with hero messaging

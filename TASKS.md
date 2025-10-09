@@ -195,11 +195,45 @@
   - Template: `wordpress-setup/templates/test-guides/duolingo.html`
 
 #### Supporting Pages
-- [ ] **How It Works** (/how-it-works/) - Already specified in SITE_ARCHITECTURE.md
-- [ ] **About** (/about/) - Mission, origin story, values
-- [ ] **Contact** (/contact/) - Email addresses by department
+- [x] **How It Works** (/how-it-works/) - ✅ DEPLOYED (Page ID: 168, Oct 9, 2025)
+  - 3-step process section with numbered cards
+  - Why TestSelector section with 4 key benefits
+  - Transparency section about email collection and partner courses
+  - Template: `wordpress-setup/templates/supporting-pages/how-it-works.html`
+- [x] **About** (/about/) - ✅ DEPLOYED (Page ID: 170, Oct 9, 2025)
+  - Mission statement and origin story
+  - Values section (3 core principles)
+  - "What We're Not" section for transparency
+  - Team section highlighting Galvanize background
+  - Template: `wordpress-setup/templates/supporting-pages/about.html`
+- [x] **Contact** (/contact/) - ✅ DEPLOYED (Page ID: 172, Oct 9, 2025)
+  - Contact information by department (4 email addresses)
+  - FAQ section with common questions
+  - Office/parent company information
+  - Template: `wordpress-setup/templates/supporting-pages/contact.html`
 - [x] **Privacy Policy** - Updated with header/footer, date corrected to Oct 8, 2025
 - [x] **Terms of Service** - Updated with header/footer, date corrected to Oct 8, 2025
+
+#### Placeholder Pages (Oct 9, 2025)
+- [x] **By Country** (/by-country/) - ✅ DEPLOYED (Page ID: 174)
+  - Placeholder with header/footer for navigation
+  - Custom blank template assigned
+- [x] **Comparisons** (/comparisons/) - ✅ DEPLOYED (Page ID: 175)
+  - Placeholder with header/footer for navigation
+  - Custom blank template assigned
+- [x] **Blog** (/blog/) - ✅ DEPLOYED (Page ID: 176)
+  - Placeholder with header/footer for navigation
+  - Custom blank template assigned
+- [x] **Cookie Policy** (/cookie-policy/) - ✅ DEPLOYED (Page ID: 177)
+  - Placeholder with header/footer for navigation
+  - Custom blank template assigned
+
+#### 404 Page
+- [x] **404 Not Found** - ✅ TEMPLATE CREATED (Oct 9, 2025)
+  - Template created: `wordpress-setup/templates/supporting-pages/404.html`
+  - Includes header/footer, helpful links, popular pages
+  - NOTE: Requires theme-level deployment (FTP/cPanel access needed)
+  - WordPress REST API cannot override native 404 handler
 
 ### 💻 Technical Implementation
 
@@ -211,12 +245,20 @@
 - [x] Nuclear CSS strategy implemented to hide WordPress theme elements
 - [x] Scripts created:
   - `create_blank_template.py` - Core wrapper with nuclear CSS
-  - `update_all_pages_nuclear.py` - Batch page update utility
+  - `update_all_pages_nuclear.py` - Batch page update utility (updated with all 10 pages)
   - `assign_blank_template_auto.py` - Template assignment automation
+  - `update_headers_consistent.py` - Automated header injection across all pages
+  - `update_footers_consistent.py` - Automated footer injection across all pages
 - [x] **Site Structure Consistency Fixed** (Oct 8, 2025):
   - Fixed PTE and Duolingo pages (removed HTML DOCTYPE wrappers)
   - Added consistent header with logo and "Home" navigation to all pages
   - Verified footer consistency across all 7 pages
+- [x] **Component-Based Header/Footer System** (Oct 9, 2025):
+  - Created `templates/_components/header.html` - PRD-compliant navigation with dropdowns
+  - Created `templates/_components/footer.html` - 4-column PRD structure
+  - Header is sticky (sticky top-0 z-50) with backdrop blur
+  - All pages updated via component injection scripts
+  - 10 pages deployed with consistent header/footer
 - [ ] Update site title and tagline
 - [ ] Configure permalink structure (/page-name/ format)
 
