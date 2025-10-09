@@ -452,15 +452,16 @@ CREATE INDEX idx_user_profiles_lead ON user_profiles(lead_id);
 
 ### Database Relationships
 
-**Quiz Flow**: quiz_sessions → leads → user_profiles → recommendations → partner_clicks
+**Quiz Flow**: `quiz_sessions` → `leads` → `user_profiles` → `recommendations` → `partner_clicks`
 
-**Recommendation Engine**: user_profiles → tests (via test_criteria + visa_rules) → organizations (via org_test_acceptance)
+**Recommendation Engine**: `user_profiles` → `tests` (via `test_criteria` + `visa_rules`) → `organizations` (via `org_test_acceptance`)
 
 **Data Integrity**:
-- `org_test_acceptance` prevents duplicate organization-test relationships via UNIQUE constraint
+- `org_test_acceptance` table prevents duplicate organization-test relationships via UNIQUE constraint
 - Cascade deletes ensure referential integrity when organizations or tests are removed
 - JSONB fields provide flexibility for evolving requirements without schema migrations
-```
+
+---
 
 ## 4. API Design & Endpoints (JSON Only - NO HTML)
 
