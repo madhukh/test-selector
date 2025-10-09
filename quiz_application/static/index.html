@@ -3,50 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English Test Recommendation Quiz</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>English Test Recommendation Quiz - TestSelector</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Nunito (WordPress brand font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration for WordPress Brand Colors -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-navy': '#222f40',
+              'brand-navy-dark': '#1a2430',
+              'brand-navy-light': '#2d3f56',
+              'brand-blue': '#3498db',
+              'brand-blue-dark': '#2980b9',
+              'brand-green': '#27ae60',
+            },
+            fontFamily: {
+              'sans': ['Nunito', 'system-ui', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+
     <style>
         :root {
-            /* Brand Colors - From Reference Site */
-            --primary-color: #3b5bff;
-            --primary-dark: #13217c;
-            --secondary-color: #cc00cc;
-            --accent-color: #e6ebff;
-            --success-color: #10b981;
+            /* WordPress Brand Colors */
+            --primary-color: #222f40;  /* Brand Navy */
+            --primary-dark: #1a2430;   /* Brand Navy Dark */
+            --primary-light: #2d3f56;  /* Brand Navy Light */
+            --accent-color: #3498db;   /* Brand Blue */
+            --accent-dark: #2980b9;    /* Brand Blue Dark */
+            --success-color: #27ae60;  /* Brand Green */
             --warning-color: #f59e0b;
             --error-color: #ef4444;
-            
+
             /* Brand Gray Scale */
-            --gray-50: #f5f5f5;
-            --gray-100: #e6ebff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
             --gray-200: #e5e7eb;
             --gray-300: #d1d5db;
             --gray-400: #9ca3af;
-            --gray-500: #808080;
+            --gray-500: #6b7280;
             --gray-600: #4b5563;
             --gray-700: #374151;
-            --gray-800: #333333;
+            --gray-800: #1f2937;
             --gray-900: #111827;
             --white: #ffffff;
-            
-            /* Brand Typography */
-            --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            
+
+            /* Brand Typography - Nunito */
+            --font-heading: 'Nunito', system-ui, sans-serif;
+            --font-body: 'Nunito', system-ui, sans-serif;
+
             /* Brand Spacing & Borders */
-            --border-radius: 10px;
-            --border-radius-lg: 20px;
+            --border-radius: 12px;
+            --border-radius-lg: 16px;
             --spacing-xs: 8px;
-            --spacing-sm: 15px;
-            --spacing-md: 20px;
-            --spacing-lg: 30px;
-            --spacing-xl: 35px;
-            
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 32px;
+            --spacing-xl: 48px;
+
             /* Brand Shadows */
             --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow: 0 2px 8px 0 rgb(59 91 255 / 0.1);
-            --shadow-lg: 0 4px 16px 0 rgb(59 91 255 / 0.15);
-            --shadow-xl: 0 8px 24px 0 rgb(59 91 255 / 0.2);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+          font-family: 'Nunito', system-ui, sans-serif;
         }
 
         * {
@@ -57,7 +91,7 @@
 
         body {
             font-family: var(--font-body);
-            background: linear-gradient(135deg, var(--gray-50) 0%, var(--accent-color) 50%, var(--gray-100) 100%);
+            background: linear-gradient(135deg, #f9fafb 0%, #e5e7eb 100%);
             min-height: 100vh;
             padding: var(--spacing-sm);
             color: var(--gray-800);
@@ -113,7 +147,7 @@
         }
 
         .header {
-            background: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
             color: var(--white);
             padding: 32px 24px;
             text-align: center;
@@ -128,8 +162,9 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
-            opacity: 0.3;
+            background: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.1) 1px, transparent 0);
+            background-size: 50px 50px;
+            opacity: 0.5;
         }
 
         .header h1 {
@@ -160,10 +195,10 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--success-color), var(--secondary-color));
+            background: linear-gradient(90deg, var(--success-color), var(--accent-color));
             width: 0%;
             transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+            box-shadow: 0 0 12px rgba(39, 174, 96, 0.4);
         }
 
         .content {
@@ -704,20 +739,20 @@
             width: 100%;
             padding: 12px 24px;
             min-height: 48px;
-            background-color: #3B5BFF;
+            background: linear-gradient(to right, var(--accent-color), #2ecc71);
             color: #FFFFFF;
             border: none;
-            border-radius: 10px;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            border-radius: 12px;
+            font-family: 'Nunito', system-ui, sans-serif;
             font-size: 18px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             margin-top: 17px;
             position: relative;
             overflow: hidden;
             letter-spacing: 0;
-            box-shadow: 0 2px 8px rgba(59, 91, 255, 0.2);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -1px rgb(0 0 0 / 0.06);
         }
 
         .btn::before {
@@ -736,17 +771,17 @@
         }
 
         .btn:hover:not(:disabled) {
-            background-color: #2943e6;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(59, 91, 255, 0.3);
+            background: linear-gradient(to right, var(--accent-dark), var(--success-color));
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.05);
         }
 
         .btn:active {
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
 
         .btn:disabled {
-            background-color: #A0AEFF;
+            background: linear-gradient(to right, #9ca3af, #d1d5db);
             cursor: not-allowed;
             transform: none;
             box-shadow: none;
@@ -759,17 +794,18 @@
 
         .btn-secondary {
             background: transparent;
-            color: #666666;
-            border: 2px solid #A0AEFF;
+            color: var(--gray-600);
+            border: 2px solid var(--gray-300);
             box-shadow: none;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Nunito', system-ui, sans-serif;
+            font-weight: 600;
             margin-top: 17px;
         }
 
         .btn-secondary:hover {
-            background: rgba(160, 174, 255, 0.1);
-            border-color: #3B5BFF;
-            color: #3B5BFF;
+            background: var(--gray-50);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
             transform: none;
             box-shadow: none;
         }
