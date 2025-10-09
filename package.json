@@ -1,0 +1,37 @@
+{
+  "name": "test-selector",
+  "version": "1.0.0",
+  "main": "main.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "scrape": "node stagehand-configs/master-scraper.js",
+    "scrape-uscis": "node -e \"require('./stagehand-configs/uscis-policy-manual').scrapeUSCISPolicyManual().then(console.log)\"",
+    "scrape-federal": "node -e \"require('./stagehand-configs/federal-register').scrapeFederalRegister().then(console.log)\"",
+    "scrape-cgfns": "node -e \"require('./stagehand-configs/cgfns-visascreen').scrapeCGFNSVisaScreen().then(console.log)\"",
+    "scrape-texas": "node -e \"require('./stagehand-configs/texas-pe-board').scrapeTexasPEBoard().then(console.log)\"",
+    "scrape-finance": "node -e \"require('./stagehand-configs/finance-certifications').scrapeFinanceCertifications().then(console.log)\"",
+    "scrape-mcp": "node mcp-scrapers/mcp-master-scraper.js",
+    "scrape-mcp-texas": "node -e \"require('./mcp-scrapers/mcp-master-scraper').scrapeWithMCP('texas_pe').then(console.log)\"",
+    "scrape-final": "node mcp-scrapers/final-mcp-scraper.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@bitbucket.org/entrayn/test-selector.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://bitbucket.org/entrayn/test-selector/issues"
+  },
+  "homepage": "https://bitbucket.org/entrayn/test-selector#readme",
+  "description": "",
+  "dependencies": {
+    "@browserbasehq/stagehand": "^2.5.0",
+    "playwright": "^1.55.1",
+    "xlsx": "^0.18.5"
+  }
+}

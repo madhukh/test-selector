@@ -41,18 +41,35 @@ recommendation_engine = RecommendationEngine()
 
 # Pydantic models
 class QuizResponse(BaseModel):
+    # Common fields for all personas
+    persona_type: Optional[str] = "student"  # Default to student for backward compatibility
+    timeline: Optional[str] = None  # Renamed from test_urgency for consistency
+    test_urgency: Optional[str] = None  # Keep for backward compatibility
+    test_mode: Optional[str] = None
+    test_location_preference: Optional[str] = None
+    test_location: Optional[str] = None
+    test_experience: Optional[str] = None
+    name: Optional[str] = None
+    email: Optional[str] = None
+    phone: Optional[str] = None
+
+    # Student-specific fields
     countries: Optional[List[str]] = None
     country: Optional[str] = None  # For backward compatibility
     knows_universities: Optional[bool] = None
     target_universities: Optional[str] = None
     target_universities_data: Optional[List[Dict[str, Any]]] = None
-    test_urgency: Optional[str] = None
-    test_mode: Optional[str] = None
-    test_location_preference: Optional[str] = None
-    test_location: Optional[str] = None
-    name: Optional[str] = None
-    email: Optional[str] = None
-    phone: Optional[str] = None
+
+    # Immigrant-specific fields
+    target_country: Optional[str] = None
+    visa_type: Optional[str] = None
+    current_country: Optional[str] = None
+
+    # Professional-specific fields
+    profession: Optional[str] = None
+    target_state: Optional[str] = None
+    licensing_body: Optional[str] = None
+    education_country: Optional[str] = None
 
 def create_fallback_recommendations(countries: List[str]) -> Dict[str, Any]:
     """Generate basic fallback recommendations when advanced engine fails"""
