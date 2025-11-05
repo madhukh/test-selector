@@ -9,8 +9,10 @@ INSERT INTO tests (name, full_name, description, test_type, duration_minutes, sc
 ('TOEFL', 'Test of English as a Foreign Language', 'The most widely accepted English proficiency test worldwide, preferred by US universities and recognized globally.', 'academic', 180, '0-120 scale', 120, 185.00, 4, 95, 98.5, TRUE, TRUE, FALSE),
 ('IELTS', 'International English Language Testing System', 'British Council administered test, highly preferred in UK, Australia, and Canada. Available in Academic and General Training versions.', 'both', 165, '0-9 bands', 9, 215.00, 4, 90, 96.8, FALSE, TRUE, FALSE),
 ('IELTS UKVI', 'IELTS for UK Visas and Immigration', 'Special version of IELTS required for UK visa applications and immigration purposes. Taken at approved test centers only.', 'both', 165, '0-9 bands', 9, 230.00, 4, 75, 100.0, FALSE, TRUE, FALSE),
-('PTE', 'Pearson Test of English Academic', 'Computer-based test with AI scoring, fast results, and strong acceptance in Australia and Canada. Growing popularity worldwide.', 'academic', 120, '10-90 scale', 90, 200.00, 3, 70, 85.2, TRUE, TRUE, TRUE),
-('Duolingo', 'Duolingo English Test', 'Convenient online test that can be taken from home. Quick results and growing acceptance, especially popular during COVID-19.', 'both', 60, '10-160 scale', 160, 49.00, 2, 60, 75.0, TRUE, FALSE, TRUE);
+('PTE', 'Pearson Test of English Academic', 'Computer-based English test for university admission, study, and immigration. Features AI-scored integrated tasks, continuous 2-hour session, and fast 48-hour results. Available at authorized centers and online.', 'academic', 120, '10-90 scale', 90, 215.00, 3, 70, 85.2, TRUE, TRUE, TRUE),
+('PTE UKVI', 'PTE Academic UKVI / PTE Core', 'UK visa & immigration approved variant of PTE Academic. Same structure as PTE Academic but taken at UKVI-approved centers with stricter proctoring standards. Required for UK visa applications.', 'both', 120, '10-90 scale', 90, 215.00, 3, 75, 100.0, FALSE, TRUE, TRUE),
+('PTE Home', 'PTE Home', 'Fully online English test for UK Home Office visa routes (family/work). Taken entirely from home under remote proctoring with strict environment rules. Tests listening, reading, and speaking skills.', 'general', 90, '10-90 scale', 90, 183.00, 2, 50, 100.0, TRUE, FALSE, TRUE),
+('Duolingo', 'Duolingo English Test', 'Fully online adaptive English test taken from home. 60-minute test with adaptive algorithm, AI proctoring, and 48-hour results. Includes adaptive test component and video interview/writing sample. No test centers - available 24/7 on-demand. Growing acceptance worldwide.', 'both', 60, '10-160 scale', 160, 65.00, 2, 75, 80.0, TRUE, FALSE, TRUE);
 
 -- ============================================================================
 -- COUNTRIES DATA  
@@ -62,28 +64,56 @@ INSERT INTO test_pros_cons (test_id, type, description, category, priority) VALU
 ((SELECT id FROM tests WHERE name = 'IELTS UKVI'), 'con', 'Only useful for UK applications', 'flexibility', 3),
 ((SELECT id FROM tests WHERE name = 'IELTS UKVI'), 'con', 'Strict ID and security requirements', 'convenience', 4);
 
--- PTE Pros and Cons
+-- PTE Academic Pros and Cons
 INSERT INTO test_pros_cons (test_id, type, description, category, priority) VALUES
-((SELECT id FROM tests WHERE name = 'PTE'), 'pro', 'Fastest results available (often within 24-48 hours)', 'convenience', 1),
-((SELECT id FROM tests WHERE name = 'PTE'), 'pro', 'AI-based scoring eliminates human bias', 'fairness', 2),
-((SELECT id FROM tests WHERE name = 'PTE'), 'pro', 'Available at home and at test centers', 'convenience', 3),
-((SELECT id FROM tests WHERE name = 'PTE'), 'pro', 'Shorter test duration (2 hours)', 'convenience', 4),
-((SELECT id FROM tests WHERE name = 'PTE'), 'pro', 'Strong acceptance in Australia and Canada', 'recognition', 5),
-((SELECT id FROM tests WHERE name = 'PTE'), 'con', 'Less recognition in US compared to TOEFL', 'recognition', 1),
-((SELECT id FROM tests WHERE name = 'PTE'), 'con', 'Computer-only format may feel impersonal', 'format', 2),
-((SELECT id FROM tests WHERE name = 'PTE'), 'con', 'Newer test with growing but limited track record', 'recognition', 3);
+((SELECT id FROM tests WHERE name = 'PTE'), 'pro', 'Fastest results available - 48 hours (2 days) after test', 'convenience', 1),
+((SELECT id FROM tests WHERE name = 'PTE'), 'pro', 'AI-based scoring eliminates human bias and scoring inconsistency', 'fairness', 2),
+((SELECT id FROM tests WHERE name = 'PTE'), 'pro', 'Available at home (PTE Academic Online) and at test centers', 'convenience', 3),
+((SELECT id FROM tests WHERE name = 'PTE'), 'pro', 'Continuous 2-hour session with no breaks - get it done faster', 'convenience', 4),
+((SELECT id FROM tests WHERE name = 'PTE'), 'pro', 'Highest acceptance in Australia (100%) and strong in Canada (90%)', 'recognition', 5),
+((SELECT id FROM tests WHERE name = 'PTE'), 'pro', 'Integrated tasks test real-world English skills', 'content', 6),
+((SELECT id FROM tests WHERE name = 'PTE'), 'con', 'Lower US acceptance (75%) compared to TOEFL or IELTS', 'recognition', 1),
+((SELECT id FROM tests WHERE name = 'PTE'), 'con', 'AI-recorded speaking may feel impersonal (no human examiner)', 'format', 2),
+((SELECT id FROM tests WHERE name = 'PTE'), 'con', 'Continuous session with no breaks can be mentally exhausting', 'difficulty', 3),
+((SELECT id FROM tests WHERE name = 'PTE'), 'con', 'Requires strong computer typing skills for writing section', 'difficulty', 4);
 
--- Duolingo Pros and Cons
+-- PTE UKVI Pros and Cons
 INSERT INTO test_pros_cons (test_id, type, description, category, priority) VALUES
-((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Most affordable option at only $49', 'cost', 1),
-((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Fastest test completion (1 hour)', 'convenience', 2),
-((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Results available within 48 hours', 'convenience', 3),
-((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Can be taken entirely from home', 'convenience', 4),
-((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Growing acceptance at universities worldwide', 'recognition', 5),
-((SELECT id FROM tests WHERE name = 'Duolingo'), 'con', 'Not accepted by all universities yet', 'recognition', 1),
-((SELECT id FROM tests WHERE name = 'Duolingo'), 'con', 'Newer test with limited track record', 'recognition', 2),
-((SELECT id FROM tests WHERE name = 'Duolingo'), 'con', 'May not be sufficient for competitive programs', 'recognition', 3),
-((SELECT id FROM tests WHERE name = 'Duolingo'), 'con', 'Less comprehensive than traditional tests', 'content', 4);
+((SELECT id FROM tests WHERE name = 'PTE UKVI'), 'pro', 'Required for UK visa and immigration applications (100% acceptance)', 'recognition', 1),
+((SELECT id FROM tests WHERE name = 'PTE UKVI'), 'pro', 'Same fast 48-hour results as PTE Academic', 'convenience', 2),
+((SELECT id FROM tests WHERE name = 'PTE UKVI'), 'pro', 'Same test format and scoring as PTE Academic', 'familiarity', 3),
+((SELECT id FROM tests WHERE name = 'PTE UKVI'), 'pro', 'AI scoring ensures fairness and consistency', 'fairness', 4),
+((SELECT id FROM tests WHERE name = 'PTE UKVI'), 'con', 'Must be taken at UKVI-approved centers (not available online)', 'convenience', 1),
+((SELECT id FROM tests WHERE name = 'PTE UKVI'), 'con', 'Limited test center availability compared to standard PTE', 'convenience', 2),
+((SELECT id FROM tests WHERE name = 'PTE UKVI'), 'con', 'Only useful for UK visa applications', 'flexibility', 3),
+((SELECT id FROM tests WHERE name = 'PTE UKVI'), 'con', 'Same cost as PTE Academic despite limited use case', 'cost', 4);
+
+-- PTE Home Pros and Cons
+INSERT INTO test_pros_cons (test_id, type, description, category, priority) VALUES
+((SELECT id FROM tests WHERE name = 'PTE Home'), 'pro', 'Fully online from home - no need to travel to test center', 'convenience', 1),
+((SELECT id FROM tests WHERE name = 'PTE Home'), 'pro', 'Lower cost ($183) than Academic variants', 'cost', 2),
+((SELECT id FROM tests WHERE name = 'PTE Home'), 'pro', 'Fast 48-hour results', 'convenience', 3),
+((SELECT id FROM tests WHERE name = 'PTE Home'), 'pro', 'Shorter test duration (90 minutes)', 'convenience', 4),
+((SELECT id FROM tests WHERE name = 'PTE Home'), 'pro', '100% acceptance for UK Home Office visa routes', 'recognition', 5),
+((SELECT id FROM tests WHERE name = 'PTE Home'), 'con', 'Only accepted for UK Home Office visa routes (very limited use)', 'flexibility', 1),
+((SELECT id FROM tests WHERE name = 'PTE Home'), 'con', 'Strict remote proctoring rules (camera, room checks)', 'convenience', 2),
+((SELECT id FROM tests WHERE name = 'PTE Home'), 'con', 'Not accepted for academic study purposes', 'recognition', 3),
+((SELECT id FROM tests WHERE name = 'PTE Home'), 'con', 'Technical requirements can be challenging', 'difficulty', 4);
+
+-- Duolingo English Test Pros and Cons
+INSERT INTO test_pros_cons (test_id, type, description, category, priority) VALUES
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Most affordable option at $65 (bundle pricing available)', 'cost', 1),
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Fastest test completion - only 60 minutes (1 hour)', 'convenience', 2),
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Results within 48 hours (option for 12-hour results with fee)', 'convenience', 3),
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Fully online from home - available 24/7 on-demand', 'convenience', 4),
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Adaptive test algorithm adjusts difficulty to your performance', 'content', 5),
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Unlimited score sharing to institutions (up to 40 at once)', 'convenience', 6),
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'pro', 'Growing acceptance at universities worldwide (especially post-COVID)', 'recognition', 7),
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'con', 'Not accepted by all universities yet (lower acceptance than TOEFL/IELTS)', 'recognition', 1),
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'con', 'Maximum 3 attempts in a 30-day window (limited retakes)', 'flexibility', 2),
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'con', 'Requires specific technical setup (single display, webcam, quiet environment)', 'difficulty', 3),
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'con', 'Video interview/writing sample is unscored but sent to institutions', 'format', 4),
+((SELECT id FROM tests WHERE name = 'Duolingo'), 'con', '21-day deadline to start test after purchasing credit', 'flexibility', 5);
 
 -- ============================================================================
 -- COUNTRY-SPECIFIC TEST INFORMATION
@@ -96,10 +126,12 @@ INSERT INTO country_test_info (country_code, test_id, acceptance_rate, processin
 ('usa', (SELECT id FROM tests WHERE name = 'PTE'), 75.0, 3, 60, 70, FALSE, 'Growing acceptance, especially in graduate programs and newer universities.'),
 ('usa', (SELECT id FROM tests WHERE name = 'Duolingo'), 60.0, 2, 105, 120, FALSE, 'Accepted by many universities, especially after COVID-19. Good backup option.');
 
--- UK Test Information  
+-- UK Test Information
 INSERT INTO country_test_info (country_code, test_id, acceptance_rate, processing_priority, minimum_score, recommended_score, is_preferred, special_notes) VALUES
 ('uk', (SELECT id FROM tests WHERE name = 'IELTS UKVI'), 100.0, 5, 5.5, 6.5, TRUE, 'Required for UK visa applications. Must be taken at approved SELT centers.'),
 ('uk', (SELECT id FROM tests WHERE name = 'IELTS'), 100.0, 4, 6.0, 7.0, TRUE, 'Standard requirement for UK universities. Academic version required for degree programs.'),
+('uk', (SELECT id FROM tests WHERE name = 'PTE UKVI'), 100.0, 5, 43, 59, FALSE, 'Required for UK visa applications. Must be taken at UKVI-approved centers with stricter proctoring. 48-hour results.'),
+('uk', (SELECT id FROM tests WHERE name = 'PTE Home'), 100.0, 3, 30, 43, FALSE, 'For UK Home Office family/work visa routes only. Fully online from home. Not for academic study.'),
 ('uk', (SELECT id FROM tests WHERE name = 'TOEFL'), 85.0, 3, 90, 100, FALSE, 'Accepted by most UK universities but IELTS is strongly preferred.');
 
 -- Canada Test Information

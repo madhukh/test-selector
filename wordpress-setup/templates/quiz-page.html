@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Perfect English Test - TestSelector Quiz</title>
+    <meta name="description" content="Take our 3-minute quiz to get personalized TOEFL, IELTS, PTE or Duolingo English Test recommendations based on your study destination and goals.">
+
+    <!-- Preload React for faster loading -->
+    <link rel="preload" href="https://unpkg.com/react@18/umd/react.production.min.js" as="script">
+    <link rel="preload" href="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" as="script">
+
+    <!-- Nuclear CSS to hide all WordPress theme elements -->
+    <style>
+        /* Hide all WordPress theme headers, footers, navigation */
+        .site-header,
+        header:not(.testselector-header),
+        .site-footer,
+        footer:not(.testselector-footer),
+        .entry-title,
+        .wp-block-post-title,
+        nav:not(.testselector-nav),
+        .navigation,
+        .breadcrumbs,
+        .sidebar,
+        aside,
+        .widget-area,
+        .comments-area {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            overflow: hidden !important;
+        }
+
+        /* Force full-width layout */
+        .site-content,
+        #content,
+        .content-area,
+        main,
+        article,
+        .entry-content {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        /* Reset body styles */
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+        }
+
+        /* Quiz container should be full viewport */
+        #testselector-quiz-root {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <!-- Quiz Container -->
+    <div id="testselector-quiz-root"></div>
+
+    <!-- Load React from CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Load Quiz Styles -->
+    <link rel="stylesheet" href="https://cdn.testselector.com/quiz-app.css?v=1.0.0">
+
+    <!-- Load Quiz App -->
+    <script src="https://cdn.testselector.com/quiz-app.js?v=1.0.0"></script>
+
+    <!-- Error fallback (in case quiz doesn't load) -->
+    <noscript>
+        <div style="text-align: center; padding: 50px; max-width: 600px; margin: 0 auto;">
+            <h1>JavaScript Required</h1>
+            <p>Please enable JavaScript in your browser to take the TestSelector quiz.</p>
+        </div>
+    </noscript>
+</body>
+</html>

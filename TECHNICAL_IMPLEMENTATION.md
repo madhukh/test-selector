@@ -461,6 +461,32 @@ CREATE INDEX idx_user_profiles_lead ON user_profiles(lead_id);
 - Cascade deletes ensure referential integrity when organizations or tests are removed
 - JSONB fields provide flexibility for evolving requirements without schema migrations
 
+### 🎯 IMPLEMENTATION STATUS (October 31, 2025)
+
+**PostgreSQL Schema**: ✅ **COMPLETE**
+- **File**: `quiz_application/database/schema_postgresql.sql` (732 lines)
+- **Tables**: 18 comprehensive tables including:
+  - Core: tests, countries, organizations, org_test_acceptance
+  - User Data: users, user_profiles, quiz_responses, recommendations
+  - Partners: integration_partners, partner_services
+  - Analytics: recommendation_feedback, test_criteria, visa_rules
+- **Features**: Triggers, indexes, JSONB support, GIN indexes
+- **Status**: Ready for deployment
+
+**Data ETL**: ✅ **MOSTLY COMPLETE**
+- **Extract**: 35,269 raw records from 4 test providers (TOEFL, IELTS, PTE, Duolingo)
+- **Transform**: Merged, filtered, deduplicated → 20,485 educational institutions
+- **Output File**: `unique_universities.csv` (1.7MB)
+- **Columns**: org_name, org_type, country, TOEFL, IELTS, PTE, Duolingo, city, state, pin
+- **Status**: Ready for PostgreSQL import
+
+**Next Steps**:
+1. Install PostgreSQL 15+ (EC2 or local)
+2. Create database and run schema
+3. Import unique_universities.csv → organizations + org_test_acceptance tables
+4. Update FastAPI backend from SQLite to PostgreSQL
+5. Test recommendation engine with 20,485 real institutions
+
 ---
 
 ## 4. API Design & Endpoints (JSON Only - NO HTML)
@@ -1966,7 +1992,7 @@ class DataCollector:
             'universities': UniversityScraper(),
             'immigration': ImmigrationScraper()
         }
-    
+
     def collect_all(self):
         """Daily automated collection"""
         for scraper in self.scrapers.values():
@@ -1974,6 +2000,108 @@ class DataCollector:
             self.validate(data)
             self.store(data)
 ```
+
+## Data Normalization Pipeline
+
+### Normalization Strategy
+All organization names are normalized for fuzzy matching:
+1. Convert to lowercase
+2. Remove punctuation (preserve spaces)
+3. **Preserve institutional identity** - "University of [City]" patterns kept intact
+4. Remove trailing location info (city, state, country) when not part of core name
+5. Remove extra whitespace
+
+### Critical Pattern Protection
+**Problem**: Initial normalization removed city names indiscriminately
+**Solution**: Pattern detection for institutional names:
+- Regex: `\b(university|college|institute|school|academy) of [city]$`
+- Preserves: "university of toronto", "college of london"
+- Removes: "harvard university, cambridge" → "harvard university"
+
+### Data Quality Metrics
+| Dataset | Records | Unique Names | Duplicates Found | Quality |
+|---------|---------|--------------|------------------|---------|
+| Duolingo | 4,018 | 4,012 | 16 | 99.6% |
+| PTE | 3,892 | 3,734 | 154 | 95.9% |
+| IELTS | 12,608 | 11,192 | 1,413 | 88.8% |
+
+**Duplicate Types:**
+- Multi-campus universities (e.g., "Aalborg University" in 2 cities)
+- Government agencies (e.g., "British Embassy" in 70 countries)
+- Education franchises (e.g., "Abbey College" in 4 UK cities)
+
+### Normalization Implementation
+
+```python
+import re
+import pandas as pd
+
+def normalize_name(name, city=None, state=None, country=None):
+    """
+    Normalize organization name while preserving institutional identity.
+
+    Critical: Protects "University of [City]" patterns from over-stripping.
+    """
+    if pd.isna(name):
+        return ''
+
+    # Convert to lowercase
+    normalized = str(name).lower().strip()
+
+    # Remove quotes
+    normalized = normalized.replace('"', '').replace("'", '')
+
+    # If city is provided and appears at end of name, remove it
+    # BUT: Don't remove if it's part of "university of [city]" pattern
+    if pd.notna(city) and city:
+        city_lower = str(city).lower().strip()
+        # Check if name follows "institution of [city]" pattern
+        is_of_city_pattern = re.search(
+            r'\b(university|college|institute|school|academy) of ' +
+            re.escape(city_lower) + r'$',
+            normalized
+        )
+
+        # Only remove city if NOT part of institution's core name
+        if not is_of_city_pattern:
+            if normalized.endswith(' ' + city_lower):
+                normalized = re.sub(
+                    r'[\s\-]' + re.escape(city_lower) + r'$',
+                    '',
+                    normalized
+                )
+
+    # Remove punctuation (except spaces temporarily)
+    normalized = re.sub(r'[,\.;:!\?\(\)\[\]\{\}&]', ' ', normalized)
+
+    # Replace multiple spaces with single space
+    normalized = re.sub(r'\s+', ' ', normalized)
+
+    # Remove hyphens and replace with space
+    normalized = normalized.replace('-', ' ')
+
+    # Remove forward slashes
+    normalized = normalized.replace('/', ' ')
+
+    # Remove any remaining special characters
+    normalized = re.sub(r'[^a-z0-9\s]', '', normalized)
+
+    # Final whitespace cleanup
+    normalized = ' '.join(normalized.split())
+
+    return normalized.strip()
+```
+
+### Normalization Scripts
+- `stagehand-workflow/normalize_duolingo_names.py` - Duolingo dataset
+- `stagehand-workflow/normalize_pte_names.py` - PTE dataset
+- `stagehand-workflow/normalize_ielts_names.py` - IELTS dataset
+- `stagehand-workflow/analyze_ielts_duplicates.py` - Duplicate analysis tool
+
+### Output Files
+- `outputs/cleaned_datasets/duolingo_institutions_normalized.csv` (514K)
+- `outputs/cleaned_datasets/pte_institutions_normalized.csv` (365K)
+- `outputs/cleaned_datasets/ielts_institutions_normalized.csv` (2.3M)
 
 ### Test Format Change Management
 

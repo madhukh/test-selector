@@ -1,5 +1,5 @@
 # Tasks Checklist - TestSelector.com
-# Living Document - Last Updated: 2025-10-08
+# Living Document - Last Updated: 2025-11-04
 
 ## Table of Contents
 
@@ -44,6 +44,7 @@
    - AWS Infrastructure
    - WordPress Setup
    - Version Control
+   - Project Cleanup (November 4, 2025)
 
 8. [Notes](#notes)
    - Current Focus
@@ -91,7 +92,7 @@
 - [x] Generate logo variants (header versions at multiple sizes)
 - [x] Export all required formats (PNG at multiple sizes)
 - [x] Upload logo to WordPress media library
-- [x] Location: `/Users/sriram/galvanize_projects/elt-selector/assets/`
+- [x] Location: `test-selector/assets/`
   - Updated_Logo.jpg (source: 1392x752px)
   - logo-header.png (300x65px)
   - logo-header@2x.png (600x130px)
@@ -551,48 +552,98 @@
 
 **Total Raw Records**: 35,269 institutions from 4 test providers
 
-### ETL Pipeline Implementation - IN PROGRESS ⏳
+### ETL Pipeline Implementation - ✅ MOSTLY COMPLETE (Oct 31, 2025)
 
-**Stage 1: Extract** (✅ COMPLETED)
+**Stage 1: Extract** (✅ COMPLETED - October 2025)
 - ✅ TOEFL dataset: 14,749 records
 - ✅ IELTS dataset: 12,608 records
 - ✅ Duolingo dataset: 4,018 records
 - ✅ PTE dataset: 3,894 records
+- **Total**: 35,269 raw institution records
 
-**Stage 2: Transform** (⏳ PENDING)
-- ⏳ Implement Levenshtein distance matching (threshold: 85%)
-- ⏳ Group by country to reduce false matches
-- ⏳ Manual review for ambiguous cases (e.g., "MIT" variants)
-- ⏳ Generate canonical organization names
-- **Expected output**: ~25,000-28,000 unique organizations
+**Stage 2: Transform** (✅ COMPLETED - Oct 31, 2025)
+- ✅ Implement name normalization (lowercase, punctuation removal, whitespace cleanup)
+- ✅ Location extraction (cities and countries from organization names)
+- ✅ Pattern protection (preserve "University of [City]" institutional names)
+- ✅ Fix critical bug: 176 over-stripped names corrected across all datasets
+- ✅ **Merge all 4 datasets into single file**
+- ✅ **Filter for educational institutions only** (removed employers, government agencies)
+- ✅ **Cross-dataset deduplication completed**
+- ✅ **OUTPUT**: `unique_universities.csv` - 20,485 educational institutions (1.7MB)
+- ✅ **Test acceptance flags**: TOEFL, IELTS, PTE, Duolingo (TRUE/FALSE columns)
+- ✅ **Location data**: country, city, state preserved
+- **File ready for PostgreSQL import**
 
-**Stage 3: Load - Organizations Table** (⏳ PENDING)
-- ⏳ Insert deduplicated organizations with source mappings
-- ⏳ Set `data_sources` JSONB field (which tests accept each org)
-- ⏳ Set `raw_names` JSONB field (preserve original names)
-- ⏳ Infer `org_type` (university, government_body, employer, professional_body)
+**Stage 3: PostgreSQL Database Setup** (⏳ PENDING - NEXT TASK)
+- ⏳ Install PostgreSQL 15+ (EC2 or local)
+- ⏳ Create database: `testselector_db`
+- ⏳ Deploy schema: `quiz_application/database/schema_postgresql.sql` (18 tables)
+- ⏳ Create database user and set permissions
+- ⏳ Configure connection pooling
 
-**Stage 4: Populate Bridge Table** (⏳ PENDING)
-- ⏳ Create `org_test_acceptance` many-to-many relationships
-- ⏳ Map organizations to accepted tests
-- ⏳ Estimated ~18,767+ acceptance relationships
+**Stage 4: Load - Organizations Table** (⏳ PENDING)
+- ⏳ Write Python script to import `unique_universities.csv` (20,485 records)
+- ⏳ Parse CSV and insert into `organizations` table
+  - Map `org_name` → `canonical_name` and `display_name`
+  - Create `normalized_name` (lowercase for matching)
+  - Set `org_type` = 'education' (already filtered)
+  - Map `country` → `country_code` (use country lookup)
+  - Preserve `city`, `state` in location fields
+- ⏳ Handle duplicate detection on (normalized_name, country_code, city)
+- ⏳ Log import statistics (success/failure counts)
 
-**Stage 5: Test Metadata** (⏳ PENDING)
-- ⏳ Insert 4 major tests (TOEFL, IELTS, PTE, Duolingo) into `tests` table
+**Stage 5: Populate Bridge Table** (⏳ PENDING)
+- ⏳ Create `org_test_acceptance` many-to-many relationships from CSV boolean flags
+- ⏳ For each organization:
+  - If TOEFL=TRUE: Insert (org_id, test_id_toefl, source_dataset='toefl')
+  - If IELTS=TRUE: Insert (org_id, test_id_ielts, source_dataset='ielts')
+  - If PTE=TRUE: Insert (org_id, test_id_pte, source_dataset='pte')
+  - If Duolingo=TRUE: Insert (org_id, test_id_duolingo, source_dataset='duolingo')
+- ⏳ **Estimated relationships**: ~45,000-50,000 (many orgs accept multiple tests)
+- ⏳ Set `first_seen_at` = CURRENT_TIMESTAMP
+
+**Stage 6: Test Metadata** (⏳ PENDING - Seeds already in schema)
+- ⏳ Verify 4 major tests in `tests` table (TOEFL, IELTS, PTE, Duolingo)
 - ⏳ Add `cost_by_country`, turnaround times, score ranges
 - ⏳ Populate `test_criteria` table with suitability scores
+- ⏳ Insert major countries into `countries` table (USA, GBR, CAN, AUS, etc.)
 
-**Stage 6: Validation** (⏳ PENDING)
+**Stage 7: FastAPI Backend Migration** (⏳ PENDING)
+- ⏳ Update `requirements.txt`: Add `psycopg2-binary`, `sqlalchemy`
+- ⏳ Create database connection module with connection pooling
+- ⏳ Update `main.py` to use PostgreSQL instead of SQLite
+- ⏳ Update `recommendation_engine.py` to query organizations and org_test_acceptance
+- ⏳ Test all API endpoints with real data
+- ⏳ Update EC2 deployment with PostgreSQL connection string
+
+**Stage 8: Validation & Testing** (⏳ PENDING)
 - ⏳ Run orphaned records check
-- ⏳ Verify coverage per test
+- ⏳ Verify coverage per test (how many orgs per test)
 - ⏳ Generate data quality reports
-- ⏳ Document deduplication statistics
+- ⏳ Test recommendation engine with sample queries
+- ⏳ Document final statistics (20,485 orgs, ~45K relationships)
 
 ### Data Quality Achievements
+
+**Data Collection (Completed October 2025):**
 - **Coverage**: 35,269 institutions across 100+ countries
 - **Success Rates**: IELTS 100%, Duolingo 100%, TOEFL 97.4%, PTE 100%
 - **Data Freshness**: All scraped October 2025
 - **Source Tracking**: JSONB fields preserve original data for audit trail
+
+**Data Normalization (Completed October 10, 2025):**
+- **Normalized Datasets**:
+  - Duolingo: 4,018 records → 4,012 unique names (16 duplicates)
+  - PTE: 3,892 records → 3,734 unique names (154 duplicates)
+  - IELTS: 12,608 records → 11,192 unique names (1,413 duplicates)
+- **Critical Bug Fixed**: "University of [City]" pattern preservation
+  - 176 institutions corrected (4 Duolingo + 124 PTE + 48 IELTS)
+  - Example fix: "University of Toronto" preserved (was "university of")
+  - Pattern detection: `\b(university|college|institute|school|academy) of [city]`
+- **Duplicate Analysis**: 1,413 IELTS duplicates are legitimate multi-location organizations
+  - Top: "University" (198 locations), "IDP Education" (100 offices), "British Embassy" (70 countries)
+- **Output Location**: Final output in `unique_universities.csv` (intermediate files removed after ETL completion)
+- **Normalization Reports**: Preserved in `outputs/logs/*_normalization_report.txt`
 
 ---
 
@@ -640,6 +691,15 @@
 - ✅ Initialize git
 - ✅ Create feature/three-path-quiz-flow branch
 
+### Project Cleanup ✅ (November 4, 2025)
+- ✅ Removed backup files (4 .bak files from quiz_application/backend/)
+- ✅ Removed system files (2 .DS_Store files)
+- ✅ Removed empty directories (scripts/, downloads/)
+- ✅ Removed data analysis visualizations (6 PNG files, data_analysis/ directory)
+- ✅ Updated CLAUDE.md to reflect current directory structure
+- ✅ Updated TASKS.md to reflect cleanup and current status
+- **Result**: Reduced from 159 files to ~110 files, cleaner project structure
+
 ---
 
 ## Notes
@@ -659,5 +719,5 @@
 - **Next Week**: Quiz backend refactor to JSON-only API
 
 *Owner: Development Team*
-*Last Review: 2025-10-08*
+*Last Review: 2025-11-04*
 *Next Review: Daily during v0.6 execution*

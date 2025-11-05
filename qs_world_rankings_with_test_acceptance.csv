@@ -1,0 +1,1391 @@
+QS_Rank,University,Country,TOEFL,IELTS,PTE,Duolingo,City,Match_Type
+1,Massachusetts Institute of Technology (MIT),United States of America,FALSE,FALSE,TRUE,FALSE,cambridge,exact
+2,Imperial College London,United Kingdom,TRUE,TRUE,TRUE,TRUE,london,exact
+3,Stanford University,United States of America,TRUE,TRUE,TRUE,TRUE,stanford,exact
+4,University of Oxford,United Kingdom,TRUE,TRUE,TRUE,FALSE,oxford,exact
+5,Harvard University,United States of America,TRUE,TRUE,TRUE,TRUE,cambridge,exact
+6,University of Cambridge,United Kingdom,FALSE,TRUE,FALSE,FALSE,cambridge,exact
+8,National University of Singapore (NUS),Singapore,TRUE,TRUE,TRUE,FALSE,singapore,contains
+9,UCL (University College London),United Kingdom,TRUE,FALSE,FALSE,FALSE,,contains
+10,California Institute of Technology (Caltech),United States of America,FALSE,FALSE,FALSE,TRUE,,contains
+11,The University of Hong Kong,"Hong Kong SAR, China",FALSE,TRUE,FALSE,TRUE,hong kong,exact
+12,"Nanyang Technological University, Singapore (NTU Singapore)",Singapore,TRUE,TRUE,TRUE,FALSE,singapore,contains
+13,University of Chicago,United States of America,FALSE,TRUE,TRUE,FALSE,chicago,exact
+14,Peking University,China (Mainland),FALSE,TRUE,TRUE,TRUE,beijing,exact
+15,University of Pennsylvania,United States of America,TRUE,TRUE,TRUE,TRUE,philadelphia,exact
+16,Cornell University,United States of America,TRUE,TRUE,TRUE,TRUE,ithaca,exact
+=17,Tsinghua University,China (Mainland),FALSE,TRUE,FALSE,FALSE,beijing,exact
+=17,"University of California, Berkeley (UCB)",United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+19,The University of Melbourne,Australia,TRUE,FALSE,FALSE,FALSE,,contains
+20,The University of New South Wales,Australia,FALSE,FALSE,TRUE,FALSE,sydney,contains
+21,Yale University,United States of America,TRUE,TRUE,TRUE,TRUE,new haven,exact
+=22,Technical University of Munich,Germany,FALSE,TRUE,FALSE,FALSE,garching,contains
+24,Johns Hopkins University,United States of America,TRUE,TRUE,TRUE,TRUE,washington,exact
+=25,Princeton University,United States of America,TRUE,TRUE,TRUE,TRUE,princeton,exact
+=25,The University of Sydney,Australia,TRUE,FALSE,FALSE,FALSE,,contains
+27,McGill University,Canada,TRUE,TRUE,TRUE,TRUE,montreal,exact
+28,PSL University,France,TRUE,FALSE,FALSE,FALSE,,contains
+29,University of Toronto,Canada,TRUE,TRUE,TRUE,TRUE,toronto,exact
+30,Fudan University,China (Mainland),TRUE,TRUE,FALSE,TRUE,shanghai,exact
+31,King's College London (KCL),United Kingdom,TRUE,TRUE,TRUE,FALSE,london,contains
+=32,Australian National University,Australia,TRUE,TRUE,FALSE,FALSE,canberra,exact
+=32,The Chinese University of Hong Kong,"Hong Kong SAR, China",TRUE,TRUE,FALSE,FALSE,new territories,exact
+34,University of Edinburgh,United Kingdom,TRUE,TRUE,FALSE,FALSE,edinburgh,exact
+35,The University of Manchester,United Kingdom,FALSE,TRUE,TRUE,FALSE,manchester,exact
+=36,Monash University,Australia,TRUE,TRUE,TRUE,TRUE,melbourne,exact
+=36,The University of Tokyo,Japan,FALSE,TRUE,FALSE,FALSE,tokyo,exact
+=38,Columbia University,United States of America,TRUE,TRUE,FALSE,FALSE,new york,exact
+=38,Seoul National University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+40,University of British Columbia,Canada,TRUE,TRUE,FALSE,TRUE,vancouver,exact
+=42,Northwestern University,United States of America,TRUE,TRUE,TRUE,TRUE,evanston,exact
+=42,The University of Queensland,Australia,FALSE,TRUE,FALSE,FALSE,brisbane,exact
+44,The Hong Kong University of Science and Technology,"Hong Kong SAR, China",FALSE,TRUE,FALSE,TRUE,kowloon,contains
+45,University of Michigan-Ann Arbor,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+46,"University of California, Los Angeles (UCLA)",United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+=47,Delft University of Technology,Netherlands,TRUE,TRUE,FALSE,FALSE,delft,exact
+=47,Shanghai Jiao Tong University,China (Mainland),TRUE,TRUE,TRUE,FALSE,shanghai,exact
+49,Zhejiang University,China (Mainland),FALSE,TRUE,FALSE,FALSE,hangzhou,exact
+50,Yonsei University,Republic of Korea,TRUE,FALSE,TRUE,TRUE,seoul,exact
+51,University of Bristol,United Kingdom,TRUE,TRUE,FALSE,TRUE,bristol,exact
+52,Carnegie Mellon University,United States of America,TRUE,TRUE,FALSE,TRUE,pittsburgh,exact
+53,The University of Amsterdam,Netherlands,TRUE,FALSE,FALSE,FALSE,,contains
+54,The Hong Kong Polytechnic University,"Hong Kong SAR, China",FALSE,TRUE,FALSE,FALSE,kowloon,exact
+55,New York University (NYU),United States of America,TRUE,TRUE,TRUE,TRUE,new york,contains
+56,London School of Economics and Political Science (LSE),United Kingdom,FALSE,TRUE,FALSE,FALSE,madrid,contains
+57,Kyoto University,Japan,FALSE,TRUE,FALSE,FALSE,kyoto,exact
+=58,Ludwig-Maximilians-Universität München,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+=58,Universiti Malaya (UM),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+60,KU Leuven,Belgium,FALSE,FALSE,TRUE,FALSE,leuven,exact
+61,Korea University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+62,Duke University,United States of America,TRUE,TRUE,TRUE,TRUE,durham,exact
+=63,City University of Hong Kong,"Hong Kong SAR, China",TRUE,TRUE,TRUE,FALSE,kowloon,exact
+=63,National Taiwan University (NTU),Taiwan,TRUE,FALSE,TRUE,FALSE,taipei,contains
+65,The University of Auckland,New Zealand,FALSE,FALSE,TRUE,FALSE,auckland,exact
+66,"University of California, San Diego (UCSD)",United States of America,FALSE,TRUE,FALSE,FALSE,madrid,contains
+67,King Fahd University of Petroleum & Minerals,Saudi Arabia,TRUE,FALSE,FALSE,FALSE,,contains
+68,University of Texas at Austin,United States of America,FALSE,TRUE,FALSE,FALSE,austin,exact
+69,Brown University,United States of America,TRUE,TRUE,TRUE,TRUE,providence,exact
+=70,Université Paris-Saclay,France,TRUE,FALSE,FALSE,FALSE,,contains
+=70,University of Illinois at Urbana-Champaign,United States of America,TRUE,TRUE,FALSE,FALSE,champaign,exact
+=72,Lund University,Sweden,TRUE,TRUE,TRUE,FALSE,lund,exact
+=72,Sorbonne University (merged from Paris IV & UPMC),France,TRUE,FALSE,FALSE,FALSE,,contains
+74,The University of Warwick,United Kingdom,FALSE,TRUE,FALSE,FALSE,coventry,exact
+75,"Trinity College Dublin, The University of Dublin",Ireland,FALSE,TRUE,TRUE,TRUE,dublin,contains
+76,University of Birmingham,United Kingdom,TRUE,TRUE,TRUE,TRUE,birmingham,exact
+77,The University of Western Australia,Australia,FALSE,FALSE,TRUE,FALSE,perth,contains
+78,KTH Royal Institute of Technology,Sweden,FALSE,TRUE,TRUE,FALSE,stockholm,exact
+79,University of Glasgow,United Kingdom,TRUE,TRUE,TRUE,FALSE,glasgow,exact
+80,Ruprecht-Karls-Universität Heidelberg,Germany,TRUE,TRUE,FALSE,FALSE,heidelberg,exact
+81,University of Washington,United States of America,TRUE,TRUE,TRUE,TRUE,seattle,exact
+=82,Adelaide University,Australia,TRUE,FALSE,FALSE,FALSE,,contains
+=82,Pennsylvania State University,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+84,Universidad de Buenos Aires,Argentina,FALSE,TRUE,FALSE,FALSE,buenos aires,contains
+85,Tokyo Institute of Technology,Japan,TRUE,TRUE,FALSE,FALSE,tokyo,exact
+86,University of Leeds,United Kingdom,TRUE,TRUE,TRUE,TRUE,leeds,exact
+87,University of Southampton,United Kingdom,TRUE,TRUE,FALSE,TRUE,southampton,exact
+=88,Boston University,United States of America,TRUE,TRUE,FALSE,TRUE,boston,exact
+=88,Freie Universität Berlin,Germany,TRUE,TRUE,TRUE,FALSE,berlin,exact
+=88,Purdue University,United States of America,TRUE,TRUE,TRUE,TRUE,west lafayette,exact
+91,The University of Osaka,Japan,TRUE,FALSE,FALSE,FALSE,,exact
+92,The University of Sheffield,United Kingdom,FALSE,FALSE,TRUE,FALSE,sheffield,exact
+93,Uppsala University,Sweden,TRUE,TRUE,TRUE,FALSE,uppsala,exact
+=94,Durham University,United Kingdom,TRUE,TRUE,TRUE,TRUE,durham,exact
+=94,University of Alberta,Canada,TRUE,TRUE,TRUE,TRUE,edmonton,exact
+96,University of Technology Sydney,Australia,FALSE,TRUE,FALSE,FALSE,sydney,exact
+97,The University of Nottingham,United Kingdom,FALSE,FALSE,TRUE,FALSE,nottingham,exact
+=98,Karlsruhe Institute of Technology (KIT),Germany,TRUE,TRUE,FALSE,FALSE,karlsruhe,contains
+=98,Politecnico di Milano,Italy,TRUE,TRUE,FALSE,FALSE,milan,exact
+100,University of Zurich (UZH),Switzerland,TRUE,FALSE,FALSE,FALSE,,contains
+101,University of Copenhagen,Denmark,TRUE,TRUE,FALSE,FALSE,copenhagen,exact
+102,Pohang University of Science And Technology (POSTECH),Republic of Korea,FALSE,TRUE,FALSE,FALSE,pohang,exact
+=103,Nanjing University,China (Mainland),TRUE,TRUE,FALSE,TRUE,nanjing,exact
+=103,Utrecht University,Netherlands,FALSE,TRUE,FALSE,FALSE,utrecht,exact
+=105,Lomonosov Moscow State University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,exact
+107,Technical University of Denmark,Denmark,TRUE,TRUE,TRUE,FALSE,hovedstaden,exact
+108,Universidade de São Paulo (USP),Brazil,FALSE,TRUE,FALSE,FALSE,são luis,exact
+109,Tohoku University,Japan,FALSE,TRUE,FALSE,TRUE,tohoku,exact
+=110,Queen Mary University of London (QMUL),United Kingdom,TRUE,TRUE,TRUE,TRUE,london,contains
+=110,University of Wisconsin-Madison,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+112,Qatar University,Qatar,TRUE,TRUE,FALSE,FALSE,doha,exact
+113,University of St Andrews,United Kingdom,TRUE,TRUE,FALSE,FALSE,st andrews,exact
+=114,Aalto University,Finland,TRUE,TRUE,TRUE,FALSE,aalto,exact
+=114,"University of California, Davis",United States of America,TRUE,TRUE,TRUE,TRUE,davis,exact
+=116,University of Helsinki,Finland,TRUE,TRUE,TRUE,FALSE,helsinki,exact
+118,University College Dublin,Ireland,TRUE,FALSE,TRUE,TRUE,co dublin,exact
+=119,Leiden University,Netherlands,TRUE,TRUE,FALSE,FALSE,leiden,exact
+=119,Rice University,United States of America,TRUE,TRUE,TRUE,TRUE,houston,exact
+=119,University of Oslo,Norway,TRUE,TRUE,TRUE,FALSE,oslo,exact
+=119,University of Waterloo,Canada,TRUE,TRUE,TRUE,TRUE,waterloo,exact
+=123,Georgia Institute of Technology,United States of America,TRUE,TRUE,TRUE,TRUE,atlanta,exact
+125,RMIT University,Australia,TRUE,TRUE,TRUE,FALSE,melbourne,exact
+=126,Sungkyunkwan University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+=126,Universiti Kebangsaan Malaysia (UKM),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+128,Sapienza University of Rome,Italy,TRUE,FALSE,TRUE,FALSE,rome,exact
+129,Indian Institute of Technology Bombay (IITB),India,FALSE,TRUE,FALSE,FALSE,mumbai,exact
+130,Humboldt-Universität zu Berlin,Germany,TRUE,TRUE,FALSE,TRUE,berlin,exact
+131,Aarhus University,Denmark,TRUE,TRUE,FALSE,FALSE,aarhus,exact
+=132,University of Bath,United Kingdom,TRUE,TRUE,TRUE,TRUE,bath,exact
+=132,University of Science and Technology of China,China (Mainland),FALSE,TRUE,FALSE,FALSE,hefei,exact
+=134,Universiti Putra Malaysia (UPM),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+=134,Universiti Sains Malaysia (USM),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+137,Newcastle University,United Kingdom,TRUE,TRUE,TRUE,TRUE,newcastle upon tyne,exact
+=138,Alma Mater Studiorum - University of Bologna,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+=138,Macquarie University,Australia,TRUE,TRUE,TRUE,TRUE,north ryde,exact
+=140,Eindhoven University of Technology,Netherlands,TRUE,TRUE,TRUE,FALSE,eindhoven,exact
+=140,Erasmus University Rotterdam,Netherlands,TRUE,TRUE,TRUE,FALSE,rotterdam,exact
+=140,"University of North Carolina, Chapel Hill",United States of America,TRUE,TRUE,FALSE,FALSE,chapel hill,exact
+143,King Saud University,Saudi Arabia,TRUE,FALSE,TRUE,FALSE,riyadh,exact
+144,Texas A&M University,United States of America,TRUE,FALSE,FALSE,TRUE,,exact
+145,Technische Universität Berlin,Germany,TRUE,TRUE,TRUE,TRUE,berlin,exact
+146,University of Southern California,United States of America,TRUE,TRUE,TRUE,TRUE,los angeles,exact
+=147,Stockholm University,Sweden,TRUE,TRUE,TRUE,FALSE,stockholm,exact
+=147,University of Groningen,Netherlands,TRUE,TRUE,FALSE,FALSE,groningen,exact
+=147,University of Liverpool,United Kingdom,TRUE,TRUE,TRUE,TRUE,liverpool,exact
+150,University of Cape Town,South Africa,TRUE,TRUE,TRUE,FALSE,cape town,exact
+151,Western University,Canada,FALSE,TRUE,TRUE,TRUE,london,exact
+152,University of Vienna,Austria,TRUE,TRUE,FALSE,FALSE,vienna,exact
+=153,Universiti Teknologi Malaysia (UTM),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+=153,Wageningen University & Research,Netherlands,TRUE,FALSE,FALSE,FALSE,,contains
+=155,University of Exeter,United Kingdom,TRUE,TRUE,TRUE,TRUE,exeter,exact
+=155,University of Geneva,Switzerland,FALSE,TRUE,FALSE,FALSE,geneva,exact
+157,Lancaster University,United Kingdom,TRUE,TRUE,TRUE,FALSE,lancaster,exact
+158,University of Basel,Switzerland,TRUE,FALSE,FALSE,FALSE,,contains
+159,Hanyang University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+160,University of Barcelona,Spain,TRUE,FALSE,FALSE,FALSE,,contains
+161,Michigan State University,United States of America,TRUE,TRUE,TRUE,TRUE,east lansing,exact
+162,Ghent University,Belgium,FALSE,FALSE,FALSE,TRUE,,exact
+163,King Abdul Aziz University (KAU),Saudi Arabia,TRUE,FALSE,FALSE,FALSE,,contains
+164,Nagoya University,Japan,TRUE,TRUE,FALSE,TRUE,nagoya,exact
+165,Chalmers University of Technology,Sweden,TRUE,TRUE,TRUE,FALSE,gothenburg,exact
+166,Al-Farabi Kazakh National University,Kazakhstan,FALSE,TRUE,FALSE,TRUE,almaty,exact
+167,Washington University in St. Louis,United States of America,FALSE,TRUE,FALSE,TRUE,st louis,exact
+168,University of Montreal,Canada,TRUE,FALSE,FALSE,FALSE,,exact
+169,University of York,United Kingdom,TRUE,FALSE,TRUE,TRUE,york,exact
+=170,Hokkaido University,Japan,FALSE,FALSE,FALSE,TRUE,,exact
+=170,Kyushu University,Japan,TRUE,TRUE,FALSE,TRUE,fukuoka,exact
+172,Universitat Autónoma de Barcelona,Spain,TRUE,FALSE,FALSE,FALSE,,contains
+=173,Arizona State University,United States of America,TRUE,TRUE,TRUE,TRUE,tempe,exact
+=173,McMaster University,Canada,TRUE,TRUE,TRUE,TRUE,hamilton,exact
+=173,Universidad de Chile,Chile,FALSE,TRUE,FALSE,FALSE,santiago,exact
+176,National Tsing Hua University,Taiwan,TRUE,FALSE,FALSE,FALSE,,exact
+=177,Khalifa University of Science and Technology,United Arab Emirates,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=177,Tongji University,China (Mainland),FALSE,TRUE,FALSE,FALSE,shanghai,exact
+179,"University of California, Santa Barbara (UCSB)",United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+180,Indian Institute of Technology Madras (IITM),India,FALSE,TRUE,FALSE,FALSE,chennai,contains
+181,Cardiff University,United Kingdom,TRUE,TRUE,TRUE,TRUE,cardiff,exact
+182,Emory University,United States of America,TRUE,TRUE,TRUE,TRUE,atlanta,exact
+183,Curtin University,Australia,TRUE,TRUE,TRUE,FALSE,perth,exact
+=184,University of Bern,Switzerland,TRUE,TRUE,FALSE,FALSE,bern,exact
+=184,University of Wollongong,Australia,FALSE,TRUE,TRUE,FALSE,wollongong,exact
+186,Wuhan University,China (Mainland),FALSE,TRUE,FALSE,FALSE,wuhan,exact
+=187,Tecnológico de Monterrey (ITESM),Mexico,FALSE,TRUE,FALSE,TRUE,monterrey,contains
+=187,University Complutense Madrid,Spain,TRUE,FALSE,FALSE,FALSE,,contains
+189,UNIVERSITAS INDONESIA,Indonesia,FALSE,TRUE,FALSE,FALSE,depok,exact
+190,Ohio State University,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+=191,"Queen's University, Ontario",Canada,FALSE,TRUE,FALSE,FALSE,kingston,exact
+=191,Université Catholique de Louvain (UCL),Belgium,FALSE,TRUE,FALSE,FALSE,louvainlaneuve,exact
+193,Universität Hamburg,Germany,TRUE,TRUE,TRUE,FALSE,hamburg,exact
+=194,University of Reading,United Kingdom,TRUE,TRUE,TRUE,TRUE,reading,exact
+=194,Vrije Universiteit Amsterdam,Netherlands,FALSE,TRUE,TRUE,FALSE,amsterdam,exact
+196,Waseda University,Japan,TRUE,TRUE,TRUE,TRUE,tokyo,exact
+=197,University of Otago,New Zealand,TRUE,TRUE,TRUE,TRUE,dunedin,exact
+=197,Vienna University of Technology,Austria,TRUE,TRUE,FALSE,FALSE,vienna,exact
+=199,National Yang Ming Chiao Tung University,Taiwan,TRUE,FALSE,FALSE,FALSE,,contains
+=199,Queen's University Belfast,United Kingdom,FALSE,TRUE,TRUE,TRUE,belfast,exact
+201,Universität Freiburg,Germany,FALSE,FALSE,TRUE,FALSE,freiburg,contains
+202,University of Gothenburg,Sweden,TRUE,TRUE,TRUE,FALSE,gothenburg,exact
+=203,National Cheng Kung University (NCKU),Taiwan,TRUE,FALSE,FALSE,FALSE,,contains
+=203,University of Twente,Netherlands,TRUE,TRUE,FALSE,FALSE,enschede,exact
+205,Ecole Normale Supérieure de Lyon,France,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=207,Deakin University,Australia,TRUE,TRUE,TRUE,TRUE,melbourne,exact
+=207,Rheinische Friedrich-Wilhelms-Universität Bonn,Germany,FALSE,TRUE,FALSE,FALSE,bonn,exact
+=207,"University of Maryland, College Park",United States of America,TRUE,TRUE,TRUE,FALSE,college park,exact
+210,University of Minnesota (System),United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+211,University of Calgary,Canada,TRUE,TRUE,TRUE,TRUE,calgary,exact
+=212,Universidad de Los Andes Colombia,Colombia,TRUE,TRUE,FALSE,FALSE,bogota,contains
+=212,University of Florida,United States of America,TRUE,TRUE,TRUE,TRUE,gainesville,exact
+=212,University of Lausanne,Switzerland,FALSE,TRUE,FALSE,FALSE,lausanne,contains
+=215,Eberhard Karls Universität Tübingen,Germany,FALSE,TRUE,FALSE,FALSE,tübingen,exact
+=215,Indian Institute of Technology Kharagpur (IITKGP),India,FALSE,TRUE,FALSE,FALSE,kharagpur,contains
+=215,Keio University,Japan,TRUE,TRUE,FALSE,FALSE,tokyo,exact
+218,Technische Universität Dresden,Germany,FALSE,TRUE,FALSE,FALSE,dresden,exact
+=219,Indian Institute of Science (IISc) Bangalore,India,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=219,University of Ottawa,Canada,TRUE,TRUE,TRUE,TRUE,ottawa,exact
+221,Chulalongkorn University,Thailand,TRUE,TRUE,TRUE,TRUE,bangkok,exact
+223,Tel Aviv University,Israel,FALSE,TRUE,FALSE,FALSE,tel aviv,exact
+224,Universitas Gadjah Mada,Indonesia,TRUE,FALSE,FALSE,FALSE,,exact
+225,Loughborough University,United Kingdom,TRUE,TRUE,TRUE,TRUE,loughborough,exact
+226,Queensland University of Technology,Australia,TRUE,TRUE,FALSE,FALSE,brisbane,exact
+=227,The University of Newcastle,Australia,FALSE,TRUE,FALSE,FALSE,callaghan,contains
+=227,Université Libre de Bruxelles (ULB),Belgium,TRUE,FALSE,FALSE,FALSE,,contains
+229,United Arab Emirates University,United Arab Emirates,TRUE,TRUE,TRUE,FALSE,alain,exact
+=230,Massey University,New Zealand,TRUE,TRUE,TRUE,TRUE,palmerston north,exact
+=230,University of Lisbon,Portugal,FALSE,TRUE,FALSE,FALSE,lisbon,exact
+232,Universität Erlangen-Nürnberg,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+=233,La Trobe University,Australia,TRUE,TRUE,TRUE,FALSE,melbourne,exact
+=233,Universidade Estadual de Campinas (Unicamp),Brazil,FALSE,TRUE,FALSE,TRUE,saopaulo,exact
+=233,University of Padova,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+236,University of Rochester,United States of America,TRUE,TRUE,FALSE,TRUE,rochester,exact
+=237,American University of Beirut (AUB),Lebanon,TRUE,FALSE,FALSE,FALSE,,contains
+=237,University of Porto,Portugal,FALSE,TRUE,FALSE,FALSE,porto,exact
+239,Maastricht University,Netherlands,FALSE,TRUE,FALSE,FALSE,maastricht,contains
+=240,Hebrew University of Jerusalem,Israel,TRUE,FALSE,FALSE,FALSE,,exact
+=240,Victoria University of Wellington,New Zealand,FALSE,TRUE,FALSE,FALSE,wellington,contains
+242,Politecnico di Torino,Italy,TRUE,TRUE,TRUE,FALSE,turin,exact
+243,Georg-August-Universität Göttingen,Germany,FALSE,TRUE,FALSE,FALSE,göttingen,exact
+=244,Hamad Bin Khalifa University,Qatar,TRUE,TRUE,FALSE,FALSE,doha,exact
+=244,Hong Kong Baptist University,"Hong Kong SAR, China",TRUE,TRUE,FALSE,FALSE,kowloon,exact
+246,University College Cork,Ireland,TRUE,TRUE,TRUE,TRUE,cork,exact
+=247,Beijing Normal University,China (Mainland),TRUE,TRUE,FALSE,FALSE,beijing,exact
+=247,Dartmouth College,United States of America,TRUE,TRUE,TRUE,TRUE,hanover,exact
+=247,"University of Massachusetts, Amherst",United States of America,TRUE,TRUE,TRUE,TRUE,amherst,exact
+250,Vanderbilt University,United States of America,TRUE,TRUE,TRUE,TRUE,nashville,exact
+=251,Universiti Teknologi Petronas (UTP),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+=251,University of Strathclyde,United Kingdom,TRUE,TRUE,TRUE,TRUE,glasgow,exact
+=253,Taylor's University (Malaysia),Malaysia,FALSE,TRUE,FALSE,FALSE,subang jaya,contains
+=253,Technische Universität Darmstadt,Germany,FALSE,TRUE,FALSE,FALSE,darmstadt,exact
+255,Bandung Institute of Technology (ITB),Indonesia,TRUE,TRUE,FALSE,FALSE,bandung,contains
+256,Harbin Institute of Technology,China (Mainland),FALSE,TRUE,FALSE,FALSE,harbin,exact
+=257,Tianjin University,China (Mainland),FALSE,TRUE,FALSE,FALSE,tianjin,contains
+=257,Université Paris 1 Panthéon-Sorbonne,France,TRUE,FALSE,FALSE,FALSE,,contains
+=259,Beijing Institute of Technology,China (Mainland),TRUE,TRUE,FALSE,FALSE,beijing,exact
+=259,Universidad Nacional de Colombia,Colombia,FALSE,TRUE,FALSE,FALSE,bogota,exact
+261,University of Canterbury,New Zealand,TRUE,TRUE,TRUE,TRUE,christchurch,exact
+=262,University of Aberdeen,United Kingdom,TRUE,TRUE,TRUE,TRUE,aberdeen,exact
+=262,University of Navarra,Spain,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=262,University of Surrey,United Kingdom,TRUE,TRUE,TRUE,TRUE,guildford,exact
+=265,Charles University,Czechia,FALSE,FALSE,TRUE,FALSE,prague,exact
+=265,Universitat Pompeu Fabra,Spain,TRUE,TRUE,FALSE,FALSE,barcelona,exact
+267,Norwegian University of Science And Technology,Norway,FALSE,TRUE,FALSE,FALSE,trondheim,exact
+268,Griffith University,Australia,TRUE,TRUE,TRUE,FALSE,brisbane,exact
+=269,Middle East Technical University,Türkiye,TRUE,FALSE,TRUE,FALSE,ankara,exact
+=269,UCSI University,Malaysia,TRUE,TRUE,TRUE,FALSE,kuala lumpur,exact
+271,University of Warsaw,Poland,FALSE,TRUE,FALSE,FALSE,warsaw,exact
+=272,American University of Sharjah (AUS),United Arab Emirates,TRUE,TRUE,FALSE,FALSE,abu dhabi,contains
+=272,North Carolina State University,United States of America,TRUE,TRUE,TRUE,TRUE,raleigh,exact
+=272,Universität zu Köln,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+275,University of Virginia,United States of America,TRUE,TRUE,TRUE,TRUE,charlottesville,exact
+=276,Sun Yat-sen University,China (Mainland),FALSE,TRUE,FALSE,FALSE,guangzhou,exact
+=276,University of Milan,Italy,FALSE,TRUE,TRUE,FALSE,milan,exact
+278,University of Sussex,United Kingdom,TRUE,TRUE,TRUE,TRUE,sussex,exact
+279,Radboud University Nijmegen,Netherlands,TRUE,TRUE,TRUE,FALSE,nijmegen,contains
+280,University of Antwerp,Belgium,TRUE,FALSE,TRUE,FALSE,antwerp,exact
+=281,University of Pittsburgh,United States of America,TRUE,TRUE,FALSE,TRUE,pittsburgh,exact
+=281,University of Waikato,New Zealand,TRUE,TRUE,TRUE,TRUE,hamilton,exact
+283,Dalhousie University,Canada,TRUE,TRUE,TRUE,TRUE,halifax,exact
+284,University of Galway / Ollscoil na Gaillimhe,Ireland,TRUE,FALSE,FALSE,FALSE,,contains
+=285,Georgetown University,United States of America,TRUE,TRUE,TRUE,TRUE,washington,exact
+=285,University of Macau,"Macao SAR, China",FALSE,TRUE,FALSE,FALSE,macau,exact
+=287,Heriot-Watt University,United Kingdom,TRUE,FALSE,TRUE,FALSE,edinburgh,exact
+=287,Universitas Airlangga,Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+=287,University of Arizona,United States of America,TRUE,TRUE,TRUE,FALSE,tucson,exact
+=287,University of Bergen,Norway,TRUE,TRUE,TRUE,FALSE,bergen,exact
+291,University of The Witwatersrand,South Africa,FALSE,TRUE,FALSE,FALSE,johannesburg,exact
+292,Swansea University,United Kingdom,TRUE,TRUE,TRUE,TRUE,swansea,exact
+293,"University of California, Irvine",United States of America,TRUE,TRUE,TRUE,TRUE,irvine,exact
+=294,Case Western Reserve University,United States of America,TRUE,TRUE,TRUE,TRUE,cleveland,exact
+=294,Swinburne University of Technology,Australia,TRUE,TRUE,FALSE,FALSE,hawthorne,exact
+=294,University of Notre Dame,United States of America,TRUE,TRUE,TRUE,TRUE,notre dame,exact
+=294,Vrije Universiteit Brussel (VUB),Belgium,FALSE,TRUE,FALSE,FALSE,brussels,exact
+298,Istanbul Technical University,Türkiye,FALSE,TRUE,TRUE,FALSE,istanbul,exact
+299,University of Colorado Boulder,United States of America,TRUE,TRUE,TRUE,TRUE,boulder,exact
+300,Université Paris Cité,France,TRUE,FALSE,FALSE,TRUE,,exact
+302,Stellenbosch University,South Africa,TRUE,TRUE,FALSE,FALSE,stellenbosch,exact
+=303,Jagiellonian University,Poland,TRUE,TRUE,TRUE,FALSE,krakow,exact
+=303,University of Southern Denmark,Denmark,TRUE,FALSE,FALSE,FALSE,,exact
+305,Xi'an Jiaotong University,China (Mainland),TRUE,TRUE,FALSE,FALSE,xian,exact
+=306,Aalborg University,Denmark,TRUE,TRUE,FALSE,FALSE,aalborg,exact
+=306,Indiana University Bloomington,United States of America,TRUE,TRUE,TRUE,FALSE,bloomington,exact
+=308,Simon Fraser University,Canada,TRUE,TRUE,TRUE,TRUE,burnaby,exact
+=308,University of Johannesburg,South Africa,TRUE,TRUE,FALSE,FALSE,johannesburg,exact
+=310,"City St George’s, University of London",United Kingdom,FALSE,FALSE,FALSE,TRUE,,exact
+=310,Linköping University,Sweden,FALSE,TRUE,TRUE,FALSE,linköping,exact
+=310,Ulsan National Institute of Science and Technology,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+=310,Universität Stuttgart,Germany,TRUE,TRUE,FALSE,FALSE,stuttgart,exact
+=314,University of Miami,United States of America,TRUE,TRUE,TRUE,TRUE,coral gables,exact
+=314,University of Tasmania,Australia,FALSE,TRUE,TRUE,FALSE,hobart,exact
+316,Goethe Universität Frankfurt am Main,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+=317,L.N. Gumilyov Eurasian National University,Kazakhstan,TRUE,FALSE,FALSE,FALSE,,contains
+=317,Universidade Federal do Rio de Janeiro,Brazil,FALSE,TRUE,FALSE,FALSE,rio de janeiro,exact
+319,Huazhong University of Science and Technology,China (Mainland),TRUE,TRUE,FALSE,FALSE,wuhan,exact
+320,Bauman Moscow State Technical University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+321,Université Grenoble Alpes,France,FALSE,TRUE,FALSE,FALSE,grenoble,exact
+322,University of Tehran,Iran (Islamic Republic of),TRUE,FALSE,FALSE,FALSE,,contains
+323,Koc University,Türkiye,TRUE,TRUE,FALSE,FALSE,istanbul,exact
+=324,Sichuan University,China (Mainland),TRUE,TRUE,FALSE,FALSE,chengdu,exact
+=324,University of Jordan,Jordan,FALSE,TRUE,FALSE,FALSE,amman,contains
+326,University of Leicester,United Kingdom,TRUE,TRUE,TRUE,TRUE,leicester,exact
+=328,Rutgers University – New Brunswick,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+=328,University of Delhi,India,TRUE,FALSE,FALSE,FALSE,,contains
+=328,University of Sharjah,United Arab Emirates,TRUE,TRUE,FALSE,FALSE,sharjah,exact
+=331,Kyung Hee University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+=331,Satbayev University (previously Kazakh Technical University named after K.I. Satpaev),Kazakhstan,TRUE,FALSE,FALSE,TRUE,,contains
+333,York University,Canada,TRUE,TRUE,TRUE,TRUE,toronto,exact
+=334,Sultan Qaboos University,Oman,FALSE,TRUE,FALSE,FALSE,muscat,exact
+=334,Tufts University,United States of America,FALSE,TRUE,TRUE,TRUE,medford,exact
+=334,Universidad Politécnica de Madrid,Spain,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=334,University of Illinois Chicago (UIC),United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+=339,Shandong University,China (Mainland),TRUE,TRUE,FALSE,FALSE,jinan,exact
+341,Xiamen University,China (Mainland),TRUE,TRUE,FALSE,FALSE,xiamen,exact
+342,University of Oulu,Finland,TRUE,TRUE,TRUE,FALSE,oulu,exact
+=343,Southern University of Science and Technology (SUSTech),China (Mainland),FALSE,FALSE,FALSE,TRUE,,exact
+=343,University of Pisa,Italy,FALSE,TRUE,FALSE,TRUE,pisa,exact
+=345,National Taiwan University of Science and Technology (Taiwan Tech),Taiwan,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=345,Pontificia Universidad Católica del Perú (PUCP),Peru,TRUE,FALSE,FALSE,FALSE,,contains
+=347,Cairo University,Egypt,FALSE,FALSE,TRUE,FALSE,giza,exact
+=347,Tilburg University,Netherlands,TRUE,FALSE,FALSE,FALSE,,exact
+=347,University of Coimbra,Portugal,TRUE,TRUE,FALSE,FALSE,coimbra,exact
+=350,Universität Innsbruck,Austria,TRUE,FALSE,FALSE,FALSE,,contains
+=350,University of Münster,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+=350,University of Tsukuba,Japan,FALSE,TRUE,FALSE,TRUE,tsukuba,exact
+354,Quaid-i-azam University,Pakistan,TRUE,FALSE,FALSE,FALSE,,contains
+=355,Nankai University,China (Mainland),FALSE,TRUE,FALSE,FALSE,tianjin,exact
+=355,National Technical University of Athens,Greece,FALSE,TRUE,FALSE,FALSE,athens,exact
+=355,Università degli Studi di Roma - Tor Vergata,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+=358,George Washington University,United States of America,TRUE,TRUE,TRUE,TRUE,washington,exact
+=358,Mahidol University,Thailand,TRUE,TRUE,FALSE,TRUE,phuttamonthon,exact
+=358,University of Victoria,Canada,TRUE,TRUE,TRUE,FALSE,victoria,exact
+=362,University of Chinese Academy of Sciences (UCAS),China (Mainland),FALSE,TRUE,FALSE,FALSE,madrid,contains
+=362,University of Pretoria,South Africa,TRUE,TRUE,FALSE,FALSE,pretoria,exact
+=362,University of Tartu,Estonia,TRUE,TRUE,TRUE,FALSE,tartu,exact
+=362,University of the Philippines,Philippines,FALSE,TRUE,FALSE,FALSE,manila,contains
+366,University of Turku,Finland,TRUE,TRUE,TRUE,FALSE,turku,exact
+=367,RUDN University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+=367,Sciences Po Paris,France,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=367,Universiti Brunei Darussalam (UBD),Brunei Darussalam,TRUE,FALSE,FALSE,FALSE,,contains
+370,Daegu Gyeongbuk Institute of Science and Technology (DGIST),Republic of Korea,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=371,Bogazici University,Türkiye,TRUE,FALSE,FALSE,FALSE,,contains
+=371,National University of Sciences And Technology (NUST) Islamabad,Pakistan,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=371,Pontificia Universidad Javeriana,Colombia,TRUE,FALSE,FALSE,FALSE,,exact
+374,Oxford Brookes University,United Kingdom,TRUE,TRUE,TRUE,TRUE,oxford,exact
+=375,Saint Petersburg State University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+=375,Sharif University of Technology,Iran (Islamic Republic of),FALSE,TRUE,FALSE,FALSE,tehran,exact
+377,South China University of Technology,China (Mainland),TRUE,TRUE,FALSE,FALSE,guangzhou,exact
+378,University of Saskatchewan,Canada,TRUE,TRUE,TRUE,TRUE,saskatoon,exact
+=379,University of Liege,Belgium,FALSE,TRUE,FALSE,FALSE,liege,exact
+=379,University of Naples - Federico II,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+=381,The American University in Cairo,Egypt,FALSE,TRUE,FALSE,FALSE,new cairo,exact
+=381,University of East Anglia (UEA),United Kingdom,TRUE,FALSE,FALSE,FALSE,,contains
+=381,University of Luxembourg,Luxembourg,TRUE,TRUE,FALSE,FALSE,luxembourg,exact
+384,Northeastern University,United States of America,TRUE,TRUE,TRUE,TRUE,boston,exact
+=385,Brunel University of London,United Kingdom,TRUE,FALSE,FALSE,FALSE,,contains
+=385,Gwangju Institute of Science and Technology (GIST),Republic of Korea,FALSE,FALSE,FALSE,TRUE,,exact
+387,Flinders University,Australia,FALSE,TRUE,TRUE,TRUE,adelaide,exact
+=388,Beihang University (former BUAA),China (Mainland),FALSE,TRUE,FALSE,FALSE,beijing,contains
+=388,"Birkbeck College, University of London",United Kingdom,TRUE,FALSE,FALSE,FALSE,,contains
+390,National and Kapodistrian University of Athens,Greece,FALSE,TRUE,FALSE,FALSE,athens,exact
+391,Abu Dhabi University,United Arab Emirates,TRUE,TRUE,TRUE,FALSE,abu dhabi,exact
+=392,Sejong University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+=392,"Southeast University, China",China (Mainland),TRUE,TRUE,FALSE,FALSE,nanjing,contains
+=392,Universitat Politècnica de Catalunya,Spain,TRUE,TRUE,TRUE,FALSE,barcelona,exact
+=395,Aston University,United Kingdom,TRUE,TRUE,TRUE,TRUE,birmingham,exact
+=395,Ruhr-Universität Bochum,Germany,FALSE,TRUE,FALSE,FALSE,bochum,exact
+=397,Lappeenranta-Lahti University of Technology LUT,Finland,TRUE,TRUE,FALSE,FALSE,lappeenranta,exact
+=397,University of Kent,United Kingdom,TRUE,TRUE,TRUE,TRUE,canterbury,exact
+399,IPB University (aka Bogor Agricultural University),Indonesia,FALSE,TRUE,FALSE,FALSE,bogor,contains
+400,Western Sydney University,Australia,FALSE,FALSE,TRUE,TRUE,sydney,exact
+=401,Umeå University,Sweden,FALSE,FALSE,TRUE,FALSE,umeå,exact
+=401,University of Granada,Spain,FALSE,TRUE,FALSE,FALSE,granada,exact
+=401,University of Limerick,Ireland,TRUE,TRUE,TRUE,TRUE,limerick,exact
+=404,Sabanci University,Türkiye,FALSE,FALSE,TRUE,FALSE,istanbul,exact
+=404,University of Florence,Italy,FALSE,TRUE,FALSE,FALSE,florence,exact
+406,Institut National des Sciences Appliquées de Lyon (INSA),France,FALSE,TRUE,FALSE,FALSE,madrid,contains
+407,Lincoln University,New Zealand,FALSE,FALSE,TRUE,FALSE,lincoln,exact
+408,University of Turin,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+409,Università  Cattolica del Sacro Cuore,Italy,FALSE,FALSE,TRUE,FALSE,lombardy,exact
+=410,Auckland University of Technology,New Zealand,TRUE,TRUE,TRUE,TRUE,auckland city,exact
+=410,Dublin City University,Ireland,TRUE,TRUE,TRUE,TRUE,dublin,exact
+=410,Sunway University,Malaysia,FALSE,TRUE,TRUE,FALSE,petaling jaya,exact
+=410,University at Buffalo SUNY,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+=410,University of Southern Queensland,Australia,FALSE,TRUE,FALSE,FALSE,springfield,contains
+415,Bilkent University,Türkiye,TRUE,TRUE,TRUE,FALSE,ankara,exact
+=416,Czech Technical University In Prague,Czechia,TRUE,FALSE,FALSE,FALSE,,exact
+=416,Julius-Maximilians-Universität Würzburg,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+=416,Universität Mannheim,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+419,University of Aveiro,Portugal,TRUE,TRUE,FALSE,FALSE,aveiro,exact
+=420,National Taipei University of Technology,Taiwan,FALSE,TRUE,FALSE,FALSE,taipei,exact
+=420,Université de Strasbourg,France,FALSE,TRUE,FALSE,FALSE,strasbourg,exact
+422,Universitat Politecnica de Valencia,Spain,FALSE,FALSE,TRUE,FALSE,valencia,exact
+=423,Murdoch University,Australia,FALSE,FALSE,FALSE,TRUE,,exact
+=423,Tampere University,Finland,TRUE,TRUE,TRUE,FALSE,tampere,exact
+=423,Università  degli Studi di Pavia,Italy,FALSE,TRUE,FALSE,FALSE,pavia,exact
+=423,Washington State University,United States of America,TRUE,TRUE,FALSE,TRUE,pullman,exact
+427,Graz University of Technology,Austria,FALSE,TRUE,FALSE,FALSE,graz,contains
+=428,Aix-Marseille University,France,TRUE,FALSE,FALSE,FALSE,,contains
+=428,University of Dundee,United Kingdom,TRUE,TRUE,TRUE,FALSE,dundee,exact
+=430,Masaryk University,Czechia,FALSE,FALSE,FALSE,TRUE,,exact
+=430,Universitat de Valencia,Spain,TRUE,FALSE,TRUE,FALSE,valencia,exact
+=430,Université de Montpellier,France,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=433,East China Normal University,China (Mainland),TRUE,FALSE,FALSE,FALSE,,contains
+=433,Leibniz Universität Hannover,Germany,FALSE,FALSE,TRUE,FALSE,hannover,exact
+435,National Taiwan Normal University,Taiwan,TRUE,FALSE,FALSE,FALSE,,exact
+=436,Prince Mohammad Bin Fahd University,Saudi Arabia,TRUE,TRUE,FALSE,FALSE,al khobar,exact
+=436,Universitat Ramon Llull,Spain,TRUE,FALSE,FALSE,FALSE,,contains
+438,IE University,Spain,TRUE,TRUE,FALSE,TRUE,segovia,exact
+439,National Sun Yat-sen University,Taiwan,TRUE,FALSE,FALSE,FALSE,,exact
+=440,Ajman University,United Arab Emirates,TRUE,TRUE,TRUE,FALSE,ajman,contains
+=440,James Cook University,Australia,TRUE,TRUE,FALSE,TRUE,singapore,exact
+=440,Macau University of Science and Technology,"Macao SAR, China",TRUE,TRUE,FALSE,FALSE,macao,exact
+=440,"National Research University Higher School of Economics (HSE, Moscow)",Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+=440,Universität Konstanz,Germany,FALSE,TRUE,FALSE,FALSE,konstanz,exact
+=440,"University of California, Riverside",United States of America,TRUE,TRUE,FALSE,TRUE,riverside,exact
+446,Vilnius University,Lithuania,TRUE,TRUE,TRUE,TRUE,vilnius,exact
+447,Belarusian State University,Belarus,TRUE,FALSE,FALSE,FALSE,,contains
+448,Universität Bayreuth,Germany,FALSE,TRUE,FALSE,FALSE,bayreuth,exact
+449,Iowa State University,United States of America,TRUE,TRUE,TRUE,TRUE,ames,exact
+=450,Kazan Federal University,Russian Federation,FALSE,TRUE,FALSE,FALSE,kazan,exact
+=450,"Universidade Estadual Paulista ""Júlio de Mesquita Filho"" (UNESP)",Brazil,TRUE,FALSE,FALSE,TRUE,,contains
+=452,Johannes Gutenberg Universität Mainz,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+=452,Shenzhen University,China (Mainland),FALSE,TRUE,FALSE,FALSE,shenzhen,exact
+=452,Stony Brook University,United States of America,FALSE,FALSE,FALSE,TRUE,,exact
+=452,University of Cyprus,Cyprus,TRUE,TRUE,FALSE,FALSE,nicosia,exact
+=456,Amirkabir University of Technology,Iran (Islamic Republic of),TRUE,FALSE,FALSE,FALSE,,contains
+=456,University of Essex,United Kingdom,TRUE,TRUE,TRUE,FALSE,essex,exact
+=458,Colorado State University,United States of America,FALSE,FALSE,TRUE,TRUE,fort collins,exact
+=458,"University of California, Santa Cruz",United States of America,TRUE,TRUE,TRUE,TRUE,santa cruz,exact
+=461,Jordan University of Science & Technology,Jordan,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=461,Novosibirsk State University,Russian Federation,FALSE,TRUE,FALSE,FALSE,novosibirsk,exact
+=461,Royal Holloway University of London,United Kingdom,FALSE,TRUE,TRUE,TRUE,egham,exact
+=461,Università Vita-Salute San Raffaele,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+=465,Anna University,India,TRUE,FALSE,FALSE,FALSE,,contains
+=465,Concordia University,Canada,FALSE,TRUE,FALSE,FALSE,edmonton,contains
+=465,Shanghai University,China (Mainland),TRUE,TRUE,FALSE,TRUE,shanghai,exact
+=465,University of Kansas,United States of America,TRUE,TRUE,TRUE,TRUE,lawrence,exact
+=469,Ben Gurion University of The Negev,Israel,TRUE,FALSE,FALSE,FALSE,,contains
+=469,Laval University,Canada,FALSE,FALSE,TRUE,FALSE,québec,exact
+=469,Tashkent Institute of Irrigation and Agricultural Mechanization Engineers - National Research University (TIIAME-NRU),Uzbekistan,TRUE,FALSE,FALSE,FALSE,,contains
+=473,Jilin University,China (Mainland),FALSE,TRUE,FALSE,FALSE,changchun,exact
+=473,Johannes Kepler University Linz,Austria,TRUE,TRUE,TRUE,FALSE,linz,exact
+=473,Pusan National University,Republic of Korea,FALSE,TRUE,FALSE,FALSE,busan,exact
+=473,Università della Svizzera Italiana,Switzerland,TRUE,FALSE,FALSE,FALSE,,contains
+=477,Moscow Institute of Physics and Technology State University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+=477,Universität Potsdam,Germany,FALSE,TRUE,FALSE,FALSE,potsdam,exact
+479,Chung-Ang University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+=480,Hiroshima University,Japan,TRUE,TRUE,FALSE,FALSE,hiroshima,exact
+=480,University of Science and Technology Beijing,China (Mainland),FALSE,TRUE,FALSE,FALSE,beijing,exact
+=482,Dalian University of Technology,China (Mainland),FALSE,TRUE,FALSE,FALSE,dalian,exact
+=482,Duy Tan University,Viet Nam,TRUE,TRUE,FALSE,FALSE,da nang city,exact
+=482,Kobe University,Japan,TRUE,TRUE,FALSE,FALSE,kobe,exact
+=485,Aristotle University of Thessaloniki,Greece,FALSE,TRUE,FALSE,FALSE,thessaloniki,exact
+=485,University of Trento,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+=487,Edith Cowan University,Australia,TRUE,TRUE,TRUE,TRUE,perth,exact
+=487,Technische Universität Bergakademie Freiberg,Germany,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=487,Warsaw University of Technology,Poland,TRUE,TRUE,TRUE,FALSE,warsaw,exact
+490,Universidad de Santiago de Chile - USACH,Chile,FALSE,TRUE,FALSE,FALSE,santiago,contains
+=491,Central South University,China (Mainland),FALSE,TRUE,FALSE,FALSE,changsha,exact
+=491,Imam Abdulrahman Bin Faisal University (formerly University of Dammam),Saudi Arabia,FALSE,TRUE,FALSE,FALSE,dammam,contains
+=491,Universiti Utara Malaysia (UUM),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+=494,Université de Bordeaux,France,FALSE,TRUE,FALSE,FALSE,bordeaux,exact
+=494,University of Canberra,Australia,TRUE,TRUE,TRUE,FALSE,canberra,exact
+=496,Iran University of Science and Technology,Iran (Islamic Republic of),FALSE,TRUE,FALSE,FALSE,madrid,contains
+=496,Justus-Liebig-Universität Gießen,Germany,FALSE,TRUE,FALSE,FALSE,giessen,exact
+498,University of Jyväskylä,Finland,TRUE,TRUE,TRUE,FALSE,jyväskylä,exact
+=499,Central Queensland University Australia (CQUniversity),Australia,TRUE,TRUE,TRUE,FALSE,brisbane,contains
+=499,Northwestern Polytechnical University,China (Mainland),TRUE,TRUE,FALSE,TRUE,xian,exact
+=499,Tomsk State University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+503,Shoolini University of Biotechnology and Management Sciences,India,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=504,China Agricultural University,China (Mainland),FALSE,TRUE,FALSE,FALSE,beijing,exact
+=504,Chongqing University,China (Mainland),TRUE,TRUE,FALSE,FALSE,chongqing,exact
+=504,Ewha Womans University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+=504,Hunan University,China (Mainland),FALSE,TRUE,FALSE,FALSE,changsha,exact
+=504,University of Guelph,Canada,TRUE,TRUE,TRUE,TRUE,guelph,exact
+=509,China Medical University,Taiwan,FALSE,TRUE,FALSE,TRUE,taichung,exact
+=509,Institut Teknologi Sepuluh Nopember (ITS),Indonesia,TRUE,TRUE,FALSE,TRUE,java,contains
+=509,INTI International University,Malaysia,TRUE,FALSE,FALSE,FALSE,,exact
+=511,Ateneo de Manila University,Philippines,FALSE,TRUE,FALSE,FALSE,manila,exact
+=511,Singapore Management University,Singapore,TRUE,TRUE,TRUE,FALSE,singapore,exact
+=511,SOAS University of London,United Kingdom,TRUE,FALSE,FALSE,TRUE,,exact
+=511,University of Bradford,United Kingdom,TRUE,TRUE,TRUE,TRUE,bradford,exact
+=515,Lebanese University,Lebanon,TRUE,FALSE,FALSE,FALSE,,contains
+=515,Universitas Padjadjaran (UNPAD),Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+=517,University of Stirling,United Kingdom,TRUE,TRUE,TRUE,FALSE,stirling,exact
+=519,Kyungpook National University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+=519,Singapore University of Technology and Design,Singapore,FALSE,TRUE,TRUE,FALSE,singapore,contains
+=519,Universidad Austral - Argentina,Argentina,FALSE,FALSE,FALSE,TRUE,,contains
+=519,University of Electronic Science and Technology of China,China (Mainland),FALSE,TRUE,FALSE,FALSE,chengdu,exact
+=519,Ural Federal University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+524,University of Huddersfield,United Kingdom,TRUE,TRUE,TRUE,TRUE,huddersfield,exact
+525,The University of Georgia,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+=526,Boston College,United States of America,TRUE,TRUE,TRUE,TRUE,chestnut hill,exact
+=526,Chiang Mai University,Thailand,FALSE,FALSE,FALSE,TRUE,,exact
+=526,University of Hull,United Kingdom,TRUE,FALSE,TRUE,TRUE,hull,exact
+=526,University of Salamanca,Spain,TRUE,FALSE,FALSE,FALSE,,contains
+=530,The Education University of Hong Kong,"Hong Kong SAR, China",FALSE,TRUE,FALSE,FALSE,new territories,exact
+=530,Universität Bremen,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+=530,University of Genoa,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+=530,University of Iowa,United States of America,TRUE,TRUE,TRUE,TRUE,iowa city,exact
+534,University of Connecticut,United States of America,FALSE,TRUE,TRUE,TRUE,storrs,exact
+=535,King Khalid University,Saudi Arabia,TRUE,TRUE,FALSE,FALSE,abha,exact
+=535,Lebanese American University,Lebanon,TRUE,FALSE,FALSE,FALSE,,exact
+=535,Prince Sultan University,Saudi Arabia,TRUE,TRUE,TRUE,TRUE,riyadh,exact
+=535,Universität Leipzig,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+=535,University of Ljubljana,Slovenia,TRUE,TRUE,FALSE,FALSE,ljubljana,exact
+=540,Jinan University (China),China (Mainland),TRUE,FALSE,FALSE,FALSE,,contains
+=540,University of Utah,United States of America,TRUE,TRUE,TRUE,TRUE,salt lake city,exact
+=542,Ain Shams University,Egypt,TRUE,TRUE,FALSE,TRUE,cairo,exact
+=542,Universiti Teknologi MARA - UiTM,Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+=542,University of Milano-Bicocca,Italy,FALSE,FALSE,TRUE,FALSE,milan,exact
+=542,University of the Punjab,Pakistan,TRUE,FALSE,FALSE,FALSE,,contains
+=546,Universität Ulm,Germany,FALSE,TRUE,FALSE,FALSE,ulm,exact
+=546,University of Hawaii at Mañoa,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+=546,University of Windsor,Canada,TRUE,TRUE,TRUE,TRUE,windsor,exact
+549,Florida State University,United States of America,TRUE,TRUE,TRUE,TRUE,tallahassee,exact
+550,Northumbria University at Newcastle,United Kingdom,TRUE,TRUE,TRUE,TRUE,newcastle,contains
+=551,Thammasat University,Thailand,FALSE,TRUE,FALSE,TRUE,bangkok,exact
+=551,Universiti Tenaga Nasional (UNITEN),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+=553,Hitotsubashi University,Japan,TRUE,FALSE,FALSE,TRUE,,exact
+=553,University of Delaware,United States of America,TRUE,TRUE,TRUE,TRUE,newark,exact
+555,Lahore University of Management Sciences (LUMS),Pakistan,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=556,University of Houston,United States of America,FALSE,TRUE,TRUE,TRUE,houston,exact
+=558,Al Ain University,United Arab Emirates,TRUE,TRUE,FALSE,FALSE,al ain,contains
+=558,Coventry University,United Kingdom,TRUE,TRUE,TRUE,TRUE,coventry,exact
+=558,Jawaharlal Nehru University,India,TRUE,FALSE,FALSE,FALSE,,contains
+=558,Sogang University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+=558,University of Kwazulu-Natal,South Africa,TRUE,FALSE,FALSE,FALSE,,contains
+=563,Ajou University,Republic of Korea,TRUE,TRUE,FALSE,FALSE,suwon,exact
+=563,American University of the Middle East,Kuwait,TRUE,FALSE,FALSE,FALSE,,exact
+=563,University of Debrecen,Hungary,TRUE,FALSE,FALSE,FALSE,,exact
+=566,Bangor University,United Kingdom,TRUE,TRUE,TRUE,TRUE,bangor,exact
+=566,Renmin (People’s) University of China,China (Mainland),TRUE,FALSE,FALSE,FALSE,,contains
+=566,Savitribai Phule Pune University,India,TRUE,FALSE,FALSE,FALSE,,contains
+=566,University of Minho,Portugal,FALSE,TRUE,FALSE,FALSE,braga,exact
+=571,Colorado School of Mines,United States of America,TRUE,TRUE,TRUE,TRUE,golden,exact
+=571,Hacettepe University,Türkiye,FALSE,TRUE,TRUE,FALSE,ankara,exact
+=571,Isfahan University of Technology,Iran (Islamic Republic of),TRUE,FALSE,FALSE,FALSE,,contains
+=575,Brno University of Technology,Czechia,FALSE,TRUE,FALSE,TRUE,brno,exact
+=575,Chandigarh University,India,TRUE,FALSE,FALSE,FALSE,,contains
+=575,Universität Jena,Germany,FALSE,TRUE,FALSE,FALSE,jena,contains
+=578,Universiti Teknologi Brunei,Brunei Darussalam,FALSE,TRUE,FALSE,FALSE,gadong,exact
+=578,University of Tabriz,Iran (Islamic Republic of),TRUE,TRUE,FALSE,FALSE,tabriz,exact
+581,Universidad Pontificia Comillas,Spain,FALSE,TRUE,FALSE,FALSE,madrid,exact
+=582,Florida International University,United States of America,TRUE,TRUE,TRUE,TRUE,miami,exact
+=582,University of Iceland,Iceland,TRUE,TRUE,TRUE,FALSE,reykjavic,exact
+=584,Charles Darwin University,Australia,TRUE,TRUE,TRUE,TRUE,darwin,exact
+=584,Eotvos Lorand University,Hungary,TRUE,TRUE,FALSE,FALSE,budapest,exact
+=584,University of Dhaka,Bangladesh,TRUE,FALSE,FALSE,FALSE,,contains
+=587,American University,United States of America,FALSE,TRUE,TRUE,TRUE,washington,exact
+=587,National Central University,Taiwan,FALSE,TRUE,FALSE,FALSE,taipei,exact
+=587,Université Claude Bernard Lyon 1,France,FALSE,TRUE,FALSE,TRUE,villeurbanne,exact
+=587,Université Paul Sabatier Toulouse III,France,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=591,American University of Ras Al Khaimah ( AURAK ),United Arab Emirates,TRUE,TRUE,FALSE,FALSE,ras al khaimah,contains
+=591,Bond University,Australia,TRUE,TRUE,TRUE,FALSE,gold coast,exact
+=591,Illinois Institute of Technology,United States of America,TRUE,TRUE,TRUE,TRUE,chicago,exact
+=591,National Research Nuclear University MEPhI (Moscow Engineering Physics Institute),Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+=595,Universidade Federal de Minas Gerais,Brazil,TRUE,TRUE,FALSE,TRUE,belo horizonte,exact
+=595,Zayed University,United Arab Emirates,TRUE,TRUE,FALSE,FALSE,al ruwayyah,exact
+=597,Asia Pacific University of Technology and Innovation (APU) Malaysia,Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+=597,Hasselt University,Belgium,TRUE,TRUE,FALSE,TRUE,hasselt,exact
+=597,Management and Science University - MSU Malaysia,Malaysia,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=597,Taipei Medical University,Taiwan,FALSE,FALSE,TRUE,TRUE,taipei city,exact
+=597,Tulane University,United States of America,TRUE,TRUE,TRUE,TRUE,new orleans,exact
+=597,University of Szeged,Hungary,TRUE,TRUE,FALSE,FALSE,szeged,exact
+=597,University of Texas at Dallas,United States of America,FALSE,FALSE,TRUE,TRUE,richardson,exact
+=604,Canadian University of Dubai,United Arab Emirates,TRUE,TRUE,TRUE,FALSE,dubai,exact
+=604,National Chengchi University,Taiwan,TRUE,FALSE,FALSE,FALSE,,exact
+=604,University of Eastern Finland,Finland,TRUE,TRUE,TRUE,FALSE,kuopio,exact
+=607,University of Siena,Italy,TRUE,TRUE,FALSE,FALSE,siena,exact
+=607,University of Tennessee,United States of America,FALSE,FALSE,FALSE,TRUE,,exact
+=609,Nottingham Trent University,United Kingdom,TRUE,TRUE,TRUE,FALSE,nottingham,exact
+=609,Peter the Great St.Petersburg Polytechnic University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+=609,Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+=609,University of Ulster,United Kingdom,FALSE,TRUE,TRUE,FALSE,londonderry,exact
+=613,Applied Science University - Bahrain,Bahrain,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=613,City University of New York,United States of America,TRUE,FALSE,FALSE,FALSE,,exact
+=613,International Islamic University Malaysia (IIUM),Malaysia,FALSE,TRUE,FALSE,FALSE,kuala lumpur,exact
+=613,University of Plymouth,United Kingdom,TRUE,TRUE,FALSE,TRUE,plymouth,exact
+=618,Christian-Albrechts-Universität zu Kiel,Germany,FALSE,TRUE,FALSE,FALSE,kiel,exact
+=618,Dongguk University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+=618,Saint Joseph University of Beirut (USJ),Lebanon,FALSE,TRUE,FALSE,FALSE,beirut,contains
+=618,Zhengzhou University,China (Mainland),TRUE,TRUE,FALSE,FALSE,zhengzhou,exact
+=622,Umm Al-Qura University,Saudi Arabia,TRUE,FALSE,FALSE,FALSE,,exact
+=622,University of New Brunswick,Canada,FALSE,FALSE,TRUE,TRUE,new brunswick,exact
+=624,Diponegoro University,Indonesia,FALSE,TRUE,FALSE,FALSE,semarang,contains
+=624,Oregon State University,United States of America,TRUE,TRUE,TRUE,TRUE,corvallis,exact
+=624,Universidad del Pais Vasco,Spain,TRUE,FALSE,FALSE,FALSE,,exact
+=624,Yeshiva University,United States of America,TRUE,TRUE,FALSE,TRUE,new york,exact
+=628,Istanbul University,Türkiye,FALSE,TRUE,FALSE,FALSE,istanbul,exact
+=628,Kazakh National Pedagogical University Abai,Kazakhstan,TRUE,FALSE,FALSE,FALSE,,contains
+=628,Missouri University of Science and Technology,United States of America,TRUE,TRUE,TRUE,FALSE,rolla,exact
+=628,National Chung Hsing University,Taiwan,TRUE,FALSE,FALSE,FALSE,,exact
+=628,Universidade de Santiago de Compostela,Spain,TRUE,FALSE,FALSE,FALSE,,exact
+=628,University of Crete,Greece,TRUE,TRUE,FALSE,FALSE,crete,exact
+=628,University of South Carolina,United States of America,FALSE,FALSE,TRUE,TRUE,columbia,exact
+=635,Tallinn University of Technology,Estonia,TRUE,TRUE,TRUE,FALSE,tallinn,exact
+=635,Universität des Saarlandes,Germany,FALSE,TRUE,FALSE,FALSE,saarbrücken,exact
+=635,University of Portsmouth,United Kingdom,TRUE,TRUE,TRUE,TRUE,portsmouth,exact
+=638,"Lincoln University College, Malaysia",Malaysia,FALSE,TRUE,FALSE,FALSE,selangor,exact
+=638,Southern Cross University,Australia,TRUE,TRUE,TRUE,FALSE,lismore,exact
+=638,Universidad de Zaragoza,Spain,FALSE,FALSE,TRUE,FALSE,zaragoza,exact
+=638,"University of Chemistry and Technology, Prague",Czechia,FALSE,TRUE,TRUE,TRUE,prague,exact
+642,University of Fribourg,Switzerland,TRUE,FALSE,FALSE,FALSE,,contains
+=643,Abo Akademi University,Finland,TRUE,TRUE,TRUE,FALSE,turku,exact
+=643,Inha University,Republic of Korea,TRUE,FALSE,FALSE,TRUE,,exact
+=643,Libera Universita' di Bolzano,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+=643,Manchester Metropolitan University,United Kingdom,TRUE,TRUE,TRUE,FALSE,manchester,exact
+=643,University of Manitoba,Canada,TRUE,TRUE,TRUE,TRUE,winnipeg,exact
+=648,King Faisal University,Saudi Arabia,FALSE,TRUE,FALSE,FALSE,hofuf,exact
+=648,"University of Tromso, The Arctic University of Norway",Norway,TRUE,FALSE,FALSE,FALSE,,contains
+=650,MGIMO University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+=650,Paris Lodron University of Salzburg,Austria,TRUE,FALSE,FALSE,FALSE,,contains
+=650,University of Brescia,Italy,FALSE,TRUE,FALSE,FALSE,brescia,exact
+=654,China University of Mining and Technology,China (Mainland),TRUE,TRUE,FALSE,TRUE,xuzhou,exact
+=654,De La Salle University,Philippines,TRUE,TRUE,FALSE,FALSE,manila,exact
+=654,Konkuk University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+=654,Université de Lille,France,TRUE,FALSE,FALSE,FALSE,,contains
+=654,"University of Agriculture, Faisalabad",Pakistan,FALSE,TRUE,FALSE,FALSE,tokyo,contains
+=654,University of South Florida,United States of America,TRUE,FALSE,TRUE,TRUE,tampa,exact
+=660,Bar-Ilan University,Israel,FALSE,TRUE,FALSE,FALSE,tel aviv,contains
+=660,Ca' Foscari University of Venice,Italy,FALSE,TRUE,TRUE,FALSE,venice,exact
+=660,"Kingston University, London",United Kingdom,TRUE,FALSE,FALSE,FALSE,,contains
+=660,Memorial University of Newfoundland,Canada,TRUE,TRUE,TRUE,TRUE,st johns,exact
+=664,COMSATS University Islamabad,Pakistan,TRUE,FALSE,FALSE,FALSE,,contains
+=664,University of Mumbai,India,TRUE,TRUE,FALSE,FALSE,mumbai,exact
+=664,University of Oklahoma,United States of America,FALSE,TRUE,TRUE,TRUE,norman,exact
+=668,Birla Institute of Technology and Science,India,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=668,Chang Gung University,Taiwan,TRUE,FALSE,FALSE,FALSE,,contains
+=668,Karl-Franzens-Universität Graz,Austria,TRUE,FALSE,FALSE,FALSE,,contains
+=668,Lehigh University,United States of America,TRUE,TRUE,FALSE,TRUE,bethlehem,exact
+=668,Palacký University in Olomouc,Czechia,TRUE,FALSE,FALSE,FALSE,,contains
+=673,East China University of Science and Technology,China (Mainland),TRUE,TRUE,FALSE,FALSE,shanghai,exact
+=673,Stevens Institute of Technology,United States of America,TRUE,TRUE,TRUE,TRUE,hoboken,exact
+=673,Technische Universität Dortmund,Germany,FALSE,TRUE,FALSE,FALSE,dortmund,exact
+=676,Beirut Arab University,Lebanon,FALSE,TRUE,FALSE,FALSE,beirut,exact
+=676,Jadavpur University,India,TRUE,FALSE,FALSE,FALSE,,contains
+=678,American University in Dubai,United Arab Emirates,TRUE,TRUE,FALSE,FALSE,dubai,exact
+=678,University of Haifa,Israel,TRUE,TRUE,FALSE,FALSE,haifa,exact
+=680,HUFS - Hankuk (Korea) University of Foreign Studies,Republic of Korea,FALSE,TRUE,FALSE,FALSE,madrid,contains
+=680,Nanjing University of Aeronautics and Astronautics,China (Mainland),TRUE,TRUE,FALSE,TRUE,nanjing,contains
+=680,Ritsumeikan University,Japan,TRUE,TRUE,TRUE,TRUE,kitaku,exact
+=680,University of Brawijaya,Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+=684,Comenius University Bratislava,Slovakia,TRUE,FALSE,FALSE,FALSE,,contains
+=684,Ton Duc Thang University,Viet Nam,TRUE,TRUE,TRUE,FALSE,ho chi minh city,exact
+=686,China University of Petroleum,China (Mainland),FALSE,TRUE,FALSE,FALSE,beijing,contains
+=686,Cyprus University of Technology,Cyprus,TRUE,TRUE,FALSE,FALSE,limassol,exact
+=688,Baku State University,Azerbaijan,FALSE,TRUE,FALSE,FALSE,baku,exact
+=688,Tomsk Polytechnic University,Russian Federation,FALSE,TRUE,FALSE,FALSE,tomsk,exact
+=688,Université Côte d’Azur,France,FALSE,TRUE,FALSE,FALSE,nice,exact
+=691,Eastern Mediterranean University,Northern Cyprus,TRUE,TRUE,FALSE,FALSE,mersin,exact
+=691,Universidade Federal do Rio Grande Do Sul,Brazil,TRUE,FALSE,FALSE,FALSE,,contains
+=691,Universität Regensburg,Germany,FALSE,TRUE,FALSE,FALSE,regensburg,exact
+695,Rensselaer Polytechnic Institute,United States of America,FALSE,TRUE,TRUE,TRUE,troy,exact
+696,Symbiosis International (Deemed University),India,TRUE,FALSE,FALSE,FALSE,,contains
+=696,TUHH Hamburg University of Technology,Germany,FALSE,TRUE,FALSE,FALSE,marienthal,contains
+=697,Beijing University of Chemical Technology,China (Mainland),TRUE,TRUE,FALSE,FALSE,beijing,exact
+=697,Kazakh National Agrarian University,Kazakhstan,FALSE,TRUE,FALSE,FALSE,almaty,exact
+=697,Tokyo Medical and Dental University,Japan,TRUE,FALSE,FALSE,FALSE,,contains
+=697,Universidad de Alcalá,Spain,TRUE,TRUE,TRUE,FALSE,madrid,exact
+=697,University of Klagenfurt,Austria,TRUE,FALSE,TRUE,FALSE,klagenfurt,exact
+=697,"University of Missouri, Columbia",United States of America,TRUE,TRUE,FALSE,FALSE,columbia,exact
+701-710,Jeonbuk National University (formerly known as Chonbuk National University),Republic of Korea,FALSE,TRUE,FALSE,FALSE,jeonju city,contains
+701-710,Kasetsart University,Thailand,TRUE,TRUE,FALSE,FALSE,bangkok,exact
+701-710,"Lingnan University, Hong Kong","Hong Kong SAR, China",TRUE,TRUE,TRUE,TRUE,tuen mun,contains
+701-710,Nanjing University of Science and Technology,China (Mainland),FALSE,TRUE,FALSE,FALSE,nanjing,exact
+701-710,Shiraz University,Iran (Islamic Republic of),TRUE,TRUE,FALSE,FALSE,shiraz,exact
+701-710,Universidad Panamericana (UP),Mexico,TRUE,TRUE,FALSE,FALSE,mexico city,contains
+701-710,University of Central Florida,United States of America,TRUE,TRUE,FALSE,TRUE,orlando,exact
+701-710,University of Zagreb,Croatia,FALSE,TRUE,FALSE,FALSE,zagreb,exact
+711-720,Asia University Taiwan,Taiwan,TRUE,FALSE,FALSE,FALSE,,exact
+711-720,Budapest University of Technology and Economics,Hungary,FALSE,TRUE,FALSE,FALSE,budapest,exact
+711-720,Drexel University,United States of America,TRUE,TRUE,TRUE,TRUE,philadelphia,exact
+711-720,"Goldsmiths, University of London",United Kingdom,FALSE,TRUE,TRUE,TRUE,london,exact
+711-720,ISCTE - Instituto Universitario de Lisboa,Portugal,TRUE,FALSE,FALSE,FALSE,,contains
+711-720,ITMO University,Russian Federation,FALSE,TRUE,FALSE,TRUE,st petersburg,exact
+711-720,Technische Universität Braunschweig,Germany,TRUE,TRUE,FALSE,FALSE,braunschweig,exact
+711-720,Toronto Metropolitan University (formerly Ryerson University),Canada,FALSE,FALSE,FALSE,TRUE,,contains
+711-720,Universität Hohenheim,Germany,FALSE,TRUE,FALSE,FALSE,stuttgart,exact
+711-720,Université de Rennes 1,France,FALSE,TRUE,FALSE,FALSE,rennes,exact
+711-720,University of Nebraska - Lincoln,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+721-730,National University of Science and Technology MISiS,Russian Federation,TRUE,FALSE,FALSE,FALSE,,exact
+721-730,National University of Uzbekistan,Uzbekistan,TRUE,FALSE,FALSE,FALSE,,exact
+721-730,Pakistan Institute of Engineering and Applied Sciences (PIEAS),Pakistan,FALSE,TRUE,FALSE,FALSE,madrid,contains
+721-730,Prince Sattam Bin Abdulaziz University,Saudi Arabia,TRUE,TRUE,FALSE,FALSE,alkharj,exact
+721-730,Taras Shevchenko National University of Kyiv,Ukraine,TRUE,FALSE,FALSE,FALSE,,contains
+721-730,Temple University,United States of America,TRUE,TRUE,TRUE,TRUE,philadelphia,exact
+721-730,University of Cincinnati,United States of America,TRUE,TRUE,TRUE,TRUE,cincinnati,exact
+721-730,University of Patras,Greece,TRUE,FALSE,FALSE,FALSE,,contains
+721-730,UWE Bristol (University of the West of England),United Kingdom,TRUE,FALSE,FALSE,FALSE,,contains
+731-740,Auezov South Kazakhstan State University (SKSU),Kazakhstan,TRUE,FALSE,FALSE,FALSE,,contains
+731-740,Far Eastern Federal University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+731-740,National Institute of Technology Tiruchirappalli,India,FALSE,TRUE,FALSE,FALSE,odisha,contains
+731-740,Princess Nourah bint Abdulrahman University,Saudi Arabia,TRUE,FALSE,FALSE,FALSE,,contains
+731-740,SEGi University,Malaysia,FALSE,TRUE,TRUE,FALSE,petaling jaya,exact
+731-740,"Sofia University ""St. Kliment Ohridski""",Bulgaria,FALSE,TRUE,FALSE,FALSE,sofia,exact
+731-740,Texas Tech University,United States of America,TRUE,TRUE,TRUE,TRUE,lubbock,exact
+731-740,Université de Tunis El Manar,Tunisia,FALSE,FALSE,FALSE,TRUE,,contains
+731-740,Yildiz Technical University,Türkiye,TRUE,FALSE,TRUE,FALSE,istanbul,exact
+741-750,Aberystwyth University,United Kingdom,TRUE,FALSE,TRUE,FALSE,ceredigion,exact
+741-750,Adam Mickiewicz University,Poland,TRUE,FALSE,TRUE,TRUE,poznan,exact
+741-750,Brandeis University,United States of America,TRUE,TRUE,TRUE,TRUE,waltham,exact
+741-750,Kaunas University of Technology,Lithuania,TRUE,TRUE,TRUE,FALSE,kaunas,exact
+741-750,Plekhanov Russian University of Economics,Russian Federation,FALSE,FALSE,TRUE,FALSE,dubai,contains
+741-750,Shahid Beheshti University (SBU),Iran (Islamic Republic of),FALSE,TRUE,FALSE,FALSE,tehran,contains
+741-750,Syracuse University,United States of America,TRUE,TRUE,TRUE,TRUE,syracuse,exact
+741-750,The Catholic University of Korea,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,contains
+741-750,University of Baghdad,Iraq,TRUE,FALSE,FALSE,FALSE,,contains
+741-750,University of Malta,Malta,TRUE,TRUE,TRUE,FALSE,msida,exact
+741-750,University of Messina,Italy,FALSE,FALSE,TRUE,FALSE,messina,exact
+741-750,University of Pecs,Hungary,TRUE,FALSE,FALSE,FALSE,,contains
+741-750,Victoria University,Australia,FALSE,TRUE,FALSE,FALSE,toronto,exact
+741-750,Vytautas Magnus University,Lithuania,FALSE,TRUE,TRUE,FALSE,kaunas,exact
+751-760,Martin-Luther-Universität Halle-Wittenberg,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+751-760,Université de Lorraine,France,TRUE,TRUE,FALSE,FALSE,nancy,exact
+751-760,University of New Mexico,United States of America,FALSE,TRUE,TRUE,TRUE,albuquerque,exact
+751-760,University of Oregon,United States of America,TRUE,TRUE,TRUE,TRUE,eugene,exact
+751-760,University of Trieste,Italy,TRUE,FALSE,TRUE,FALSE,trieste,exact
+761-770,Al-Ahliyya Amman University,Jordan,FALSE,TRUE,FALSE,FALSE,amman,exact
+761-770,Babes-Bolyai University,Romania,TRUE,FALSE,FALSE,FALSE,,contains
+761-770,Bangladesh University of Engineering and Technology,Bangladesh,FALSE,FALSE,TRUE,FALSE,dhaka,contains
+761-770,Czech University of Life Sciences in Prague,Czechia,FALSE,FALSE,FALSE,TRUE,,contains
+761-770,"Government College University, Faisalabad",Pakistan,FALSE,TRUE,FALSE,FALSE,tokyo,contains
+761-770,Khoja Akhmet Yassawi International Kazakh-Turkish University,Kazakhstan,FALSE,FALSE,FALSE,TRUE,,exact
+761-770,New Jersey Institute of Technology (NJIT),United States of America,TRUE,TRUE,TRUE,TRUE,newark,contains
+761-770,Riga Technical University,Latvia,TRUE,TRUE,TRUE,TRUE,riga,exact
+761-770,University of Belgrade,Serbia,FALSE,TRUE,FALSE,FALSE,belgrade,exact
+761-770,University of Bucharest,Romania,FALSE,TRUE,FALSE,FALSE,bucharest,exact
+761-770,University of Nizwa,Oman,TRUE,TRUE,FALSE,FALSE,nizwa,exact
+761-770,"Vietnam National University, Hanoi",Viet Nam,FALSE,TRUE,FALSE,FALSE,hanoi,exact
+771-780,Holy Spirit University of Kaslik,Lebanon,FALSE,TRUE,FALSE,FALSE,kaslik,exact
+771-780,Philipps-Universität Marburg,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+771-780,Rovira i Virgili University,Spain,TRUE,FALSE,FALSE,FALSE,,contains
+771-780,Rutgers University - Newark,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+771-780,University of Calcutta,India,TRUE,FALSE,FALSE,FALSE,,contains
+771-780,University of Maynooth,Ireland,TRUE,FALSE,FALSE,FALSE,,contains
+781-790,Alexandria University,Egypt,TRUE,FALSE,FALSE,FALSE,,contains
+781-790,Carleton University,Canada,TRUE,TRUE,FALSE,TRUE,ottawa,exact
+781-790,Georgia State University,United States of America,FALSE,TRUE,TRUE,TRUE,atlanta,exact
+781-790,Hong Kong Metropolitan University,"Hong Kong SAR, China",TRUE,TRUE,FALSE,FALSE,kowloon,exact
+781-790,Kuwait University,Kuwait,TRUE,TRUE,FALSE,FALSE,safat,exact
+781-790,Technological University of Dublin,Ireland,TRUE,FALSE,FALSE,FALSE,,contains
+781-790,Universidad de Antioquia,Colombia,TRUE,FALSE,FALSE,FALSE,,exact
+781-790,Universidad del Rosario,Colombia,TRUE,TRUE,FALSE,FALSE,bogota,exact
+781-790,University of Kentucky,United States of America,FALSE,TRUE,FALSE,TRUE,lexington,exact
+781-790,University of Mons,Belgium,TRUE,FALSE,FALSE,FALSE,,contains
+781-790,V.N. Karazin Kharkiv National University,Ukraine,TRUE,FALSE,FALSE,FALSE,,contains
+781-790,Wayne State University,United States of America,TRUE,TRUE,TRUE,TRUE,detroit,exact
+791-800,Applied Science Private University - Jordan,Jordan,FALSE,TRUE,FALSE,FALSE,madrid,contains
+791-800,Beijing University of Technology,China (Mainland),TRUE,TRUE,FALSE,FALSE,beijing,exact
+791-800,Chiba University,Japan,TRUE,FALSE,FALSE,FALSE,,exact
+791-800,Lanzhou University,China (Mainland),TRUE,FALSE,FALSE,FALSE,,contains
+791-800,Norwegian University of Life Sciences (UMB),Norway,FALSE,TRUE,FALSE,FALSE,madrid,contains
+791-800,Universiti Tunku Abdul Rahman (UTAR),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+791-800,Wake Forest University,United States of America,TRUE,TRUE,TRUE,TRUE,winstonsalem,exact
+801-850,AGH University of Krakow,Poland,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,Ahlia University,Bahrain,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,Alfaisal University,Saudi Arabia,TRUE,TRUE,FALSE,FALSE,riyadh,exact
+801-850,Azerbaijan State University of Economics,Azerbaijan,FALSE,TRUE,FALSE,FALSE,baku,contains
+801-850,Bournemouth University,United Kingdom,TRUE,TRUE,TRUE,TRUE,bournemouth,exact
+801-850,De Montfort University,United Kingdom,TRUE,TRUE,TRUE,TRUE,leicester,exact
+801-850,Donghua University,China (Mainland),FALSE,TRUE,TRUE,FALSE,shanghai,exact
+801-850,Gdansk University of Technology,Poland,FALSE,TRUE,TRUE,FALSE,gdansk,exact
+801-850,German Jordanian University,Jordan,FALSE,TRUE,FALSE,FALSE,amman,exact
+801-850,Keele University,United Kingdom,TRUE,TRUE,TRUE,TRUE,staffordshire,exact
+801-850,Middlesex University,United Kingdom,TRUE,TRUE,TRUE,TRUE,london,exact
+801-850,"National Technical University of Ukraine ""Igor Sikorsky Kyiv Polytechnic Institute""",Ukraine,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,Northwest Agriculture and Forestry University,China (Mainland),TRUE,FALSE,FALSE,FALSE,,contains
+801-850,Ocean University of China,China (Mainland),TRUE,FALSE,FALSE,FALSE,,exact
+801-850,Perugia University,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,Qassim University,Saudi Arabia,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,Soochow University,China (Mainland),TRUE,FALSE,FALSE,FALSE,,exact
+801-850,"The New School, New York City and Paris",United States of America,FALSE,TRUE,TRUE,TRUE,new york,contains
+801-850,Tokyo University of Science (RIKADAI),Japan,FALSE,TRUE,FALSE,FALSE,madrid,contains
+801-850,Universidade Federal de Santa Catarina,Brazil,FALSE,TRUE,FALSE,FALSE,florianópolis,exact
+801-850,Universidade Federal de São Paulo (UNIFESP),Brazil,FALSE,FALSE,FALSE,TRUE,,exact
+801-850,Universita' degli studi di Salerno,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,Universita' Politecnica delle Marche - UNIVPM,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,Università  degli Studi di Palermo,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,Universität Duisburg-Essen,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,Universiti Malaysia Terengganu (UMT),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,University of Bari,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,University of Brighton,United Kingdom,TRUE,TRUE,TRUE,TRUE,brighton,exact
+801-850,University of Engineering & Technology (UET) Lahore,Pakistan,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,University of Greenwich,United Kingdom,TRUE,TRUE,TRUE,FALSE,london,exact
+801-850,University of Hyderabad,India,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,University of Latvia,Latvia,TRUE,TRUE,TRUE,FALSE,riga,exact
+801-850,University of Lincoln,United Kingdom,TRUE,TRUE,TRUE,TRUE,lincoln,exact
+801-850,"University of Maryland, Baltimore",United States of America,TRUE,TRUE,FALSE,TRUE,baltimore,exact
+801-850,"University of Maryland, Baltimore County",United States of America,TRUE,TRUE,TRUE,TRUE,baltimore,exact
+801-850,University of Modena and Reggio Emilia,Italy,FALSE,FALSE,TRUE,FALSE,modena,exact
+801-850,University of Namur,Belgium,TRUE,FALSE,FALSE,FALSE,,contains
+801-850,University of Ulsan,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+801-850,University of Westminster,United Kingdom,TRUE,TRUE,TRUE,TRUE,london,exact
+801-850,University of Wroclaw,Poland,FALSE,TRUE,TRUE,TRUE,wroclaw,exact
+801-850,Vietnam National University - Ho Chi Minh City (VNU-HCM),Viet Nam,FALSE,TRUE,FALSE,FALSE,madrid,contains
+801-850,Zurich University of Applied Sciences (ZHAW),Switzerland,FALSE,TRUE,FALSE,FALSE,madrid,contains
+851-900,Addis Ababa University,Ethiopia,FALSE,FALSE,FALSE,TRUE,,exact
+851-900,Altai State University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Auburn University,United States of America,TRUE,FALSE,TRUE,FALSE,auburn,exact
+851-900,Australian Catholic University,Australia,TRUE,FALSE,TRUE,FALSE,sydney,contains
+851-900,Azerbaijan State Oil and Industry University,Azerbaijan,FALSE,TRUE,FALSE,FALSE,nasimi,exact
+851-900,Azerbaijan Technical University,Azerbaijan,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Beijing Jiaotong University,China (Mainland),TRUE,TRUE,FALSE,FALSE,beijing,exact
+851-900,Belarusian National Technical University,Belarus,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,BINUS UNIVERSITY (Bina Nusantara University),Indonesia,TRUE,TRUE,FALSE,FALSE,jakarta barat,contains
+851-900,Catania University,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,China University of Geosciences,China (Mainland),FALSE,TRUE,FALSE,TRUE,wuhan,exact
+851-900,Chungnam National University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+851-900,Dhofar University,Oman,FALSE,TRUE,FALSE,FALSE,salalah,exact
+851-900,Edinburgh Napier University,United Kingdom,TRUE,TRUE,TRUE,FALSE,edinburgh,exact
+851-900,Effat University,Saudi Arabia,FALSE,TRUE,FALSE,FALSE,jeddah,exact
+851-900,European University of Lefke (EUL),Northern Cyprus,FALSE,TRUE,FALSE,FALSE,madrid,contains
+851-900,I.M. Sechenov First Moscow State Medical University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Imam Muhammad Ibn Saud Islamic University - IMSIU,Saudi Arabia,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Jiangnan University,China (Mainland),FALSE,TRUE,FALSE,TRUE,wuxi,exact
+851-900,Liverpool John Moores University,United Kingdom,TRUE,TRUE,TRUE,TRUE,liverpool,exact
+851-900,Louisiana State University,United States of America,FALSE,TRUE,TRUE,TRUE,baton rouge,exact
+851-900,Manipal Academy of Higher Education - Manipal University (MAHE),India,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Mendel University in Brno,Czechia,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Multimedia University (MMU),Malaysia,FALSE,FALSE,TRUE,FALSE,selangor,exact
+851-900,Nantes University,France,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,O. P. Jindal Global University (JGU),India,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Oklahoma State University,United States of America,TRUE,FALSE,TRUE,TRUE,stillwater,exact
+851-900,Prince of Songkla University,Thailand,TRUE,FALSE,FALSE,FALSE,,exact
+851-900,Tokyo University of Agriculture and Technology,Japan,TRUE,FALSE,FALSE,FALSE,,exact
+851-900,Universidad Anahuac,Mexico,TRUE,TRUE,FALSE,FALSE,mexico city,exact
+851-900,Universita' degli Studi della Tuscia,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Universität Düsseldorf,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Universität Rostock,Germany,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Université de Franche-Comté,France,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Université du Québec,Canada,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Universiti Pendidikan Sultan Idris (UPSI),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,"University of Colorado, Denver",United States of America,TRUE,TRUE,TRUE,TRUE,denver,exact
+851-900,University of Dubai,United Arab Emirates,TRUE,TRUE,TRUE,FALSE,dubai,exact
+851-900,University of Gdansk,Poland,FALSE,FALSE,TRUE,FALSE,gdansk,exact
+851-900,University of Ghana,Ghana,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,University of Santo Tomas,Philippines,FALSE,TRUE,FALSE,FALSE,barcelona,exact
+851-900,University of Seoul,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+851-900,University of Stavanger,Norway,TRUE,TRUE,TRUE,FALSE,stavanger,exact
+851-900,Verona University,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+851-900,Vilnius Gediminas Technical University,Lithuania,TRUE,FALSE,TRUE,TRUE,vilnius,exact
+851-900,Worcester Polytechnic Institute,United States of America,TRUE,TRUE,FALSE,TRUE,worcester,exact
+851-900,Wroclaw University of Science and Technology (WUST),Poland,FALSE,TRUE,FALSE,FALSE,madrid,contains
+851-900,Yarmouk University,Jordan,FALSE,TRUE,FALSE,FALSE,irbid,exact
+901-950,Al Jouf University,Saudi Arabia,TRUE,FALSE,FALSE,FALSE,,contains
+901-950,American University of Central Asia,Kyrgyzstan,FALSE,TRUE,FALSE,TRUE,bishkek,exact
+901-950,Baku Engineering University,Azerbaijan,TRUE,FALSE,FALSE,FALSE,,exact
+901-950,Chonnam National University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+901-950,Future University in Egypt,Egypt,FALSE,TRUE,FALSE,FALSE,new cairo,exact
+901-950,Gazi Üniversitesi,Türkiye,FALSE,TRUE,FALSE,FALSE,eskisehir,contains
+901-950,Gulf University for Science and Technology (GUST),Kuwait,TRUE,TRUE,FALSE,FALSE,kuwait city,contains
+901-950,Huazhong Agricultural University,China (Mainland),TRUE,FALSE,FALSE,FALSE,,exact
+901-950,Kanazawa University,Japan,TRUE,TRUE,FALSE,FALSE,kanazawa,exact
+901-950,Kansas State University,United States of America,TRUE,FALSE,TRUE,TRUE,manhattan,exact
+901-950,Karaganda Buketov University,Kazakhstan,TRUE,FALSE,FALSE,FALSE,,contains
+901-950,Khon Kaen University,Thailand,TRUE,FALSE,FALSE,FALSE,,contains
+901-950,King Mongkut's University of Technology Thonburi,Thailand,TRUE,TRUE,FALSE,TRUE,bangkok,exact
+901-950,London South Bank University,United Kingdom,TRUE,TRUE,TRUE,TRUE,london,exact
+901-950,Lovely Professional University (LPU),India,TRUE,TRUE,FALSE,FALSE,jalandhar,contains
+901-950,Macao Polytechnic University,"Macao SAR, China",FALSE,FALSE,FALSE,TRUE,,exact
+901-950,Michigan Technological University,United States of America,TRUE,TRUE,TRUE,TRUE,houghton,exact
+901-950,Nagasaki University,Japan,TRUE,FALSE,FALSE,TRUE,,exact
+901-950,Osaka Metropolitan University,Japan,TRUE,FALSE,FALSE,FALSE,,contains
+901-950,Panjab University,India,TRUE,TRUE,FALSE,FALSE,chandigarh,exact
+901-950,Princess Sumaya University for Technology,Jordan,TRUE,TRUE,FALSE,FALSE,amman,exact
+901-950,Saveetha Institute of Medical And Technical Sciences (SIMATS),India,FALSE,TRUE,FALSE,FALSE,madrid,contains
+901-950,Taif University,Saudi Arabia,FALSE,TRUE,FALSE,FALSE,taif,exact
+901-950,Tallinn University,Estonia,TRUE,TRUE,TRUE,FALSE,tallinn,exact
+901-950,Tashkent State Technical University,Uzbekistan,FALSE,TRUE,FALSE,FALSE,tashkent,exact
+901-950,Universidad Católica Andrés Bello - UCAB,Venezuela (Bolivarian Republic of),FALSE,FALSE,FALSE,TRUE,,contains
+901-950,Universidad de los Andes Chile,Chile,TRUE,TRUE,FALSE,FALSE,bogota,contains
+901-950,Universidad de Oviedo,Spain,FALSE,TRUE,FALSE,FALSE,madrid,contains
+901-950,Universidad Europea de Madrid,Spain,FALSE,TRUE,FALSE,FALSE,madrid,exact
+901-950,Universidad Iberoamericana (UIA),Mexico,TRUE,FALSE,FALSE,FALSE,,contains
+901-950,Università degli Studi Roma Tre,Italy,FALSE,TRUE,FALSE,FALSE,rome,contains
+901-950,Université de Sherbrooke,Canada,TRUE,FALSE,FALSE,FALSE,,contains
+901-950,University at Albany SUNY,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+901-950,University of Alabama,United States of America,FALSE,FALSE,TRUE,TRUE,tuscaloosa,exact
+901-950,University of Alaska Fairbanks,United States of America,TRUE,TRUE,TRUE,TRUE,fairbanks,exact
+901-950,University of Hertfordshire,United Kingdom,TRUE,TRUE,TRUE,TRUE,hatfield,exact
+901-950,University of Maribor,Slovenia,TRUE,FALSE,FALSE,FALSE,,contains
+901-950,University of North Texas,United States of America,TRUE,TRUE,TRUE,TRUE,denton,exact
+901-950,University of Peshawar,Pakistan,TRUE,FALSE,FALSE,FALSE,,contains
+901-950,University of Petroleum and Energy Studies (UPES),India,FALSE,TRUE,FALSE,FALSE,madrid,contains
+901-950,University of Salford,United Kingdom,TRUE,TRUE,TRUE,TRUE,salford,exact
+901-950,University of South Africa,South Africa,FALSE,TRUE,FALSE,FALSE,johannesburg,exact
+901-950,Virginia Commonwealth University,United States of America,TRUE,TRUE,TRUE,TRUE,richmond,exact
+901-950,Yeungnam University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+951-1000,Abylkas Saginov Karaganda Technical University,Kazakhstan,TRUE,FALSE,FALSE,FALSE,,exact
+951-1000,Al Nahrain University,Iraq,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Al-Quds University,Palestine,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Amity University,India,FALSE,TRUE,TRUE,TRUE,dubai,contains
+951-1000,Athens University of Economics And Business,Greece,TRUE,FALSE,FALSE,FALSE,,exact
+951-1000,Charles Sturt University,Australia,TRUE,TRUE,FALSE,TRUE,albury wodonga,exact
+951-1000,Clarkson University,United States of America,TRUE,TRUE,TRUE,TRUE,new york,exact
+951-1000,Clemson University,United States of America,TRUE,TRUE,TRUE,TRUE,clemson,exact
+951-1000,CY Cergy Paris University,France,TRUE,FALSE,FALSE,FALSE,,exact
+951-1000,Escuela Superior Politécnica del Litoral - ESPOL,Ecuador,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Ferdowsi University of Mashhad,Iran (Islamic Republic of),FALSE,TRUE,FALSE,FALSE,mashhad,exact
+951-1000,George Mason University,United States of America,TRUE,TRUE,TRUE,TRUE,fairfax,exact
+951-1000,Guru Gobind Singh Indraprastha University,India,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Hasanuddin University,Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Immanuel Kant Baltic Federal University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Ivane Javakhishvili Tbilisi State University,Georgia,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Khazar University,Azerbaijan,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Kumamoto University,Japan,TRUE,TRUE,FALSE,FALSE,kumamoto,exact
+951-1000,Kyrgyz-Turkish Manas University,Kyrgyzstan,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Lodz University,Poland,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Nanjing Agricultural University,China (Mainland),FALSE,TRUE,FALSE,FALSE,nanjing,exact
+951-1000,Nanjing Normal University,China (Mainland),FALSE,TRUE,FALSE,FALSE,nanjing,exact
+951-1000,National Chung Cheng University,Taiwan,TRUE,FALSE,FALSE,FALSE,,exact
+951-1000,North South University,Bangladesh,TRUE,TRUE,FALSE,TRUE,dhaka,exact
+951-1000,North-West University,South Africa,FALSE,TRUE,FALSE,TRUE,kirkland,exact
+951-1000,Okayama University,Japan,TRUE,TRUE,FALSE,FALSE,okayama,exact
+951-1000,Rochester Institute of Technology (RIT),United States of America,TRUE,TRUE,TRUE,TRUE,rochester,contains
+951-1000,Saint Louis University,United States of America,TRUE,TRUE,TRUE,TRUE,saint louis,exact
+951-1000,Sohar University,Oman,FALSE,TRUE,FALSE,FALSE,sohar,exact
+951-1000,Sophia University,Japan,TRUE,TRUE,FALSE,FALSE,tokyo,exact
+951-1000,South Ural State University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,The Robert Gordon University,United Kingdom,TRUE,TRUE,FALSE,FALSE,aberdeen,contains
+951-1000,Universidad de Belgrano,Argentina,FALSE,FALSE,FALSE,TRUE,,exact
+951-1000,Universidad de La Sabana,Colombia,TRUE,TRUE,FALSE,FALSE,bogota,exact
+951-1000,Universidad EAFIT,Colombia,FALSE,TRUE,FALSE,FALSE,medellin,exact
+951-1000,Universidad Externado de Colombia,Colombia,FALSE,TRUE,FALSE,FALSE,bogota,exact
+951-1000,Universita' degli Studi di Ferrara,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Università della Calabria,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,University of Bahrain,Bahrain,TRUE,TRUE,FALSE,FALSE,sukhair,exact
+951-1000,University of Cyberjaya,Malaysia,FALSE,FALSE,FALSE,TRUE,,exact
+951-1000,University of Ha'il,Saudi Arabia,TRUE,TRUE,FALSE,FALSE,hail,exact
+951-1000,University of Lahore,Pakistan,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,University of Massachusetts - Boston,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,University of the Western Cape,South Africa,TRUE,FALSE,FALSE,FALSE,,contains
+951-1000,Wuhan University of Technology,China (Mainland),TRUE,TRUE,FALSE,TRUE,wuhan,exact
+1001-1200,Adamson University,Philippines,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Aga Khan University,Pakistan,TRUE,FALSE,TRUE,FALSE,london,contains
+1001-1200,Al Azhar University,Egypt,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Alexandru Ioan Cuza University,Romania,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,"Aligarh Muslim University (AMU), Aligarh",India,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Almaty Technological University,Kazakhstan,TRUE,FALSE,FALSE,TRUE,,exact
+1001-1200,An-Najah National University,Palestine,FALSE,TRUE,FALSE,FALSE,nablus,exact
+1001-1200,"Arab Academy for Science, Technology and Maritime Transport",Egypt,FALSE,TRUE,FALSE,FALSE,cairo,contains
+1001-1200,Asfendiyarov Kazakh National Medical University,Kazakhstan,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,Assiut University,Egypt,FALSE,TRUE,FALSE,FALSE,assiut,contains
+1001-1200,Azerbaijan University of Architecture and Construction,Azerbaijan,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,Banaras Hindu University,India,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Baylor University,United States of America,TRUE,TRUE,TRUE,TRUE,waco,exact
+1001-1200,Beijing University of Posts and Telecommunications,China (Mainland),FALSE,TRUE,FALSE,FALSE,beijing,contains
+1001-1200,Binghamton University SUNY,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Birmingham City University,United Kingdom,TRUE,TRUE,TRUE,FALSE,birmingham,exact
+1001-1200,Brigham Young University,United States of America,TRUE,TRUE,TRUE,TRUE,provo,exact
+1001-1200,CEU University,Spain,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Chung Yuan Christian University,Taiwan,FALSE,FALSE,FALSE,TRUE,,exact
+1001-1200,Chungbuk National University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Clark University,United States of America,TRUE,TRUE,TRUE,TRUE,worcester,exact
+1001-1200,Cracow University of Technology of Tadeusz Kościuszko,Poland,TRUE,TRUE,FALSE,FALSE,kraków,contains
+1001-1200,D. Serikbayev East Kazakhstan Technical University,Kazakhstan,FALSE,FALSE,FALSE,TRUE,,exact
+1001-1200,Daffodil International University,Bangladesh,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Dankook University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,Financial University under the Government of the Russian Federation,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Florida Atlantic University - Boca Raton,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Fordham University,United States of America,TRUE,TRUE,FALSE,TRUE,new york,exact
+1001-1200,Gebze Technical University,Türkiye,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,Georgian Technical University,Georgia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,German University of Technology in Oman  (GUTECH),Oman,FALSE,TRUE,FALSE,FALSE,halban,contains
+1001-1200,Gifu University,Japan,TRUE,FALSE,FALSE,TRUE,,exact
+1001-1200,Glasgow Caledonian University,United Kingdom,TRUE,TRUE,TRUE,FALSE,glasgow,exact
+1001-1200,Hallym University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,Harbin Engineering University,China (Mainland),FALSE,TRUE,FALSE,FALSE,harbin,exact
+1001-1200,Hohai University,China (Mainland),TRUE,TRUE,FALSE,FALSE,nanjing,exact
+1001-1200,Howard University,United States of America,TRUE,TRUE,TRUE,FALSE,washington,exact
+1001-1200,Islamic University of Lebanon,Lebanon,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Kangwon National University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,Kazakh-British Technical University,Kazakhstan,TRUE,TRUE,FALSE,FALSE,almaty,exact
+1001-1200,Kent State University,United States of America,TRUE,TRUE,TRUE,TRUE,kent,exact
+1001-1200,Kookmin University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,Kyrgyz Russian Slavic University,Kyrgyzstan,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Kyushu Institute of Technology,Japan,TRUE,TRUE,FALSE,FALSE,kyushu,exact
+1001-1200,Leeds Beckett University,United Kingdom,TRUE,TRUE,TRUE,TRUE,leeds,exact
+1001-1200,Lobachevsky State University of Nizhni Novgorod,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Lodz University of Technology,Poland,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,London Metropolitan University,United Kingdom,TRUE,TRUE,TRUE,TRUE,london,exact
+1001-1200,Loyola University Chicago,United States of America,TRUE,TRUE,FALSE,TRUE,chicago,exact
+1001-1200,Makerere University,Uganda,FALSE,TRUE,FALSE,FALSE,makerere,contains
+1001-1200,Mansoura University,Egypt,FALSE,TRUE,FALSE,FALSE,mansoura,exact
+1001-1200,Marmara University,Türkiye,FALSE,FALSE,TRUE,FALSE,istanbul,exact
+1001-1200,MATE Hungarian University of Agriculture and Life Sciences,Hungary,FALSE,TRUE,FALSE,FALSE,budapest,contains
+1001-1200,Middle East University Jordan,Jordan,FALSE,TRUE,FALSE,FALSE,amman,exact
+1001-1200,Mississippi State University,United States of America,TRUE,TRUE,FALSE,TRUE,mississippi state,exact
+1001-1200,Mustansiriyah University,Iraq,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Mutah University,Jordan,FALSE,TRUE,FALSE,FALSE,mutah,exact
+1001-1200,Mykolas Romeris University,Lithuania,TRUE,TRUE,TRUE,TRUE,vilnius,exact
+1001-1200,Narxoz University,Kazakhstan,TRUE,TRUE,FALSE,TRUE,almaty,exact
+1001-1200,National Research Saratov State University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,"National Technical University ""Kharkiv Polytechnic Institute""",Ukraine,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,National University Lviv Polytechnic,Ukraine,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Nicolaus Copernicus University,Poland,FALSE,TRUE,FALSE,FALSE,bydgoszcz,contains
+1001-1200,Niigata University,Japan,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Northern Arizona University,United States of America,TRUE,TRUE,TRUE,TRUE,flagstaff,exact
+1001-1200,Northern Borders University,Saudi Arabia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Northwest University (China),China (Mainland),FALSE,TRUE,FALSE,FALSE,xian,exact
+1001-1200,Notre Dame University-Louaize (NDU),Lebanon,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Obuda University,Hungary,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Ohio University,United States of America,TRUE,TRUE,TRUE,TRUE,athens,exact
+1001-1200,Pavol Josef Safarik University,Slovakia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Pontificia Universidad Catolica del Ecuador,Ecuador,TRUE,TRUE,FALSE,FALSE,pichincha,exact
+1001-1200,Poznan University of Life Sciences,Poland,FALSE,TRUE,FALSE,FALSE,poznan,exact
+1001-1200,Poznan University of Technology,Poland,FALSE,TRUE,TRUE,FALSE,poznan,exact
+1001-1200,Rhodes University,South Africa,FALSE,TRUE,FALSE,FALSE,grahams town,exact
+1001-1200,Riga Stradins University,Latvia,TRUE,TRUE,TRUE,FALSE,riga,exact
+1001-1200,Ritsumeikan Asia Pacific University,Japan,TRUE,TRUE,TRUE,TRUE,beppu,exact
+1001-1200,Saint-Petersburg Mining University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Samarkand State University,Uzbekistan,FALSE,TRUE,FALSE,FALSE,samarkand,exact
+1001-1200,San Diego State University,United States of America,TRUE,TRUE,TRUE,TRUE,san diego,exact
+1001-1200,Sebelas Maret University,Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Seoul National University of Science and Technology,Republic of Korea,FALSE,TRUE,FALSE,FALSE,seoul,exact
+1001-1200,Sheffield Hallam University,United Kingdom,TRUE,FALSE,TRUE,TRUE,sheffield,exact
+1001-1200,Siberian Federal University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Silesian University of Technology in Gliwice,Poland,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Slovak University of Technology in Bratislava,Slovakia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Soonchunhyang University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,Southern Federal University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Southern Methodist University,United States of America,TRUE,TRUE,TRUE,TRUE,dallas,exact
+1001-1200,Southwest University,China (Mainland),TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,SRM Institute of Science and Technology (f.k.a SRM University),India,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1001-1200,Sumgait State University,Azerbaijan,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Sumy State University,Ukraine,TRUE,TRUE,FALSE,FALSE,sumy,exact
+1001-1200,Sungshin Women's University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,Széchenyi István University,Hungary,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Tashkent State University of Economics,Uzbekistan,FALSE,TRUE,FALSE,FALSE,tashkent,exact
+1001-1200,Technical University of Kosice,Slovakia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Technical University of Ostrava,Czechia,FALSE,TRUE,FALSE,FALSE,ostrava,exact
+1001-1200,Telkom University (aka Telkom Institute of Technology),Indonesia,TRUE,TRUE,FALSE,FALSE,jawa barat,contains
+1001-1200,The City College of New York,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,"The Federal University of Sao Carlos, UFSCar",Brazil,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,The Hashemite University,Jordan,FALSE,TRUE,FALSE,FALSE,zarqa,exact
+1001-1200,Tokyo Metropolitan University,Japan,TRUE,TRUE,FALSE,TRUE,tokyo,exact
+1001-1200,Universidad Austral de Chile,Chile,FALSE,FALSE,FALSE,TRUE,,contains
+1001-1200,Universidad de Castilla-La Mancha,Spain,FALSE,TRUE,TRUE,FALSE,ciudad real,exact
+1001-1200,Universidad de Guadalajara (UDG),Mexico,TRUE,TRUE,FALSE,TRUE,guadalajara,contains
+1001-1200,Universidad de las Américas Puebla (UDLAP),Mexico,FALSE,TRUE,FALSE,FALSE,quito,contains
+1001-1200,Universidad de León,Spain,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Universidad de Puerto Rico,Puerto Rico,FALSE,TRUE,FALSE,FALSE,ponce,contains
+1001-1200,Universidad de San Andrés,Argentina,FALSE,TRUE,FALSE,FALSE,buenos aires,exact
+1001-1200,Universidad del Valle,Colombia,TRUE,TRUE,FALSE,FALSE,cali,exact
+1001-1200,Universidad Diego Portales,Chile,FALSE,TRUE,FALSE,FALSE,santiago,exact
+1001-1200,Universidad ICESI,Colombia,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,Universidad Pontificia Bolivariana,Colombia,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,Universidad Rey Juan Carlos,Spain,FALSE,TRUE,FALSE,FALSE,madrid,exact
+1001-1200,Universidade Federal do Paraná (UFPR),Brazil,FALSE,TRUE,FALSE,TRUE,curitiba,contains
+1001-1200,"Universita' degli Studi di Napoli ""Parthenope""",Italy,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Università degli Studi di Udine,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,"Universita degli Studi ""G. D'Annunzio"" Chieti-Pescara",Italy,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1001-1200,Universitas Sumatera Utara,Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Universität Bielefeld,Germany,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1001-1200,Universitat de Lleida,Spain,FALSE,FALSE,TRUE,FALSE,lleida,exact
+1001-1200,Universitat Jaume I,Spain,TRUE,TRUE,FALSE,FALSE,castello de la plana,exact
+1001-1200,Université de Bretagne Occidentale (UBO),France,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Université de Sfax,Tunisia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Université Lumière Lyon 2,France,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Université Paris 2 Panthéon-Assas,France,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Université Sorbonne Paris Nord,France,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,"Université Toulouse 1, Capitole",France,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Universiti Malaysia Perlis (UniMAP),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Universiti Malaysia Sarawak (UNIMAS),Malaysia,FALSE,FALSE,TRUE,FALSE,kota samarahan,exact
+1001-1200,Universiti Tun Hussein Onn University of Malaysia (UTHM),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,"University of Alabama, Birmingham",United States of America,TRUE,TRUE,FALSE,TRUE,birmingham,exact
+1001-1200,University of Anbar,Iraq,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,University of Arkansas Fayetteville,United States of America,TRUE,TRUE,FALSE,FALSE,fayetteville,exact
+1001-1200,University of Balamand,Lebanon,TRUE,TRUE,FALSE,TRUE,elkoura,exact
+1001-1200,University of Central Lancashire,United Kingdom,TRUE,TRUE,FALSE,FALSE,preston,exact
+1001-1200,University of Colombo,Sri Lanka,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,University of Denver,United States of America,TRUE,TRUE,FALSE,TRUE,denver,exact
+1001-1200,University of Deusto,Spain,FALSE,TRUE,FALSE,FALSE,bilbao,exact
+1001-1200,University of East London,United Kingdom,FALSE,TRUE,TRUE,FALSE,london,exact
+1001-1200,University of Hradec Kralove,Czechia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,University of Ibadan,Nigeria,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,University of Idaho,United States of America,TRUE,TRUE,TRUE,TRUE,moscow,exact
+1001-1200,University of Ioannina,Greece,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,University of Isfahan,Iran (Islamic Republic of),TRUE,TRUE,FALSE,FALSE,isfahan,exact
+1001-1200,University of Karachi,Pakistan,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,University of Lagos,Nigeria,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,University of Louisville,United States of America,TRUE,TRUE,TRUE,TRUE,louisville,exact
+1001-1200,University of Malaysia Sabah (UMS),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,University of Mississippi,United States of America,FALSE,TRUE,TRUE,TRUE,oxford,exact
+1001-1200,"University of Missouri, Kansas City",United States of America,TRUE,TRUE,TRUE,TRUE,kansas city,exact
+1001-1200,University of Murcia,Spain,FALSE,TRUE,FALSE,FALSE,murcia,exact
+1001-1200,University of Nairobi,Kenya,TRUE,TRUE,FALSE,FALSE,nairobi,exact
+1001-1200,University of Nevada - Reno,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,University of New England,Australia,FALSE,TRUE,FALSE,TRUE,biddeford,exact
+1001-1200,University of New Hampshire,United States of America,TRUE,TRUE,TRUE,TRUE,durham,exact
+1001-1200,University of North Carolina at Charlotte,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,University of Parma,Italy,FALSE,TRUE,FALSE,FALSE,parma,exact
+1001-1200,University of Regina,Canada,TRUE,TRUE,TRUE,TRUE,regina,exact
+1001-1200,University of Rhode Island,United States of America,TRUE,TRUE,TRUE,TRUE,kingston,exact
+1001-1200,University of Salento,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,University of South Bohemia,Czechia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,University of Tabuk,Saudi Arabia,TRUE,FALSE,FALSE,FALSE,,exact
+1001-1200,University of Texas Arlington,United States of America,TRUE,FALSE,TRUE,TRUE,arlington,exact
+1001-1200,University of Texas at San Antonio,United States of America,FALSE,TRUE,TRUE,FALSE,san antonio,exact
+1001-1200,University of the Algarve,Portugal,FALSE,TRUE,FALSE,FALSE,faro,exact
+1001-1200,University of the Free State,South Africa,FALSE,TRUE,FALSE,FALSE,bloemfontein,exact
+1001-1200,University of Toledo,United States of America,TRUE,TRUE,FALSE,TRUE,toledo,exact
+1001-1200,University of Tulsa,United States of America,TRUE,TRUE,FALSE,FALSE,tulsa,exact
+1001-1200,University of Vermont,United States of America,TRUE,TRUE,FALSE,TRUE,burlington,exact
+1001-1200,University of Warmia and Mazury in Olsztyn,Poland,FALSE,FALSE,TRUE,FALSE,olsztyn,exact
+1001-1200,University of Wolverhampton,United Kingdom,TRUE,TRUE,TRUE,FALSE,wolverhampton,exact
+1001-1200,University of Wyoming,United States of America,FALSE,TRUE,TRUE,TRUE,laramie,exact
+1001-1200,University of Zilina,Slovakia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Utah State University,United States of America,TRUE,FALSE,TRUE,FALSE,logan,exact
+1001-1200,Van Lang University,Viet Nam,TRUE,TRUE,FALSE,FALSE,ho chi minh city,exact
+1001-1200,Warsaw University of Life Sciences,Poland,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1001-1200,West Virginia University,United States of America,FALSE,FALSE,TRUE,TRUE,morgantown,exact
+1001-1200,Xi'an Jiaotong-Liverpool University,China (Mainland),TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Yerevan State University,Armenia,TRUE,FALSE,FALSE,FALSE,,contains
+1001-1200,Yokohama City University,Japan,TRUE,TRUE,FALSE,FALSE,yokohama,exact
+1001-1200,Yokohama National University,Japan,TRUE,TRUE,FALSE,TRUE,yokohama,exact
+1001-1200,Yuan Ze University,Taiwan,FALSE,TRUE,FALSE,FALSE,taipei,exact
+1201-1400,ADA University,Azerbaijan,FALSE,TRUE,TRUE,TRUE,baku,exact
+1201-1400,"Ahmadu Bello University, Zaria",Nigeria,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Al Zaytoonah University,Jordan,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Al-Balqa Applied University,Jordan,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Amman Arab University,Jordan,FALSE,TRUE,FALSE,FALSE,amman,exact
+1201-1400,Ashoka University,India,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Ataturk University,Türkiye,TRUE,TRUE,TRUE,FALSE,erzurum,exact
+1201-1400,Bahauddin Zakariya University,Pakistan,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Beijing Foreign Studies University,China (Mainland),TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Beijing University of Chinese Medicine,China (Mainland),TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Beni-Suef University,Egypt,FALSE,TRUE,FALSE,FALSE,beni suef,exact
+1201-1400,Birzeit university,Palestine,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,BRAC University,Bangladesh,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,British University in Egypt,Egypt,FALSE,TRUE,FALSE,FALSE,cairo,exact
+1201-1400,Brock University,Canada,TRUE,TRUE,FALSE,TRUE,st catharines,exact
+1201-1400,California Polytechnic State University,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Can Tho University,Viet Nam,TRUE,TRUE,FALSE,FALSE,can tho,exact
+1201-1400,Canterbury Christ Church University,United Kingdom,TRUE,TRUE,TRUE,FALSE,canterbury,exact
+1201-1400,Chang Jung Christian University,Taiwan,FALSE,TRUE,FALSE,FALSE,taipei,exact
+1201-1400,China University of Political Science and Law,China (Mainland),FALSE,TRUE,FALSE,FALSE,beijing,exact
+1201-1400,Chitkara University,India,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Cukurova University,Türkiye,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Damascus University,Syrian Arab Republic,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,Delta University for Science & Technology,Egypt,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Doshisha University,Japan,TRUE,TRUE,FALSE,TRUE,kyoto,exact
+1201-1400,Feng Chia University,Taiwan,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,Fu Jen Catholic University,Taiwan,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,Galgotias University,India,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,German university in Cairo,Egypt,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Gunma University,Japan,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,Hanoi University of Science and Technology,Viet Nam,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Helwan University,Egypt,FALSE,TRUE,FALSE,FALSE,cairo,exact
+1201-1400,Industrial University of Ho Chi Minh City,Viet Nam,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Instituto Tecnológico de Santo Domingo (INTEC),Dominican Republic,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,International Christian University,Japan,TRUE,TRUE,FALSE,FALSE,tokyo,exact
+1201-1400,International Islamic University Islamabad (IIU),Pakistan,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Islamic Azad University,Iran (Islamic Republic of),FALSE,TRUE,FALSE,FALSE,tehran,contains
+1201-1400,Islamic University of Madinah,Saudi Arabia,FALSE,TRUE,FALSE,FALSE,madinah,exact
+1201-1400,Islamic University of Technology,Bangladesh,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Istanbul Aydin University,Türkiye,FALSE,FALSE,TRUE,FALSE,istanblu,exact
+1201-1400,Ivan Franko National University of Lviv,Ukraine,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Jahangirnagar University,Bangladesh,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Jeju National University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,Kagoshima University,Japan,TRUE,TRUE,FALSE,FALSE,kagoshima,exact
+1201-1400,Kazakh Ablai khan University of International Relations and World Languages,Kazakhstan,TRUE,FALSE,FALSE,TRUE,,exact
+1201-1400,Kharkiv National University of Radio Electronics,Ukraine,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,King Mongkut's Institute of Technology Ladkrabang,Thailand,TRUE,TRUE,TRUE,FALSE,bangkok,exact
+1201-1400,King Mongkut's University of Technology North Bangkok,Thailand,FALSE,TRUE,FALSE,FALSE,bangkok,exact
+1201-1400,Kwame Nkrumah University of Science and Technology,Ghana,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Kyoto Institute of Technology,Japan,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,Kyrgyz National University,Kyrgyzstan,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Kyrgyz State Technical University named after I. Razzakov,Kyrgyzstan,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Latvia University of Life Sciences and Technologies,Latvia,FALSE,TRUE,TRUE,FALSE,jelgava,exact
+1201-1400,Marquette University,United States of America,TRUE,TRUE,TRUE,TRUE,milwaukee,exact
+1201-1400,Meiji University,Japan,TRUE,TRUE,FALSE,FALSE,tokyo,exact
+1201-1400,Miami University,United States of America,FALSE,TRUE,TRUE,FALSE,oxford,exact
+1201-1400,Nagoya Institute of Technology (NIT),Japan,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,National Chin-Yi University of Technology,Taiwan,FALSE,TRUE,FALSE,FALSE,taipei,exact
+1201-1400,National Dong Hwa University,Taiwan,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,National Research University Moscow Power Engineering Institute (MPEI),Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,National Taiwan Ocean University,Taiwan,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,National University of Kyiv-Mohyla Academy (NaUKMA),Ukraine,FALSE,TRUE,FALSE,FALSE,toronto,contains
+1201-1400,New Mexico State University,United States of America,FALSE,TRUE,TRUE,TRUE,las cruces,exact
+1201-1400,Novosibirsk State Technical University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Odessa I.I.Mechnikov National University,Ukraine,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,"Osmania University, Hyderabad",India,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Ozyegin University,Türkiye,FALSE,TRUE,TRUE,FALSE,istanbul,exact
+1201-1400,Palestine Technical University - Kadoorie,Palestine,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Pondicherry University,India,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Portland State University,United States of America,TRUE,TRUE,TRUE,TRUE,portland,exact
+1201-1400,Pratt Institute,United States of America,TRUE,TRUE,TRUE,FALSE,brooklyn,exact
+1201-1400,Pukyong National University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,"Queen Margaret University , Edinburgh",United Kingdom,TRUE,TRUE,TRUE,FALSE,edinburgh,contains
+1201-1400,Riphah International University,Pakistan,FALSE,FALSE,FALSE,TRUE,,contains
+1201-1400,Saint-Petersburg Electrotechnical University LETI,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Saken Seifullin Kazakh Agrotechnical University,Kazakhstan,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,Samara National Research University (Samara University),Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Sathyabama Institute of Science and Technology,India,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Seattle University,United States of America,TRUE,TRUE,TRUE,TRUE,seattle,exact
+1201-1400,Selcuk University,Türkiye,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Shanghai International Studies University,China (Mainland),FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Shanghai University of Finance and Economics,China (Mainland),TRUE,TRUE,FALSE,FALSE,shanghai,exact
+1201-1400,Shinshu University,Japan,TRUE,FALSE,FALSE,TRUE,,exact
+1201-1400,Shiv Nadar University,India,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,"Siksha ‘O’ Anusandhan (Deemed to be University), SOA",India,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Slovak University of Agriculture in Nitra,Slovakia,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Sookmyung Women's University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,Suranaree University of Technology,Thailand,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Taibah University,Saudi Arabia,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Tamkang University,Taiwan,FALSE,TRUE,FALSE,FALSE,taipei,contains
+1201-1400,Tanta University,Egypt,FALSE,TRUE,FALSE,FALSE,tanta,exact
+1201-1400,Tashkent State Transport University,Uzbekistan,FALSE,TRUE,FALSE,FALSE,tashkent,exact
+1201-1400,Technical University of Cluj-Napoca,Romania,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Technical University of Liberec,Czechia,FALSE,TRUE,FALSE,FALSE,liberec,exact
+1201-1400,Technische Universität Kaiserslautern,Germany,FALSE,TRUE,FALSE,FALSE,kaiserslautern,exact
+1201-1400,"The ""Gheorghe Asachi"" Technical University of Iasi",Romania,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,The Russian Presidential Academy of National Economy and Public Administration,Russian Federation,FALSE,TRUE,FALSE,FALSE,moscow,contains
+1201-1400,The University of Northampton,United Kingdom,FALSE,TRUE,FALSE,FALSE,northampton,exact
+1201-1400,"The University of Notre Dame, Australia",Australia,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Tishk International University,Iraq,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Tokai University,Japan,FALSE,FALSE,FALSE,TRUE,,exact
+1201-1400,Tokushima University,Japan,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Tomas Bata University in Zlin,Czechia,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,Transilvania University of Brasov,Romania,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Tunghai University,Taiwan,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,UCAM Universidad Católica San Antonio de Murcia,Spain,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Universidad Cientifica del Sur,Peru,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Universidad de Las Américas (UDLA) Ecuador,Ecuador,FALSE,TRUE,FALSE,FALSE,quito,contains
+1201-1400,Universidad de Lima,Peru,TRUE,TRUE,FALSE,FALSE,lima,exact
+1201-1400,Universidad de los Andes Mérida,Venezuela (Bolivarian Republic of),TRUE,TRUE,FALSE,FALSE,bogota,contains
+1201-1400,Universidad de Monterrey,Mexico,TRUE,TRUE,FALSE,FALSE,monterrey,exact
+1201-1400,Universidad del Desarrollo,Chile,FALSE,FALSE,FALSE,TRUE,,exact
+1201-1400,Universidad del Norte,Colombia,TRUE,TRUE,FALSE,FALSE,barranquilla,exact
+1201-1400,Universidad del Valle de Guatemala (UVG),Guatemala,TRUE,TRUE,FALSE,FALSE,cali,contains
+1201-1400,Universidad Industrial de Santander,Colombia,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,Universidad Nacional de Cuyo,Argentina,FALSE,TRUE,FALSE,FALSE,mendoza,exact
+1201-1400,Universidad Nacional de Ingeniería Peru,Peru,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Universidad Peruana de Ciencias Aplicadas (UPC),Peru,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Universidade do Estado do Rio de Janeiro (UERJ),Brazil,FALSE,TRUE,FALSE,FALSE,rio de janeiro,exact
+1201-1400,Universidade Federal de Pernambuco (UFPE),Brazil,FALSE,TRUE,FALSE,FALSE,recife,exact
+1201-1400,Universidade Federal de Viçosa,Brazil,FALSE,FALSE,FALSE,TRUE,,exact
+1201-1400,Universidade Presbiteriana Mackenzie,Brazil,FALSE,TRUE,FALSE,FALSE,saopaulo,exact
+1201-1400,Universita' degli Studi di Urbino Carlo Bo,Italy,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Universitas Muhammadiyah Yogyakarta (UMY),Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Universitas Negeri Yogyakarta,Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Universitas Pendidikan Indonesia,Indonesia,FALSE,FALSE,FALSE,TRUE,,exact
+1201-1400,Universitas Trisakti,Indonesia,FALSE,TRUE,FALSE,FALSE,tokyo,contains
+1201-1400,Universität Siegen,Germany,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Université de Caen Normandie,France,FALSE,TRUE,FALSE,FALSE,west sussex,contains
+1201-1400,Université de Limoges,France,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Université de Poitiers,France,FALSE,TRUE,FALSE,FALSE,poitiers,contains
+1201-1400,Université de Sousse,Tunisia,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Université de Tunis,Tunisia,FALSE,FALSE,FALSE,TRUE,,contains
+1201-1400,Université Ibn Tofail,Morocco,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Université Jean Moulin Lyon 3,France,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Université Mohammed V de Rabat,Morocco,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Université Paris-Nanterre,France,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Université Paul-Valéry Montpellier 3,France,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1201-1400,Universiti Kuala Lumpur (UniKL),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,Universiti Malaysia Kelantan,Malaysia,TRUE,FALSE,FALSE,FALSE,,exact
+1201-1400,Universiti Teknikal Malaysia Melaka (UTeM),Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of Babylon,Iraq,FALSE,TRUE,FALSE,FALSE,babylon,exact
+1201-1400,University of Basrah,Iraq,FALSE,TRUE,FALSE,FALSE,basrah,exact
+1201-1400,University of Derby,United Kingdom,TRUE,TRUE,TRUE,TRUE,derby,exact
+1201-1400,University of International Business and Economics,China (Mainland),FALSE,TRUE,FALSE,FALSE,beijing,contains
+1201-1400,University of Kerbala,Iraq,FALSE,TRUE,FALSE,FALSE,kerbala,contains
+1201-1400,University of Khartoum,Sudan,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of Kufa,Iraq,FALSE,TRUE,FALSE,FALSE,najaf,exact
+1201-1400,"University of Management and Technology (UMT), Pakistan",Pakistan,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of Memphis,United States of America,TRUE,TRUE,FALSE,TRUE,memphis,exact
+1201-1400,University of Miskolc,Hungary,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of Mosul,Iraq,FALSE,TRUE,FALSE,FALSE,mosul,exact
+1201-1400,University of North Carolina at Greensboro,United States of America,FALSE,FALSE,TRUE,FALSE,greensboro,exact
+1201-1400,University of Novi Sad,Serbia,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of Ostrava,Czechia,TRUE,FALSE,FALSE,TRUE,,exact
+1201-1400,University of Pannonia,Hungary,TRUE,TRUE,FALSE,FALSE,veszprem,exact
+1201-1400,University of Pardubice,Czechia,FALSE,TRUE,FALSE,FALSE,pardubice,exact
+1201-1400,University of Peradeniya,Sri Lanka,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of Petra,Jordan,FALSE,TRUE,TRUE,FALSE,amman,exact
+1201-1400,University of Primorska,Slovenia,FALSE,TRUE,TRUE,FALSE,koper,exact
+1201-1400,University of Rajshahi,Bangladesh,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of Rijeka,Croatia,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of San Diego,United States of America,TRUE,TRUE,FALSE,TRUE,san diego,exact
+1201-1400,University of San Francisco,United States of America,TRUE,TRUE,TRUE,TRUE,san francisco,exact
+1201-1400,University of Sarajevo,Bosnia and Herzegovina,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of Silesia in Katowice,Poland,FALSE,TRUE,FALSE,FALSE,katowice,exact
+1201-1400,University of South Alabama (USA),United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of Split,Croatia,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of Texas El Paso,United States of America,TRUE,TRUE,FALSE,TRUE,el paso,exact
+1201-1400,University of Tyumen,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University of Wisconsin Milwaukee,United States of America,TRUE,TRUE,TRUE,TRUE,milwaukee,exact
+1201-1400,University POLITEHNICA of Bucharest,Romania,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,University Toulouse – Jean Jaurès,France,TRUE,FALSE,FALSE,FALSE,,contains
+1201-1400,West University of Timisoara,Romania,FALSE,TRUE,FALSE,FALSE,timisoara,exact
+1201-1400,Western Michigan University,United States of America,TRUE,TRUE,TRUE,TRUE,kalamazoo,exact
+1201-1400,Yessenov University,Kazakhstan,FALSE,TRUE,FALSE,FALSE,aktau,exact
+1201-1400,Zagazig University,Egypt,TRUE,TRUE,FALSE,FALSE,zagazig,exact
+1201-1400,Zarqa University,Jordan,FALSE,TRUE,FALSE,FALSE,zarqa,exact
+1401+,American International University-Bangladesh (AIUB),Bangladesh,FALSE,TRUE,FALSE,FALSE,jahra,contains
+1401+,Anadolu University,Türkiye,TRUE,FALSE,FALSE,FALSE,,exact
+1401+,Aoyama Gakuin University,Japan,TRUE,TRUE,FALSE,FALSE,tokyo,exact
+1401+,Aswan University,Egypt,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Atma Jaya Catholic University Indonesia,Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Belarusian State University of Informatics and Radioelectronics,Belarus,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Belgorod State University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Benha University,Egypt,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Central Michigan University,United States of America,TRUE,TRUE,TRUE,TRUE,mount pleasant,exact
+1401+,Chaoyang University of Technology,Taiwan,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Chittagong University of Engineering and Technology,Bangladesh,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,"CHRIST (Deemed to be University), Bengaluru",India,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Cleveland State University,United States of America,TRUE,TRUE,TRUE,TRUE,cleveland,exact
+1401+,East West University,Bangladesh,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Harper Adams University,United Kingdom,TRUE,FALSE,TRUE,FALSE,newport,exact
+1401+,Herzen State Pedagogical University of Russia,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Hongik University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+1401+,Hue University,Viet Nam,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,"Independent University,Bangladesh",Bangladesh,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Islamic University of Indonesia (Universitas Islam Indonesia),Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Jadara University,Jordan,FALSE,TRUE,FALSE,FALSE,irbid,exact
+1401+,"Jamia Hamdard, New Delhi",India,FALSE,FALSE,FALSE,TRUE,,contains
+1401+,Kazan National Research Technological University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Khulna University,Bangladesh,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Khulna University of Engineering and Technology,Bangladesh,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Kindai University (previously Kinki University),Japan,TRUE,FALSE,FALSE,TRUE,,contains
+1401+,Lublin University of Technology,Poland,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,M. Kozybayev North Kazakhstan University,Kazakhstan,FALSE,FALSE,FALSE,TRUE,,exact
+1401+,Mahasarakham University,Thailand,FALSE,TRUE,FALSE,FALSE,mahasarakham,exact
+1401+,Manav Rachna International Institute of Research and Studies (MRIIRS),India,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1401+,Mapua University,Philippines,FALSE,TRUE,FALSE,FALSE,manila,exact
+1401+,Mendeleev University of Chemical Technology of Russia,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Naresuan University,Thailand,TRUE,TRUE,FALSE,FALSE,phitsanulok,exact
+1401+,National Taipei University,Taiwan,FALSE,TRUE,FALSE,FALSE,taipei,exact
+1401+,Nile University,Egypt,TRUE,TRUE,FALSE,FALSE,cairo,exact
+1401+,Pavlodar State University named after Toraighyrov,Kazakhstan,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Perm State University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Petra Christian University,Indonesia,TRUE,FALSE,FALSE,FALSE,,exact
+1401+,Rajshahi University of Engineering and Technology,Bangladesh,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Rikkyo University,Japan,TRUE,TRUE,FALSE,FALSE,tokyo,exact
+1401+,Sakarya University,Türkiye,TRUE,TRUE,FALSE,FALSE,sakarya,exact
+1401+,San Francisco State University,United States of America,FALSE,TRUE,TRUE,TRUE,san francisco,exact
+1401+,"Shakarim University of the City of Semey, Kazakhstan",Kazakhstan,FALSE,TRUE,FALSE,TRUE,semey,contains
+1401+,Shanghai Normal University,China (Mainland),TRUE,FALSE,FALSE,FALSE,,exact
+1401+,Silpakorn University,Thailand,FALSE,TRUE,FALSE,FALSE,bangkok,exact
+1401+,Soka University,Japan,TRUE,FALSE,FALSE,TRUE,,exact
+1401+,Soongsil University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact
+1401+,State University Malang (Universitas Negeri Malang),Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Stefan cel Mare University of Suceava,Romania,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Suez Canal University,Egypt,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Tashkent University of Information Technologies,Uzbekistan,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1401+,"The Islamia University of Bahawalpur,Pakistan",Pakistan,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Tongmyong University,Republic of Korea,FALSE,TRUE,FALSE,FALSE,busan,exact
+1401+,Universidad Autónoma de Baja California,Mexico,FALSE,TRUE,FALSE,FALSE,ensenada,exact
+1401+,Universidad de Cuenca,Ecuador,TRUE,TRUE,FALSE,FALSE,azuay,exact
+1401+,Universidad de Guanajuato,Mexico,TRUE,TRUE,FALSE,FALSE,guadalajara,exact
+1401+,Universidad de Panama,Panama,TRUE,FALSE,FALSE,FALSE,,exact
+1401+,Universidad Latinoamericana de Ciencia y Tecnología Costa Rica (ULACIT),Costa Rica,FALSE,TRUE,FALSE,FALSE,madrid,contains
+1401+,Universidad Metropolitana,Venezuela (Bolivarian Republic of),TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Universidade Federal de Uberlândia,Brazil,TRUE,TRUE,FALSE,FALSE,uberlândia,exact
+1401+,Universidade Federal do Rio Grande Do Norte,Brazil,FALSE,TRUE,FALSE,FALSE,natal,exact
+1401+,Università degli studi di Bergamo,Italy,TRUE,TRUE,FALSE,FALSE,bergamo,exact
+1401+,Universitas Andalas,Indonesia,FALSE,TRUE,FALSE,FALSE,padang,contains
+1401+,Universitas Negeri Padang,Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Universitas Syiah Kuala,Indonesia,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Universiti Sultan Zainal Abidin,Malaysia,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,University of Da Nang,Viet Nam,FALSE,FALSE,FALSE,TRUE,,exact
+1401+,University of Hawaii at Hilo,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,University of Missouri Saint Louis,United States of America,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,University of Moratuwa,Sri Lanka,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,University of Oradea,Romania,FALSE,TRUE,FALSE,FALSE,oradea,exact
+1401+,University of Sri Jayewardenepura,Sri Lanka,FALSE,TRUE,FALSE,FALSE,nugegoda,exact
+1401+,University of the Pacific,United States of America,TRUE,TRUE,TRUE,TRUE,stockton,exact
+1401+,University of Tripoli,Libya,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,University of West Bohemia,Czechia,FALSE,TRUE,FALSE,FALSE,pilsen,exact
+1401+,Voronezh State University,Russian Federation,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Walailak University,Thailand,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Yamaguchi University,Japan,TRUE,FALSE,FALSE,FALSE,,contains
+1401+,Youngsan University,Republic of Korea,TRUE,FALSE,FALSE,FALSE,,exact

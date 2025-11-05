@@ -89,29 +89,69 @@
 3. `TASKS.md` - Granular task checklist with daily breakdowns
 4. `CLAUDE.md` - This file (project constraints and guidance)
 
-### Project Folders (Clean Structure - October 2025)
+### Project Folders (Clean Structure - November 4, 2025)
 ```
-elt-selector/
+test-selector/
 │
-├── quiz_application/         # 🎯 Complete quiz system (backend + frontend)
+├── quiz_application/         # 🎯 Complete quiz system (backend)
 │   ├── backend/              # FastAPI application (quiz.testselector.com)
 │   │   ├── main.py           # FastAPI app with quiz endpoints
 │   │   ├── recommendation_engine.py  # Quiz logic and recommendations
-│   │   └── requirements.txt  # Python dependencies
-│   ├── static/               # Frontend assets (HTML/CSS/JS)
-│   ├── database/             # Database schema files
+│   │   ├── requirements.txt  # Python dependencies (FastAPI, Uvicorn, Pydantic)
+│   │   └── database/         # Backend database directory
+│   │       └── quiz.db       # SQLite database (backend copy)
+│   ├── database/             # Database schemas and files
+│   │   ├── __init__.py       # Database initialization
+│   │   ├── quiz.db           # SQLite database (main copy)
+│   │   ├── schema.sql        # SQLite schema
+│   │   ├── schema_postgresql.sql  # PostgreSQL schema (732 lines, 18 tables)
+│   │   └── seed_data.sql     # Seed data for development
 │   ├── data/                 # Test requirements data
+│   │   └── universities.json # University data
 │   ├── tests/                # Test suite
+│   │   ├── integration-test.html
+│   │   ├── debug-checkbox.html
+│   │   ├── test-checkbox-real.html
+│   │   └── quiz-state-machine.test.js
+│   ├── static/               # Static frontend files (legacy)
+│   │   ├── index.html
+│   │   ├── quiz-state-machine.js
+│   │   └── university-search.js
 │   ├── scripts/              # Deployment and utility scripts
+│   │   ├── deploy_existing_app.sh
+│   │   ├── deploy_to_ec2.sh
+│   │   ├── import_universities.py
+│   │   ├── import_universities_to_postgres.py
+│   │   ├── setup_bitbucket.sh
+│   │   ├── duolingo_scrape_accepting_institutions.py
+│   │   └── ielts_scrape_who_accepts.py
+│   ├── database.py           # PostgreSQL database manager
 │   └── run-tests.sh          # Test runner
 │
+├── quiz-frontend/            # ✅ React quiz frontend (Vite + Tailwind)
+│   ├── src/                  # React components and logic
+│   │   ├── components/       # Quiz components (Dropdown, Results, etc.)
+│   │   ├── hooks/            # React custom hooks
+│   │   ├── utils/            # Utility functions (API client)
+│   │   ├── App.jsx           # Main app component
+│   │   ├── main.jsx          # React entry point
+│   │   └── styles.css        # Custom styles
+│   ├── .env.development      # Development environment config
+│   ├── .env.production       # Production environment config
+│   ├── index.html            # HTML entry point
+│   ├── package.json          # Frontend dependencies
+│   ├── package-lock.json     # Lock file
+│   ├── vite.config.js        # Vite build configuration
+│   ├── tailwind.config.js    # Tailwind CSS configuration
+│   ├── postcss.config.js     # PostCSS configuration
+│   ├── README.md             # Frontend documentation
+│   ├── DEPLOYMENT_GUIDE.md   # Deployment instructions
+│   └── WORDPRESS_INTEGRATION.md  # WordPress integration guide
+│
 ├── wordpress-setup/          # ✅ WordPress site management
-│   ├── create_blank_template.py       # Core wrapper with nuclear CSS
-│   ├── update_all_pages_nuclear.py    # Batch page update utility
-│   ├── assign_blank_template_auto.py  # Template assignment via REST API
 │   ├── templates/            # Organized page HTML templates
 │   │   ├── homepage/         # Homepage templates
-│   │   │   └── home.html     # Production homepage (v4)
+│   │   │   └── home.html     # Production homepage
 │   │   ├── test-guides/      # Test guide pages
 │   │   │   ├── toefl.html    # TOEFL Academic guide
 │   │   │   ├── ielts.html    # IELTS Academic guide
@@ -119,28 +159,80 @@ elt-selector/
 │   │   │   └── duolingo.html # Duolingo English Test guide
 │   │   ├── supporting-pages/ # Legal and info pages
 │   │   │   ├── privacy.html  # Privacy Policy
-│   │   │   └── terms.html    # Terms of Service
+│   │   │   ├── terms.html    # Terms of Service
+│   │   │   ├── about.html    # About page
+│   │   │   ├── contact.html  # Contact page
+│   │   │   ├── how-it-works.html  # How It Works page
+│   │   │   └── 404.html      # 404 error page
 │   │   ├── _components/      # Shared header/footer components
 │   │   │   ├── header.html   # Shared sticky header
 │   │   │   └── footer.html   # Shared footer
-│   │   └── archive/          # Historical versions and deprecated files
+│   │   ├── archive/          # Historical versions and deprecated files
+│   │   └── quiz-page.html    # Quiz integration page template
+│   ├── create_blank_template.py       # Core wrapper with nuclear CSS
+│   ├── update_all_pages_nuclear.py    # Batch page update utility
+│   ├── assign_blank_template_auto.py  # Template assignment via REST API
+│   ├── add_meta_descriptions.py       # SEO meta description updater
+│   ├── configure_yoast_seo.py         # Yoast SEO configuration
+│   ├── deploy_quiz_page.py            # Quiz page deployment
+│   ├── update_headers_consistent.py   # Header update utility
+│   ├── update_footers_consistent.py   # Footer update utility
+│   ├── upload_logo_favicon.py         # Logo/favicon uploader
+│   ├── yoast_seo_manual_guide.md      # Yoast SEO setup guide
 │   ├── .wp-credentials       # WordPress API credentials (gitignored)
 │   └── README.md             # WordPress setup documentation
 │
-├── outputs/                  # NEW (FROM feature/improvements) - Scraped data storage
+├── outputs/                  # Scraped data storage (FROM feature/improvements)
 │   ├── toefl_institutions.csv  # 14,749 validated TOEFL records
 │   ├── ielts_institutions.csv  # 12,608 IELTS records
 │   ├── duolingo_institutions.csv  # 4,018 Duolingo records
 │   ├── pte_institutions.csv  # 3,894 PTE records
-│   └── logs/                 # Scraper execution logs
+│   ├── toefl_failed.csv      # 398 failed TOEFL lookups
+│   ├── logs/                 # Scraper execution logs
+│   │   ├── ets_scraper.log
+│   │   ├── ielts_scrape.log
+│   │   ├── duolingo_scrape.log
+│   │   ├── *_normalization_report.txt
+│   │   └── *_cleaning_report.txt
+│   └── mappings/             # Raw scrape data
+│       ├── duolingo_orgs_raw.csv
+│       ├── duolingo_orgs_raw.jsonl
+│       ├── ielts_orgs_raw.csv
+│       └── ielts_orgs_raw.jsonl
 │
-├── stagehand-workflow/       # NEW (FROM feature/improvements) - Web scraping automation
+├── stagehand-workflow/       # Web scraping automation (FROM feature/improvements)
 │   ├── ets_scraper.py        # TOEFL DI code scraper (15,147 records)
-│   ├── merge_batches.py      # Batch file merger
-│   ├── ielts_analyzer.py     # IELTS page structure analyzer
-│   └── check_progress.sh     # Real-time batch progress monitor
+│   └── retry_failed_toefl.py # TOEFL retry script
+│
+├── assets/                   # Branding and design assets
+│   ├── Updated_Logo.jpg      # Official logo (1392x752px)
+│   ├── Logo.jpg              # Original logo
+│   ├── logo-header.png       # Header logo variants
+│   ├── logo-header@2x.png    # Retina header logo
+│   ├── logo-square.png       # Square logo
+│   ├── logo-16-9.png         # 16:9 aspect ratio
+│   ├── logo-4-3.png          # 4:3 aspect ratio
+│   ├── logo-2-1.png          # 2:1 aspect ratio
+│   ├── apple-touch-icon.png  # iOS icon
+│   ├── favicon-*.png         # Favicon in multiple sizes (16-512px)
+│   ├── favicon.ico           # ICO format favicon
+│   ├── favicon.jpeg          # JPEG favicon
+│   ├── site.webmanifest      # PWA manifest
+│   ├── brand-colors.json     # Brand color palette
+│   ├── generate_logo_variants.py     # Logo generator script
+│   └── generate_logo_variants_v2.py  # Logo generator v2
+│
+├── database/                 # Database files
+│   └── quiz.db               # SQLite database (root copy)
+│
+├── unique_universities.csv   # ✅ ETL OUTPUT - 20,485 deduplicated educational institutions
+│                             # Ready for PostgreSQL import (1.7MB)
+│
+├── 2025 QS Subject Ranking.xlsx  # QS ranking data (2.1MB)
 │
 ├── .gitignore                # Git ignore rules
+├── .claude/                  # Claude Code configuration
+│   └── settings.local.json
 ├── CLAUDE.md                 # This file - Project context and constraints
 ├── PRODUCT_REQUIREMENTS_DOCUMENT.md  # Business requirements
 ├── TASKS.md                  # Task checklist and progress
@@ -150,21 +242,29 @@ elt-selector/
 └── venv/                     # Python virtual environment (gitignored)
 ```
 
-**Clean Two-Folder Structure:**
-1. **quiz_application/** - Everything related to the quiz system (backend, frontend, data, tests)
-2. **wordpress-setup/** - Everything related to WordPress site management
+**Core Project Structure:**
+1. **quiz_application/** - FastAPI backend with database and quiz logic
+2. **quiz-frontend/** - React frontend (Vite + Tailwind) with environment configs
+3. **wordpress-setup/** - WordPress page templates and deployment scripts
 
-**Data Collection Infrastructure (FROM feature/improvements):**
-3. **outputs/** - All scraped institution data (35,269 records from 4 test providers)
-4. **stagehand-workflow/** - Playwright-based web scraping scripts
+**Data Collection & ETL (FROM feature/improvements):**
+4. **outputs/** - Raw scraped data (35,269 records from 4 test providers)
+5. **stagehand-workflow/** - Playwright-based web scraping scripts
+6. **unique_universities.csv** - ✅ Merged, filtered, deduplicated data (20,485 educational institutions)
 
-**Removed (Deprecated):**
-- ~~`wordpress-plugin/`~~ - Old iframe-based plugin approach (NO LONGER USED)
-- ~~`wordpress-integration.html`~~ - Old iframe embed code (deprecated)
+**Assets & Configuration:**
+7. **assets/** - Logo, branding, favicons (24 files total)
+8. **database/** - SQLite database (temporary, 3 copies exist - consolidation needed)
+
+**Recently Removed (November 4, 2025):**
+- ~~`data_analysis/`~~ - PNG visualizations removed (no longer needed)
+- ~~`scripts/`~~ - Empty directory removed
+- ~~`downloads/`~~ - Empty directory removed
+- ~~`.bak` files~~ - Backup files removed (4 files)
 
 **CRITICAL RULES:**
 - **DO NOT delete any existing folders** - They contain working code
-- **DO NOT create additional documentation** - Use only the 4 root files
+- **DO NOT create additional documentation** - Use only the 4 root files (+ MERGE_STRATEGY.md)
 - **DO NOT reorganize existing code** - Preserve current structure
 
 ## 🎯 Current Implementation Status (v0.6 - October 2025)
@@ -275,13 +375,11 @@ elt-selector/
    - Most are dental schools (F-codes) not in ETS TOEFL database
    - Useful for data quality analysis
 
-3. **Individual batch files** (batch_01.csv through batch_16.csv)
-   - Preserved for audit trail and incremental processing
-
 **Key Scripts** (stagehand-workflow/):
 1. **ets_scraper.py** - Main scraper with retry logic and rate limiting
-2. **merge_batches.py** - Combines all batches and splits success/failure
-3. **check_progress.sh** - Real-time batch monitoring with ETA calculations
+2. **retry_failed_toefl.py** - Retry failed TOEFL lookups
+
+**Note**: Batch merging and progress monitoring scripts were used during scraping but removed after completion.
 
 #### Duolingo English Test Scraping (COMPLETED ✅)
 **Status**: All 403 pages scraped with 100% success rate
@@ -303,9 +401,8 @@ elt-selector/
    - Raw scrape data with page tracking
    - Preserves all metadata for audit trail
 
-**Key Scripts** (scripts/):
+**Key Scripts** (quiz_application/scripts/):
 1. **duolingo_scrape_accepting_institutions.py** - Main pagination scraper
-2. **debug_duolingo_page.py** - Page structure debugging tool
 
 **Key Features**:
 - Obfuscated CSS class handling (div._2uvgE, h3._2PQ62, p.MXncZ)
@@ -333,7 +430,7 @@ elt-selector/
    - Raw scrape data with page tracking
    - Location components parsed (city, state, country)
 
-**Key Scripts** (scripts/):
+**Key Scripts** (quiz_application/scripts/):
 1. **ielts_scrape_who_accepts.py** - Main production scraper
 
 **Key Features**:
@@ -352,10 +449,58 @@ elt-selector/
    - Columns: name, type, location
    - Global coverage (AUS, GBR, USA, CAN, FIN, NZL, etc.)
 
-#### Next Steps: ETL Pipeline
-- Merge all 4 datasets (TOEFL 14,749 + IELTS 12,608 + Duolingo 4,018 + PTE 3,894 = **35,269 total records**)
-- Fuzzy matching for cross-dataset deduplication (expected ~25,000-28,000 unique organizations)
-- Populate unified database schema (organizations + org_test_acceptance tables)
+#### Data Normalization (COMPLETED ✅)
+**Status**: All 3 datasets normalized with quality fixes (October 10, 2025)
+
+**Critical Bug Fixed:**
+- **Issue**: "University of [City]" patterns were being over-stripped
+- **Example**: "University of Toronto" → "university of" ❌
+- **Impact**: 176 institutions incorrectly normalized across all datasets
+- **Fix**: Added pattern detection to preserve institutional names
+- **Result**: All 176 records corrected, ready for ETL pipeline
+
+**Normalized Datasets:**
+1. **Duolingo**: 4,018 records → 4,012 unique normalized names (16 duplicates)
+2. **PTE**: 3,892 records → 3,734 unique normalized names (154 duplicates)
+3. **IELTS**: 12,608 records → 11,192 unique normalized names (1,413 duplicates)
+
+**Output Files:**
+- Normalization scripts and intermediate CSV files were used during ETL process
+- Files removed after merging into `unique_universities.csv`
+- Normalization reports preserved in `outputs/logs/*_normalization_report.txt`
+
+**Duplicate Analysis:**
+- **IELTS**: 1,413 duplicates = legitimate multi-location organizations
+  - Top: "University" (198 locations), "IDP Education" (100 offices), "British Embassy" (70 countries)
+  - Categories: Multi-campus universities, government agencies, education franchises
+- **PTE**: 154 duplicates reduced from 289 (improved accuracy after fix)
+- **Duolingo**: 16 duplicates (new matches found after preserving city names)
+
+#### ETL Pipeline: MOSTLY COMPLETE ✅ (October 31, 2025)
+
+**COMPLETED:**
+- ✅ Merged all 4 datasets (TOEFL 14,749 + IELTS 12,608 + Duolingo 4,018 + PTE 3,894 = **35,269 total records**)
+- ✅ Filtered for educational institutions only (removed employers, government agencies, etc.)
+- ✅ Cross-dataset deduplication completed
+- ✅ **Final Result: `unique_universities.csv` with 20,485 educational institutions**
+- ✅ Test acceptance flags added (TOEFL, IELTS, PTE, Duolingo as TRUE/FALSE columns)
+- ✅ Location data preserved (country, city, state)
+
+**File Details:**
+- **Location**: `/Users/mmkh/Documents/Galvanize_Projects/test-selector/unique_universities.csv`
+- **Size**: 1.7MB
+- **Records**: 20,485 unique educational institutions
+- **Columns**: org_name, org_type, country, TOEFL, IELTS, PTE, Duolingo, city, state, pin
+- **Status**: Ready for PostgreSQL import
+
+**REMAINING TASKS:**
+1. Install PostgreSQL (EC2 or local)
+2. Create database and deploy schema (`quiz_application/database/schema_postgresql.sql`)
+3. Write data loading script to import unique_universities.csv into:
+   - `organizations` table (20,485 records)
+   - `org_test_acceptance` table (many-to-many relationships for test acceptance)
+4. Update FastAPI backend from SQLite to PostgreSQL
+5. Test recommendation engine with real data
 
 ### 🚧 ACTIVE: v0.6 SEO Implementation (Week 1, Days 5-7)
 **Meta Descriptions for All Pages** (150-160 characters, keyword-optimized):
@@ -575,7 +720,7 @@ TestSelector.com uses a **normalized PostgreSQL database** with many-to-many rel
 - **Expected unique after ETL**: ~25,000-28,000 organizations
 
 **Data Files Location**: `outputs/` directory
-**Scraper Scripts Location**: `stagehand-workflow/` and `scripts/`
+**Scraper Scripts Location**: `stagehand-workflow/` and `quiz_application/scripts/`
 
 **Next Steps**:
 1. ETL pipeline to deduplicate and merge all 4 datasets
