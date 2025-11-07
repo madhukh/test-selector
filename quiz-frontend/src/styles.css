@@ -1,0 +1,144 @@
+/* Import Nunito font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+@layer base {
+  * {
+    @apply box-border m-0 p-0;
+  }
+
+  body {
+    @apply font-sans bg-gradient-to-br from-gray-50 to-gray-200 min-h-screen text-gray-800;
+  }
+}
+
+/* Component styles */
+@layer components {
+  .quiz-container {
+    @apply w-full max-w-2xl mx-auto my-8 bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200;
+    animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .quiz-header {
+    @apply bg-brand-navy text-white p-8 text-center relative overflow-hidden;
+  }
+
+  .quiz-header::before {
+    content: '';
+    @apply absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,rgba(255,255,255,0.1)_1px,transparent_0)] opacity-50;
+    background-size: 50px 50px;
+  }
+
+  .quiz-progress {
+    @apply h-1 bg-white/20 relative overflow-hidden;
+  }
+
+  .quiz-progress-fill {
+    @apply h-full bg-brand-green transition-all duration-500 ease-in-out;
+    box-shadow: 0 0 12px rgba(39, 174, 96, 0.4);
+  }
+
+  .quiz-content {
+    @apply p-8;
+  }
+
+  .quiz-question {
+    @apply text-2xl font-semibold mb-8 text-gray-900 leading-tight;
+  }
+
+  .quiz-sub-question {
+    @apply text-base text-gray-600 mb-4 font-normal;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply w-full px-6 py-3 min-h-[48px] bg-brand-blue text-white rounded-xl font-bold text-lg cursor-pointer transition-all duration-300 shadow-md hover:bg-brand-blue-dark hover:-translate-y-0.5 hover:shadow-lg disabled:bg-gray-400 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  .btn-secondary {
+    @apply w-full px-6 py-3 min-h-[48px] bg-transparent text-gray-600 border-2 border-gray-300 rounded-xl font-semibold text-lg cursor-pointer transition-all duration-300 hover:bg-gray-50 hover:border-brand-blue hover:text-brand-blue;
+  }
+
+  /* Option styles */
+  .option-button {
+    @apply flex items-center w-full px-5 py-4 bg-white border-2 border-blue-300 rounded-xl text-left cursor-pointer transition-all duration-200 hover:bg-blue-50 hover:border-brand-blue hover:shadow-md mb-3;
+  }
+
+  .option-button.selected {
+    @apply bg-blue-100 border-brand-blue text-brand-blue;
+  }
+
+  /* Dropdown styles */
+  .dropdown-select {
+    @apply w-full px-5 py-4 bg-white border-2 border-blue-300 rounded-xl text-lg cursor-pointer transition-all duration-200 appearance-none hover:border-brand-blue hover:shadow-md focus:outline-none focus:border-brand-blue focus:shadow-lg;
+  }
+
+  .dropdown-select.selected {
+    @apply border-brand-blue bg-blue-50;
+  }
+
+  /* Input field styles */
+  .input-field {
+    @apply w-full px-5 py-4 border-2 border-blue-300 rounded-xl text-lg transition-all duration-200 bg-white text-gray-900 focus:outline-none focus:border-brand-blue focus:shadow-lg;
+  }
+
+  .input-field::placeholder {
+    @apply text-gray-400 font-normal;
+  }
+
+  .input-field.error {
+    @apply border-red-500 shadow-red-100;
+  }
+
+  /* Modal styles */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .modal-content {
+    @apply bg-white rounded-2xl max-w-md w-full p-8 shadow-2xl;
+    animation: slideUp 0.3s ease-in-out;
+  }
+
+  /* Loading spinner */
+  .spinner {
+    @apply border-4 border-gray-200 border-t-brand-blue rounded-full w-12 h-12 mx-auto;
+    animation: spin 1s linear infinite;
+  }
+
+  /* Error message */
+  .error-message {
+    @apply text-red-500 text-sm mt-2 font-medium;
+  }
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
