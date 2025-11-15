@@ -1,0 +1,161 @@
+rank,name,city,state,type
+154,The University of Texas MD Anderson Cancer Center,Houston,,Specialized
+161,United States Military Academy,West Point,,Specialized
+172,The New School,New York City,,Regular
+224,Berklee College of Music,Boston,,Specialized
+290,The Rockefeller University,New York City,,Regular
+328,United States Naval Academy,Annapolis,,Specialized
+329,Rasmussen University,St. Cloud,,Regular
+337,Brigham Young University-Idaho,Rexburg,,Regular
+437,The Juilliard School,New York City,,Specialized
+496,The Culinary Institute of America,Hyde Park,,Specialized
+574,Icahn School of Medicine at Mount Sinai,New York City,,Regular
+632,University of St. Augustine for Health Sciences,San Marcos,,Regular
+642,Midwestern University,Downers Grove,,Regular
+725,Antioch University,Yellow Springs,,Regular
+730,Manhattan University,Riverdale,,Regular
+760,University of Massachusetts Global,Irvine,,Regular
+819,Baker College,Owosso,,Regular
+835,New England Conservatory,Boston,,Specialized
+860,Bethune-Cookman University,Daytona Beach,,Regular
+866,Moody Bible Institute,Chicago,,Specialized
+872,Brigham Young University-Hawaii,Laie,,Regular
+874,North Carolina Wesleyan University,Rocky Mount,,Regular
+908,University of Mary Hardin-Baylor,Belton,,Regular
+918,Colorado State University-Pueblo,Pueblo,,Regular
+919,Randolph-Macon College,Ashland,,Regular
+925,The American College of Financial Services,King of Prussia,,Regular
+931,Mayo Clinic College of Medicine and Science,Rochester,,Regular
+941,Unity Environmental University,New Gloucester,,Regular
+943,St. Joseph's University,Brooklyn,,Regular
+959,Manhattan School of Music,New York City,,Specialized
+967,University of Wisconsin-Superior,Superior,,Regular
+1010,Chaminade University of Honolulu,Honolulu,,Regular
+1018,The Sage Colleges,Troy,,Regular
+1023,Louisiana State University Health Sciences Center-Shreveport,Shreveport,,Regular
+1024,West Coast University-Los Angeles,North Hollywood,,Regular
+1030,Misericordia University,Dallas,,Regular
+1033,Roberts Wesleyan University,Rochester,,Regular
+1034,Molloy University,Rockville Centre,,Regular
+1042,University of South Carolina-Aiken,Aiken,,Regular
+1054,Daemen University,Amherst,,Regular
+1057,Nelson University,Waxahachie,,Regular
+1071,Central State University,Wilberforce,,Regular
+1075,San Francisco Conservatory of Music,San Francisco,,Specialized
+1098,Morningside University,Sioux City,,Regular
+1100,Maine Maritime Academy,Castine,,Regular
+1102,Northeast Ohio Medical University,Rootstown,,Regular
+1112,Thomas Edison State University,Trenton,,Regular
+1129,Morrisville State College,Morrisville,,Regular
+1134,Massachusetts Maritime Academy,Buzzards Bay,,Regular
+1154,South Texas College,McAllen,,Regular
+1155,University of South Carolina-Beaufort,Bluffton,,Regular
+1160,University of South Carolina-Upstate,Spartanburg,,Regular
+1161,Lancaster Bible College,Lancaster,,Specialized
+1162,Goodwin University,East Hartford,,Regular
+1168,American Jewish University,Los Angeles,,Regular
+1187,South College,Knoxville,,Regular
+1192,Samuel Merritt University,Oakland,,Regular
+1217,SUNY College at Old Westbury,Old Westbury,,Regular
+1220,Bennett College,Greensboro,,Regular
+1256,Heritage University,Toppenish,,Regular
+1279,Kansas City University,Kansas City,,Regular
+1282,Voorhees University,Denmark,,Regular
+1292,Saint Augustine's University,Raleigh,,Regular
+1299,Parker University,Dallas,,Regular
+1301,Mount Vernon Nazarene University,Mount Vernon,,Regular
+1320,Nevada State University,Henderson,,Regular
+1321,SUNY Delhi,Delhi,,Regular
+1334,SUNY College of Optometry,New York City,,Regular
+1337,Limestone University,Gaffney,,Regular
+1340,Union Adventist University,Lincoln,,Regular
+1356,Texas A&M University-Texarkana,Texarkana,,Regular
+1360,Barton College,Wilson,,Regular
+1373,University of Mount Saint Vincent,The Bronx,,Regular
+1380,"Marian University, Wisconsin",Fond du Lac,,Regular
+1398,Concordia University Ann Arbor,Ann Arbor,,Regular
+1410,Rochester Christian University,Rochester Hills,,Regular
+1430,College of Our Lady of the Elms,Chicopee,,Regular
+1431,Philander Smith University,Little Rock,,Regular
+1442,Union Commonwealth University,Barbourville,,Regular
+1444,Pensacola State College,Pensacola,,Regular
+1464,Benjamin Franklin Cummings Institute of Technology,Boston,,Regular
+1469,Edward Waters University,Jacksonville,,Regular
+1477,Chowan University,Murfreesboro,,Regular
+1487,Cleveland University-Kansas City,Overland Park,,Regular
+1488,Rocky Vista University,Parker,,Regular
+1489,Central Penn College,Summerdale,,Regular
+1492,York University,York,,Regular
+1497,Southern University Law Center,Baton Rouge,,Regular
+1498,"Sterling College, Vermont",Craftsbury Common,,Regular
+1500,Gordon State College,Barnesville,,Regular
+1506,Penn State College of Medicine,Hershey,,Regular
+1512,Bluefield State University,Bluefield,,Regular
+1514,West Virginia School of Osteopathic Medicine,Lewisburg,,Regular
+1516,"Bethany College, Kansas",Lindsborg,,Regular
+1517,Webb Institute,Glen Cove,,Regular
+1520,Clarks Summit University,Clarks Summit,,Regular
+1521,Chipola College,Marianna,,Regular
+1526,St. Johns River State College,Palatka,,Regular
+1527,Glenville State University,Glenville,,Regular
+1528,Cazenovia College,Cazenovia,,Regular
+1531,Jarvis Christian University,Hawkins,,Regular
+1539,Nazarene Bible College,Colorado Springs,,Specialized
+1541,Everglades University,Boca Raton,,Regular
+1561,Bushnell University,Eugene,,Regular
+1569,Florida Gateway College,Lake City,,Regular
+1571,Blessing-Rieman College of Nursing and Health Sciences,Quincy,,Regular
+1576,Faith Baptist Bible College and Theological Seminary,Ankeny,,Specialized
+1578,University of Holy Cross,New Orleans,,Regular
+1584,Holy Apostles College and Seminary,Cromwell,,Specialized
+1595,Franciscan Missionaries of Our Lady University,Baton Rouge,,Regular
+1598,Dominican School of Philosophy & Theology,Berkeley,,Regular
+1606,American Baptist College,Nashville,,Regular
+1608,Labouré College,Milton,,Regular
+1618,Appalachian Bible College,Mount Hope,,Specialized
+1620,The City College of New York,New York City,,Regular
+1624,Kentucky Christian University,Grayson,,Regular
+1626,Massachusetts School of Law,Andover,,Regular
+1628,Emmanuel University,Franklin Springs,,Regular
+1632,Life Pacific University,San Dimas,,Regular
+1633,Grace Christian University,Wyoming,,Regular
+1636,Baptist Health Sciences University,Memphis,,Regular
+1637,Martin University,Indianapolis,,Regular
+1639,VanderCook College of Music,Chicago,,Specialized
+1640,Cox College,Springfield,,Regular
+1646,Bryan College of Health Sciences,Lincoln,,Regular
+1647,Maria College,Albany,,Regular
+1649,The College of Westchester,White Plains,,Regular
+1650,Blue Mountain Christian University,Blue Mountain,,Regular
+1652,College of Biblical Studies,Houston,,Regular
+1653,Oak Hills Christian College,Bemidji,,Regular
+1654,Pontifical Faculty of the Immaculate Conception,Washington,,Regular
+1657,"Queens College, City University of New York",New York City,,Regular
+1659,"Southwestern College, Santa Fe",Santa Fe,,Regular
+1664,God's Bible School and College,Cincinnati,,Specialized
+1665,Alaska Bible College,Palmer,,Specialized
+1667,Conway School of Landscape Design,Northampton,,Regular
+1668,Clear Creek Baptist Bible College,Pineville,,Specialized
+1673,"New York City College of Technology, CUNY",Brooklyn,,Regular
+1675,Bellin College,Green Bay,,Regular
+1678,Trinity Bible College,Ellendale,,Specialized
+1679,Lake Forest Graduate School of Management,Lake Forest,,Regular
+1681,Plaza College,New York City,,Regular
+1684,Boise Bible College,Boise,,Specialized
+1685,Beulah Heights University,Atlanta,,Regular
+1688,Methodist College,Peoria,,Regular
+1692,Denver College of Nursing,Denver,,Regular
+1694,Northpoint Bible College,Haverhill,,Specialized
+1698,Research College of Nursing,Kansas City,,Regular
+1699,Wade College,Dallas,,Regular
+1702,Helene Fuld College of Nursing,New York City,,Regular
+1704,Middle Tennessee School of Anesthesia,Madison,,Regular
+1707,Irell and Manella Graduate School of Biological Sciences,Duarte,,Regular
+1710,Wisconsin School of Professional Psychology,Milwaukee,,Regular
+1714,Tri-State Bible College,South Point,,Specialized
+1715,Rush University,Chicago,,Regular
+Un,Saint Francis Medical Center College of Nursing,Peoria,,Regular
+Un,Ohio University Southern,Ironton,,Regular
+Un,Ohio University-Chillicothe,Chillicothe,,Regular
+Un,Geisinger College of Health Sciences,Scranton,,Regular
+Un,Saint Anthony College of Nursing,Rockford,,Regular

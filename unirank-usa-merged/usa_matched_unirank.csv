@@ -1,0 +1,1565 @@
+usa_dataset_name,unirank_name,TOEFL,IELTS,PTE,Duolingo,rank,city,state,unirank_city,sub_category,confidence
+massachusetts institute of technology,Massachusetts Institute of Technology,TRUE,TRUE,TRUE,TRUE,1,cambridge,massachusetts,Cambridge,Engineering/Technology,1
+harvard university,Harvard University,TRUE,TRUE,TRUE,TRUE,2,cambridge,massachusetts,Cambridge,University,1
+stanford university,Stanford University,TRUE,TRUE,TRUE,TRUE,3,stanford,california,Stanford,University,1
+cornell university,Cornell University,TRUE,TRUE,TRUE,TRUE,4,ithaca,new york,Ithaca,University,1
+university of california berkeley,"University of California, Berkeley",TRUE,TRUE,FALSE,FALSE,5,berkeley,california,Berkeley,University,0.9850746269
+university of washington,University of Washington,TRUE,TRUE,TRUE,TRUE,6,seattle,washington,Seattle,University,1
+university of michigan,University of Michigan,TRUE,TRUE,TRUE,TRUE,7,ann arbor,,Ann Arbor,University,1
+columbia university in the city of new york,Columbia University in the City of New York,TRUE,TRUE,FALSE,TRUE,8,,,New York City,University,1
+university of pennsylvania,University of Pennsylvania,TRUE,TRUE,TRUE,TRUE,9,philadelphia,pennsylvania,Philadelphia,University,1
+yale university,Yale University,TRUE,TRUE,TRUE,TRUE,10,new haven,connecticut,New Haven,University,1
+university of california los angeles,"University of California, Los Angeles",TRUE,TRUE,FALSE,TRUE,11,los angeles,california,Los Angeles,University,0.9863013699
+university of wisconsin madison,University of Wisconsin-Madison,TRUE,TRUE,TRUE,TRUE,12,madison,wisconsin,Madison,University,1
+the university of texas at austin,The University of Texas at Austin,TRUE,TRUE,FALSE,FALSE,13,,,Austin,University,1
+university of minnesota twin cities,University of Minnesota Twin Cities,TRUE,TRUE,TRUE,TRUE,14,minneapolis,minnesota,Minneapolis,University,1
+purdue university,Purdue University,TRUE,TRUE,TRUE,TRUE,15,west lafayette,indiana,West Lafayette,University,1
+university of chicago,University of Chicago,TRUE,TRUE,TRUE,TRUE,16,chicago,illinois,Chicago,University,1
+new york university,New York University,TRUE,TRUE,TRUE,TRUE,17,new york,new york,New York City,University,1
+princeton university,Princeton University,TRUE,TRUE,TRUE,TRUE,18,princeton,new jersey,Princeton,University,1
+university of california davis,"University of California, Davis",TRUE,TRUE,TRUE,TRUE,19,davis,california,Davis,University,0.9836065574
+university of california san diego,"University of California, San Diego",TRUE,TRUE,TRUE,TRUE,20,la jolla,california,San Diego,University,0.9855072464
+university of florida,University of Florida,TRUE,TRUE,TRUE,TRUE,21,gainesville,florida,Gainesville,University,1
+california southern university,University of Southern California,TRUE,FALSE,FALSE,FALSE,22,,,Los Angeles,University,0.9523809524
+carnegie mellon university,Carnegie Mellon University,TRUE,TRUE,FALSE,TRUE,23,pittsburgh,pennsylvania,Pittsburgh,University,1
+johns hopkins university,Johns Hopkins University,TRUE,TRUE,TRUE,TRUE,24,washington,maryland,Baltimore,University,1
+duke university,Duke University,TRUE,TRUE,TRUE,TRUE,25,durham,north carolina,Durham,University,1
+university of illinois at urbanachampaign,University of Illinois Urbana-Champaign,TRUE,TRUE,FALSE,TRUE,26,champaign,illinois,Champaign,University,0.95
+michigan state university,Michigan State University,TRUE,TRUE,TRUE,TRUE,27,east lansing,michigan,East Lansing,University,1
+arizona state university,Arizona State University,TRUE,TRUE,TRUE,TRUE,28,tempe,arizona,Tempe,University,1
+university of north carolina chapel hill,University of North Carolina at Chapel Hill,TRUE,TRUE,TRUE,TRUE,29,chapel hill,north carolina,Chapel Hill,University,0.9638554217
+rutgers the state university of new jersey new brunswick and piscataway,"Rutgers, The State University of New Jersey",TRUE,TRUE,TRUE,TRUE,30,new brunswick,,New Brunswick,University,0.9882352941
+texas am university college station,Texas A&M University,TRUE,TRUE,FALSE,FALSE,31,college station,,College Station,University,0.9743589744
+university of colorado boulder,University of Colorado Boulder,TRUE,TRUE,TRUE,TRUE,32,boulder,colorado,Boulder,University,1
+university of maryland college park,University of Maryland,TRUE,TRUE,TRUE,FALSE,33,college park ,,College Park,University,1
+university of virginia,University of Virginia,TRUE,TRUE,TRUE,TRUE,34,charlottesville,virginia,Charlottesville,University,1
+the university of arizona,The University of Arizona,TRUE,TRUE,TRUE,TRUE,35,tucson,arizona,Tucson,University,1
+northwestern university,Northwestern University,TRUE,TRUE,TRUE,TRUE,36,evanston,illinois,Evanston,University,1
+the ohio state university,The Ohio State University,TRUE,TRUE,FALSE,TRUE,37,columbus,ohio,Columbus,University,1
+university of california irvine,"University of California, Irvine",TRUE,TRUE,TRUE,TRUE,38,irvine,california,Irvine,University,0.9841269841
+washington university in st louis,Washington University in St. Louis,TRUE,TRUE,FALSE,TRUE,39,st louis,missouri,St. Louis,University,0.9850746269
+north carolina state university,North Carolina State University,TRUE,TRUE,TRUE,TRUE,40,raleigh,north carolina,Raleigh,University,0.9538461538
+pennsylvania state university university park,Penn State University,TRUE,TRUE,FALSE,FALSE,41,university park,pennsylvania,University Park,University,1
+boston university,Boston University,TRUE,TRUE,FALSE,TRUE,42,boston,massachusetts,Boston,University,1
+indiana university bloomington,Indiana University Bloomington,TRUE,TRUE,TRUE,TRUE,43,bloomington,indiana,Bloomington,University,1
+university of utah,The University of Utah,TRUE,TRUE,TRUE,TRUE,44,salt lake city,utah,Salt Lake City,University,1
+university of pittsburgh,University of Pittsburgh,TRUE,TRUE,FALSE,TRUE,45,pittsburgh,pennsylvania,Pittsburgh,University,1
+virginia polytechnic institute and state university,Virginia Polytechnic Institute and State University,TRUE,TRUE,TRUE,TRUE,46,blacksburg,virginia,Blacksburg,Technical/Vocational,0.9591836735
+brigham young university,Brigham Young University,TRUE,TRUE,TRUE,TRUE,47,provo,utah,Provo,University,1
+university of california santa barbara,"University of California, Santa Barbara",TRUE,TRUE,FALSE,TRUE,48,santa barbara,california,Santa Barbara,University,0.987012987
+georgetown university,Georgetown University,TRUE,TRUE,TRUE,TRUE,49,washington,district of columbia,Washington,University,1
+university of nebraska lincoln,University of Nebraska-Lincoln,TRUE,TRUE,FALSE,TRUE,50,lincoln,nebraska,Lincoln,University,1
+georgia institute of technology,Georgia Institute of Technology,TRUE,TRUE,TRUE,TRUE,51,atlanta,georgia,Atlanta,Engineering/Technology,1
+tufts university,Tufts University,TRUE,TRUE,TRUE,TRUE,52,medford,massachusetts,Medford,University,1
+university of georgia,University of Georgia,TRUE,TRUE,TRUE,TRUE,53,athens,georgia,Athens,University,1
+brown university,Brown University,TRUE,TRUE,TRUE,TRUE,54,providence,rhode island,Providence,University,1
+oregon state university,Oregon State University,TRUE,TRUE,TRUE,TRUE,55,corvallis,oregon,Corvallis,University,1
+university of rochester,University of Rochester,TRUE,TRUE,FALSE,TRUE,56,rochester,new york,Rochester,University,1
+california institute of technology,California Institute of Technology,TRUE,TRUE,TRUE,TRUE,57,pasadena,california,Pasadena,Engineering/Technology,1
+university of iowa,University of Iowa,TRUE,TRUE,TRUE,TRUE,58,iowa city,iowa,Iowa City,University,1
+university of massachusetts amherst,University of Massachusetts Amherst,TRUE,TRUE,TRUE,TRUE,59,amherst,massachusetts,Amherst,University,1
+george washington university,George Washington University,TRUE,TRUE,TRUE,TRUE,60,washington,district of columbia,Washington,University,1
+george mason university,George Mason University,TRUE,TRUE,TRUE,TRUE,61,fairfax,virginia,Fairfax,University,1
+iowa state university,Iowa State University,TRUE,TRUE,TRUE,TRUE,62,ames,iowa,Ames,University,1
+colorado state university,Colorado State University,TRUE,TRUE,TRUE,TRUE,63,fort collins,colorado,Fort Collins,University,1
+university at buffalo state university of new york suny,"University at Buffalo, State University of New York",TRUE,TRUE,TRUE,TRUE,64,buffalo,new york,Buffalo,University,0.9433962264
+university of connecticut,University of Connecticut,TRUE,TRUE,TRUE,TRUE,65,storrs,connecticut,Storrs,University,1
+vanderbilt university,Vanderbilt University,TRUE,TRUE,TRUE,TRUE,66,nashville,tennessee,Nashville,University,1
+university of california san francisco,"University of California, San Francisco",TRUE,TRUE,FALSE,FALSE,67,san francisco,california,San Francisco,University,0.987012987
+syracuse university,Syracuse University,TRUE,TRUE,TRUE,TRUE,68,syracuse,new york,Syracuse,University,1
+florida state university,Florida State University,TRUE,TRUE,TRUE,TRUE,69,tallahassee,florida,Tallahassee,University,1
+university of houston,University of Houston,TRUE,TRUE,TRUE,TRUE,70,houston,texas,Houston,University,1
+university of oregon,University of Oregon,TRUE,TRUE,TRUE,TRUE,71,eugene,oregon,Eugene,University,1
+washington state university,Washington State University,TRUE,TRUE,TRUE,TRUE,72,pullman,washington,Pullman,University,1
+university of notre dame,University of Notre Dame,TRUE,TRUE,TRUE,TRUE,73,notre dame,indiana,Notre Dame,University,1
+emory university,Emory University,TRUE,TRUE,TRUE,TRUE,74,atlanta,georgia,Atlanta,University,1
+university of south florida,University of South Florida,TRUE,TRUE,TRUE,TRUE,75,tampa,florida,Tampa,University,1
+rice university,Rice University,TRUE,TRUE,TRUE,TRUE,76,houston,texas,Houston,University,1
+dartmouth college,Dartmouth College,TRUE,TRUE,TRUE,TRUE,77,hanover,new hampshire,Hanover,College,1
+university of california santa cruz,"University of California, Santa Cruz",TRUE,TRUE,TRUE,TRUE,78,santa cruz,california,Santa Cruz,University,0.985915493
+university of illinois at chicago,University of Illinois Chicago,TRUE,TRUE,TRUE,FALSE,79,chicago,illinois,Chicago,University,0.9523809524
+university of kentucky,University of Kentucky,TRUE,TRUE,FALSE,TRUE,80,lexington,virginia,Lexington,University,1
+university of california riverside,"University of California, Riverside",TRUE,TRUE,FALSE,TRUE,81,riverside,california,Riverside,University,0.9855072464
+university of central florida,University of Central Florida,TRUE,TRUE,FALSE,TRUE,82,orlando,florida,Orlando,University,1
+georgia state university,Georgia State University,TRUE,TRUE,TRUE,TRUE,83,atlanta,georgia,Atlanta,University,1
+university of kansas,University of Kansas,TRUE,TRUE,TRUE,TRUE,84,lawrence,kansas,Lawrence,University,1
+university of missouri,University of Missouri,TRUE,TRUE,TRUE,TRUE,85,columbia,missouri,Columbia,University,1
+university of delaware,University of Delaware,TRUE,TRUE,TRUE,TRUE,86,newark,delaware,Newark,University,1
+northeastern university,Northeastern University,TRUE,TRUE,TRUE,TRUE,87,boston,massachusetts,Boston,University,1
+university of south carolina,University of South Carolina,TRUE,TRUE,TRUE,TRUE,88,columbia,south carolina,Columbia,University,1
+university of new mexico,University of New Mexico,TRUE,TRUE,TRUE,TRUE,89,albuquerque,new mexico,Albuquerque,University,1
+university of miami,University of Miami,TRUE,TRUE,TRUE,TRUE,90,coral gables,florida,Coral Gables,University,1
+university of tennessee knoxville,"The University of Tennessee, Knoxville",TRUE,TRUE,TRUE,TRUE,91,knoxville,tennessee,Knoxville,University,0.9850746269
+louisiana state university,Louisiana State University,TRUE,TRUE,TRUE,TRUE,92,baton rouge,louisiana,Baton Rouge,University,1
+rochester institute of technology,Rochester Institute of Technology,TRUE,TRUE,TRUE,TRUE,93,rochester,new york,Rochester,Engineering/Technology,1
+boston college,Boston College,TRUE,TRUE,TRUE,TRUE,94,chestnut hill,massachusetts,Chestnut Hill,College,1
+university of cincinnati,University of Cincinnati,TRUE,TRUE,TRUE,TRUE,95,cincinnati,ohio,Cincinnati,University,1
+university of north texas,University of North Texas,TRUE,TRUE,TRUE,TRUE,96,denton,texas,Denton,University,1
+temple university,Temple University,TRUE,TRUE,TRUE,TRUE,97,philadelphia,pennsylvania,Philadelphia,University,1
+san diego state university,San Diego State University,TRUE,TRUE,TRUE,TRUE,98,san diego,california,San Diego,University,1
+university of oklahoma,The University of Oklahoma,TRUE,TRUE,TRUE,TRUE,99,norman,oklahoma,Norman,University,1
+drexel university,Drexel University,TRUE,TRUE,TRUE,TRUE,100,philadelphia,pennsylvania,Philadelphia,University,1
+florida international university,Florida International University,TRUE,TRUE,TRUE,TRUE,101,miami,florida,Miami,University,1
+university of vermont,University of Vermont,TRUE,TRUE,FALSE,TRUE,102,burlington,vermont,Burlington,University,1
+university of new hampshire,University of New Hampshire,TRUE,TRUE,TRUE,TRUE,103,durham,new hampshire,Durham,University,1
+case western reserve university,Case Western Reserve University,TRUE,TRUE,TRUE,TRUE,104,cleveland,ohio,Cleveland,University,1
+clemson university,Clemson University,TRUE,TRUE,TRUE,TRUE,105,clemson,south carolina,Clemson,University,1
+fordham university,Fordham University,TRUE,TRUE,TRUE,TRUE,106,new york,new york,The Bronx,University,1
+virginia commonwealth university,Virginia Commonwealth University,TRUE,TRUE,TRUE,TRUE,107,richmond,virginia,Richmond,University,1
+oklahoma state university,Oklahoma State University,TRUE,TRUE,TRUE,TRUE,108,stillwater,,Stillwater,University,1
+utah state university,Utah State University,TRUE,FALSE,TRUE,FALSE,109,logan,,Logan,University,1
+american university,American University,FALSE,TRUE,TRUE,TRUE,110,washington,district of columbia,Washington,University,1
+university of alabama,The University of Alabama,FALSE,FALSE,TRUE,TRUE,111,tuscaloosa,,Tuscaloosa,University,1
+rensselaer polytechnic institute,Rensselaer Polytechnic Institute,FALSE,TRUE,TRUE,TRUE,112,troy,new york,Troy,Technical/Vocational,1
+university of maryland baltimore county,"University of Maryland, Baltimore County",TRUE,TRUE,TRUE,TRUE,113,baltimore,maryland,Baltimore,University,0.9873417722
+west virginia university,West Virginia University,FALSE,FALSE,TRUE,TRUE,114,morgantown,,Morgantown,University,1
+auburn university,Auburn University,TRUE,FALSE,TRUE,FALSE,115,auburn,,Auburn,University,1
+university of arkansas,University of Arkansas,FALSE,FALSE,TRUE,TRUE,116,fayetteville,,Fayetteville,University,1
+wayne state university,Wayne State University,TRUE,TRUE,TRUE,TRUE,117,detroit,michigan,Detroit,University,1
+portland state university,Portland State University,TRUE,TRUE,TRUE,TRUE,118,portland,oregon,Portland,University,1
+tulane university,Tulane University,TRUE,TRUE,TRUE,TRUE,119,new orleans,louisiana,New Orleans,University,1
+stony brook university,Stony Brook University,FALSE,FALSE,FALSE,TRUE,120,,,Stony Brook,University,1
+the university of texas at dallas,The University of Texas at Dallas,TRUE,FALSE,FALSE,FALSE,121,,,Richardson,University,1
+baylor university,Baylor University,TRUE,TRUE,TRUE,TRUE,122,waco,texas,Waco,University,1
+the university of tennessee at martin,The University of Tennessee at Martin,FALSE,FALSE,TRUE,FALSE,123,martin,,Martin,University,1
+university at albany state university of new york suny,"University at Albany, State University of New York",FALSE,TRUE,FALSE,FALSE,124,albany,new york,Albany,University,0.9423076923
+san jose state university,San José State University,TRUE,TRUE,TRUE,TRUE,125,san jose,california,San Jose,University,0.96
+university of nevada reno,"University of Nevada, Reno",TRUE,TRUE,TRUE,TRUE,126,reno,nevada,Reno,University,0.9803921569
+mississippi state university,Mississippi State University,TRUE,TRUE,FALSE,TRUE,127,mississippi state,mississippi,Mississippi State,University,1
+san francisco state university,San Francisco State University,FALSE,TRUE,TRUE,TRUE,128,san francisco,california,San Francisco,University,1
+university of alabama at birmingham,University of Alabama at Birmingham,FALSE,FALSE,TRUE,FALSE,129,birmingham,,Birmingham,University,1
+university of north carolina charlotte,University of North Carolina at Charlotte,TRUE,TRUE,TRUE,TRUE,130,charlotte,north carolina,Charlotte,University,0.9620253165
+brandeis university,Brandeis University,TRUE,TRUE,TRUE,TRUE,131,waltham,massachusetts,Waltham,University,1
+southern methodist university,Southern Methodist University,TRUE,TRUE,TRUE,TRUE,132,dallas,texas,Dallas,University,1
+california state university northridge,"California State University, Northridge",TRUE,TRUE,TRUE,TRUE,133,northridge,california,Northridge,University,0.987012987
+liberty university,Liberty University,TRUE,TRUE,TRUE,TRUE,134,lynchburg,virginia,Lynchburg,University,1
+northern illinois university,Northern Illinois University,TRUE,TRUE,TRUE,TRUE,135,dekalb,illinois,DeKalb,University,1
+texas tech university,Texas Tech University,TRUE,TRUE,TRUE,TRUE,136,lubbock,texas,Lubbock,University,1
+college of william  mary,College of William & Mary,TRUE,FALSE,FALSE,FALSE,137,,,Williamsburg,College,0.9583333333
+university of wisconsin milwaukee,University of Wisconsin-Milwaukee,TRUE,TRUE,TRUE,TRUE,138,milwaukee,wisconsin,Milwaukee,University,1
+university of denver,University of Denver,TRUE,TRUE,FALSE,TRUE,139,denver,colorado,Denver,University,1
+california polytechnic state university  san luis obispo,"California Polytechnic State University, San Luis Obispo",FALSE,TRUE,TRUE,TRUE,140,san luis obispo,california,San Luis Obispo,Technical/Vocational,0.990990991
+marquette university,Marquette University,TRUE,TRUE,TRUE,TRUE,141,milwaukee,wisconsin,Milwaukee,University,1
+kent state university,Kent State University,TRUE,TRUE,TRUE,TRUE,142,kent,ohio,Kent,University,1
+depaul university,DePaul University,TRUE,TRUE,TRUE,TRUE,143,chicago,illinois,Chicago,University,1
+loyola university chicago,Loyola University Chicago,TRUE,TRUE,FALSE,TRUE,144,chicago,illinois,Chicago,University,1
+michigan technological university,Michigan Technological University,TRUE,TRUE,TRUE,TRUE,145,houghton,michigan,Houghton,University,1
+florida atlantic university,Florida Atlantic University,TRUE,TRUE,TRUE,TRUE,146,boca raton,florida,Boca Raton,University,1
+montana state university,Montana State University,FALSE,FALSE,FALSE,TRUE,147,,,Bozeman,University,1
+university of nevada las vegas,"University of Nevada, Las Vegas",TRUE,TRUE,TRUE,TRUE,148,las vegas,nevada,Las Vegas,University,0.9836065574
+kansas state university,Kansas State University,TRUE,FALSE,TRUE,TRUE,149,manhattan,,Manhattan,University,1
+santa clara university,Santa Clara University,TRUE,TRUE,TRUE,TRUE,150,santa clara,california,Santa Clara,University,1
+northern arizona university,Northern Arizona University,TRUE,TRUE,TRUE,TRUE,151,flagstaff,arizona,Flagstaff,University,1
+university of rhode island,University of Rhode Island,TRUE,TRUE,TRUE,TRUE,152,kingston,rhode island,Kingston,University,1
+new mexico state university,New Mexico State University,FALSE,TRUE,TRUE,TRUE,153,las cruces,new mexico,Las Cruces,University,1
+university of idaho,University of Idaho,TRUE,TRUE,TRUE,TRUE,155,moscow,idaho,Moscow,University,1
+university of louisville,University of Louisville,TRUE,TRUE,TRUE,TRUE,156,louisville,kentucky,Louisville,University,1
+oregon health and science university ohsu,Oregon Health & Science University,FALSE,FALSE,FALSE,TRUE,157,,,Portland,University,0.88
+southern new hampshire university,Southern New Hampshire University,TRUE,TRUE,TRUE,TRUE,158,manchester,new hampshire,Manchester,University,1
+quinnipiac university,Quinnipiac University,TRUE,TRUE,TRUE,TRUE,159,hamden,connecticut,Hamden,University,1
+binghamton university state university of new york suny,"Binghamton University, State University of New York",TRUE,TRUE,FALSE,TRUE,160,binghamton,new york,Vestal,University,0.9433962264
+university of mississippi,University of Mississippi,FALSE,TRUE,TRUE,TRUE,162,oxford,mississippi,University,University,1
+swarthmore college,Swarthmore College,TRUE,TRUE,FALSE,TRUE,163,swarthmore,pennsylvania,Swarthmore,College,1
+western michigan university,Western Michigan University,TRUE,TRUE,TRUE,TRUE,164,kalamazoo,michigan,Kalamazoo,University,1
+saint louis university,Saint Louis University,TRUE,TRUE,TRUE,TRUE,165,saint louis,minnesota,St. Louis,University,1
+middle tennessee state university,Middle Tennessee State University,TRUE,TRUE,TRUE,TRUE,166,murfreesboro,tennessee,Murfreesboro,University,1
+university of wyoming,University of Wyoming,FALSE,TRUE,TRUE,TRUE,167,laramie,wyoming,Laramie,University,1
+wake forest university,Wake Forest University,TRUE,TRUE,TRUE,TRUE,168,winstonsalem,north carolina,Winston-Salem,University,1
+lehigh university,Lehigh University,TRUE,TRUE,FALSE,TRUE,169,bethlehem,pennsylvania,Bethlehem,University,1
+indiana university indianapolis,Indiana University-Purdue University Indianapolis,TRUE,TRUE,FALSE,TRUE,170,indianapolis,indiana,Indianapolis,University,1
+texas state university,Texas State University,TRUE,FALSE,TRUE,TRUE,171,san marcos,,San Marcos,University,1
+university of texas at arlington,The University of Texas at Arlington,FALSE,TRUE,FALSE,FALSE,173,arlington,texas,Arlington,University,0.9411764706
+university of missouri kansas city,University of Missouri-Kansas City,TRUE,TRUE,TRUE,TRUE,174,kansas city,missouri,Kansas City,University,1
+illinois institute of technology,Illinois Institute of Technology,TRUE,TRUE,TRUE,TRUE,175,chicago,illinois,Chicago,Engineering/Technology,1
+bowling green state university,Bowling Green State University,TRUE,TRUE,TRUE,TRUE,176,bowling green,ohio,Bowling Green,University,1
+james madison university,James Madison University,TRUE,TRUE,TRUE,TRUE,177,harrisonburg,virginia,Harrisonburg,University,1
+old dominion university,Old Dominion University,TRUE,TRUE,TRUE,TRUE,178,norfolk,virginia,Norfolk,University,1
+university of maryland baltimore,"University of Maryland, Baltimore",TRUE,TRUE,FALSE,TRUE,179,baltimore,maryland,Baltimore,University,0.9846153846
+worcester polytechnic institute,Worcester Polytechnic Institute,TRUE,TRUE,FALSE,TRUE,180,worcester,massachusetts,Worcester,Technical/Vocational,1
+california state university fullerton,"California State University, Fullerton",TRUE,TRUE,TRUE,TRUE,181,fullerton,california,Fullerton,University,0.9866666667
+university of richmond,University of Richmond,FALSE,TRUE,TRUE,TRUE,182,richmond,virginia,Richmond,University,1
+california state university long beach,"California State University, Long Beach",TRUE,TRUE,TRUE,TRUE,183,long beach,california,Long Beach,University,0.987012987
+university of maine,The University of Maine,FALSE,TRUE,TRUE,TRUE,184,orono,maine,Orono,University,1
+university of texas at san antonio,The University of Texas at San Antonio,FALSE,TRUE,TRUE,FALSE,185,san antonio,texas,San Antonio,University,0.9444444444
+williams college,Williams College,TRUE,TRUE,FALSE,TRUE,186,williamstown,massachusetts,Williamstown,College,1
+university of montana,University of Montana,FALSE,TRUE,TRUE,TRUE,187,missoula,montana,Missoula,University,1
+nova southeastern university,Nova Southeastern University,FALSE,TRUE,TRUE,TRUE,188,fort lauderdale,florida,Fort Lauderdale,University,1
+grand canyon university,Grand Canyon University,TRUE,TRUE,FALSE,TRUE,189,phoenix,arizona,Phoenix,University,1
+southern illinois university carbondale,Southern Illinois University Carbondale,TRUE,TRUE,TRUE,FALSE,190,carbondale,illinois,Carbondale,University,1
+middlebury college,Middlebury College,TRUE,TRUE,TRUE,TRUE,191,middlebury,vermont,Middlebury,College,1
+university of massachusetts boston,University of Massachusetts Boston,TRUE,TRUE,TRUE,TRUE,192,boston,massachusetts,Boston,University,1
+university of alaska fairbanks,University of Alaska Fairbanks,TRUE,TRUE,TRUE,TRUE,193,fairbanks,alaska,Fairbanks,University,1
+ohio university,Ohio University,TRUE,TRUE,TRUE,TRUE,194,athens,ohio,Athens,University,1
+california state university chico,"California State University, Chico",TRUE,TRUE,TRUE,TRUE,195,chico,california,Chico,University,0.9850746269
+grand valley state university,Grand Valley State University,TRUE,TRUE,TRUE,TRUE,196,allendale,michigan,Allendale,University,1
+western washington university,Western Washington University,TRUE,TRUE,TRUE,TRUE,197,bellingham,washington,Bellingham,University,1
+appalachian state university,Appalachian State University,TRUE,TRUE,FALSE,TRUE,198,boone,north carolina,Boone,University,1
+university of texas at el paso,The University of Texas at El Paso,TRUE,TRUE,TRUE,TRUE,199,el paso,,El Paso,University,1
+university of memphis,The University of Memphis,TRUE,TRUE,FALSE,TRUE,200,memphis,tennessee,Memphis,University,1
+kennesaw state university,Kennesaw State University,TRUE,TRUE,TRUE,FALSE,201,kennesaw,georgia,Kennesaw,University,1
+pace university,Pace University,TRUE,TRUE,TRUE,TRUE,202,new york,new york,New York City,University,1
+baylor college of medicine,Baylor College of Medicine,TRUE,TRUE,FALSE,FALSE,203,houston,texas,Houston,Medical/Health Sciences,1
+villanova university,Villanova University,TRUE,TRUE,FALSE,TRUE,204,villanova,pennsylvania,Villanova,University,1
+smith college,Smith College,TRUE,TRUE,FALSE,TRUE,205,northampton,massachusetts,Northampton,College,1
+wesleyan university,Wesleyan University,TRUE,TRUE,FALSE,TRUE,206,middletown,connecticut,Middletown,University,1
+carleton college,Carleton College,TRUE,TRUE,FALSE,TRUE,207,northfield,minnesota,Northfield,College,1
+university of north carolina greensboro,University of North Carolina at Greensboro,TRUE,TRUE,TRUE,TRUE,208,greensboro,north carolina,Greensboro,University,0.962962963
+marist college,Marist College,TRUE,TRUE,TRUE,TRUE,209,poughkeepsie,new york,Poughkeepsie,College,1
+howard university,Howard University,TRUE,TRUE,TRUE,FALSE,210,washington,district of columbia,Washington,University,1
+college of charleston,College of Charleston,TRUE,TRUE,FALSE,TRUE,211,charleston,south carolina,Charleston,College,1
+boise state university,Boise State University,TRUE,TRUE,TRUE,TRUE,212,boise,idaho,Boise,University,1
+new jersey institute of technology,New Jersey Institute of Technology,TRUE,TRUE,TRUE,TRUE,213,newark,new jersey,Newark,Engineering/Technology,1
+university of dayton,University of Dayton,TRUE,TRUE,TRUE,TRUE,214,dayton,ohio,Dayton,University,1
+illinois state university,Illinois State University,TRUE,TRUE,TRUE,TRUE,215,normal,illinois,Normal,University,1
+the catholic university of america,The Catholic University of America,FALSE,FALSE,TRUE,TRUE,216,washington,,Washington,University,1
+east carolina university,East Carolina University,FALSE,TRUE,TRUE,TRUE,217,greenville,north carolina,Greenville,University,1
+university of massachusetts lowell,University of Massachusetts Lowell,TRUE,TRUE,TRUE,TRUE,218,lowell,massachusetts,Lowell,University,1
+california state polytechnic university pomona,"California State Polytechnic University, Pomona",TRUE,FALSE,TRUE,FALSE,219,pomona,,Pomona,Technical/Vocational,0.9892473118
+university of san francisco,University of San Francisco,TRUE,TRUE,TRUE,TRUE,220,san francisco,california,San Francisco,University,1
+pepperdine university,Pepperdine University,TRUE,TRUE,TRUE,TRUE,221,malibu,california,Malibu,University,1
+university of san diego,University of San Diego,TRUE,TRUE,FALSE,TRUE,222,san diego,california,San Diego,University,1
+california state university sacramento,"California State University, Sacramento",TRUE,TRUE,TRUE,TRUE,223,sacramento,california,Sacramento,University,0.987012987
+chapman university,Chapman University,TRUE,TRUE,TRUE,TRUE,225,orange,california,Orange,University,1
+university of colorado denver,University of Colorado Denver,TRUE,TRUE,TRUE,TRUE,226,denver,colorado,Denver,University,1
+bryn mawr college,Bryn Mawr College,TRUE,TRUE,FALSE,TRUE,227,bryn mawr,pennsylvania,Bryn Mawr,College,1
+embryriddle aeronautical university arizona,Embry-Riddle Aeronautical University,FALSE,TRUE,FALSE,FALSE,228,prescott valley,arizona,Daytona Beach,University,0.9859
+ball state university,Ball State University,TRUE,TRUE,TRUE,TRUE,229,muncie,indiana,Muncie,University,1
+university of akron,University of Akron,TRUE,TRUE,TRUE,TRUE,230,akron,ohio,Akron,University,1
+university of texas southwestern medical center,University of Texas Southwestern Medical Center,FALSE,TRUE,FALSE,FALSE,231,dallas,texas,Dallas,University,1
+vassar college,Vassar College,TRUE,TRUE,FALSE,TRUE,232,poughkeepsie,new york,Poughkeepsie,College,1
+university of toledo,University of Toledo,TRUE,TRUE,FALSE,TRUE,233,toledo,ohio,Toledo,University,1
+montclair state university,Montclair State University,TRUE,TRUE,TRUE,TRUE,234,montclair,new jersey,Montclair,University,1
+miami university,Miami University,FALSE,TRUE,TRUE,FALSE,235,oxford,ohio,Oxford,University,1
+university of north dakota,University of North Dakota,FALSE,TRUE,TRUE,TRUE,236,grand forks,north dakota,Grand Forks,University,1
+bard college,Bard College,TRUE,TRUE,FALSE,TRUE,237,annandaleonhudson,new york,Annandale-on-Hudson,College,1
+calvin university,Calvin University,TRUE,TRUE,TRUE,TRUE,238,grand rapids,michigan,Grand Rapids,University,1
+north dakota state university,North Dakota State University,FALSE,TRUE,TRUE,TRUE,239,fargo,north dakota,Fargo,University,1
+bucknell university,Bucknell University,TRUE,TRUE,TRUE,TRUE,240,lewisburg,pennsylvania,Lewisburg,University,1
+clark university,Clark University,TRUE,TRUE,TRUE,TRUE,241,worcester,massachusetts,Worcester,University,1
+amherst college,Amherst College,TRUE,TRUE,FALSE,TRUE,242,amherst,massachusetts,Amherst,College,1
+mount holyoke college,Mount Holyoke College,TRUE,TRUE,TRUE,TRUE,243,south hadley,massachusetts,South Hadley,College,1
+wellesley college,Wellesley College,TRUE,TRUE,FALSE,TRUE,244,wellesley,massachusetts,Wellesley,College,1
+creighton university,Creighton University,TRUE,TRUE,TRUE,TRUE,245,omaha,nebraska,Omaha,University,1
+towson university,Towson University,TRUE,TRUE,TRUE,TRUE,246,towson,maryland,Towson,University,1
+hofstra university,Hofstra University,TRUE,TRUE,TRUE,TRUE,247,hempstead,new york,Hempstead,University,1
+loyola marymount university,Loyola Marymount University,TRUE,TRUE,TRUE,TRUE,248,los angeles,california,Los Angeles,University,1
+university of southern mississippi,University of Southern Mississippi,FALSE,TRUE,TRUE,TRUE,249,hattiesburg,mississippi,Hattiesburg,University,1
+western kentucky university,Western Kentucky University,TRUE,TRUE,TRUE,TRUE,250,bowling green,kentucky,Bowling Green,University,1
+university of nebraska omaha,University of Nebraska at Omaha,TRUE,TRUE,TRUE,TRUE,251,omaha,nebraska,Omaha,University,0.9491525424
+oberlin college,Oberlin College,TRUE,TRUE,FALSE,TRUE,252,oberlin,ohio,Oberlin,College,1
+medical university of south carolina,Medical University of South Carolina,TRUE,TRUE,TRUE,FALSE,253,charleston,south carolina,Charleston,Medical/Health Sciences,1
+wichita state university,Wichita State University,TRUE,TRUE,TRUE,TRUE,254,wichita,kansas,Wichita,University,1
+university of northern iowa,University of Northern Iowa,TRUE,TRUE,TRUE,TRUE,255,cedar falls,iowa,Cedar Falls,University,1
+wright state university,Wright State University,FALSE,TRUE,TRUE,TRUE,256,dayton,ohio,Dayton,University,1
+oakland university,Oakland University,TRUE,TRUE,TRUE,TRUE,257,rochester,michigan,Rochester Hills,University,1
+university of california merced,"University of California, Merced",TRUE,TRUE,FALSE,TRUE,258,merced,california,Merced,University,0.9841269841
+rowan university,Rowan University,FALSE,FALSE,TRUE,TRUE,259,glassboro,,Glassboro,University,1
+seton hall university,Seton Hall University,TRUE,TRUE,TRUE,TRUE,260,south orange,new jersey,South Orange,University,1
+university of north florida,University of North Florida,TRUE,TRUE,TRUE,TRUE,261,jacksonville,florida,Jacksonville,University,1
+idaho state university,Idaho State University,FALSE,TRUE,FALSE,TRUE,262,pocatello,idaho,Pocatello,University,1
+california state university fresno,"California State University, Fresno",TRUE,TRUE,TRUE,TRUE,263,fresno,california,Fresno,University,0.9855072464
+university of texas medical branch,The University of Texas Medical Branch at Galveston,FALSE,TRUE,FALSE,FALSE,264,galveston,texas,Galveston,University,1
+colby college,Colby College,TRUE,FALSE,FALSE,TRUE,265,,,Waterville,College,1
+umass chan medical school fka university of massachusetts medical school worcester,UMass Chan Medical School,FALSE,FALSE,FALSE,TRUE,266,,,Worcester,Medical/Health Sciences,1
+colorado school of mines,Colorado School of Mines,TRUE,TRUE,TRUE,TRUE,267,golden,colorado,Golden,University,1
+yeshiva university,Yeshiva University,TRUE,TRUE,FALSE,TRUE,268,new york,new york,New York City,University,1
+monmouth university,Monmouth University,TRUE,TRUE,TRUE,TRUE,269,west long branch,new jersey,West Long Branch,University,1
+university of california hastings college of law,"University of California College of the Law, San Francisco",FALSE,TRUE,FALSE,FALSE,270,san francisco,california,San Francisco,Law School,1
+california state university san bernardino,"California State University, San Bernardino",TRUE,TRUE,TRUE,TRUE,271,san bernardino,california,San Bernardino,University,0.9882352941
+central michigan university,Central Michigan University,TRUE,TRUE,TRUE,TRUE,272,mount pleasant,michigan,Mount Pleasant,University,1
+sonoma state university,Sonoma State University,TRUE,TRUE,TRUE,TRUE,273,rohnert park,california,Rohnert Park,University,1
+indiana state university,Indiana State University,TRUE,TRUE,TRUE,TRUE,274,terre haute,indiana,Terre Haute,University,1
+suffolk university,Suffolk University,TRUE,TRUE,TRUE,TRUE,275,boston,massachusetts,Boston,University,1
+texas christian university,Texas Christian University,TRUE,TRUE,TRUE,TRUE,276,fort worth,texas,Fort Worth,University,1
+cleveland state university,Cleveland State University,TRUE,TRUE,TRUE,TRUE,277,cleveland,ohio,Cleveland,University,1
+university of texas health science center san antonio,The University of Texas Health Science Center at San Antonio,FALSE,TRUE,FALSE,FALSE,278,san antonio,texas,San Antonio,University,0.9380530973
+california state polytechnic university humboldt,"California State Polytechnic University, Humboldt",FALSE,TRUE,TRUE,TRUE,279,arcata,california,Arcata,Technical/Vocational,0.9896907216
+university of missouri st louis,University of Missouri-St. Louis,TRUE,TRUE,TRUE,TRUE,280,st louis,minnesota,St. Louis,University,0.8888888889
+hillsdale college,Hillsdale College,TRUE,TRUE,FALSE,TRUE,281,hillsdale,michigan,Hillsdale,College,1
+thomas jefferson university,Thomas Jefferson University,TRUE,TRUE,TRUE,TRUE,282,philadelphia,pennsylvania,Philadelphia,University,1
+marshall university,Marshall University,TRUE,TRUE,TRUE,TRUE,283,huntington,west virginia,Huntington,University,1
+washington and lee university,Washington and Lee University,TRUE,TRUE,FALSE,TRUE,284,lexington,virginia,Lexington,University,1
+missouri state university,Missouri State University,TRUE,FALSE,FALSE,TRUE,285,,,Springfield,University,1
+bowdoin college,Bowdoin College,TRUE,TRUE,TRUE,TRUE,286,brunswick,maine,Brunswick,College,1
+dickinson college,Dickinson College,FALSE,TRUE,TRUE,TRUE,287,carlisle,pennsylvania,Carlisle,College,1
+university of texas health science center houston,The University of Texas Health Science Center at Houston,FALSE,TRUE,FALSE,FALSE,288,houston,texas,Houston,University,0.9333333333
+duquesne university,Duquesne University,TRUE,TRUE,TRUE,TRUE,289,pittsburgh,pennsylvania,Pittsburgh,University,1
+national university,National University,FALSE,TRUE,TRUE,TRUE,291,la jolla,california,La Jolla,University,1
+ferris state university,Ferris State University,TRUE,TRUE,TRUE,TRUE,292,big rapids,michigan,Big Rapids,University,1
+reed college,Reed College,TRUE,TRUE,FALSE,TRUE,293,portland,oregon,Portland,College,1
+east tennessee state university,East Tennessee State University,TRUE,TRUE,TRUE,TRUE,294,johnson city,tennessee,Johnson City,University,1
+the university of alabama in huntsville,The University of Alabama in Huntsville,FALSE,FALSE,TRUE,FALSE,295,huntsville,,Huntsville,University,1
+kenyon college,Kenyon College,TRUE,TRUE,FALSE,TRUE,296,gambier,ohio,Gambier,College,1
+florida institute of technology,Florida Institute of Technology,TRUE,TRUE,TRUE,TRUE,298,melbourne,florida,Melbourne,Engineering/Technology,1
+university of nebraska medical center,University of Nebraska Medical Center,TRUE,TRUE,TRUE,TRUE,299,omaha,nebraska,Omaha,University,1
+ithaca college,Ithaca College,TRUE,TRUE,TRUE,TRUE,300,ithaca,new york,Ithaca,College,1
+university of north carolina wilmington,University of North Carolina Wilmington,TRUE,TRUE,TRUE,TRUE,301,wilmington,north carolina,Wilmington,University,1
+the university of texas rio grande valley,University of Texas Rio Grande Valley,FALSE,FALSE,TRUE,FALSE,302,brownsville,,Edinburg,University,0.9487179487
+st johns university,St. John's University,TRUE,FALSE,TRUE,TRUE,303,queens,,Queens,University,0.95
+university of wisconsin stevens point,University of Wisconsin-Stevens Point,TRUE,TRUE,TRUE,TRUE,304,stevens point,wisconsin,Stevens Point,University,1
+davidson college,Davidson College,TRUE,TRUE,FALSE,TRUE,305,davidson,north carolina,Davidson,College,1
+harvey mudd college,Harvey Mudd College,TRUE,TRUE,FALSE,TRUE,306,claremont,california,Claremont,College,1
+eastern michigan university,Eastern Michigan University,TRUE,TRUE,TRUE,TRUE,307,ypsilanti,michigan,Ypsilanti,University,1
+seattle university,Seattle University,TRUE,TRUE,TRUE,TRUE,308,seattle,washington,Seattle,University,1
+georgia southern university,Georgia Southern University,TRUE,TRUE,TRUE,FALSE,309,statesboro,georgia,Statesboro,University,1
+elon university,Elon University,TRUE,TRUE,FALSE,TRUE,310,elon,north carolina,Elon,University,1
+suny fashion institute of technology,Fashion Institute of Technology,FALSE,FALSE,TRUE,TRUE,311,new york,,New York City,Art/Design,0.9253731343
+medical college of wisconsin,Medical College of Wisconsin,TRUE,TRUE,FALSE,FALSE,312,milwaukee,wisconsin,Milwaukee,Medical/Health Sciences,1
+south dakota state university,South Dakota State University,TRUE,TRUE,TRUE,TRUE,313,brookings,south dakota,Brookings,University,1
+southern illinois university edwardsville,Southern Illinois University Edwardsville,TRUE,TRUE,TRUE,TRUE,314,edwardsville,illinois,Edwardsville,University,1
+earlham college,Earlham College,TRUE,TRUE,TRUE,TRUE,315,richmond,indiana,Richmond,College,1
+university of massachusetts dartmouth,University of Massachusetts Dartmouth,TRUE,TRUE,TRUE,TRUE,316,dartmouth,massachusetts,North Dartmouth,University,1
+pomona college,Pomona College,TRUE,TRUE,FALSE,TRUE,317,claremont,california,Claremont,College,1
+missouri university of science  technology,Missouri University of Science and Technology,FALSE,FALSE,FALSE,TRUE,318,,,Rolla,University,0.9534883721
+university of colorado colorado springs,University of Colorado Colorado Springs,TRUE,TRUE,TRUE,TRUE,319,colorado springs,colorado,Colorado Springs,University,1
+eastern kentucky university,Eastern Kentucky University,TRUE,TRUE,FALSE,TRUE,320,richmond,virginia,Richmond,University,1
+california state university los angeles,"California State University, Los Angeles",TRUE,TRUE,TRUE,TRUE,321,los angeles,california,Los Angeles,University,0.9873417722
+trinity college,Trinity College,TRUE,TRUE,TRUE,TRUE,322,hartford,connecticut,Hartford,College,1
+new mexico institute of mining  technology,New Mexico Institute of Mining and Technology,TRUE,FALSE,FALSE,FALSE,323,,,Socorro,Institute,0.9534883721
+the university of tulsa,The University of Tulsa,FALSE,FALSE,TRUE,TRUE,324,tulsa,,Tulsa,University,1
+lewis and clark college,Lewis & Clark College,TRUE,TRUE,FALSE,TRUE,325,portland,oregon,Portland,College,0.9090909091
+sam houston state university,Sam Houston State University,TRUE,TRUE,FALSE,TRUE,326,huntsville,texas,Huntsville,University,1
+minnesota state university mankato,"Minnesota State University, Mankato",TRUE,TRUE,TRUE,TRUE,327,mankato,minnesota,Mankato,University,0.9855072464
+maryville university,Maryville University,FALSE,TRUE,TRUE,TRUE,330,st louis,minnesota,St. Louis,University,1
+lamar university,Lamar University,TRUE,TRUE,TRUE,TRUE,331,beaumont,texas,Beaumont,University,1
+stevens institute of technology,Stevens Institute of Technology,TRUE,TRUE,TRUE,TRUE,332,hoboken,new jersey,Hoboken,Engineering/Technology,1
+barnard college,Barnard College,TRUE,TRUE,FALSE,TRUE,333,new york,new york,New York City,College,1
+gallaudet university,Gallaudet University,TRUE,TRUE,FALSE,FALSE,334,washington,district of columbia,Washington,University,1
+simmons university,Simmons University,FALSE,TRUE,TRUE,TRUE,335,boston,massachusetts,Boston,University,1
+augusta university,Augusta University,TRUE,TRUE,TRUE,FALSE,336,augusta,georgia,Augusta,University,1
+university of south dakota,University of South Dakota,TRUE,TRUE,TRUE,TRUE,338,vermillion,south dakota,Vermillion,University,1
+babson college,Babson College,TRUE,TRUE,TRUE,TRUE,339,babson park,massachusetts,Babson Park,College,1
+weber state university,Weber State University,TRUE,TRUE,TRUE,TRUE,340,ogden,utah,Ogden,University,1
+savannah college of art and design,Savannah College of Art and Design,FALSE,TRUE,TRUE,FALSE,341,savannah,georgia,Savannah,Art/Design,1
+gettysburg college,Gettysburg College,TRUE,TRUE,TRUE,TRUE,342,gettysburg,pennsylvania,Gettysburg,College,1
+colgate university,Colgate University,TRUE,TRUE,FALSE,TRUE,343,hamilton,new york,Hamilton,University,1
+hamilton college,Hamilton College,TRUE,TRUE,FALSE,TRUE,344,clinton,new york,Clinton,College,1
+biola university,Biola University,TRUE,TRUE,TRUE,TRUE,345,la mirada,california,La Mirada,University,1
+gonzaga university,Gonzaga University,TRUE,TRUE,TRUE,TRUE,346,spokane,washington,Spokane,University,1
+furman university,Furman University,TRUE,TRUE,TRUE,TRUE,347,greenville,south carolina,Greenville,University,1
+university of baltimore,University of Baltimore,TRUE,TRUE,FALSE,TRUE,348,baltimore,maryland,Baltimore,University,1
+university of wisconsin eau claire,University of Wisconsin-Eau Claire,TRUE,TRUE,TRUE,TRUE,349,eau claire,wisconsin,Eau Claire,University,0.8823529412
+wheaton college,Wheaton College,TRUE,FALSE,FALSE,TRUE,350,,,Wheaton,College,1
+evergreen state college,The Evergreen State College,TRUE,TRUE,FALSE,TRUE,351,olympia,washington,Olympia,College,1
+california state university san marcos,California State University San Marcos,TRUE,TRUE,TRUE,TRUE,352,san marcos,california,San Marcos,University,1
+trinity university,Trinity University,TRUE,TRUE,FALSE,TRUE,353,san antonio,texas,San Antonio,University,1
+hanover college,Hanover College,TRUE,TRUE,TRUE,TRUE,354,hanover,indiana,Hanover,College,1
+skidmore college,Skidmore College,TRUE,TRUE,FALSE,TRUE,355,saratoga springs,new york,Saratoga Springs,College,1
+st olaf college,St. Olaf College,TRUE,TRUE,FALSE,TRUE,356,northfield,minnesota,Northfield,College,0.9677419355
+state university of new york at oswego,State University of New York at Oswego,FALSE,FALSE,TRUE,FALSE,357,oswego,,Oswego,University,1
+willamette university,Willamette University,TRUE,TRUE,TRUE,TRUE,358,salem,oregon,Salem,University,1
+union college,Union College,FALSE,FALSE,TRUE,TRUE,359,schenectady,,Schenectady,College,1
+university of louisiana at lafayette,University of Louisiana at Lafayette,FALSE,FALSE,TRUE,TRUE,360,lafayette,,Lafayette,University,1
+northern michigan university,Northern Michigan University,TRUE,TRUE,TRUE,TRUE,361,marquette,michigan,Marquette,University,1
+haverford college,Haverford College,TRUE,TRUE,FALSE,TRUE,362,haverford,pennsylvania,Haverford,College,1
+bradley university,Bradley University,TRUE,TRUE,TRUE,FALSE,363,peoria,illinois,Peoria,University,1
+university of the pacific,University of the Pacific,TRUE,TRUE,TRUE,TRUE,364,stockton,california,Stockton,University,1
+stetson university,Stetson University,TRUE,TRUE,TRUE,TRUE,365,deland,florida,DeLand,University,1
+rhode island school of design,Rhode Island School of Design,TRUE,TRUE,FALSE,TRUE,366,providence,rhode island,Providence,Art/Design,1
+bates college,Bates College,TRUE,TRUE,FALSE,TRUE,367,lewiston,maine,Lewiston,College,1
+central washington university,Central Washington University,TRUE,TRUE,TRUE,TRUE,368,ellensburg,washington,Ellensburg,University,1
+west chester university of pennsylvania,West Chester University of Pennsylvania,FALSE,TRUE,FALSE,FALSE,369,west chester,pennsylvania,West Chester,University,1
+radford university,Radford University,TRUE,TRUE,TRUE,TRUE,370,radford,virginia,Radford,University,1
+bentley university,Bentley University,TRUE,TRUE,TRUE,TRUE,371,waltham,massachusetts,Waltham,University,1
+california state university dominguez hills,"California State University, Dominguez Hills",TRUE,TRUE,TRUE,TRUE,372,dominguez hills,california,Carson,University,0.9885057471
+webster university,Webster University,TRUE,FALSE,FALSE,TRUE,373,,,St. Louis,University,1
+indiana university of pennsylvania,Indiana University of Pennsylvania,TRUE,FALSE,TRUE,TRUE,374,indiana,,Indiana,University,1
+stephen f austin state university,Stephen F. Austin State University,TRUE,TRUE,TRUE,TRUE,375,nacogdoches,texas,Nacogdoches,University,0.9850746269
+california state university stanislaus,"California State University, Stanislaus",TRUE,TRUE,TRUE,TRUE,376,turlock,california,Turlock,University,0.987012987
+university of arkansas at little rock,University of Arkansas at Little Rock,FALSE,FALSE,FALSE,TRUE,377,,,Little Rock,University,1
+suny geneseo,SUNY Geneseo,FALSE,FALSE,TRUE,TRUE,378,geneseo,,Geneseo,University,1
+college of the holy cross,College of the Holy Cross,TRUE,TRUE,FALSE,TRUE,379,worcester,massachusetts,Worcester,College,1
+saint josephs university,Saint Joseph's University,TRUE,TRUE,TRUE,TRUE,380,philadelphia,pennsylvania,Philadelphia,University,0.9795918367
+grinnell college,Grinnell College,TRUE,TRUE,FALSE,TRUE,381,grinnell,iowa,Grinnell,College,1
+fairleigh dickinson university,Fairleigh Dickinson University,TRUE,TRUE,TRUE,TRUE,382,teaneck,new jersey,Teaneck,University,1
+university of wisconsin green bay,University of Wisconsin-Green Bay,TRUE,TRUE,FALSE,TRUE,383,green bay,wisconsin,Green Bay,University,1
+clarkson university,Clarkson University,TRUE,TRUE,TRUE,TRUE,384,new york,,Potsdam,University,1
+macalester college,Macalester College,TRUE,TRUE,FALSE,TRUE,385,st paul,minnesota,Saint Paul,College,1
+north carolina agricultural  technical state university,North Carolina Agricultural and Technical State University,TRUE,FALSE,FALSE,FALSE,386,,,Greensboro,Agriculture/Veterinary,0.9642857143
+loyola university maryland,Loyola University Maryland,TRUE,TRUE,FALSE,TRUE,387,baltimore,maryland,Baltimore,University,1
+long island university,Long Island University,FALSE,TRUE,FALSE,TRUE,388,brookville,new york,Brookville,University,1
+loma linda university,Loma Linda University,TRUE,TRUE,TRUE,TRUE,389,loma linda,california,Loma Linda,University,1
+college of saint benedict saint johns university,College of Saint Benedict/Saint John's University,FALSE,TRUE,TRUE,FALSE,390,collegeville,minnesota,St. Joseph,University,1
+university of west florida,University of West Florida,TRUE,TRUE,TRUE,TRUE,391,pensacola,florida,Pensacola,University,1
+colorado college,Colorado College,TRUE,TRUE,TRUE,TRUE,392,colorado springs,colorado,Colorado Springs,College,1
+pratt institute,Pratt Institute,TRUE,TRUE,TRUE,FALSE,393,brooklyn,new york,Brooklyn,Institute,1
+pennsylvania western university,Pennsylvania Western University,FALSE,TRUE,FALSE,FALSE,394,edinboro,pennsylvania,California,University,1
+university of central arkansas,University of Central Arkansas,TRUE,TRUE,TRUE,TRUE,395,conway,arizona,Conway,University,1
+bridgewater state university,Bridgewater State University,TRUE,TRUE,TRUE,TRUE,396,bridgewater,virginia,Bridgewater,University,1
+western carolina university,Western Carolina University,TRUE,TRUE,TRUE,TRUE,397,cullowhee,north carolina,Cullowhee,University,1
+eastern illinois university,Eastern Illinois University,TRUE,TRUE,TRUE,TRUE,398,charleston,illinois,Charleston,University,1
+university of northern colorado,University of Northern Colorado,TRUE,TRUE,FALSE,FALSE,399,greeley,colorado,Greeley,University,1
+tennessee tech university,Tennessee Tech University,TRUE,FALSE,FALSE,FALSE,400,,,Cookeville,University,1
+university of evansville,University of Evansville,TRUE,TRUE,TRUE,TRUE,401,evansville,indiana,Evansville,University,1
+northern kentucky university,Northern Kentucky University,TRUE,TRUE,TRUE,TRUE,402,highland heights,kentucky,Highland Heights,University,1
+the university of tennessee at chattanooga,The University of Tennessee at Chattanooga,FALSE,TRUE,FALSE,TRUE,403,chattanooga,tennessee,Chattanooga,University,1
+valparaiso university,Valparaiso University,TRUE,TRUE,TRUE,TRUE,404,valparaiso,indiana,Valparaíso,University,1
+college of new jersey the,The College of New Jersey,FALSE,TRUE,FALSE,FALSE,405,ewing,new jersey,Ewing,College,1
+emerson college,Emerson College,TRUE,TRUE,TRUE,TRUE,406,boston,massachusetts,Boston,College,1
+university of wisconsin la crosse,University of Wisconsin-La Crosse,TRUE,TRUE,TRUE,TRUE,407,la crosse,wisconsin,La Crosse,University,0.9090909091
+connecticut college,Connecticut College,TRUE,TRUE,TRUE,TRUE,408,new london,connecticut,New London,College,1
+occidental college,Occidental College,TRUE,TRUE,FALSE,TRUE,409,los angeles,california,Los Angeles,College,1
+naval postgraduate school sigs,Naval Postgraduate School,TRUE,FALSE,FALSE,FALSE,410,,,Monterey,Other/Specialized,0.9090909091
+utah valley university,Utah Valley University,TRUE,TRUE,FALSE,TRUE,411,orem,utah,Orem,University,1
+rider university,Rider University,TRUE,TRUE,TRUE,TRUE,412,lawrenceville,new jersey,Lawrenceville,University,1
+xavier university ohio,Xavier University,FALSE,TRUE,FALSE,TRUE,413,cincinnati,ohio,Cincinnati,University,0.8717948718
+western illinois university,Western Illinois University,TRUE,TRUE,FALSE,TRUE,414,macomb,illinois,Macomb,University,1
+central connecticut state university,Central Connecticut State University,TRUE,TRUE,FALSE,TRUE,415,new britain,connecticut,New Britain,University,1
+butler university,Butler University,TRUE,TRUE,TRUE,TRUE,416,indianapolis,indiana,Indianapolis,University,1
+national defense university,National Defense University,TRUE,FALSE,FALSE,FALSE,417,,,Fort Lesley J McNair,University,1
+florida gulf coast university,Florida Gulf Coast University,TRUE,TRUE,FALSE,TRUE,418,fort myers,florida,Fort Myers,University,1
+arkansas state university,Arkansas State University,TRUE,TRUE,TRUE,TRUE,419,jonesboro,arkansas,Jonesboro,University,1
+sweet briar college,Sweet Briar College,TRUE,TRUE,FALSE,TRUE,420,sweet briar,virginia,Sweet Briar,College,1
+devry university,DeVry University,TRUE,FALSE,TRUE,FALSE,421,downers grove,,Naperville,University,1
+shippensburg university of pennsylvania,Shippensburg University of Pennsylvania,FALSE,TRUE,FALSE,FALSE,422,shippensburg,pennsylvania,Shippensburg,University,1
+university of hawaii at manoa,University of Hawaii at Manoa,FALSE,FALSE,TRUE,TRUE,423,honolulu,,Honolulu,University,1
+west texas am university,West Texas A&M University,TRUE,TRUE,TRUE,TRUE,424,canyon,texas,Canyon,University,0.9795918367
+school of visual arts,School of Visual Arts,TRUE,TRUE,FALSE,TRUE,425,new york,new york,New York City,Art/Design,1
+miami dade college,Miami Dade College,TRUE,TRUE,TRUE,TRUE,426,miami,florida,Miami,College,1
+suny college of environmental science and forestry,SUNY College of Environmental Science and Forestry,FALSE,FALSE,TRUE,TRUE,427,new york,,Syracuse,College,1
+university of south alabama,University of South Alabama,TRUE,TRUE,TRUE,TRUE,428,mobile,alabama,Mobile,University,1
+new york institute of technology,New York Institute of Technology,TRUE,FALSE,FALSE,TRUE,429,,,Old Westbury,Engineering/Technology,1
+lafayette college,Lafayette College,TRUE,TRUE,TRUE,TRUE,430,easton,pennsylvania,Easton,College,1
+university of new orleans,University of New Orleans,TRUE,TRUE,TRUE,TRUE,431,new orleans,louisiana,New Orleans,University,1
+columbia college chicago,Columbia College Chicago,TRUE,TRUE,TRUE,FALSE,432,chicago,illinois,Chicago,College,1
+depauw university,DePauw University,TRUE,TRUE,TRUE,TRUE,433,greencastle,indiana,Greencastle,University,1
+st cloud state university,St. Cloud State University,TRUE,TRUE,TRUE,TRUE,434,st cloud,minnesota,St. Cloud,University,0.9803921569
+siena college,Siena College,TRUE,TRUE,TRUE,TRUE,435,loudonville,new york,Loudonville,College,1
+state university of new york suny at new paltz,State University of New York at New Paltz,FALSE,TRUE,FALSE,FALSE,436,new paltz,new york,New Paltz,University,0.9425287356
+drake university,Drake University,TRUE,TRUE,TRUE,TRUE,438,des moines,iowa,Des Moines,University,1
+hampshire college,Hampshire College,TRUE,TRUE,FALSE,TRUE,439,amherst,massachusetts,Amherst,College,1
+university of wisconsin whitewater at rock county,University of Wisconsin-Whitewater,FALSE,TRUE,FALSE,FALSE,440,janesville,wisconsin,Whitewater,University,1
+adelphi university,Adelphi University,TRUE,FALSE,TRUE,TRUE,441,garden city,,Garden City,University,1
+rosehulman institute of technology,Rose-Hulman Institute of Technology,TRUE,TRUE,TRUE,TRUE,442,terre haute,indiana,Terre Haute,Engineering/Technology,0.9855072464
+california institute of the arts,California Institute of the Arts,TRUE,TRUE,TRUE,TRUE,443,valencia,california,Valencia,Institute,1
+pitzer college,Pitzer College,TRUE,TRUE,FALSE,TRUE,444,claremont,california,Claremont,College,1
+louisiana tech university,Louisiana Tech University,TRUE,TRUE,TRUE,TRUE,445,ruston,louisiana,Ruston,University,1
+andrews university,Andrews University,TRUE,TRUE,TRUE,TRUE,446,berrien springs,michigan,Berrien Springs,University,1
+mercer university,Mercer University,FALSE,FALSE,TRUE,TRUE,447,macon,,Macon,University,1
+pacific university,Pacific University,TRUE,TRUE,FALSE,TRUE,448,forest grove,oregon,Forest Grove,University,1
+hobart and william smith colleges,Hobart and William Smith Colleges,FALSE,TRUE,FALSE,TRUE,449,geneva,new york,Geneva,College,1
+suny upstate medical university,Upstate Medical University,FALSE,FALSE,TRUE,FALSE,450,syracuse,,Syracuse,Medical/Health Sciences,0.9122807018
+belmont university,Belmont University,TRUE,TRUE,TRUE,TRUE,451,nashville,tennessee,Nashville,University,1
+florida agricultural and mechanical university,Florida Agricultural and Mechanical University,FALSE,TRUE,FALSE,FALSE,452,tallahassee,florida,Tallahassee,Agriculture/Veterinary,1
+texas am university corpus christi,Texas A&M University-Corpus Christi,TRUE,TRUE,TRUE,TRUE,453,corpus christi,texas,Corpus Christi,University,0.9855
+eastern washington university,Eastern Washington University,TRUE,TRUE,TRUE,TRUE,454,cheney,washington,Cheney,University,1
+loyola university new orleans,Loyola University New Orleans,TRUE,TRUE,TRUE,TRUE,455,new orleans,louisiana,New Orleans,University,1
+hope college,Hope College,TRUE,TRUE,TRUE,TRUE,456,holland,michigan,Holland,College,1
+regent university,Regent University,TRUE,TRUE,TRUE,TRUE,457,virginia beach,virginia,Virginia Beach,University,1
+university of wisconsin  oshkosh,University of Wisconsin-Oshkosh,TRUE,FALSE,TRUE,TRUE,458,oshkosh,,Oshkosh,University,1
+university of arkansas for medical sciences,University of Arkansas for Medical Sciences,FALSE,TRUE,FALSE,FALSE,459,little rock,arkansas,Little Rock,University,1
+franklin and marshall college,Franklin and Marshall College,TRUE,TRUE,TRUE,TRUE,460,lancaster,pennsylvania,Lancaster,College,1
+university of west georgia,University of West Georgia,TRUE,TRUE,TRUE,FALSE,461,carrollton,georgia,Carrollton,University,1
+stockton university,Stockton University,TRUE,TRUE,TRUE,TRUE,462,galloway,new jersey,Galloway,University,1
+fairfield university,Fairfield University,TRUE,TRUE,TRUE,TRUE,463,fairfield,connecticut,Fairfield,University,1
+whitman college,Whitman College,TRUE,TRUE,FALSE,TRUE,464,walla walla,washington,Walla Walla,College,1
+california state university east bay,"California State University, East Bay",TRUE,TRUE,TRUE,TRUE,465,hayward,california,Hayward,University,0.9863013699
+azusa pacific university,Azusa Pacific University,TRUE,TRUE,TRUE,TRUE,466,azusa,california,Azusa,University,1
+metropolitan state university of denver,Metropolitan State University of Denver,TRUE,TRUE,TRUE,TRUE,467,denver,colorado,Denver,University,1
+tuskegee university,Tuskegee University,TRUE,TRUE,FALSE,FALSE,468,tuskegee,alabama,Tuskegee,University,1
+valencia college,Valencia College,FALSE,TRUE,FALSE,TRUE,469,orlando,florida,Orlando,College,1
+suny oneonta,SUNY College at Oneonta,FALSE,FALSE,TRUE,TRUE,470,oneonta,,Oneonta,University,1
+claremont graduate university,Claremont Graduate University,TRUE,TRUE,TRUE,TRUE,471,claremont,california,Claremont,University,1
+university of north georgia,University of North Georgia,TRUE,FALSE,TRUE,FALSE,472,dahlonega,,Dahlonega,University,1
+university of hartford,University of Hartford,TRUE,TRUE,TRUE,TRUE,473,west hartford,connecticut,West Hartford,University,1
+rollins college,Rollins College,TRUE,TRUE,FALSE,TRUE,474,winter park,florida,Winter Park,College,1
+sacred heart university,Sacred Heart University,TRUE,TRUE,TRUE,TRUE,475,fairfield,connecticut,Fairfield,University,1
+university of new haven,University of New Haven,TRUE,TRUE,TRUE,TRUE,476,west haven,connecticut,West Haven,University,1
+samford university,Samford University,TRUE,TRUE,TRUE,TRUE,477,birmingham,alabama,Birmingham,University,1
+drew university,Drew University,TRUE,TRUE,TRUE,TRUE,478,madison,new jersey,Madison,University,1
+texas tech university health sciences center,Texas Tech University Health Sciences Center,TRUE,TRUE,FALSE,FALSE,479,lubbock,texas,Lubbock,Medical/Health Sciences,1
+touro university,Touro University,FALSE,FALSE,TRUE,FALSE,480,new york,,New York City,University,1
+texas womans university,Texas Woman's University,TRUE,TRUE,TRUE,TRUE,481,denton,texas,Denton,University,0.9787234043
+johnson  wales university,Johnson and Wales University,FALSE,FALSE,FALSE,TRUE,482,,,Providence,University,0.9230769231
+uniformed service university health sciences,Uniformed Services University of the Health Sciences,TRUE,FALSE,FALSE,FALSE,483,,,Bethesda,Medical/Health Sciences,0.9166666667
+morehouse college,Morehouse College,TRUE,FALSE,TRUE,FALSE,484,atlanta,,Atlanta,College,1
+suny cortland,SUNY Cortland,FALSE,FALSE,TRUE,TRUE,485,new york,,Cortland,University,1
+claremont mckenna college,Claremont McKenna College,TRUE,TRUE,FALSE,TRUE,486,claremont,california,Claremont,College,1
+seattle pacific university,Seattle Pacific University,TRUE,TRUE,TRUE,TRUE,487,seattle,washington,Seattle,University,1
+university of new england,University of New England,TRUE,TRUE,TRUE,TRUE,488,biddeford,maine,Biddeford,University,1
+youngstown state university,Youngstown State University,TRUE,TRUE,TRUE,TRUE,489,youngstown,ohio,Youngstown,University,1
+university of illinois at springfield,University of Illinois at Springfield,FALSE,FALSE,TRUE,FALSE,490,springfield,,Springfield,University,1
+university of mississippi medical center,University of Mississippi Medical Center,FALSE,TRUE,FALSE,FALSE,491,jackson,mississippi,Jackson,University,1
+tennessee state university,Tennessee State University,TRUE,TRUE,TRUE,TRUE,492,nashville,tennessee,Nashville,University,1
+truman state university,Truman State University,TRUE,TRUE,TRUE,TRUE,493,kirksville,missouri,Kirksville,University,1
+valdosta state university,Valdosta State University,TRUE,TRUE,TRUE,TRUE,494,valdosta,georgia,Valdosta,University,1
+troy university,Troy University,FALSE,TRUE,TRUE,TRUE,495,troy,alabama,Troy,University,1
+denison university,Denison University,TRUE,TRUE,FALSE,TRUE,497,granville,ohio,Granville,University,1
+hamline university,Hamline University,TRUE,TRUE,TRUE,TRUE,498,st paul,minnesota,Saint Paul,University,1
+the cooper union for the advancement of science and art inc,The Cooper Union for the Advancement of Science and Art,FALSE,FALSE,FALSE,TRUE,499,,,New York City,University,0.9649122807
+louisiana state university,Louisiana State University Health Sciences Center,FALSE,TRUE,TRUE,TRUE,500,baton rouge,louisiana,New Orleans,University,1
+the college of wooster,The College of Wooster,FALSE,TRUE,FALSE,TRUE,501,wooster,ohio,Wooster,College,1
+university of wisconsin stout,University of Wisconsin-Stout,TRUE,TRUE,TRUE,TRUE,502,menomonie,wisconsin,Menomonie,University,1
+sewanee the university of the south,Sewanee: The University of the South,TRUE,TRUE,TRUE,FALSE,503,sewanee,tennessee,Sewanee,University,0.985915493
+widener university,Widener University,TRUE,TRUE,TRUE,TRUE,504,chester,pennsylvania,Chester,University,1
+emporia state university,Emporia State University,TRUE,TRUE,TRUE,TRUE,505,emporia,kansas,Emporia,University,1
+university of puget sound,University of Puget Sound,TRUE,TRUE,FALSE,TRUE,506,tacoma,washington,Tacoma,University,1
+providence college,Providence College,TRUE,TRUE,FALSE,TRUE,507,providence,rhode island,Providence,College,1
+morgan state university,Morgan State University,TRUE,TRUE,FALSE,TRUE,508,baltimore,maryland,Baltimore,University,1
+plymouth state university,Plymouth State University,TRUE,TRUE,TRUE,TRUE,509,plymouth,new hampshire,Plymouth,University,1
+salisbury university,Salisbury University,TRUE,TRUE,TRUE,FALSE,510,salisbury,maryland,Salisbury,University,1
+berea college,Berea College,TRUE,TRUE,FALSE,TRUE,511,berea,kentucky,Berea,College,1
+university of oklahoma health sciences center,The University of Oklahoma Health Sciences Center,TRUE,TRUE,FALSE,FALSE,512,oklahoma city,oklahoma,Oklahoma City,Medical/Health Sciences,0.9574468085
+pacific lutheran university,Pacific Lutheran University,TRUE,TRUE,FALSE,TRUE,513,tacoma,washington,Tacoma,University,1
+strayer university,Strayer University,FALSE,FALSE,TRUE,TRUE,514,arlington,,Washington,University,1
+suny empire state university,Empire State University,FALSE,TRUE,FALSE,FALSE,515,saratoga springs,new york,Saratoga Springs,University,0.9019607843
+william paterson university,William Paterson University,TRUE,TRUE,FALSE,TRUE,516,wayne,new jersey,Wayne,University,1
+beloit college,Beloit College,TRUE,TRUE,TRUE,TRUE,517,beloit,wisconsin,Beloit,College,1
+art center college of design,ArtCenter College of Design,TRUE,TRUE,FALSE,TRUE,518,pasadena,california,Pasadena,Art/Design,0.9818181818
+school of the art institute of chicago,School of the Art Institute of Chicago,TRUE,TRUE,FALSE,TRUE,519,chicago,illinois,Chicago,Art/Design,1
+christopher newport university,Christopher Newport University,TRUE,TRUE,TRUE,TRUE,520,newport news,virginia,Newport News,University,1
+southern utah university,Southern Utah University,TRUE,TRUE,TRUE,TRUE,521,cedar city,utah,Cedar City,University,1
+cedarville university,Cedarville University,TRUE,FALSE,TRUE,TRUE,522,cedarville,,Cedarville,University,1
+university of mary washington,University of Mary Washington,TRUE,TRUE,FALSE,FALSE,523,fredericksburg,virginia,Fredericksburg,University,1
+university of scranton,University of Scranton,TRUE,TRUE,FALSE,TRUE,524,scranton,pennsylvania,Scranton,University,1
+coastal carolina university,Coastal Carolina University,TRUE,TRUE,TRUE,TRUE,525,myrtle beach,south carolina,Conway,University,1
+sarah lawrence college,Sarah Lawrence College,TRUE,TRUE,FALSE,TRUE,526,bronxville,new york,Bronxville,College,1
+california state university monterey bay,"California State University, Monterey Bay",TRUE,TRUE,TRUE,TRUE,527,seaside,california,Seaside,University,0.987654321
+purdue university fort wayne,Purdue University Fort Wayne,TRUE,TRUE,FALSE,TRUE,528,fort wayne,indiana,Fort Wayne,University,1
+commonwealth university of pennsylvania,Commonwealth University of Pennsylvania,TRUE,FALSE,TRUE,TRUE,529,lock haven,,Bloomsburg,University,1
+western oregon university,Western Oregon University,TRUE,TRUE,TRUE,TRUE,530,monmouth,oregon,Monmouth,University,1
+rhode island college,Rhode Island College,TRUE,TRUE,FALSE,TRUE,531,providence,rhode island,Providence,College,1
+the university of texas at tyler,The University of Texas at Tyler,FALSE,FALSE,FALSE,TRUE,532,,,Tyler,University,1
+murray state university,Murray State University,TRUE,TRUE,TRUE,TRUE,533,murray,kentucky,Murray,University,1
+fort hays state university,Fort Hays State University,TRUE,TRUE,FALSE,TRUE,534,hays,kansas,Hays,University,1
+winthrop university,Winthrop University,TRUE,TRUE,FALSE,TRUE,535,rock hill,south carolina,Rock Hill,University,1
+spelman college,Spelman College,TRUE,TRUE,FALSE,FALSE,536,atlanta,georgia,Atlanta,College,1
+abilene christian university,Abilene Christian University,TRUE,TRUE,TRUE,TRUE,537,abilene,texas,Abilene,University,1
+university of north carolina asheville,University of North Carolina at Asheville,TRUE,TRUE,TRUE,TRUE,538,asheville,north carolina,Asheville,University,0.9620253165
+illinois wesleyan university,Illinois Wesleyan University,TRUE,FALSE,TRUE,TRUE,539,bloomington,,Bloomington,University,1
+broward college,Broward College,TRUE,TRUE,TRUE,TRUE,540,weston,florida,Fort Lauderdale,College,1
+st john fisher university,St. John Fisher University,FALSE,FALSE,TRUE,FALSE,541,rochester,,Rochester,University,0.9803921569
+st catherine university,St. Catherine University,FALSE,TRUE,TRUE,TRUE,542,st paul,minnesota,Saint Paul,University,0.9787234043
+wabash college,Wabash College,TRUE,TRUE,TRUE,TRUE,543,crawfordsville,indiana,Crawfordsville,College,1
+university of portland,University of Portland,TRUE,TRUE,TRUE,TRUE,544,portland,oregon,Portland,University,1
+le moyne college,Le Moyne College,TRUE,TRUE,TRUE,TRUE,545,syracuse,new york,Syracuse,College,1
+southeast missouri state university,Southeast Missouri State University,TRUE,TRUE,TRUE,TRUE,546,cape girardeau,missouri,Cape Girardeau,University,1
+state university of new york suny at potsdam,The State University of New York at Potsdam,FALSE,TRUE,FALSE,FALSE,547,potsdam,new york,Potsdam,University,0.9195402299
+augsburg college,St Petersburg College,TRUE,FALSE,TRUE,TRUE,548,minneapolis,,St. Petersburg,College,0.8966
+agnes scott college,Agnes Scott College,TRUE,FALSE,TRUE,TRUE,549,decatur,,Decatur,College,1
+austin peay state university,Austin Peay State University,TRUE,TRUE,TRUE,TRUE,550,clarksville,tennessee,Clarksville,University,1
+frostburg state university,Frostburg State University,TRUE,TRUE,TRUE,TRUE,551,frostburg,maryland,Frostburg,University,1
+prairie view am university,Prairie View A&M University,TRUE,TRUE,FALSE,FALSE,552,prairie view,texas,Prairie View,University,0.9811320755
+goucher college,Goucher College,TRUE,TRUE,TRUE,TRUE,553,baltimore,maryland,Baltimore,College,1
+ramapo college of new jersey,Ramapo College of New Jersey,FALSE,TRUE,TRUE,FALSE,554,mahwah,new jersey,Mahwah,College,1
+university of detroit mercy,University of Detroit Mercy,FALSE,TRUE,TRUE,TRUE,555,detroit,michigan,Detroit,University,1
+john carroll university,John Carroll University,TRUE,TRUE,TRUE,FALSE,556,university heights,ohio,University Heights,University,1
+rhodes college,Rhodes College,TRUE,TRUE,FALSE,TRUE,557,memphis,tennessee,Memphis,College,1
+westminster college,Westminster College,TRUE,TRUE,FALSE,FALSE,558,new wilmington,pennsylvania,Salt Lake City,College,1
+maharishi international university,Maharishi International University,FALSE,TRUE,TRUE,TRUE,559,fairfield,iowa,Fairfield,University,1
+lesley university,Lesley University,TRUE,TRUE,FALSE,TRUE,560,cambridge,massachusetts,Cambridge,University,1
+georgia college and state university,Georgia College and State University,TRUE,TRUE,TRUE,FALSE,561,milledgeville,georgia,Milledgeville,University,1
+campbell university,Campbell University,TRUE,FALSE,TRUE,TRUE,562,lillington,,Buies Creek,University,1
+st lawrence university,St. Lawrence University,TRUE,TRUE,TRUE,FALSE,563,canton,new york,Canton,University,0.9777777778
+north carolina central university,North Carolina Central University,TRUE,TRUE,FALSE,TRUE,564,durham,north carolina,Durham,University,1
+lawrence university,Lawrence University,TRUE,TRUE,TRUE,TRUE,565,appleton,wisconsin,Appleton,University,1
+east texas baptist university,East Texas A&M University,TRUE,TRUE,FALSE,FALSE,566,marshall,texas,Commerce,University,0.8518518519
+st edwards university,St. Edward's University,TRUE,TRUE,TRUE,TRUE,567,austin,texas,Austin,University,0.9545454545
+elizabethtown college,Elizabethtown College,TRUE,TRUE,TRUE,TRUE,568,elizabethtown,pennsylvania,Elizabethtown,College,1
+kettering university,Kettering University,TRUE,TRUE,TRUE,TRUE,569,flint,michigan,Flint,University,1
+kean university,Kean University,TRUE,TRUE,FALSE,TRUE,570,union,new jersey,Union,University,1
+regis university,Regis University,FALSE,TRUE,TRUE,TRUE,571,denver,colorado,Denver,University,1
+citadel military college of south carolina,"The Citadel, The Military College of South Carolina",FALSE,FALSE,FALSE,TRUE,572,,,Charleston,College,0.9032258065
+roger williams university,Roger Williams University,TRUE,TRUE,TRUE,TRUE,573,bristol,rhode island,Bristol,University,1
+augsburg university,Augsburg University,FALSE,TRUE,FALSE,TRUE,575,minneapolis,minnesota,Minneapolis,University,1
+norwich university,Norwich University,TRUE,TRUE,FALSE,TRUE,576,northfield,vermont,Northfield,University,1
+champlain college,Champlain College,TRUE,FALSE,TRUE,TRUE,577,burlington,,Burlington,College,1
+st marys university,St. Mary's University,FALSE,TRUE,FALSE,TRUE,578,san antonio,texas,San Antonio,University,0.95
+university of indianapolis,University of Indianapolis,TRUE,TRUE,TRUE,TRUE,579,indianapolis,indiana,Indianapolis,University,1
+university of southern indiana,University of Southern Indiana,TRUE,TRUE,TRUE,TRUE,580,evansville,indiana,Evansville,University,1
+messiah university,Messiah University,FALSE,TRUE,TRUE,TRUE,581,mechanicsburg,pennsylvania,Mechanicsburg,University,1
+st bonaventure university,St. Bonaventure University,TRUE,TRUE,TRUE,TRUE,582,st bonaventure,new york,St. Bonaventure,University,0.9803921569
+university of nebraska kearney,University of Nebraska at Kearney,TRUE,TRUE,TRUE,TRUE,583,kearney,nebraska,Kearney,University,0.9523809524
+california state university channel islands,California State University Channel Islands,TRUE,TRUE,TRUE,TRUE,584,camarillo,california,Camarillo,University,1
+northeastern illinois university,Northeastern Illinois University,TRUE,TRUE,TRUE,TRUE,585,chicago,illinois,Chicago,University,1
+southeastern louisiana university,Southeastern Louisiana University,TRUE,TRUE,FALSE,TRUE,586,hammond,louisiana,Hammond,University,1
+virginia military institute,Virginia Military Institute,TRUE,TRUE,TRUE,FALSE,587,lexington,kentucky,Lexington,Institute,1
+milwaukee school of engineering,Milwaukee School of Engineering,TRUE,TRUE,FALSE,TRUE,588,milwaukee,wisconsin,Milwaukee,Engineering/Technology,1
+new york law school,New York Law School,TRUE,FALSE,FALSE,FALSE,589,,,New York City,Law School,1
+gustavus adolphus college,Gustavus Adolphus College,TRUE,TRUE,TRUE,TRUE,590,st peter,minnesota,St. Peter,College,1
+university of tampa,The University of Tampa,TRUE,TRUE,TRUE,TRUE,591,tampa,florida,Tampa,University,1
+roosevelt university,Roosevelt University,TRUE,TRUE,FALSE,TRUE,592,chicago,illinois,Chicago,University,1
+academy of art university,Academy of Art University,TRUE,FALSE,TRUE,TRUE,593,san francisco,,San Francisco,Art/Design,1
+texas southern university,Texas Southern University,FALSE,TRUE,FALSE,TRUE,594,houston,texas,Houston,University,1
+california college of the arts,California College of the Arts,TRUE,TRUE,TRUE,TRUE,595,san francisco,california,San Francisco,College,1
+california state university bakersfield,"California State University, Bakersfield",TRUE,TRUE,TRUE,TRUE,596,bakersfield,california,Bakersfield,University,0.9873417722
+tarleton state university,Tarleton State University,TRUE,TRUE,TRUE,TRUE,597,stephenville,texas,Stephenville,University,1
+ohio wesleyan university,Ohio Wesleyan University,TRUE,TRUE,TRUE,TRUE,598,delaware,ohio,Delaware,University,1
+canisius college,Canisius University,TRUE,TRUE,TRUE,TRUE,599,buffalo,new york,Buffalo,College,1
+the university center,The University of Tennessee Health Science Center,TRUE,FALSE,FALSE,FALSE,600,,,Memphis,University,1
+university of redlands,University of Redlands,TRUE,TRUE,TRUE,TRUE,601,redlands,california,Redlands,University,1
+dominican university of california,Dominican University of California,TRUE,TRUE,TRUE,TRUE,602,san rafael,california,San Rafael,University,1
+alfred university,Alfred University,TRUE,TRUE,TRUE,TRUE,603,alfred,new york,Alfred,University,1
+la salle university,La Salle University,TRUE,TRUE,TRUE,TRUE,604,philadelphia,pennsylvania,Philadelphia,University,1
+university of central oklahoma,University of Central Oklahoma,TRUE,TRUE,TRUE,FALSE,605,edmond,oklahoma,Edmond,University,1
+houston baptist university,Houston Baptist University,FALSE,FALSE,TRUE,FALSE,606,houston,,Houston,University,1
+high point university,High Point University,TRUE,TRUE,FALSE,TRUE,607,high point,north carolina,High Point,University,1
+suny brockport,SUNY Brockport,FALSE,FALSE,TRUE,FALSE,608,brockport,,Brockport,University,1
+university of north carolina pembroke,University of North Carolina at Pembroke,TRUE,TRUE,TRUE,TRUE,609,pembroke,north carolina,Pembroke,University,0.961038961
+saint anselm college,Saint Anselm College,FALSE,TRUE,TRUE,TRUE,610,manchester,new hampshire,Manchester,College,1
+bellarmine university,Bellarmine University,TRUE,TRUE,TRUE,TRUE,611,louisville,kentucky,Louisville,University,1
+george fox university,George Fox University,TRUE,FALSE,TRUE,TRUE,612,newburg,,Newberg,University,1
+bluffton university,Bluffton University,TRUE,TRUE,FALSE,TRUE,613,bluffton,ohio,Bluffton,University,1
+north central college,North Central College,TRUE,TRUE,TRUE,TRUE,614,naperville,illinois,Naperville,College,1
+clark atlanta university,Clark Atlanta University,TRUE,TRUE,TRUE,FALSE,615,atlanta,georgia,Atlanta,University,1
+lake superior state university,Lake Superior State University,TRUE,TRUE,TRUE,TRUE,616,sault ste marie,michigan,Sault Ste. Marie,University,1
+southern connecticut state university,Southern Connecticut State University,TRUE,TRUE,FALSE,TRUE,617,middletown,connecticut,New Haven,University,1
+university of the incarnate word,University of the Incarnate Word,TRUE,TRUE,TRUE,FALSE,618,san antonio,texas,San Antonio,University,1
+state university of new york suny downstate medical center,SUNY Downstate Medical Center,FALSE,TRUE,FALSE,FALSE,619,brooklyn,new york,Brooklyn,University,1
+muhlenberg college,Muhlenberg College,TRUE,TRUE,FALSE,TRUE,620,allentown,pennsylvania,Allentown,College,1
+millersville university,Millersville University of Pennsylvania,TRUE,TRUE,TRUE,TRUE,621,millersville,pennsylvania,Millersville,University,1
+southern oregon university,Southern Oregon University,TRUE,TRUE,FALSE,FALSE,622,ashland,oregon,Ashland,University,1
+bryan university,Bryant University,FALSE,TRUE,FALSE,FALSE,623,springfield,missouri,Smithfield,University,0.9696969697
+fort lewis college,Fort Lewis College,TRUE,TRUE,TRUE,TRUE,624,durango,colorado,Durango,College,1
+state university of new york suny college at plattsburgh,State University of New York College at Plattsburgh,FALSE,TRUE,FALSE,FALSE,625,plattsburgh,new york,Plattsburgh,University,0.953271028
+maryland institute college of art,Maryland Institute College of Art,TRUE,TRUE,FALSE,FALSE,626,baltimore,maryland,Baltimore,Art/Design,1
+salem state university,Salem State University,TRUE,TRUE,FALSE,TRUE,627,salem,massachusetts,Salem,University,1
+dakota state university,Dakota State University,TRUE,TRUE,FALSE,TRUE,628,madison,south dakota,Madison,University,1
+morehouse school of medicine,Morehouse School of Medicine,TRUE,TRUE,FALSE,FALSE,629,atlanta,georgia,Atlanta,Medical/Health Sciences,1
+bellevue university,Bellevue University,TRUE,TRUE,FALSE,TRUE,630,bellevue,nebraska,Bellevue,University,1
+carson–newman university,Carson-Newman University,TRUE,TRUE,TRUE,TRUE,631,jefferson city,,Jefferson City,University,0.9583333333
+northwest missouri state university,Northwest Missouri State University,TRUE,TRUE,TRUE,TRUE,633,maryville,missouri,Maryville,University,1
+golden gate university,Golden Gate University,TRUE,TRUE,TRUE,TRUE,634,san francisco,california,San Francisco,University,1
+jacksonville state university,Jacksonville State University,TRUE,TRUE,TRUE,TRUE,635,jacksonville,alabama,Jacksonville,University,1
+hult international business school,Hult International Business School,TRUE,FALSE,FALSE,TRUE,636,,,Cambridge,Business School,1
+washburn university,Washburn University,TRUE,TRUE,TRUE,TRUE,637,topeka,kansas,Topeka,University,1
+brooklyn law school,Brooklyn Law School,TRUE,TRUE,FALSE,TRUE,638,brooklyn,new york,Brooklyn,Law School,1
+arcadia university,Arcadia University,TRUE,TRUE,TRUE,TRUE,639,glenside,pennsylvania,Glenside,University,1
+barry university,Barry University,TRUE,TRUE,TRUE,TRUE,640,miami shores,florida,Miami,University,1
+indiana wesleyan university,Indiana Wesleyan University,TRUE,TRUE,TRUE,FALSE,641,marion,indiana,Marion,University,1
+longwood university,Longwood University,TRUE,TRUE,FALSE,TRUE,643,farmville,virginia,Farmville,University,1
+pittsburg state university,Pittsburg State University,TRUE,TRUE,TRUE,TRUE,644,pittsburg,kansas,Pittsburg,University,1
+colorado technical university,Colorado Technical University,TRUE,TRUE,TRUE,FALSE,645,colorado springs,colorado,Colorado Springs,Technical/Vocational,1
+university of wisconsin platteville baraboo sauk county,University of Wisconsin-Platteville,FALSE,TRUE,FALSE,FALSE,646,baraboo,wisconsin,Platteville,University,1
+oral roberts university,Oral Roberts University,TRUE,TRUE,FALSE,TRUE,647,tulsa,oklahoma,Tulsa,University,1
+elmhurst university,Elmhurst University,TRUE,TRUE,TRUE,TRUE,648,elmhurst,illinois,Elmhurst,University,1
+augustana college,Augustana College,FALSE,FALSE,TRUE,TRUE,649,rock island,,Rock Island,College,1
+california institute of integral studies,California Institute of Integral Studies,TRUE,TRUE,TRUE,FALSE,650,san francisco,california,San Francisco,Institute,1
+vermont state university,Vermont State University,FALSE,TRUE,TRUE,TRUE,651,randolph,vermont,Randolph,University,1
+saint michaels college,Saint Michael's College,TRUE,TRUE,TRUE,TRUE,652,colchester,vermont,Colchester,College,0.9777777778
+new jersey city university,New Jersey City University,TRUE,FALSE,TRUE,TRUE,653,jersey,,Jersey City,University,1
+saint marys college of california,Saint Mary's College of California,FALSE,TRUE,TRUE,TRUE,654,moraga,california,Moraga,College,0.9850746269
+albion college,Albion College,TRUE,TRUE,FALSE,TRUE,655,albion,michigan,Albion,College,1
+jackson state university,Jackson State University,TRUE,TRUE,TRUE,FALSE,656,jackson,mississippi,Jackson,University,1
+baldwin wallace university,Baldwin Wallace University,TRUE,TRUE,FALSE,FALSE,658,berea,ohio,Berea,University,1
+merrimack college,Merrimack College,TRUE,TRUE,TRUE,TRUE,659,north andover,massachusetts,North Andover,College,1
+harding university,Harding University,TRUE,TRUE,FALSE,TRUE,660,searcy,arkansas,Searcy,University,1
+ashland university,Ashland University,TRUE,TRUE,TRUE,TRUE,661,ashland,ohio,Ashland,University,1
+southern adventist university,Southern Adventist University,TRUE,TRUE,FALSE,TRUE,662,collegedale,tennessee,Collegedale,University,1
+florida state college at jacksonville,Florida State College at Jacksonville,TRUE,TRUE,FALSE,TRUE,663,jacksonville,florida,Jacksonville,College,1
+kutztown university of pennsylvania,Kutztown University of Pennsylvania,TRUE,TRUE,FALSE,TRUE,664,kutztown,pennsylvania,Kutztown,University,1
+seton hill university,Seton Hill University,TRUE,TRUE,FALSE,TRUE,665,greensburg,pennsylvania,Greensburg,University,1
+wilkes university,Wilkes University,TRUE,TRUE,TRUE,TRUE,666,wilkesbarre,pennsylvania,Wilkes-Barre,University,1
+university of wisconsin parkside,University of Wisconsin-Parkside,TRUE,TRUE,TRUE,TRUE,667,kenosha,wisconsin,Kenosha,University,1
+washington college,Washington College,TRUE,TRUE,TRUE,TRUE,668,chestertown,maryland,Chestertown,College,1
+xavier university of louisiana,Xavier University of Louisiana,TRUE,TRUE,TRUE,TRUE,669,new orleans,louisiana,New Orleans,University,1
+minnesota state university moorhead,Minnesota State University Moorhead,FALSE,TRUE,TRUE,TRUE,670,moorhead,minnesota,Moorhead,University,1
+university of central missouri,University of Central Missouri,TRUE,TRUE,TRUE,TRUE,671,warrensburg,missouri,Warrensburg,University,1
+purchase college state university of new york suny,"Purchase College, State University of New York",FALSE,TRUE,FALSE,FALSE,672,purchase,new york,Purchase,University,0.9375
+north park university,North Park University,FALSE,TRUE,TRUE,TRUE,673,chicago,illinois,Chicago,University,1
+goshen college,Goshen College,TRUE,TRUE,FALSE,TRUE,674,goshen,indiana,Goshen,College,1
+southwestern university,Southwestern University,TRUE,TRUE,FALSE,FALSE,675,georgetown,texas,Georgetown,University,1
+national louis university,National Louis University,FALSE,FALSE,TRUE,TRUE,676,wheeling,,Chicago,University,1
+saint leo university,Saint Leo University,TRUE,TRUE,TRUE,TRUE,677,saint leo,florida,Saint Leo,University,1
+angelo state university,Angelo State University,TRUE,TRUE,TRUE,TRUE,678,san angelo,texas,San Angelo,University,1
+ohio northern university,Ohio Northern University,TRUE,TRUE,TRUE,TRUE,679,ada,ohio,Ada,University,1
+university of michigan,University of Michigan-Dearborn,FALSE,FALSE,TRUE,FALSE,680,ann arbor,,Dearborn,University,1
+saginaw valley state university,Saginaw Valley State University,TRUE,TRUE,FALSE,TRUE,681,university center,michigan,University Center,University,1
+kalamazoo college,Kalamazoo College,TRUE,TRUE,TRUE,TRUE,682,kalamazoo,michigan,Kalamazoo,College,1
+regis college,Regis College,TRUE,TRUE,TRUE,TRUE,683,weston,massachusetts,Weston,College,1
+california lutheran university,California Lutheran University,TRUE,TRUE,TRUE,TRUE,684,thousand oaks,california,Thousand Oaks,University,1
+utah tech university,Utah Tech University,FALSE,FALSE,FALSE,TRUE,685,,,St. George,University,1
+vermont law school,Vermont Law School,TRUE,TRUE,TRUE,FALSE,686,south royalton,vermont,South Royalton,Law School,1
+slippery rock university,Slippery Rock University of Pennsylvania,TRUE,TRUE,TRUE,TRUE,687,slippery rock,pennsylvania,Slippery Rock,University,1
+st marys college of maryland,St. Mary's College of Maryland,TRUE,TRUE,FALSE,TRUE,688,st marys city,maryland,St. Mary's City,College,0.9655
+columbus state university,Columbus State University,TRUE,TRUE,TRUE,FALSE,689,columbus,georgia,Columbus,University,1
+sit graduate institute,SIT Graduate Institute,FALSE,TRUE,TRUE,FALSE,690,brattleboro,vermont,Brattleboro,Institute,1
+winona state university,Winona State University,TRUE,FALSE,TRUE,TRUE,691,winona,,Winona,University,1
+delaware state university,Delaware State University,TRUE,TRUE,FALSE,FALSE,692,dover,delaware,Dover,University,1
+mercy university,Mercy University,FALSE,FALSE,TRUE,TRUE,693,new york,,Dobbs Ferry,University,1
+university of louisiana monroe,University of Louisiana at Monroe,TRUE,TRUE,TRUE,TRUE,694,monroe,louisiana,Monroe,University,0.9523809524
+knox college,Knox College,TRUE,TRUE,TRUE,TRUE,695,galesburg,illinois,Galesburg,College,1
+state university of new york at fredonia,State University of New York at Fredonia,TRUE,FALSE,TRUE,FALSE,696,fredonia,,Fredonia,University,1
+jacksonville university,Jacksonville University,TRUE,TRUE,TRUE,TRUE,697,jacksonville,florida,Jacksonville,University,1
+concordia college,Concordia College,FALSE,FALSE,TRUE,FALSE,698,moorhead,,Moorhead,College,1
+gordon college,Gordon College,TRUE,FALSE,TRUE,TRUE,699,wenham,,Wenham,College,1
+western connecticut state university,Western Connecticut State University,TRUE,TRUE,TRUE,TRUE,700,danbury,connecticut,Danbury,University,1
+chatham university,Chatham University,TRUE,FALSE,TRUE,TRUE,701,pittsburgh,,Pittsburgh,University,1
+otis college of art and design,Otis College of Art and Design,FALSE,TRUE,TRUE,TRUE,702,los angeles,california,Los Angeles,Art/Design,1
+concordia university st paul,"Concordia University, St. Paul",TRUE,TRUE,TRUE,TRUE,703,st paul,minnesota,Saint Paul,University,0.9655172414
+the college of st scholastica,The College of St. Scholastica,FALSE,FALSE,TRUE,FALSE,704,duluth,,Duluth,College,0.9830508475
+bennington college,Bennington College,TRUE,TRUE,TRUE,TRUE,705,bennington,vermont,Bennington,College,1
+hawaii pacific university,Hawaii Pacific University,TRUE,TRUE,TRUE,TRUE,706,honolulu,hawaii,Honolulu,University,1
+texas am university kingsville,Texas A&M University-Kingsville,TRUE,TRUE,TRUE,TRUE,707,kingsville,texas,Kingsville,University,0.9836
+bowie state university,Bowie State University,TRUE,TRUE,FALSE,TRUE,708,bowie,maryland,Bowie,University,1
+suny polytechnic institute,SUNY Polytechnic Institute,TRUE,FALSE,TRUE,TRUE,709,utica,,Utica,Technical/Vocational,1
+university of michigan flint,University of Michigan-Flint,TRUE,TRUE,TRUE,TRUE,710,flint,michigan,Flint,University,1
+lindsey wilson college,Lindsey Wilson College,TRUE,FALSE,FALSE,TRUE,711,,,Columbia,College,1
+lehman college cuny,"Lehman College, CUNY",FALSE,TRUE,TRUE,TRUE,712,bronx,new york,The Bronx,College,0.9743589744
+pennsylvania college of technology,Pennsylvania College of Technology,TRUE,TRUE,FALSE,TRUE,713,williamsport,pennsylvania,Williamsport,College,1
+luther college,Luther College,TRUE,TRUE,FALSE,TRUE,714,decorah,iowa,Decorah,College,1
+berry college,Berry College,TRUE,TRUE,TRUE,TRUE,715,mt berry,georgia,Mount Berry,College,1
+south dakota school of mines technology,South Dakota School of Mines and Technology,TRUE,TRUE,TRUE,TRUE,716,rapid city,south dakota,Rapid City,University,0.9512195122
+bob jones university,Bob Jones University,TRUE,TRUE,FALSE,FALSE,717,greenville,south carolina,Greenville,University,1
+capital university,Capital University,TRUE,TRUE,TRUE,FALSE,718,columbus,ohio,Columbus,University,1
+pennsylvania academy of the fine arts,Pennsylvania Academy of the Fine Arts,TRUE,TRUE,FALSE,TRUE,719,philadelphia,pennsylvania,Philadelphia,Art/Design,1
+colorado christian university,Colorado Christian University,TRUE,TRUE,FALSE,TRUE,720,lakewood,colorado,Lakewood,University,1
+university of houston,University of Houston-Downtown,FALSE,TRUE,TRUE,TRUE,721,houston,texas,Houston,University,1
+university of wisconsin river falls,University of Wisconsin-River Falls,TRUE,TRUE,TRUE,TRUE,722,river falls,wisconsin,River Falls,University,1
+university of bridgeport,University of Bridgeport,TRUE,TRUE,TRUE,TRUE,723,bridgeport,connecticut,Bridgeport,University,1
+oklahoma city university,Oklahoma City University,TRUE,TRUE,TRUE,TRUE,724,oklahoma city,oklahoma,Oklahoma City,University,1
+university of the district of columbia,University of the District of Columbia,TRUE,TRUE,FALSE,TRUE,726,washington,district of columbia,Washington,University,1
+cornell college,Cornell College,TRUE,TRUE,FALSE,TRUE,727,mount vernon,iowa,Mount Vernon,College,1
+assumption university,Assumption University,FALSE,TRUE,FALSE,TRUE,728,worcester,massachusetts,Worcester,University,1
+olivet nazarene university,Olivet Nazarene University,TRUE,FALSE,FALSE,TRUE,729,,,Bourbonnais,University,1
+eckerd college,Eckerd College,TRUE,TRUE,TRUE,TRUE,731,st petersburg,florida,Saint Petersburg,College,1
+university of houston,University of Houston-Clear Lake,FALSE,TRUE,TRUE,TRUE,732,houston,texas,Houston,University,1
+eastern virginia medical school,Eastern Virginia Medical School,TRUE,TRUE,FALSE,FALSE,733,norfolk,virginia,Norfolk,Medical/Health Sciences,1
+albany medical college,Albany Medical College,TRUE,TRUE,FALSE,FALSE,734,albany,new york,Albany,Medical/Health Sciences,1
+roanoke college,Roanoke College,TRUE,TRUE,TRUE,TRUE,735,salem,virginia,Salem,College,1
+western university of health sciences,Western University of Health Sciences,FALSE,TRUE,FALSE,FALSE,736,pomona,california,Pomona,Medical/Health Sciences,1
+franklin university,Franklin University,TRUE,TRUE,TRUE,TRUE,737,columbus,ohio,Columbus,University,1
+university of north alabama,University of North Alabama,TRUE,TRUE,TRUE,TRUE,738,florence,alabama,Florence,University,1
+centre college,Centre College,TRUE,TRUE,TRUE,TRUE,739,danville,kentucky,Danville,College,1
+northwest nazarene university,Northwest Nazarene University,FALSE,TRUE,TRUE,TRUE,740,nampa,idaho,Nampa,University,1
+university of southern maine,University of Southern Maine,TRUE,TRUE,TRUE,TRUE,741,portland,maine,Portland,University,1
+benedictine university lisle,Benedictine University,TRUE,TRUE,FALSE,FALSE,742,lisle,illinois,Lisle,University,1
+virginia state university,Virginia State University,TRUE,TRUE,FALSE,FALSE,743,petersburg,virginia,Petersburg,University,1
+indiana university south bend,Indiana University South Bend,TRUE,TRUE,TRUE,TRUE,744,south bend,indiana,South Bend,University,1
+santa fe college,Santa Fe College,TRUE,TRUE,FALSE,TRUE,745,gainesville,florida,Gainesville,College,1
+linfield university,Linfield University,FALSE,TRUE,TRUE,FALSE,746,mcminnville,oregon,McMinnville,University,1
+texas am university galveston,Texas A&M University at Galveston,TRUE,TRUE,FALSE,FALSE,747,galveston,texas,Galveston,University,0.935483871
+wittenberg university,Wittenberg University,TRUE,FALSE,FALSE,FALSE,748,,,Springfield,University,1
+massachusetts college of art and design,Massachusetts College of Art and Design,TRUE,TRUE,TRUE,TRUE,749,boston,massachusetts,Boston,Art/Design,1
+college of southern nevada,College of Southern Nevada,TRUE,TRUE,TRUE,TRUE,750,las vegas,,Las Vegas,College,1
+park university,Park University,FALSE,TRUE,TRUE,TRUE,751,parkville,missouri,Parkville,University,1
+hood college,Hood College,TRUE,TRUE,TRUE,TRUE,752,frederick,maryland,Frederick,College,1
+lipscomb university,Lipscomb University,TRUE,TRUE,TRUE,TRUE,753,nashville,tennessee,Nashville,University,1
+wheaton college massachusetts,"Wheaton College, Massachusetts",FALSE,TRUE,TRUE,FALSE,754,norton,massachusetts,Norton,College,0.9830508475
+northeastern state university,Northeastern State University,TRUE,FALSE,TRUE,TRUE,755,tahlequah,,Tahlequah,University,1
+colorado mesa university,Colorado Mesa University,TRUE,TRUE,TRUE,TRUE,756,grand junction,colorado,Grand Junction,University,1
+university of north texas health science center at fort worth,University of North Texas Health Science Center,FALSE,TRUE,FALSE,FALSE,757,fort worth,texas,Fort Worth,University,1
+governors state university,Governors State University,TRUE,TRUE,TRUE,TRUE,758,university park,illinois,University Park,University,1
+carthage college,Carthage College,TRUE,FALSE,TRUE,FALSE,759,kensoha,,Kenosha,College,1
+university of lynchburg,University of Lynchburg,FALSE,FALSE,TRUE,TRUE,761,virginia,,Lynchburg,University,1
+mississippi college,Mississippi College,TRUE,TRUE,TRUE,TRUE,762,clinton,mississippi,Clinton,College,1
+wofford college,Wofford College,TRUE,TRUE,FALSE,TRUE,763,spartanburg,south carolina,Spartanburg,College,1
+arkansas tech university,Arkansas Tech University,FALSE,TRUE,TRUE,FALSE,764,russellville,arkansas,Russellville,University,1
+ursinus college,Ursinus College,TRUE,TRUE,TRUE,TRUE,765,collegeville,pennsylvania,Collegeville,College,1
+springfield college,Springfield College,TRUE,TRUE,TRUE,TRUE,766,springfield,massachusetts,Springfield,College,1
+westmont college,Westmont College,TRUE,TRUE,FALSE,FALSE,767,santa barbara,california,Santa Barbara,College,1
+california baptist university,California Baptist University,TRUE,TRUE,TRUE,TRUE,768,riverside,california,Riverside,University,1
+lake forest college,Lake Forest College,TRUE,TRUE,TRUE,TRUE,769,lake forest,illinois,Lake Forest,College,1
+norfolk state university,Norfolk State University,TRUE,TRUE,FALSE,FALSE,770,norfolk,virginia,Norfolk,University,1
+shenandoah university,Shenandoah University,TRUE,TRUE,TRUE,TRUE,771,winchester,virginia,Winchester,University,1
+franklin w olin college of engineering,Franklin W. Olin College of Engineering,TRUE,TRUE,FALSE,FALSE,772,needham,massachusetts,Needham,Engineering/Technology,0.987012987
+alabama state university,Alabama State University,TRUE,TRUE,TRUE,FALSE,773,montgomery,alabama,Montgomery,University,1
+university of dallas,University of Dallas,TRUE,TRUE,TRUE,TRUE,774,dallas,texas,Irving,University,1
+iona university,Iona University,TRUE,TRUE,FALSE,FALSE,775,new rochelle,new york,New Rochelle,University,1
+university of alabama,Alabama A&M University,FALSE,FALSE,TRUE,TRUE,776,tuscaloosa,,Huntsville,University,1
+mitchell hamline school of law,Mitchell Hamline School of Law,TRUE,TRUE,FALSE,FALSE,777,st paul,minnesota,Saint Paul,Law School,1
+niagara university,Niagara University,TRUE,TRUE,TRUE,TRUE,778,niagara,new york,Niagara University,University,1
+lewis university,Lewis University,TRUE,TRUE,TRUE,TRUE,779,romeoville,illinois,Romeoville,University,1
+western new england university,Western New England University,TRUE,TRUE,TRUE,TRUE,780,springfield,massachusetts,Springfield,University,1
+keene state college,Keene State College,TRUE,FALSE,TRUE,FALSE,781,keene,,Keene,College,1
+university of texas permian basin,The University of Texas Permian Basin,TRUE,FALSE,FALSE,TRUE,782,,,Odessa,University,0.9428571429
+marymount university,Marymount University,TRUE,TRUE,TRUE,TRUE,783,arlington,virginia,Arlington,University,1
+aurora university,Aurora University,TRUE,TRUE,TRUE,TRUE,784,aurora,illinois,Aurora,University,1
+lawrence technological university,Lawrence Technological University,TRUE,TRUE,FALSE,TRUE,785,southfield,michigan,Southfield,University,1
+lander university,Lander University,TRUE,TRUE,TRUE,TRUE,786,greenwood,south carolina,Greenwood,University,1
+texas am international university,Texas A&M International University,TRUE,TRUE,TRUE,TRUE,787,laredo,texas,Laredo,University,0.9850746269
+susquehanna university,Susquehanna University,TRUE,TRUE,TRUE,TRUE,788,selinsgrove,pennsylvania,Selinsgrove,University,1
+queens university of charlotte,Queens University of Charlotte,TRUE,TRUE,TRUE,TRUE,789,charlotte,north carolina,Charlotte,University,1
+fisk university,Fisk University,TRUE,TRUE,FALSE,FALSE,790,nashville,tennessee,Nashville,University,1
+fayetteville state university,Fayetteville State University,TRUE,TRUE,FALSE,TRUE,791,fayetteville,north carolina,Fayetteville,University,1
+southwest minnesota state university,Southwest Minnesota State University,TRUE,TRUE,TRUE,TRUE,792,marshall,minnesota,Marshall,University,1
+purdue university northwest,Purdue University Northwest,TRUE,TRUE,TRUE,TRUE,793,westville,indiana,Hammond,University,1
+university of la verne,University of La Verne,TRUE,TRUE,TRUE,TRUE,794,la verne,california,La Verne,University,1
+spring arbor university,Spring Arbor University,TRUE,TRUE,FALSE,FALSE,795,spring arbor,michigan,Spring Arbor,University,1
+moravian university,Moravian University,TRUE,TRUE,TRUE,TRUE,796,bethlehem,pennsylvania,Bethlehem,University,1
+salve regina university,Salve Regina University,TRUE,TRUE,TRUE,TRUE,797,newport,rhode island,Newport,University,1
+st ambrose university,St. Ambrose University,TRUE,TRUE,TRUE,TRUE,798,davenport,iowa,Davenport,University,0.976744186
+lindenwood university,Lindenwood University,TRUE,TRUE,TRUE,TRUE,799,st charles,missouri,St. Charles,University,1
+st norbert college,St. Norbert College,TRUE,TRUE,TRUE,TRUE,800,de pere,wisconsin,De Pere,College,0.972972973
+dominican university,Dominican University,FALSE,FALSE,TRUE,FALSE,801,river forest,,River Forest,University,1
+bellevue college,Bellevue College,TRUE,TRUE,FALSE,TRUE,802,bellevue,washington,Bellevue,College,1
+chicago state university,Chicago State University,TRUE,TRUE,TRUE,TRUE,803,chicago,illinois,Chicago,University,1
+grove city college,Grove City College,TRUE,TRUE,FALSE,FALSE,804,grove city,pennsylvania,Grove City,College,1
+montana tech the university of montana,Montana Tech,FALSE,TRUE,FALSE,FALSE,805,butte,montana,Butte,University,1
+new york medical college,New York Medical College,TRUE,TRUE,TRUE,FALSE,806,valhalla,new york,Valhalla,Medical/Health Sciences,1
+chamberlain university,Chamberlain University,TRUE,FALSE,FALSE,FALSE,807,,,Addison,University,1
+auburn university at montgomery,Auburn University at Montgomery,FALSE,FALSE,TRUE,TRUE,808,montgomery,,Montgomery,University,1
+university of st thomas,University of St. Thomas,FALSE,FALSE,FALSE,TRUE,809,,,Houston,University,0.9787234043
+hendrix college,Hendrix College,TRUE,TRUE,TRUE,TRUE,810,conway,arkansas,Conway,College,1
+concordia university wisconsin,Concordia University Wisconsin,TRUE,TRUE,TRUE,TRUE,811,mequon,wisconsin,Mequon,University,1
+allegheny college,Allegheny College,TRUE,TRUE,TRUE,TRUE,812,meadville,pennsylvania,Meadville,College,1
+indiana university southeast,Indiana University Southeast,TRUE,TRUE,FALSE,TRUE,813,new albany,indiana,New Albany,University,1
+marian university,Marian University,TRUE,TRUE,FALSE,TRUE,814,indianapolis,indiana,Indianapolis,University,1
+tougaloo college,Tougaloo College,TRUE,TRUE,TRUE,FALSE,815,tougaloo,mississippi,Tougaloo,College,1
+st johns college,St John's College,TRUE,FALSE,FALSE,TRUE,816,,,Annapolis,College,0.9696969697
+lycoming college,Lycoming College,TRUE,TRUE,TRUE,TRUE,817,williamsport,pennsylvania,Williamsport,College,1
+east stroudsburg university,East Stroudsburg University,TRUE,TRUE,TRUE,TRUE,818,east stroudsburg,pennsylvania,East Stroudsburg,University,1
+oregon institute of technology,Oregon Institute of Technology,TRUE,TRUE,FALSE,TRUE,820,klamath falls,oregon,Klamath Falls,Engineering/Technology,1
+southeastern university,Southeastern University,FALSE,FALSE,FALSE,TRUE,821,,,Lakeland,University,1
+northwestern state university of louisiana,Northwestern State University of Louisiana,FALSE,TRUE,FALSE,TRUE,822,natchitoches,louisiana,Natchitoches,University,1
+whittier college,Whittier College,TRUE,TRUE,TRUE,TRUE,823,whittier,california,Whittier,College,1
+flagler college,Flagler College,TRUE,TRUE,TRUE,TRUE,824,st augustine,florida,St. Augustine,College,1
+university of west alabama,The University of West Alabama,TRUE,TRUE,FALSE,TRUE,825,livingston,alabama,Livingston,University,1
+florida southern college,Florida Southern College,TRUE,TRUE,TRUE,TRUE,826,lakeland,florida,Lakeland,College,1
+south university,South University,TRUE,FALSE,TRUE,TRUE,827,savannah,,Savannah,University,1
+muskingum university,Muskingum University,FALSE,TRUE,FALSE,FALSE,828,new concord,ohio,New Concord,University,1
+southern university and am college,Southern University and A&M College,FALSE,TRUE,FALSE,FALSE,829,baton rouge,louisiana,Baton Rouge,University,0.9855072464
+winstonsalem state university,Winston-Salem State University,TRUE,FALSE,FALSE,FALSE,830,,,Winston-Salem,University,0.9830508475
+lincoln memorial university,Lincoln Memorial University,TRUE,TRUE,TRUE,FALSE,831,harrogate,tennessee,Harrogate,University,1
+drury university,Drury University,TRUE,TRUE,TRUE,TRUE,832,springfield,missouri,Springfield,University,1
+united states coast guard academy,United States Coast Guard Academy,TRUE,FALSE,FALSE,FALSE,833,,,New London,University,1
+eastern mennonite university,Eastern Mennonite University,TRUE,TRUE,TRUE,TRUE,834,harrisonburg,virginia,Harrisonburg,University,1
+seminole state college of florida,Seminole State College of Florida,TRUE,FALSE,FALSE,TRUE,836,,,Sanford,College,1
+juniata college,Juniata College,TRUE,TRUE,TRUE,TRUE,837,huntingdon,pennsylvania,Huntingdon,College,1
+wentworth institute of technology,Wentworth Institute of Technology,TRUE,TRUE,TRUE,TRUE,838,boston,massachusetts,Boston,Engineering/Technology,1
+midwestern state university,Midwestern State University,TRUE,TRUE,TRUE,TRUE,839,wichita falls,texas,Wichita Falls,University,1
+utica university,Utica University,FALSE,FALSE,TRUE,TRUE,840,utica,,Utica,University,1
+eastern oregon university,Eastern Oregon University,TRUE,TRUE,FALSE,TRUE,841,la grande,oregon,La Grande,University,1
+minneapolis college of art  design,Minneapolis College of Art and Design,TRUE,FALSE,FALSE,FALSE,842,,,Minneapolis,Art/Design,0.9428571429
+mercyhurst university,Mercyhurst University,FALSE,TRUE,TRUE,TRUE,843,erie,pennsylvania,Erie,University,1
+farmingdale state college,Farmingdale State College,TRUE,FALSE,FALSE,TRUE,844,,,Farmingdale,College,1
+eastern university,Eastern University,TRUE,TRUE,FALSE,TRUE,845,st davids,pennsylvania,St. Davids,University,1
+eastern new mexico university,Eastern New Mexico University,TRUE,TRUE,FALSE,TRUE,846,portales,new mexico,Portales,University,1
+kings college,King's College,TRUE,TRUE,TRUE,TRUE,847,wilkesbarre,pennsylvania,Wilkes-Barre,College,0.962962963
+keiser university,Keiser University,TRUE,FALSE,FALSE,TRUE,848,,,Fort Lauderdale,University,1
+bastyr university,Bastyr University,TRUE,TRUE,TRUE,FALSE,849,kenmore,washington,Kenmore,University,1
+eastern connecticut state university,Eastern Connecticut State University,TRUE,TRUE,TRUE,TRUE,850,willimantic,connecticut,Willimantic,University,1
+franciscan university of steubenville,Franciscan University of Steubenville,TRUE,FALSE,FALSE,TRUE,851,,,Steubenville,University,1
+taylor university,Taylor University,FALSE,TRUE,FALSE,TRUE,852,upland,indiana,Upland,University,1
+desales university,DeSales University,TRUE,FALSE,FALSE,TRUE,853,,,Center Valley,University,1
+university of findlay,University of Findlay,TRUE,TRUE,TRUE,TRUE,854,findlay,ohio,Findlay,University,1
+point loma nazarene university,Point Loma Nazarene University,TRUE,TRUE,FALSE,TRUE,855,san diego,california,San Diego,University,1
+augustana university,Augustana University,TRUE,TRUE,TRUE,TRUE,856,sioux falls,south dakota,Sioux Falls,University,1
+union university,Union University,TRUE,FALSE,FALSE,TRUE,857,,,Jackson,University,1
+whitworth university,Whitworth University,TRUE,TRUE,TRUE,TRUE,858,spokane,washington,Spokane,University,1
+monroe university,Monroe University,FALSE,FALSE,TRUE,FALSE,859,new rochelle,,The Bronx,University,1
+nazareth university,Nazareth University,FALSE,FALSE,TRUE,FALSE,861,rochester,,Rochester,University,1
+trine university,Trine University,TRUE,TRUE,TRUE,TRUE,862,angola,indiana,Angola,University,1
+capitol technology university,Capitol Technology University,TRUE,TRUE,FALSE,TRUE,863,laurel,maryland,Laurel,University,1
+marietta college,Marietta College,TRUE,TRUE,TRUE,TRUE,864,marietta,ohio,Marietta,College,1
+university of the arts,The University of the Arts,FALSE,TRUE,TRUE,FALSE,865,philadelphia,pennsylvania,Philadelphia,University,1
+herzing university,Herzing University,TRUE,TRUE,TRUE,TRUE,867,atlanta,wisconsin,Madison,University,1
+worcester state university,Worcester State University,TRUE,TRUE,TRUE,TRUE,868,worcester,massachusetts,Worcester,University,1
+palm beach state college,Palm Beach State College,FALSE,TRUE,FALSE,FALSE,869,lake worth,florida,Lake Worth,College,1
+united states air force academy,United States Air Force Academy,TRUE,FALSE,FALSE,FALSE,870,,,Colorado Springs,University,1
+st thomas university,St. Thomas University,FALSE,TRUE,TRUE,FALSE,871,miami gardens,florida,Miami Gardens,University,0.9756097561
+clayton state university,Clayton State University,TRUE,TRUE,TRUE,TRUE,873,morrow,georgia,Morrow,University,1
+stonehill college,Stonehill College,TRUE,TRUE,FALSE,TRUE,875,easton,massachusetts,Easton,College,1
+charleston southern university,Charleston Southern University,TRUE,TRUE,TRUE,TRUE,876,north charleston,south carolina,Charleston,University,1
+guilford college,Guilford College,TRUE,TRUE,TRUE,TRUE,877,greensboro,north carolina,Greensboro,College,1
+new college of florida,New College of Florida,TRUE,TRUE,TRUE,FALSE,878,sarasota,florida,Sarasota,College,1
+university of north carolina school of the arts,University of North Carolina School of the Arts,TRUE,TRUE,TRUE,TRUE,879,winstonsalem,north carolina,Winston-Salem,University,1
+lynn university,Lynn University,TRUE,TRUE,TRUE,TRUE,880,boca raton,florida,Boca Raton,University,1
+grambling state university,Grambling State University,TRUE,TRUE,FALSE,FALSE,881,grambling,louisiana,Grambling,University,1
+university of maryland eastern shore,University of Maryland Eastern Shore,TRUE,TRUE,TRUE,TRUE,882,princess anne,maryland,Princess Anne,University,1
+saint marys college,Saint Mary's College,FALSE,TRUE,FALSE,TRUE,883,notre dame,indiana,Notre Dame,College,0.9743589744
+kentucky state university,Kentucky State University,TRUE,TRUE,TRUE,TRUE,884,frankfort,kentucky,Frankfort,University,1
+meharry medical college,Meharry Medical College,TRUE,FALSE,FALSE,FALSE,885,,,Nashville,Medical/Health Sciences,1
+walsh university,Walsh University,TRUE,TRUE,TRUE,TRUE,886,north canton,ohio,North Canton,University,1
+northwest university,Northwest University,FALSE,TRUE,FALSE,TRUE,887,kirkland,washington,Kirkland,University,1
+mcdaniel college,McDaniel College,TRUE,TRUE,FALSE,TRUE,888,westminster,maryland,Westminster,College,1
+university of northwestern  st paul,University of Northwestern - St. Paul,TRUE,FALSE,TRUE,FALSE,889,st paul,,Saint Paul,University,0.9577464789
+naropa university,Naropa University,TRUE,TRUE,FALSE,FALSE,890,boulder,colorado,Boulder,University,1
+concordia university irvine,Concordia University Irvine,TRUE,TRUE,FALSE,TRUE,891,irvine,california,Irvine,University,1
+hollins university,Hollins University,TRUE,TRUE,FALSE,FALSE,892,roanoke,virginia,Roanoke,University,1
+mcneese state university,McNeese State University,TRUE,TRUE,TRUE,TRUE,893,lake charles,louisiana,Lake Charles,University,1
+asbury university,Asbury University,FALSE,TRUE,FALSE,TRUE,894,wilmore,kentucky,Wilmore,University,1
+southern nazarene university,Southern Nazarene University,TRUE,TRUE,TRUE,TRUE,895,bethany,oklahoma,Bethany,University,1
+indiana university northwest,Indiana University Northwest,TRUE,FALSE,TRUE,FALSE,896,gary,,Gary,University,1
+saint marys university of minnesota,Saint Mary's University of Minnesota,FALSE,TRUE,TRUE,TRUE,897,winona,minnesota,Winona,University,0.985915493
+dyouville college,D'Youville College,TRUE,FALSE,TRUE,FALSE,898,buffalo,,Buffalo,College,0.9714285714
+montana state university billings,Montana State University Billings,TRUE,TRUE,TRUE,TRUE,899,billings,montana,Billings,University,1
+york college of pennsylvania,York College of Pennsylvania,FALSE,TRUE,TRUE,TRUE,900,york,pennsylvania,York,College,1
+alliant international university,Alliant International University,TRUE,FALSE,TRUE,TRUE,901,san diego,,San Diego,University,1
+millikin university,Millikin University,TRUE,TRUE,TRUE,TRUE,902,decatur,georgia,Decatur,University,1
+at still university,A.T. Still University,TRUE,TRUE,FALSE,FALSE,903,mesa,arizona,Kirksville,University,0.95
+saint vincent college,Saint Vincent College,TRUE,TRUE,TRUE,TRUE,904,latrobe,pennsylvania,Latrobe,College,1
+meredith college,Meredith College,TRUE,TRUE,FALSE,TRUE,905,raleigh,north carolina,Raleigh,College,1
+columbia college,Columbia College,TRUE,FALSE,FALSE,TRUE,906,,,Columbia,College,1
+south texas college of law,South Texas College of Law,TRUE,FALSE,FALSE,FALSE,907,,,Houston,Law School,1
+stevenson university,Stevenson University,TRUE,TRUE,TRUE,TRUE,909,owings mills,maryland,Stevenson,University,1
+bemidji state university,Bemidji State University,TRUE,TRUE,TRUE,TRUE,910,bemidji,minnesota,Bemidji,University,1
+ecpi university,ECPI University,TRUE,FALSE,TRUE,FALSE,911,manassas,,Virginia Beach,University,1
+northwood university,Northwood University,FALSE,FALSE,TRUE,TRUE,912,midland,,Midland,University,1
+wilmington university,Wilmington University,TRUE,FALSE,TRUE,TRUE,913,new castle,,New Castle,University,1
+dallas baptist university,Dallas Baptist University,TRUE,TRUE,TRUE,TRUE,914,dallas,texas,Dallas,University,1
+otterbein university,Otterbein University,FALSE,TRUE,FALSE,TRUE,915,westerville,ohio,Westerville,University,1
+robert morris university,Robert Morris University,TRUE,TRUE,FALSE,TRUE,916,moon township,pennsylvania,Moon Township,University,1
+western colorado university,Western Colorado University,FALSE,TRUE,FALSE,TRUE,917,gunnison,colorado,Gunnison,University,1
+life university,Life University,FALSE,TRUE,FALSE,TRUE,920,marietta,georgia,Marietta,University,1
+new england college,New England College,TRUE,FALSE,TRUE,TRUE,921,henniker,,Henniker,College,1
+louisiana state university in shreveport,Louisiana State University in Shreveport,FALSE,FALSE,FALSE,TRUE,922,,,Shreveport,University,1
+morehead state university,Morehead State University,TRUE,TRUE,TRUE,TRUE,923,morehead,kentucky,Morehead,University,1
+benedictine college,Benedictine College,TRUE,TRUE,TRUE,TRUE,924,atchison,kansas,Atchison,College,1
+viterbo university,Viterbo University,FALSE,TRUE,TRUE,TRUE,926,la crosse,wisconsin,La Crosse,University,1
+united states merchant marine academy,United States Merchant Marine Academy,FALSE,TRUE,FALSE,FALSE,927,kings point,new york,Kings Point,University,1
+bridgewater college,Bridgewater College,TRUE,TRUE,TRUE,TRUE,928,bridgewater,virginia,Bridgewater,College,1
+hampdensydney college,Hampden-Sydney College,TRUE,FALSE,FALSE,FALSE,929,,,Hampden-Sydney,College,0.976744186
+gannon university,Gannon University,TRUE,TRUE,TRUE,TRUE,930,erie,pennsylvania,Erie,University,1
+lincoln university,Lincoln University,FALSE,FALSE,TRUE,FALSE,932,lincoln,,Lincoln University,University,1
+warren wilson college,Warren Wilson College,TRUE,FALSE,TRUE,FALSE,933,asheville,,Swannanoa,College,1
+westminster college pennsylvania,"Westminster College, Pennsylvania",FALSE,FALSE,FALSE,TRUE,934,,,New Wilmington,College,0.9846153846
+christian brothers university,Christian Brothers University,TRUE,TRUE,TRUE,TRUE,935,memphis,tennessee,Memphis,University,1
+scripps college,Scripps College,TRUE,TRUE,FALSE,TRUE,936,claremont,california,Claremont,College,1
+lebanon valley college,Lebanon Valley College,TRUE,TRUE,FALSE,TRUE,937,annville,pennsylvania,Annville,College,1
+northern state university,Northern State University,TRUE,TRUE,TRUE,TRUE,938,aberdeen,south dakota,Aberdeen,University,1
+bank street college of education,Bank Street College of Education,FALSE,TRUE,FALSE,FALSE,939,new york,new york,New York City,College,1
+south carolina state university,South Carolina State University,TRUE,FALSE,FALSE,TRUE,940,,,Orangeburg,University,1
+keck graduate institute,Keck Graduate Institute,TRUE,FALSE,FALSE,FALSE,942,,,Claremont,Institute,1
+ringling college of art and design,Ringling College of Art and Design,FALSE,TRUE,FALSE,TRUE,944,sarasota,florida,Sarasota,Art/Design,1
+palm beach atlantic university,Palm Beach Atlantic University,TRUE,TRUE,FALSE,FALSE,945,west palm beach,florida,West Palm Beach,University,1
+point park university,Point Park University,FALSE,TRUE,TRUE,TRUE,946,pittsburgh,pennsylvania,Pittsburgh,University,1
+west virginia state university,West Virginia State University,TRUE,TRUE,TRUE,TRUE,947,institute,west virginia,Institute,University,1
+vincennes university,Vincennes University,TRUE,FALSE,FALSE,TRUE,948,,,Vincennes,University,1
+oglethorpe university,Oglethorpe University,TRUE,TRUE,TRUE,TRUE,949,atlanta,georgia,Atlanta,University,1
+central college,Central College,TRUE,TRUE,FALSE,FALSE,950,pella,iowa,Pella,College,1
+davenport university,Davenport University,TRUE,TRUE,TRUE,TRUE,951,grand rapids,michigan,Grand Rapids,University,1
+college of the atlantic,College of the Atlantic,TRUE,TRUE,FALSE,TRUE,952,bar harbor,maine,Bar Harbor,College,1
+university of houston,University of Houston-Victoria,FALSE,TRUE,TRUE,TRUE,953,houston,texas,Victoria,University,1
+curtis institute of music,Curtis Institute of Music,TRUE,TRUE,FALSE,FALSE,954,philadelphia,,Philadelphia,Institute,1
+rockhurst university,Rockhurst University,TRUE,TRUE,TRUE,TRUE,955,kansas city,missouri,Kansas City,University,1
+john brown university,John Brown University,TRUE,TRUE,TRUE,FALSE,956,siloam springs,arkansas,Siloam Springs,University,1
+marywood university,Marywood University,TRUE,TRUE,TRUE,TRUE,957,scranton,pennsylvania,Scranton,University,1
+endicott college,Endicott College,TRUE,TRUE,TRUE,TRUE,958,beverly,massachusetts,Beverly,College,1
+lewisclark state college,Lewis-Clark State College,TRUE,TRUE,TRUE,TRUE,960,lewiston,idaho,Lewiston,College,0.9795918367
+centenary college of louisiana,Centenary College of Louisiana,FALSE,FALSE,TRUE,TRUE,961,shreveport,,Shreveport,College,1
+mcphs university,MCPHS University,FALSE,TRUE,TRUE,FALSE,962,boston,massachusetts,Boston,University,1
+cleveland institute of art,Cleveland Institute of Art,TRUE,TRUE,FALSE,TRUE,963,cleveland,ohio,Cleveland,Art/Design,1
+concord university,Concord University,TRUE,TRUE,TRUE,TRUE,964,athens,west virginia,Athens,University,1
+cornerstone university,Cornerstone University,TRUE,FALSE,FALSE,FALSE,965,,,Grand Rapids,University,1
+hartwick college,Hartwick College,TRUE,FALSE,TRUE,TRUE,966,oneonta,,Oneonta,College,1
+pacific union college,Pacific Union College,TRUE,TRUE,TRUE,FALSE,968,angwin,california,Angwin,College,1
+post university,Post University,TRUE,TRUE,FALSE,TRUE,969,waterbury,connecticut,Waterbury,University,1
+southwestern law school,Southwestern Law School,FALSE,TRUE,FALSE,FALSE,970,los angeles,california,Los Angeles,Law School,1
+shepherd university,Shepherd University,TRUE,TRUE,TRUE,TRUE,971,shepherdstown,west virginia,Shepherdstown,University,1
+university of hawaii hilo,University of Hawaii at Hilo,TRUE,TRUE,FALSE,TRUE,972,hilo,hawaii,Hilo,University,0.9433962264
+ottawa university,Ottawa University,TRUE,TRUE,FALSE,FALSE,973,ottawa,kansas,Ottawa,University,1
+wartburg college,Wartburg College,TRUE,TRUE,TRUE,TRUE,974,waverly,iowa,Waverly,College,1
+missouri western state university,Missouri Western State University,TRUE,TRUE,TRUE,TRUE,975,st joseph,missouri,St. Joseph,University,1
+transylvania university,Transylvania University,TRUE,TRUE,TRUE,TRUE,976,lexington,kentucky,Lexington,University,1
+campbellsville university,Campbellsville University,TRUE,TRUE,TRUE,TRUE,977,campbellsville,kentucky,Campbellsville,University,1
+shawnee state university,Shawnee State University,TRUE,TRUE,FALSE,FALSE,978,portsmouth,ohio,Portsmouth,University,1
+alvernia university,Alvernia University,TRUE,FALSE,TRUE,TRUE,979,reading,,Reading,University,1
+lee university,Manhattanville University,TRUE,TRUE,TRUE,TRUE,980,cleveland,tennessee,Purchase,University,0.963
+cameron university,Cameron University,TRUE,TRUE,TRUE,TRUE,981,lawton,oklahoma,Lawton,University,1
+rogers state university,Rogers State University,TRUE,FALSE,TRUE,TRUE,982,claremore,,Claremore,University,1
+framingham state university,Framingham State University,TRUE,TRUE,TRUE,TRUE,983,framingham,massachusetts,Framingham,University,1
+mount st joesph university,Mount St. Joseph University,TRUE,FALSE,FALSE,FALSE,984,,,Cincinnati,University,0.9433962264
+concordia university texas,Concordia University Texas,TRUE,TRUE,FALSE,TRUE,985,austin,texas,Austin,University,1
+wayne state college,Wayne State College,TRUE,TRUE,TRUE,TRUE,986,wayne,nebraska,Wayne,College,1
+gwynedd mercy university,Gwynedd Mercy University,TRUE,TRUE,FALSE,FALSE,987,gwynedd valley,pennsylvania,Gwynedd Valley,University,1
+la sierra university,La Sierra University,TRUE,TRUE,FALSE,TRUE,988,riverside,california,Riverside,University,1
+lincoln university missouri,"Lincoln University, Missouri",TRUE,TRUE,TRUE,FALSE,989,jefferson city,missouri,Jefferson City,University,0.9818181818
+carroll college,Carroll College,TRUE,TRUE,TRUE,TRUE,990,helena,montana,Helena,College,1
+southwestern oklahoma state university,Southwestern Oklahoma State University,TRUE,TRUE,TRUE,TRUE,991,weatherford,oklahoma,Weatherford,University,1
+maine college of art,Maine College of Art,TRUE,FALSE,TRUE,FALSE,992,portland,,Portland,Art/Design,1
+francis marion university,Francis Marion University,TRUE,FALSE,TRUE,TRUE,993,florence,,Florence,University,1
+seattle central college,Seattle Central College,TRUE,TRUE,FALSE,FALSE,994,seattle,washington,Seattle,College,1
+husson university,Husson University,TRUE,TRUE,TRUE,TRUE,995,bangor,maine,Bangor,University,1
+fitchburg state university,Fitchburg State University,TRUE,TRUE,TRUE,TRUE,996,fitchburg,massachusetts,Fitchburg,University,1
+our lady of the lake university,Our Lady of the Lake University,TRUE,TRUE,FALSE,FALSE,997,san antonio,texas,San Antonio,University,1
+saint xavier university,Saint Xavier University,TRUE,FALSE,FALSE,FALSE,998,,,Chicago,University,1
+spring hill college,Spring Hill College,TRUE,TRUE,FALSE,TRUE,999,mobile,alabama,Mobile,College,1
+coe college,Coe College,TRUE,TRUE,FALSE,TRUE,1000,cedar rapids,iowa,Cedar Rapids,College,1
+walla walla university,Walla Walla University,FALSE,FALSE,TRUE,FALSE,1001,college place,,College Place,University,1
+metropolitan state university,Metropolitan State University,TRUE,TRUE,TRUE,TRUE,1002,st paul,minnesota,Saint Paul,University,1
+brooklyn college cuny,Brooklyn College,FALSE,TRUE,TRUE,TRUE,1003,brooklyn,new york,Brooklyn,College,1
+loras college,Loras College,TRUE,TRUE,FALSE,TRUE,1004,dubuque,iowa,Dubuque,College,1
+des moines university,Des Moines University,TRUE,FALSE,FALSE,FALSE,1005,,,Des Moines,University,1
+manchester university,Manchester University,TRUE,TRUE,TRUE,TRUE,1006,north manchester,indiana,North Manchester,University,1
+southeastern oklahoma state university,Southeastern Oklahoma State University,TRUE,TRUE,TRUE,TRUE,1007,durant,oklahoma,Durant,University,1
+lenoir rhyne university,Lenoir-Rhyne University,TRUE,TRUE,TRUE,TRUE,1008,hickory,north carolina,Hickory,University,0.9565217391
+southern california institute of architecture,Southern California Institute of Architecture,TRUE,TRUE,FALSE,FALSE,1009,los angeles,california,Los Angeles,Institute,1
+gardnerwebb university,Gardner-Webb University,FALSE,TRUE,FALSE,TRUE,1011,boiling springs,north carolina,Boiling Springs,University,0.9777777778
+austin college,Austin College,TRUE,TRUE,TRUE,TRUE,1012,sherman,texas,Sherman,College,1
+trinity international university,Trinity International University,FALSE,FALSE,TRUE,FALSE,1013,north lauderdale,,Deerfield,University,1
+adams state university,Adams State University,FALSE,FALSE,TRUE,TRUE,1014,alamosa,,Alamosa,University,1
+notre dame of maryland university,Notre Dame of Maryland University,TRUE,TRUE,FALSE,TRUE,1015,baltimore,maryland,Baltimore,University,1
+letourneau university,LeTourneau University,TRUE,TRUE,TRUE,TRUE,1016,longview,texas,Longview,University,1
+nicholls state university,Nicholls State University,TRUE,TRUE,FALSE,TRUE,1017,thibodaux,louisiana,Thibodaux,University,1
+dordt university,Dordt University,TRUE,TRUE,FALSE,TRUE,1019,sioux center,iowa,Sioux Center,University,1
+southern arkansas university,Southern Arkansas University,TRUE,TRUE,TRUE,TRUE,1020,magnolia,arkansas,Magnolia,University,1
+alcorn state university,Alcorn State University,TRUE,TRUE,FALSE,FALSE,1021,alcorn,mississippi,Lorman,University,1
+geneva college,Geneva College,TRUE,TRUE,TRUE,FALSE,1022,beaver falls,pennsylvania,Beaver Falls,College,1
+emmanuel college,Emmanuel College,TRUE,TRUE,TRUE,TRUE,1025,boston,massachusetts,Boston,College,1
+oklahoma christian university,Oklahoma Christian University,TRUE,TRUE,FALSE,TRUE,1026,oklahoma city,oklahoma,Edmond,University,1
+vanguard university of southern california,Vanguard University of Southern California,TRUE,FALSE,FALSE,FALSE,1027,,,Costa Mesa,University,1
+buena vista university,Buena Vista University,TRUE,TRUE,TRUE,TRUE,1028,storm lake,iowa,Storm Lake,University,1
+rosalind franklin university of medicine  science,Rosalind Franklin University of Medicine and Science,TRUE,FALSE,FALSE,FALSE,1029,,,North Chicago,University,0.96
+air force institute of technology,Air Force Institute of Technology,TRUE,FALSE,FALSE,FALSE,1031,,,Wright-Patterson AFB,Engineering/Technology,1
+virginia wesleyan university,Virginia Wesleyan University,TRUE,FALSE,TRUE,TRUE,1032,virginia beach,,Virginia Beach,University,1
+alma college,Alma College,TRUE,FALSE,TRUE,TRUE,1035,alma,,Alma,College,1
+edgewood college,Edgewood College,TRUE,TRUE,TRUE,TRUE,1036,madison,wisconsin,Madison,College,1
+delta state university,Delta State University,TRUE,TRUE,FALSE,TRUE,1037,cleveland,mississippi,Cleveland,University,1
+saint francis university,Saint Francis University,TRUE,TRUE,FALSE,TRUE,1038,loretto,pennsylvania,Loretto,University,1
+washington  jefferson college,Washington & Jefferson College,TRUE,FALSE,TRUE,TRUE,1039,washington,,Washington,College,0.9655172414
+california state university maritime academy,California State University Maritime Academy,FALSE,TRUE,FALSE,FALSE,1040,vallejo,california,Vallejo,Aviation/Maritime,1
+college of the ozarks,College of the Ozarks,FALSE,TRUE,FALSE,FALSE,1041,point lookout,missouri,Point Lookout,College,1
+polk state college,Polk State College,FALSE,TRUE,FALSE,FALSE,1043,winter haven,florida,Winter Haven,College,1
+california western school of law,California Western School of Law,TRUE,TRUE,FALSE,TRUE,1044,san diego,california,San Diego,Law School,1
+university of st francis,University of St. Francis,TRUE,TRUE,TRUE,TRUE,1045,joliet,illinois,Joliet,University,0.9795918367
+western new mexico university,Western New Mexico University,TRUE,TRUE,TRUE,TRUE,1046,silver city,new mexico,Silver City,University,1
+fresno pacific university,Fresno Pacific University,TRUE,TRUE,FALSE,FALSE,1047,fresno,california,Fresno,University,1
+savannah state university,Savannah State University,TRUE,TRUE,TRUE,TRUE,1048,savannah,georgia,Savannah,University,1
+daytona state college,Daytona State College,TRUE,TRUE,TRUE,TRUE,1049,daytona beach,florida,Daytona Beach,College,1
+nebraska wesleyan university,Nebraska Wesleyan University,TRUE,TRUE,TRUE,TRUE,1050,lincoln,nebraska,Lincoln,University,1
+saint martins university,Saint Martin's University,TRUE,TRUE,TRUE,TRUE,1051,lacey,washington,Lacey,University,0.9795918367
+northwestern college,Northwestern College,TRUE,TRUE,FALSE,FALSE,1052,orange city,iowa,Orange City,College,1
+faulkner university,Faulkner University,TRUE,TRUE,FALSE,TRUE,1053,montgomery,alabama,Montgomery,University,1
+university of montevallo,University of Montevallo,TRUE,TRUE,TRUE,TRUE,1055,montevallo,alabama,Montevallo,University,1
+state college of florida manatee sarasota,State College of Florida-Manatee-Sarasota,FALSE,TRUE,FALSE,TRUE,1056,bradenton,florida,Bradenton,College,0.8780487805
+albany state university,Albany State University,TRUE,FALSE,TRUE,TRUE,1058,albany,,Albany,University,1
+saint peters university,Saint Peter's University,TRUE,TRUE,TRUE,TRUE,1059,jersey city,new jersey,Jersey City,University,0.9787234043
+wilson college,Wilson College,TRUE,FALSE,TRUE,FALSE,1060,chambersburg,,Chambersburg,College,1
+dillard university,Dillard University,TRUE,FALSE,FALSE,FALSE,1061,,,New Orleans,University,1
+alverno college,Alverno College,TRUE,TRUE,TRUE,FALSE,1062,milwaukee,wisconsin,Milwaukee,College,1
+wagner college,Wagner College,TRUE,TRUE,TRUE,TRUE,1063,staten island,new york,Staten Island,College,1
+university of arkansas fort smith,University of Arkansas - Fort Smith,TRUE,TRUE,FALSE,TRUE,1064,fort smith,arkansas,Fort Smith,University,0.9705882353
+new mexico highlands university,New Mexico Highlands University,TRUE,FALSE,FALSE,TRUE,1065,,,Las Vegas,University,1
+boston architectural college,Boston Architectural College,TRUE,TRUE,TRUE,TRUE,1066,boston,massachusetts,Boston,College,1
+new england law boston,New England Law Boston,TRUE,TRUE,FALSE,FALSE,1067,boston,massachusetts,Boston,Law School,1
+university of mary,University of Mary,TRUE,FALSE,FALSE,TRUE,1068,,,Bismarck,University,1
+doane university,Doane University,FALSE,TRUE,TRUE,TRUE,1069,crete,nebraska,Crete,University,1
+sul ross state university,Sul Ross State University,TRUE,FALSE,FALSE,FALSE,1070,,,Alpine,University,1
+heidelberg university,Heidelberg University,TRUE,TRUE,TRUE,FALSE,1072,tiffin,ohio,Tiffin,University,1
+king university,King University,FALSE,FALSE,TRUE,TRUE,1073,bristol,,Bristol,University,1
+mount st marys university,Mount St. Mary's University,TRUE,TRUE,TRUE,TRUE,1074,los angeles,california,Emmitsburg,University,0.9615384615
+lyon college,Lyon College,TRUE,TRUE,TRUE,TRUE,1076,batesville,arkansas,Batesville,College,1
+east central university,East Central University,TRUE,FALSE,TRUE,TRUE,1077,ada,,Ada,University,1
+black hills state university,Black Hills State University,TRUE,TRUE,TRUE,TRUE,1078,spearfish,alabama,Spearfish,University,1
+upper iowa university,Upper Iowa University,TRUE,TRUE,TRUE,TRUE,1079,fayette,iowa,Fayette,University,1
+ripon college,Ripon College,TRUE,TRUE,FALSE,TRUE,1080,ripon,wisconsin,Ripon,College,1
+hiram college,Hiram College,TRUE,TRUE,TRUE,TRUE,1081,hiram,ohio,Hiram,College,1
+simpson college,Simpson College,TRUE,TRUE,FALSE,TRUE,1082,indianola,iowa,Indianola,College,1
+mississippi university for women,Mississippi University for Women,TRUE,TRUE,TRUE,FALSE,1083,columbus,mississippi,Columbus,University,1
+paul smiths college,Paul Smith's College,FALSE,TRUE,TRUE,TRUE,1084,paul smiths,new york,Paul Smiths,College,0.9743589744
+belhaven university,Belhaven University,TRUE,TRUE,TRUE,TRUE,1085,jackson,mississippi,Jackson,University,1
+aquinas college,Aquinas College,FALSE,FALSE,TRUE,TRUE,1086,grand rapids,,Grand Rapids,College,1
+middle georgia state university,Middle Georgia State University,TRUE,FALSE,TRUE,TRUE,1087,cochran,,Macon,University,1
+college for creative studies,College for Creative Studies,TRUE,TRUE,TRUE,TRUE,1088,detroit,michigan,Detroit,College,1
+chadron state college,Chadron State College,TRUE,TRUE,FALSE,FALSE,1089,chadron,nebraska,Chadron,College,1
+bay path university,Bay Path University,TRUE,TRUE,TRUE,TRUE,1090,longmeadow,massachusetts,Longmeadow,University,1
+anderson university indiana,"Anderson University, Indiana",TRUE,TRUE,FALSE,TRUE,1091,anderson,indiana,Anderson,University,0.9818181818
+nichols college,Nichols College,TRUE,TRUE,TRUE,TRUE,1092,dudley,massachusetts,Dudley,College,1
+presbyterian college,Presbyterian College,TRUE,TRUE,TRUE,TRUE,1093,clinton,south carolina,Clinton,College,1
+concordia university nebraska,"Concordia University, Nebraska",TRUE,TRUE,TRUE,TRUE,1094,seward,nebraska,Seward,University,0.9830508475
+coppin state university,Coppin State University,TRUE,FALSE,FALSE,TRUE,1095,,,Baltimore,University,1
+carroll university,Carroll University,TRUE,TRUE,TRUE,TRUE,1096,waukesha,wisconsin,Waukesha,University,1
+soka university of america,Soka University of America,FALSE,FALSE,FALSE,TRUE,1097,,,Aliso Viejo,University,1
+texas wesleyan university,Texas Wesleyan University,TRUE,TRUE,TRUE,TRUE,1099,fort worth,texas,Fort Worth,University,1
+millsaps college,Millsaps College,TRUE,TRUE,FALSE,TRUE,1101,jackson,mississippi,Jackson,College,1
+city university of seattle,City University of Seattle,TRUE,TRUE,TRUE,FALSE,1103,seattle,washington,Seattle,University,1
+henderson state university,Henderson State University,TRUE,TRUE,TRUE,TRUE,1104,arkadelphia,arkansas,Arkadelphia,University,1
+sterling college,Sterling College,TRUE,FALSE,TRUE,TRUE,1105,sterling,,Sterling,College,1
+catawba college,Catawba College,TRUE,TRUE,FALSE,TRUE,1106,salisbury,north carolina,Salisbury,College,1
+houghton university,Houghton University,FALSE,FALSE,FALSE,TRUE,1107,,,Houghton,University,1
+grace college,Grace College,FALSE,FALSE,FALSE,TRUE,1108,,,Winona Lake,College,1
+albany law school,Albany Law School,FALSE,TRUE,FALSE,FALSE,1109,albany,new york,Albany,Law School,1
+university of the cumberlands,University of the Cumberlands,TRUE,TRUE,FALSE,TRUE,1110,williamsburg,kentucky,Williamsburg,University,1
+georgia gwinnett college,Georgia Gwinnett College,TRUE,TRUE,TRUE,FALSE,1111,lawrenceville,georgia,Lawrenceville,College,1
+brenau university,Brenau University,TRUE,TRUE,TRUE,TRUE,1113,gainesville,georgia,Gainesville,University,1
+the chicago school of professional psychology,The Chicago School of Professional Psychology,TRUE,FALSE,TRUE,TRUE,1114,chicago,,Los Angeles,Other/Specialized,1
+alfred state college suny,Alfred State College,FALSE,TRUE,TRUE,FALSE,1115,alfred,new york,Alfred,College,0.8888888889
+alaska pacific university,Alaska Pacific University,TRUE,TRUE,FALSE,FALSE,1116,anchorage,alaska,Anchorage,University,1
+massachusetts college of liberal arts,Massachusetts College of Liberal Arts,TRUE,TRUE,FALSE,TRUE,1117,north adams,massachusetts,North Adams,College,1
+concordia university chicago,Concordia University Chicago,TRUE,TRUE,TRUE,TRUE,1118,river forest,illinois,River Forest,University,1
+albright college,Albright College,TRUE,FALSE,TRUE,TRUE,1119,reading,,Reading,College,1
+carlow university,Carlow University,TRUE,TRUE,FALSE,TRUE,1120,pittsburgh,pennsylvania,Pittsburgh,University,1
+bethel college,Bethel College,TRUE,FALSE,FALSE,TRUE,1121,,,North Newton,College,1
+st francis college,St. Francis College,TRUE,TRUE,TRUE,TRUE,1122,brooklyn,new york,Brooklyn,College,0.972972973
+neumann university,Neumann University,FALSE,TRUE,TRUE,TRUE,1123,aston,pennsylvania,Aston,University,1
+charles r drew university of medicine and science,Charles R. Drew University of Medicine and Science,TRUE,FALSE,FALSE,FALSE,1124,,,Los Angeles,University,0.9898989899
+curry college,Curry College,TRUE,TRUE,TRUE,TRUE,1125,milton,massachusetts,Milton,College,1
+adrian college,Adrian College,TRUE,FALSE,TRUE,FALSE,1126,adrian,,Adrian,College,1
+missouri southern state university,Missouri Southern State University,TRUE,TRUE,TRUE,TRUE,1127,joplin,missouri,Joplin,University,1
+baker university,Baker University,TRUE,TRUE,TRUE,TRUE,1128,baldwin city,kansas,Baldwin City,University,1
+indiana institute of technology,Indiana Institute of Technology,FALSE,TRUE,FALSE,TRUE,1130,fort wayne,indiana,Fort Wayne,Engineering/Technology,1
+clarke university,Clarke University,TRUE,TRUE,FALSE,TRUE,1131,dubuque,iowa,Dubuque,University,1
+ouachita baptist university,Ouachita Baptist University,TRUE,TRUE,FALSE,FALSE,1132,arkadelphia,arkansas,Arkadelphia,University,1
+university of dubuque,University of Dubuque,TRUE,TRUE,FALSE,FALSE,1133,dubuque,iowa,Dubuque,University,1
+elizabeth city state university,Elizabeth City State University,TRUE,TRUE,FALSE,FALSE,1135,elizabeth city,north carolina,Elizabeth City,University,1
+pfeiffer university,Pfeiffer University,TRUE,TRUE,FALSE,FALSE,1136,misenheimer,north carolina,Misenheimer,University,1
+elmira college,Elmira College,TRUE,TRUE,TRUE,TRUE,1137,elmira,new york,Elmira,College,1
+adventhealth university,AdventHealth University,TRUE,FALSE,FALSE,FALSE,1138,,,Orlando,University,1
+william carey university,William Carey University,TRUE,TRUE,FALSE,TRUE,1139,hattiesburg,mississippi,Hattiesburg,University,1
+suny maritime college,SUNY Maritime College,FALSE,FALSE,TRUE,TRUE,1140,bronx,,Throggs Neck,Aviation/Maritime,1
+fort valley state university,Fort Valley State University,TRUE,TRUE,TRUE,FALSE,1141,fort valley,georgia,Fort Valley,University,1
+woodbury university,Woodbury University,TRUE,TRUE,TRUE,TRUE,1142,burbank,california,Burbank,University,1
+bryant  stratton college,Bryant and Stratton College,TRUE,FALSE,FALSE,FALSE,1143,,,Buffalo,College,0.92
+emory and henry college,Emory & Henry College,TRUE,TRUE,TRUE,TRUE,1144,emory,virginia,Emory,College,0.9090909091
+mary baldwin university,Mary Baldwin University,TRUE,TRUE,FALSE,TRUE,1145,staunton,virginia,Staunton,University,1
+evangel university,Evangel University,TRUE,TRUE,FALSE,FALSE,1146,springfield,missouri,Springfield,University,1
+william james college,William James College,TRUE,FALSE,FALSE,TRUE,1147,,,Newton,College,1
+prescott college,Prescott College,TRUE,TRUE,TRUE,FALSE,1148,prescott,arizona,Prescott,College,1
+mount mercy university,Mount Mercy University,TRUE,TRUE,TRUE,TRUE,1149,cedar rapids,iowa,Cedar Rapids,University,1
+virginia union university,Virginia Union University,TRUE,FALSE,FALSE,FALSE,1150,,,Richmond,University,1
+southwestern college,Southwestern College,TRUE,TRUE,FALSE,TRUE,1151,chula vista,california,Winfield,College,1
+rivier university,Rivier University,TRUE,TRUE,TRUE,TRUE,1152,nashua,new hampshire,Nashua,University,1
+mckendree university,McKendree University,FALSE,TRUE,TRUE,TRUE,1153,lebanon,illinois,Lebanon,University,1
+lee university,Lee University,TRUE,TRUE,TRUE,TRUE,1156,cleveland,tennessee,Cleveland,University,1
+talladega college,Talladega College,TRUE,FALSE,FALSE,FALSE,1157,,,Talladega,College,1
+albertus magnus college,Albertus Magnus College,TRUE,TRUE,FALSE,TRUE,1158,new haven,connecticut,New Haven,College,1
+oakwood university,Oakwood University,TRUE,TRUE,TRUE,TRUE,1159,huntsville,alabama,Huntsville,University,1
+the college of saint rose,The College of Saint Rose,FALSE,FALSE,TRUE,TRUE,1163,albany,,Albany,College,1
+american international college,American International College,TRUE,TRUE,TRUE,TRUE,1164,springfield,massachusetts,Springfield,College,1
+the masters university,The Master's University,FALSE,TRUE,FALSE,FALSE,1165,santa clarita,california,Santa Clarita,University,0.9777777778
+delaware valley university,Delaware Valley University,TRUE,TRUE,TRUE,FALSE,1166,doylestown,,Doylestown,University,1
+cornish college of the arts,Cornish College of the Arts,TRUE,FALSE,TRUE,FALSE,1167,seattle,,Seattle,College,1
+trinity washington university,Trinity Washington University,FALSE,TRUE,FALSE,FALSE,1169,washington,district of columbia,Washington,University,1
+snow college,Snow College,TRUE,TRUE,TRUE,TRUE,1170,ephraim,utah,Ephraim,College,1
+georgetown college,Georgetown College,TRUE,TRUE,FALSE,TRUE,1171,georgetown,kentucky,Georgetown,College,1
+florida southwestern state college online,Florida SouthWestern State College,TRUE,TRUE,FALSE,TRUE,1172,fort myers,florida,Fort Myers,College,0.9066666667
+mgh institute of health professions,MGH Institute of Health Professions,TRUE,TRUE,FALSE,TRUE,1173,jacksonville,florida,Boston,Institute,1
+institute of world politics,The Institute of World Politics,TRUE,FALSE,FALSE,FALSE,1174,,,Washington,Institute,1
+cedar crest college,Cedar Crest College,TRUE,FALSE,TRUE,FALSE,1175,allentown,,Allentown,College,1
+johnson c smith university,Johnson C. Smith University,TRUE,FALSE,FALSE,FALSE,1176,,,Charlotte,University,0.9811320755
+wingate university,Wingate University,TRUE,TRUE,FALSE,TRUE,1177,wingate,north carolina,Wingate,University,1
+university of mount union,University of Mount Union,TRUE,TRUE,TRUE,TRUE,1178,alliance,ohio,Alliance,University,1
+new england institute of technology,New England Institute of Technology,TRUE,TRUE,FALSE,FALSE,1179,warwick,rhode island,East Greenwich,Engineering/Technology,1
+columbus college of art and design,Columbus College of Art and Design,TRUE,TRUE,TRUE,TRUE,1180,columbus,ohio,Columbus,Art/Design,1
+west virginia wesleyan college,West Virginia Wesleyan College,TRUE,TRUE,TRUE,TRUE,1181,buckhannon,west virginia,Buckhannon,College,1
+langston university,Langston University,TRUE,FALSE,TRUE,FALSE,1182,langston,,Langston,University,1
+huntington university,Huntington University,TRUE,TRUE,TRUE,TRUE,1183,huntington,indiana,Huntington,University,1
+friends university,Friends University,TRUE,TRUE,TRUE,TRUE,1184,wichita,kansas,Wichita,University,1
+morthland college,Northland College,TRUE,FALSE,FALSE,FALSE,1185,,,Ashland,College,0.9411764706
+minot state university,Minot State University,TRUE,TRUE,TRUE,TRUE,1186,minot,north dakota,Minot,University,1
+harrisburg university of science and technology,Harrisburg University of Science and Technology,FALSE,TRUE,FALSE,TRUE,1188,harrisburg,pennsylvania,Harrisburg,University,1
+claflin university,Claflin University,TRUE,FALSE,TRUE,FALSE,1189,orangeburg,,Orangeburg,University,1
+logan university,Logan University,FALSE,FALSE,FALSE,TRUE,1190,,,Chesterfield,University,1
+university of sioux falls,University of Sioux Falls,TRUE,TRUE,TRUE,TRUE,1191,sioux falls,south dakota,Sioux Falls,University,1
+marymount manhattan college,Marymount Manhattan College,TRUE,TRUE,TRUE,TRUE,1193,new york,new york,New York City,College,1
+wheeling university,Wheeling University,FALSE,TRUE,FALSE,TRUE,1194,wheeling,west virginia,Wheeling,University,1
+centenary university,Centenary University,FALSE,FALSE,TRUE,FALSE,1195,hackettstown,,Hackettstown,University,1
+trinity christian college,Trinity Christian College,TRUE,TRUE,FALSE,TRUE,1196,palos heights,illinois,Palos Heights,College,1
+georgia southwestern state university,Georgia Southwestern State University,TRUE,TRUE,TRUE,TRUE,1197,americus,georgia,Americus,University,1
+malone university,Malone University,FALSE,FALSE,FALSE,TRUE,1198,,,Canton,University,1
+landmark college,Landmark College,TRUE,TRUE,FALSE,FALSE,1199,putney,vermont,Putney,College,1
+graceland university,Graceland University,TRUE,TRUE,TRUE,TRUE,1200,lamoni,iowa,Lamoni,University,1
+methodist university,Methodist University,TRUE,TRUE,TRUE,TRUE,1201,fayetteville,north carolina,Fayetteville,University,1
+northwestern health sciences university,Northwestern Health Sciences University,TRUE,FALSE,FALSE,FALSE,1202,,,Bloomington,Medical/Health Sciences,1
+lasell university,Lasell University,FALSE,TRUE,TRUE,TRUE,1203,newton,massachusetts,Newton,University,1
+oklahoma baptist university,Oklahoma Baptist University,TRUE,TRUE,TRUE,TRUE,1204,shawnee,oklahoma,Shawnee,University,1
+suny canton,SUNY Canton,TRUE,FALSE,TRUE,FALSE,1205,canton,,Canton,University,1
+suny cobleskill,SUNY Cobleskill,FALSE,FALSE,TRUE,TRUE,1206,new york,,Cobleskill,University,1
+stephens college,Stephens College,TRUE,FALSE,FALSE,TRUE,1207,,,Columbia,College,1
+bard college at simons rock,Bard College at Simon's Rock,FALSE,FALSE,FALSE,TRUE,1208,,,Great Barrington,College,0.9818181818
+william jewel college,William Jewell College,FALSE,TRUE,FALSE,FALSE,1209,liberty,missouri,Liberty,College,0.976744186
+shorter university,Shorter University,TRUE,TRUE,TRUE,FALSE,1210,rome,georgia,Rome,University,1
+lakeland university,Lakeland University,TRUE,FALSE,FALSE,FALSE,1211,,,Plymouth,University,1
+spalding university,Spalding University,TRUE,TRUE,FALSE,TRUE,1212,louisville,kentucky,Louisville,University,1
+illinois college,Illinois College,TRUE,TRUE,TRUE,TRUE,1213,jacksonville,illinois,Jacksonville,College,1
+university of arkansas at pine bluff,University of Arkansas at Pine Bluff,FALSE,TRUE,TRUE,FALSE,1214,pine bluff,arkansas,Pine Bluff,University,1
+southwestern adventist university,Southwestern Adventist University,FALSE,FALSE,TRUE,FALSE,1215,keene,,Keene,University,1
+wilmington college,Wilmington College,FALSE,FALSE,TRUE,FALSE,1216,wilmington,,Wilmington,College,1
+texas am university san antonio,Texas A&M University-San Antonio,TRUE,TRUE,TRUE,TRUE,1218,san antonio,texas,San Antonio,University,0.8571428571
+trevecca nazarene university,Trevecca Nazarene University,TRUE,TRUE,FALSE,TRUE,1219,nashville,tennessee,Nashville,University,1
+rocky mountain college of art  design,Rocky Mountain College of Art and Design,TRUE,FALSE,FALSE,FALSE,1221,,,Lakewood,Art/Design,0.9473684211
+cheyney university of pennsylvania,Cheyney University of Pennsylvania,TRUE,FALSE,FALSE,FALSE,1222,,,Cheyney,University,1
+cleveland institute of music,Cleveland Institute of Music,TRUE,TRUE,TRUE,TRUE,1223,cleveland,ohio,Cleveland,Institute,1
+arizona christian university,Arizona Christian University,TRUE,FALSE,FALSE,TRUE,1224,,,Glendale,University,1
+quincy university,Quincy University,TRUE,FALSE,FALSE,FALSE,1225,,,Quincy,University,1
+berkeley college,Berkeley College,TRUE,FALSE,TRUE,FALSE,1226,new york,,New York City,College,1
+indian river state college,Indian River State College,TRUE,TRUE,FALSE,TRUE,1227,fort pierce,florida,Fort Pierce,College,1
+belmont abbey college,Belmont Abbey College,TRUE,FALSE,FALSE,TRUE,1228,,,Belmont,College,1
+ferrum college,Ferrum College,TRUE,TRUE,FALSE,TRUE,1229,ferrum,virginia,Ferrum,College,1
+hustontillotson university,Huston-Tillotson University,TRUE,FALSE,TRUE,FALSE,1230,austin,,Austin,University,0.9811320755
+ave maria university,Ave Maria University,TRUE,FALSE,FALSE,TRUE,1231,,,Ave Maria,University,1
+greenville university,Greenville University,FALSE,TRUE,TRUE,TRUE,1232,greenville,illinois,Greenville,University,1
+montreat college,Montreat College,TRUE,TRUE,FALSE,TRUE,1233,montreat,north carolina,Montreat,College,1
+national university of health sciences,National University of Health Sciences,TRUE,FALSE,FALSE,FALSE,1234,,,Lombard,Medical/Health Sciences,1
+felician university,Felician University,TRUE,FALSE,TRUE,TRUE,1235,rutherford,,Lodi,University,1
+avila university,Avila University,TRUE,TRUE,TRUE,TRUE,1236,kansas city,missouri,Kansas City,University,1
+covenant college,Covenant College,TRUE,TRUE,FALSE,TRUE,1237,lookout mountain,georgia,Lookout Mountain,College,1
+kansas city art institute,Kansas City Art Institute,TRUE,FALSE,TRUE,TRUE,1238,kansas city,,Kansas City,Art/Design,1
+dalton state college,Dalton State College,TRUE,TRUE,TRUE,FALSE,1239,dalton,georgia,Dalton,College,1
+tusculum university,Tusculum University,FALSE,TRUE,TRUE,TRUE,1240,greeneville,tennessee,Greeneville,University,1
+thomas aquinas college,Thomas Aquinas College,TRUE,FALSE,FALSE,FALSE,1241,,,Santa Paula,College,1
+adler university,Adler University,TRUE,TRUE,FALSE,FALSE,1242,chicago,illinois,Chicago,University,1
+hardin simmons university,Hardin-Simmons University,TRUE,TRUE,TRUE,TRUE,1243,abilene,texas,Abilene,University,0.96
+notre dame de namur university,Notre Dame de Namur University,TRUE,TRUE,TRUE,FALSE,1244,belmont,california,Belmont,University,1
+randolph college,Randolph College,TRUE,TRUE,TRUE,TRUE,1245,lynchburg,virginia,Lynchburg,College,1
+cambridge college,Cambridge College,TRUE,FALSE,TRUE,TRUE,1246,cambridge,,Boston,College,1
+fairmont state university,Fairmont State University,TRUE,TRUE,TRUE,TRUE,1247,fairmont,west virginia,Fairmont,University,1
+bismarck state college,Bismarck State College,TRUE,TRUE,TRUE,TRUE,1248,bismarck,north dakota,Bismarck,College,1
+southern university at new orleans,Southern University at New Orleans,TRUE,FALSE,FALSE,FALSE,1249,,,New Orleans,University,1
+goddard college,Goddard College,TRUE,FALSE,FALSE,FALSE,1250,,,Plainfield,College,1
+wayland baptist university,Wayland Baptist University,TRUE,FALSE,TRUE,TRUE,1251,plainview,,Plainview,University,1
+milligan university,Milligan University,FALSE,TRUE,FALSE,FALSE,1252,milligan,tennessee,Elizabethton,University,1
+tiffin university,Tiffin University,TRUE,TRUE,TRUE,TRUE,1253,tiffin,ohio,Tiffin,University,1
+franklin pierce university,Franklin Pierce University,TRUE,TRUE,TRUE,TRUE,1254,rindge,new hampshire,Rindge,University,1
+athens state university,Athens State University,TRUE,TRUE,FALSE,TRUE,1255,athens,alabama,Athens,University,1
+the college of idaho,The College of Idaho,TRUE,FALSE,FALSE,TRUE,1257,,,Caldwell,College,1
+caldwell university,Caldwell University,TRUE,TRUE,TRUE,TRUE,1258,caldwell,,Caldwell,University,1
+shaw university,Shaw University,TRUE,TRUE,TRUE,TRUE,1259,raleigh postal code,north carolina,Raleigh,University,1
+keuka college,Keuka College,TRUE,TRUE,FALSE,FALSE,1260,keuka park,new york,Keuka Park,College,1
+georgian court university,Georgian Court University,TRUE,FALSE,FALSE,TRUE,1261,,,Lakewood,University,1
+newberry college,Newberry College,TRUE,TRUE,FALSE,TRUE,1262,newberry,south carolina,Newberry,College,1
+lourdes university,Lourdes University,FALSE,TRUE,TRUE,TRUE,1263,sylvania,ohio,Sylvania,University,1
+midamerican nazarene university,MidAmerica Nazarene University,TRUE,FALSE,FALSE,TRUE,1264,,,Olathe,University,0.9836065574
+huntingdon college,Huntingdon College,TRUE,FALSE,FALSE,FALSE,1265,,,Montgomery,College,1
+madonna university,Madonna University,TRUE,TRUE,TRUE,FALSE,1266,livonia,michigan,Livonia,University,1
+mcmurry university,McMurry University,TRUE,TRUE,TRUE,TRUE,1267,abilene,texas,Abilene,University,1
+saint josephs college of maine,Saint Joseph's College of Maine,FALSE,TRUE,FALSE,FALSE,1268,standish,maine,Standish,College,0.9836065574
+mount saint mary college,Mount Saint Mary College,FALSE,TRUE,TRUE,FALSE,1269,newburgh,indiana,Newburgh,College,1
+hampton university,Hampton University,TRUE,TRUE,TRUE,TRUE,1270,hampton,virginia,Hampton,University,1
+grand view university,Grand View University,FALSE,TRUE,TRUE,TRUE,1271,des moines,iowa,Des Moines,University,1
+crown college,Crown College,TRUE,TRUE,FALSE,TRUE,1272,st bonifacius,minnesota,St. Bonifacius,College,1
+university of jamestown,University of Jamestown,TRUE,TRUE,FALSE,FALSE,1273,jamestown,north dakota,Jamestown,University,1
+university of advancing technology,University of Advancing Technology,TRUE,TRUE,TRUE,FALSE,1274,tempe,arizona,Tempe,University,1
+mount saint marys university,Mount Saint Mary's University,FALSE,FALSE,TRUE,FALSE,1275,los angeles,,Los Angeles,University,0.9824561404
+indiana university east,Indiana University East,TRUE,TRUE,TRUE,FALSE,1276,richmond,indiana,Richmond,University,1
+columbia international university,Columbia International University,TRUE,TRUE,FALSE,TRUE,1277,columbia,south carolina,Columbia,University,1
+college of central florida,College of Central Florida,TRUE,TRUE,FALSE,FALSE,1278,ocala,florida,Ocala,College,1
+benedict college,Benedict College,TRUE,FALSE,FALSE,TRUE,1280,,,Columbia,College,1
+university of science and arts of oklahoma,University of Science and Arts of Oklahoma,TRUE,TRUE,TRUE,TRUE,1281,chickasha,oklahoma,Chickasha,University,1
+mississippi valley state university,Mississippi Valley State University,TRUE,TRUE,TRUE,FALSE,1283,itta bena,mississippi,Itta Bena,University,1
+thomas jefferson school of law,Thomas Jefferson School of Law,TRUE,TRUE,FALSE,FALSE,1284,san diego,california,San Diego,Law School,1
+american national university,National American University,TRUE,FALSE,TRUE,FALSE,1285,salem,,Rapid City,University,1
+cranbrook academy of art,Cranbrook Academy of Art,TRUE,FALSE,FALSE,FALSE,1286,,,Bloomfield Hills,Art/Design,1
+salem college,Salem College,FALSE,TRUE,FALSE,TRUE,1287,winstonsalem,north carolina,Winston-Salem,College,1
+university of maine augusta,University of Maine at Augusta,TRUE,TRUE,FALSE,FALSE,1288,augusta,maine,Augusta,University,0.9473684211
+lubbock christian university,Lubbock Christian University,TRUE,TRUE,FALSE,TRUE,1289,lubbock,texas,Lubbock,University,1
+westminster college missouri,"Westminster College, Missouri",TRUE,TRUE,TRUE,FALSE,1290,fulton,missouri,Fulton,College,0.9824561404
+mcpherson college,McPherson College,TRUE,TRUE,FALSE,TRUE,1291,mcpherson,kansas,McPherson,College,1
+moore college of art and design,Moore College of Art and Design,FALSE,TRUE,FALSE,FALSE,1293,philadelphia,pennsylvania,Philadelphia,Art/Design,1
+leesmcrae college,Lees-McRae College,TRUE,TRUE,TRUE,FALSE,1294,banner elk,north carolina,Banner Elk,College,0.9714285714
+anderson university,Anderson University,FALSE,FALSE,TRUE,TRUE,1295,anderson,,Anderson,University,1
+university of arkansasmonticello,University of Arkansas at Monticello,TRUE,FALSE,FALSE,FALSE,1296,,,Monticello,University,0.9411764706
+colbysawyer college,Colby-Sawyer College,TRUE,TRUE,TRUE,TRUE,1297,new london,new hampshire,New London,College,0.9743589744
+dean college,Dean College,TRUE,TRUE,FALSE,TRUE,1298,franklin,massachusetts,Franklin,College,1
+abraham baldwin agricultural college,Abraham Baldwin Agricultural College,TRUE,FALSE,TRUE,FALSE,1300,tifton,,Tifton,Agriculture/Veterinary,1
+louisiana state university of alexandria,Louisiana State University of Alexandria,FALSE,FALSE,FALSE,TRUE,1302,,,Alexandria,University,1
+mars hill university,Mars Hill University,TRUE,TRUE,FALSE,FALSE,1303,mars hill,north carolina,Mars Hill,University,1
+gulf coast state college,Gulf Coast State College,TRUE,FALSE,FALSE,FALSE,1304,,,Panama City,College,1
+sullivan university,Sullivan University,FALSE,TRUE,FALSE,FALSE,1305,louisville,kentucky,Louisville,University,1
+fontbonne university,Fontbonne University,TRUE,FALSE,TRUE,TRUE,1306,st louis,,St. Louis,University,1
+menlo college,Menlo College,TRUE,FALSE,TRUE,TRUE,1307,atherton,,Atherton,College,1
+fielding graduate university,Fielding Graduate University,TRUE,FALSE,FALSE,FALSE,1308,,,Santa Barbara,University,1
+rocky mountain college,Rocky Mountain College,TRUE,FALSE,FALSE,TRUE,1309,,,Billings,College,1
+southern wesleyan university,Southern Wesleyan University,TRUE,TRUE,FALSE,TRUE,1310,central,south carolina,Central,University,1
+cardinal stritch university,Cardinal Stritch University,TRUE,FALSE,FALSE,TRUE,1311,,,Milwaukee,University,1
+university of charleston,University of Charleston,TRUE,TRUE,TRUE,TRUE,1312,charleston,west virginia,Charleston,University,1
+immaculata university,Immaculata University,TRUE,TRUE,FALSE,TRUE,1313,immaculata,pennsylvania,Immaculata,University,1
+university of saint joseph,University of Saint Joseph,TRUE,TRUE,TRUE,TRUE,1314,west hartford,connecticut,West Hartford,University,1
+wisconsin lutheran college,Wisconsin Lutheran College,TRUE,FALSE,TRUE,FALSE,1315,milwaukee,,Milwaukee,College,1
+judson university,Judson University,FALSE,TRUE,TRUE,TRUE,1316,elgin,illinois,Elgin,University,1
+west liberty university,West Liberty University,TRUE,TRUE,TRUE,TRUE,1317,west liberty,west virginia,West Liberty,University,1
+palo alto university,Palo Alto University,TRUE,TRUE,FALSE,FALSE,1318,palo alto,california,Palo Alto,University,1
+texas lutheran university,Texas Lutheran University,TRUE,TRUE,FALSE,FALSE,1319,seguin,texas,Seguin,University,1
+jessup university,Jessup University,FALSE,FALSE,FALSE,TRUE,1322,,,Rocklin,University,1
+anna maria college,Anna Maria College,TRUE,TRUE,TRUE,TRUE,1323,paxton,massachusetts,Paxton,College,1
+wiley college,Wiley College,TRUE,FALSE,FALSE,FALSE,1324,,,Marshall,College,1
+central methodist university,Central Methodist University,FALSE,TRUE,TRUE,TRUE,1325,fayette,missouri,Fayette,University,1
+wells college,Wells College,TRUE,FALSE,TRUE,TRUE,1326,aurora,,Aurora,College,1
+university of virginias college at wise,The University of Virginia's College at Wise,TRUE,TRUE,FALSE,TRUE,1327,wise,virginia,Wise,University,0.9873417722
+dakota wesleyan university,Dakota Wesleyan University,TRUE,TRUE,TRUE,TRUE,1328,mitchell,south dakota,Mitchell,University,1
+university of the potomac,University of the Potomac,TRUE,FALSE,FALSE,TRUE,1329,,,Washington,University,1
+montana state universitynorthern,Montana State University-Northern,TRUE,FALSE,FALSE,FALSE,1330,,,Havre,University,0.9846153846
+piedmont college,Piedmont College,TRUE,TRUE,FALSE,TRUE,1331,demorest,georgia,Demorest,College,1
+saybrook university,Saybrook University,TRUE,TRUE,FALSE,TRUE,1332,san francisco,california,Pasadena,University,1
+mount mary university,Mount Mary University,TRUE,TRUE,FALSE,FALSE,1333,milwaukee,wisconsin,Milwaukee,University,1
+stillman college,Stillman College,TRUE,FALSE,TRUE,FALSE,1335,tuscaloosa,,Tuscaloosa,College,1
+texas college,Texas College,TRUE,FALSE,FALSE,FALSE,1336,,,Tyler,College,1
+salus university,Salus University,TRUE,TRUE,FALSE,TRUE,1338,elkins park,pennsylvania,Elkins Park,University,1
+thomas more university,Thomas More University,FALSE,FALSE,TRUE,FALSE,1339,crestview hills,,Crestview Hills,University,1
+wesleyan college,Wesleyan College,TRUE,TRUE,TRUE,TRUE,1341,macon,georgia,Macon,College,1
+waynesburg university,Waynesburg University,FALSE,FALSE,FALSE,TRUE,1342,,,Waynesburg,University,1
+newman university,Newman University,TRUE,TRUE,FALSE,TRUE,1343,wichita,kansas,Wichita,University,1
+holy names university,Holy Names University,TRUE,FALSE,TRUE,TRUE,1344,oakland,,Oakland,University,1
+hastings college,Hastings College,TRUE,FALSE,TRUE,FALSE,1345,hastings,,Hastings,College,1
+rockford university,Rockford University,FALSE,TRUE,TRUE,TRUE,1346,rockford,illinois,Rockford,University,1
+rosemont college,Rosemont College,TRUE,TRUE,TRUE,TRUE,1347,rosemont,pennsylvania,Rosemont,College,1
+valley city state university,Valley City State University,TRUE,FALSE,TRUE,FALSE,1348,valley city,,Valley City,University,1
+lim college,LIM College,TRUE,TRUE,TRUE,TRUE,1349,new york,new york,New York City,College,1
+new york school of interior design,New York School of Interior Design,TRUE,TRUE,FALSE,TRUE,1350,new york,new york,New York City,Other/Specialized,1
+ohio dominican university,Ohio Dominican University,FALSE,TRUE,TRUE,TRUE,1351,columbus,ohio,Columbus,University,1
+saint maryofthewoods college,Saint Mary-of-the-Woods College,TRUE,TRUE,FALSE,FALSE,1352,st mary of the woods,indiana,Saint Mary of the Woods,College,0.9491525424
+southwest baptist university,Southwest Baptist University,TRUE,TRUE,FALSE,TRUE,1353,bolivar,missouri,Bolivar,University,1
+reinhardt university,Reinhardt University,TRUE,TRUE,FALSE,TRUE,1354,waleska,georgia,Waleska,University,1
+chestnut hill college,Chestnut Hill College,TRUE,TRUE,FALSE,TRUE,1355,philadelphia,pennsylvania,Philadelphia,College,1
+oklahoma wesleyan university,Oklahoma Wesleyan University,TRUE,FALSE,FALSE,FALSE,1357,,,Bartlesville,University,1
+warner pacific university,Warner Pacific University,FALSE,FALSE,TRUE,FALSE,1358,portland,,Portland,University,1
+college of saint mary,College of Saint Mary,TRUE,FALSE,FALSE,TRUE,1359,,,Omaha,College,1
+maryville college,Maryville College,TRUE,TRUE,TRUE,TRUE,1361,maryville,tennessee,Maryville,College,1
+peru state college,Peru State College,TRUE,TRUE,TRUE,TRUE,1362,peru,nebraska,Peru,College,1
+bethel university,Bethel University,TRUE,TRUE,FALSE,FALSE,1363,mishawaka,indiana,Mishawaka,University,1
+hilbert college,Hilbert College,TRUE,TRUE,TRUE,FALSE,1364,hamburg,new york,Hamburg,College,1
+bluefield university,Bluefield University,FALSE,FALSE,FALSE,TRUE,1365,,,Bluefield,University,1
+harrisstowe state university,Harris-Stowe State University,TRUE,TRUE,TRUE,TRUE,1366,st louis,missouri,St. Louis,University,0.9824561404
+florida national university,Florida National University,FALSE,TRUE,TRUE,FALSE,1367,hialeah,florida,Hialeah,University,1
+brevard college,Brevard College,TRUE,FALSE,FALSE,TRUE,1368,,,Brevard,College,1
+university of maine at fort kent,University of Maine at Fort Kent,FALSE,FALSE,TRUE,TRUE,1369,fort kent,,Fort Kent,University,1
+maryland university of intergrative health,Maryland University of Integrative Health,TRUE,FALSE,FALSE,FALSE,1370,,,Laurel,University,0.9879518072
+walsh college,Walsh College,FALSE,TRUE,TRUE,TRUE,1371,troy,michigan,Troy,College,1
+ursuline college,Ursuline College,FALSE,TRUE,FALSE,TRUE,1372,cleveland,ohio,Pepper Pike,College,1
+university of pikeville,University of Pikeville,TRUE,FALSE,TRUE,FALSE,1374,pikeville,,Pikeville,University,1
+thomas college,Thomas College,FALSE,TRUE,FALSE,FALSE,1375,waterville,maine,Waterville,College,1
+great basin college,Great Basin College,TRUE,FALSE,FALSE,FALSE,1376,,,Elko,College,1
+eastern nazarene college,Eastern Nazarene College,TRUE,TRUE,FALSE,TRUE,1377,quincy,massachusetts,Quincy,College,1
+wilberforce university,Wilberforce University,TRUE,FALSE,FALSE,FALSE,1378,,,Wilberforce,University,1
+william peace university,William Peace University,FALSE,FALSE,TRUE,FALSE,1379,raleigh,,Raleigh,University,1
+william woods university,William Woods University,TRUE,TRUE,TRUE,TRUE,1381,fulton,missouri,Fulton,University,1
+dickinson state university,Dickinson State University,TRUE,TRUE,TRUE,TRUE,1382,dickinson,north dakota,Dickinson,University,1
+hebrew college,Hebrew College,TRUE,FALSE,FALSE,FALSE,1383,,,Newton Centre,College,1
+erskine college,Erskine College,TRUE,FALSE,TRUE,TRUE,1384,due west,,Due West,College,1
+converse college,Converse College,TRUE,TRUE,FALSE,TRUE,1385,spartanburg,south carolina,Spartanburg,College,1
+lake washington institute of technology,Lake Washington Institute of Technology,TRUE,TRUE,TRUE,TRUE,1386,kirkland,washington,Kirkland,Engineering/Technology,1
+midland college,Midland College,TRUE,FALSE,FALSE,FALSE,1387,,,Midland,College,1
+lagrange college,LaGrange College,TRUE,TRUE,FALSE,FALSE,1388,lagrange,georgia,LaGrange,College,1
+university of the ozarks,University of the Ozarks,FALSE,FALSE,FALSE,TRUE,1389,,,Clarksville,University,1
+hunter college cuny,"Hunter College, CUNY",FALSE,TRUE,FALSE,FALSE,1390,new york,new york,New York City,College,0.9743589744
+vaughn college of aeronautics and technology,Vaughn College of Aeronautics and Technology,TRUE,TRUE,FALSE,FALSE,1391,flushing,new york,Flushing,Aviation/Maritime,1
+new york academy of art,New York Academy of Art,TRUE,FALSE,FALSE,FALSE,1392,,,New York City,Art/Design,1
+freedhardeman university,Freed-Hardeman University,TRUE,FALSE,FALSE,TRUE,1393,,,Henderson,University,0.9795918367
+indiana university kokomo,Indiana University Kokomo,TRUE,TRUE,TRUE,FALSE,1394,kokomo,indiana,Kokomo,University,1
+william penn university,William Penn University,TRUE,TRUE,FALSE,FALSE,1395,oskaloosa,iowa,Oskaloosa,University,1
+columbia college south carolina,"Columbia College, South Carolina",FALSE,TRUE,FALSE,TRUE,1396,columbia,south carolina,Columbia,College,0.9841269841
+averett university,Averett University,TRUE,TRUE,FALSE,FALSE,1397,danville,virginia,Danville,University,1
+albany college of pharmacy and health sciences,Albany College of Pharmacy and Health Sciences,TRUE,TRUE,FALSE,TRUE,1399,albany,new york,Albany,Medical/Health Sciences,1
+coker university,Coker University,TRUE,TRUE,FALSE,FALSE,1400,hartsville,south carolina,Hartsville,University,1
+east texas baptist university,East Texas Baptist University,TRUE,TRUE,FALSE,FALSE,1401,marshall,texas,Marshall,University,1
+bryan college,Bryan College,TRUE,FALSE,FALSE,TRUE,1402,,,Dayton,College,1
+relay graduate school of education,Relay Graduate School of Education,TRUE,TRUE,FALSE,FALSE,1403,new york,new york,New York City,Other/Specialized,1
+western nevada college,Western Nevada College,TRUE,TRUE,FALSE,TRUE,1404,carson city,nevada,Carson City,College,1
+bethany lutheran college,Bethany Lutheran College,TRUE,TRUE,FALSE,TRUE,1405,mankato,minnesota,Mankato,College,1
+kansas wesleyan university,Kansas Wesleyan University,TRUE,TRUE,FALSE,FALSE,1406,salina,kansas,Salina,University,1
+milwaukee institute of art  design,Milwaukee Institute of Art & Design,TRUE,FALSE,FALSE,FALSE,1407,,,Milwaukee,Art/Design,0.9705882353
+columbia basin college,Columbia Basin College,TRUE,TRUE,FALSE,FALSE,1408,pasco,washington,Pasco,College,1
+schreiner university,Schreiner University,TRUE,FALSE,TRUE,FALSE,1409,kerrville,,Kerrville,University,1
+waldorf university,Waldorf University,FALSE,TRUE,TRUE,TRUE,1411,forest city,iowa,Forest City,University,1
+paine college,Paine College,TRUE,FALSE,FALSE,FALSE,1412,,,Augusta,College,1
+defiance college,Defiance College,TRUE,TRUE,FALSE,TRUE,1413,defiance,ohio,Defiance,College,1
+suny buffalo state university,Buffalo State University,FALSE,FALSE,TRUE,FALSE,1414,new york,,Buffalo,University,0.9056603774
+newschool of architecture and design,NewSchool of Architecture and Design,FALSE,TRUE,FALSE,FALSE,1415,san diego,california,San Diego,Art/Design,1
+siena heights university,Siena Heights University,TRUE,TRUE,TRUE,TRUE,1416,adrian,michigan,Adrian,University,1
+mount aloysius college,Mount Aloysius College,TRUE,TRUE,TRUE,TRUE,1417,cresson,pennsylvania,Cresson,College,1
+university of montana western,The University of Montana Western,FALSE,FALSE,FALSE,TRUE,1418,,,Dillon,University,1
+hope international university,Hope International University,TRUE,TRUE,FALSE,FALSE,1419,fullerton,california,Fullerton,University,1
+university of maine at presque isle,University of Maine at Presque Isle,FALSE,FALSE,TRUE,FALSE,1420,presque isle,,Presque Isle,University,1
+university of western states,University of Western States,TRUE,FALSE,TRUE,TRUE,1421,portland,,Portland,University,1
+united states sports university,United States Sports University,FALSE,FALSE,FALSE,TRUE,1422,,,Daphne,University,1
+ohio christian university,Ohio Christian University,TRUE,TRUE,FALSE,TRUE,1423,circleville,ohio,Circleville,University,1
+northwestern oklahoma state university,Northwestern Oklahoma State University,TRUE,TRUE,TRUE,FALSE,1424,alva,oklahoma,Alva,University,1
+north central university,North Central University,TRUE,TRUE,FALSE,FALSE,1425,minneapolis,minnesota,Minneapolis,University,1
+howard payne university,Howard Payne University,TRUE,FALSE,FALSE,FALSE,1426,,,Brownwood,University,1
+holy family university,Holy Family University,TRUE,TRUE,TRUE,FALSE,1427,philadelphia,pennsylvania,Philadelphia,University,1
+ozark christian college,Ozark Christian College,TRUE,FALSE,FALSE,TRUE,1428,,,Joplin,College,1
+saint elizabeth university,Saint Elizabeth University,FALSE,FALSE,FALSE,TRUE,1429,,,Morristown,University,1
+university of northwestern ohio,University of Northwestern Ohio,TRUE,TRUE,FALSE,TRUE,1432,lima,ohio,Lima,University,1
+cairn university,Cairn University,FALSE,FALSE,FALSE,TRUE,1433,,,Langhorne,University,1
+nebraska methodist college,Nebraska Methodist College,TRUE,FALSE,FALSE,FALSE,1434,,,Omaha,College,1
+culver stockton college,Culver-Stockton College,TRUE,TRUE,TRUE,TRUE,1435,missouri mo,missouri,Canton,College,0.9565217391
+college of coastal georgia,College of Coastal Georgia,TRUE,TRUE,TRUE,FALSE,1436,brunswick,georgia,Brunswick,College,1
+toccoa falls college,Toccoa Falls College,TRUE,FALSE,FALSE,TRUE,1437,,,Toccoa Falls,College,1
+briar cliff university,Briar Cliff University,TRUE,TRUE,FALSE,TRUE,1438,sioux city,iowa,Sioux City,University,1
+the kings college,The King's College,TRUE,FALSE,FALSE,TRUE,1439,,,New York City,College,0.9714285714
+university of health sciences and pharmacy,University of Health Sciences and Pharmacy in St. Louis,FALSE,FALSE,TRUE,FALSE,1440,st louis,,St. Louis,Medical/Health Sciences,0.8659793814
+university of mobile,University of Mobile,TRUE,TRUE,FALSE,TRUE,1441,mobile,alabama,Mobile,University,1
+university of mount olive,University of Mount Olive,TRUE,TRUE,FALSE,FALSE,1443,mount olive,north carolina,Mount Olive,University,1
+dominican university new york,Dominican University New York,FALSE,TRUE,FALSE,FALSE,1445,orangeburg,new york,Orangeburg,University,1
+southern college of optometry,Southern College of Optometry,TRUE,TRUE,FALSE,FALSE,1446,memphis,tennessee,Memphis,College,1
+franklin college,Franklin College,FALSE,FALSE,TRUE,TRUE,1447,franklin,,Franklin,College,1
+pacifica graduate institute,Pacifica Graduate Institute,TRUE,FALSE,FALSE,FALSE,1448,,,Carpinteria,Institute,1
+roseman university of health sciences,Roseman University of Health Sciences,TRUE,FALSE,FALSE,FALSE,1449,,,Henderson,Medical/Health Sciences,1
+west virginia university parkersburg,West Virginia University at Parkersburg,TRUE,TRUE,FALSE,FALSE,1450,parkersburg,west virginia,Parkersburg,University,0.96
+maranatha baptist university,Maranatha Baptist University,FALSE,FALSE,FALSE,TRUE,1451,,,Watertown,University,1
+touro university california,Touro University California,TRUE,FALSE,TRUE,TRUE,1452,vallejo,,Vallejo,University,1
+missouri baptist university,Missouri Baptist University,TRUE,TRUE,TRUE,TRUE,1453,saint louis,missouri,St. Louis,University,1
+louisiana christian university,Louisiana Christian University,FALSE,TRUE,FALSE,FALSE,1454,pineville,louisiana,Pineville,University,1
+university of rio grande,University of Rio Grande,TRUE,TRUE,FALSE,FALSE,1455,rio grande,ohio,Rio Grande,University,1
+corban university,Corban University,TRUE,TRUE,TRUE,TRUE,1456,salem,oregon,Salem,University,1
+silicon valley university,University of Silicon Valley,TRUE,TRUE,FALSE,FALSE,1457,san jose,california,San Jose,University,0.9433962264
+clarkson college,Clarkson College,TRUE,FALSE,FALSE,FALSE,1458,,,Omaha,College,1
+northwest florida state college,Northwest Florida State College,TRUE,FALSE,FALSE,TRUE,1459,,,Niceville,College,1
+university of saint mary,University of Saint Mary,TRUE,FALSE,FALSE,TRUE,1460,,,Leavenworth,University,1
+st andrews university,St Andrews University,TRUE,FALSE,FALSE,TRUE,1461,,,Laurinburg,University,1
+paul quinn college,Paul Quinn College,TRUE,FALSE,FALSE,FALSE,1462,,,Dallas,College,1
+southern virginia university,Southern Virginia University,TRUE,FALSE,FALSE,FALSE,1463,,,Buena Vista,University,1
+thiel college,Thiel College,TRUE,TRUE,FALSE,FALSE,1465,greenville,pennsylvania,Greenville,College,1
+miles college,Miles College,TRUE,FALSE,TRUE,FALSE,1466,fairfield,,Fairfield,College,1
+olivet university,The University of Olivet,TRUE,TRUE,FALSE,TRUE,1467,anza,california,Olivet,University,1
+tabor college,Tabor College,TRUE,FALSE,TRUE,TRUE,1468,hillsboro,,Hillsboro,College,1
+martin luther college,Martin Luther College,TRUE,TRUE,FALSE,TRUE,1470,new ulm,minnesota,New Ulm,College,1
+university of providence,University of Providence,FALSE,TRUE,FALSE,FALSE,1471,great falls,montana,Great Falls,University,1
+brescia university,Brescia University,TRUE,TRUE,FALSE,FALSE,1472,owensboro,kentucky,Owensboro,University,1
+east georgia state college,East Georgia State College,FALSE,FALSE,TRUE,TRUE,1473,swainsboro,,Swainsboro,College,1
+multnomah university,Multnomah University,TRUE,TRUE,FALSE,FALSE,1474,portland,oregon,Portland,University,1
+cleary university,Cleary University,TRUE,FALSE,TRUE,TRUE,1475,howell,,Howell,University,1
+la roche university,La Roche University,TRUE,TRUE,TRUE,TRUE,1476,pittsburgh,pennsylvania,Pittsburgh,University,1
+dunwoody college of technology,Dunwoody College of Technology,TRUE,TRUE,FALSE,TRUE,1478,minneapolis,minnesota,Minneapolis,College,1
+cumberland university,Cumberland University,TRUE,TRUE,TRUE,TRUE,1479,lebanon,tennessee,Lebanon,University,1
+montserrat college of art,Montserrat College of Art,TRUE,TRUE,TRUE,TRUE,1480,beverly,massachusetts,Beverly,Art/Design,1
+eureka college,Eureka College,TRUE,TRUE,TRUE,TRUE,1481,eureka,illinois,Eureka,College,1
+kentucky wesleyan college,Kentucky Wesleyan College,TRUE,FALSE,FALSE,FALSE,1482,,,Owensboro,College,1
+university of saint francis,University of Saint Francis,TRUE,FALSE,TRUE,FALSE,1483,fort wayne,,Fort Wayne,University,1
+holy cross college,Holy Cross College,TRUE,TRUE,TRUE,TRUE,1484,notre dame,indiana,Notre Dame,College,1
+missouri valley college,Missouri Valley College,TRUE,FALSE,TRUE,TRUE,1485,marshall,,Marshall,College,1
+oklahoma panhandle state university,Oklahoma Panhandle State University,TRUE,TRUE,TRUE,TRUE,1486,goodwell,oklahoma,Goodwell,University,1
+north greenville university,North Greenville University,TRUE,TRUE,FALSE,TRUE,1490,greer,,Tigerville,University,1
+johnson university,Johnson University,FALSE,FALSE,TRUE,TRUE,1491,knoxville,,Knoxville,University,1
+union institute  university,Union Institute & University,TRUE,FALSE,TRUE,FALSE,1493,sacramento,,Cincinnati,University,0.962962963
+midway university,Midway University,TRUE,TRUE,TRUE,TRUE,1494,midway,kentucky,Midway,University,1
+amberton university,Amberton University,TRUE,FALSE,FALSE,FALSE,1495,,,Garland,University,1
+livingstone college,Livingstone College,TRUE,FALSE,FALSE,FALSE,1496,,,Salisbury,College,1
+lemoyneowen college,LeMoyne-Owen College,TRUE,FALSE,TRUE,FALSE,1499,memphis,,Memphis,College,0.9743589744
+keystone college,Keystone College,TRUE,TRUE,FALSE,FALSE,1501,la plume,pennsylvania,La Plume,College,1
+lane college,Lane College,TRUE,FALSE,FALSE,FALSE,1502,,,Jackson,College,1
+marshall b ketchum university,Marshall B. Ketchum University,TRUE,FALSE,FALSE,FALSE,1503,,,Fullerton,University,0.9830508475
+alliance university,Alliance University,FALSE,FALSE,TRUE,TRUE,1504,new york,,New York City,University,1
+brazosport college,Brazosport College,TRUE,FALSE,FALSE,FALSE,1505,,,Lake Jackson,College,1
+warner university,Warner University,FALSE,FALSE,FALSE,TRUE,1507,,,Lake Wales,University,1
+young harris college,Young Harris College,TRUE,FALSE,FALSE,TRUE,1508,,,Young Harris,College,1
+bethany college,Bethany College,TRUE,FALSE,FALSE,FALSE,1509,,,Bethany,College,1
+cottey college,Cottey College,TRUE,FALSE,TRUE,TRUE,1510,nevada,,Nevada,College,1
+mercy college of health sciences,Mercy College of Health Sciences,TRUE,FALSE,FALSE,FALSE,1511,,,Des Moines,Medical/Health Sciences,1
+lake erie college,Lake Erie College,TRUE,TRUE,TRUE,TRUE,1513,painesville,ohio,Painesville,College,1
+midland university,Midland University,TRUE,TRUE,FALSE,TRUE,1515,fremont,nebraska,Fremont,University,1
+beacon college,Beacon College,TRUE,FALSE,FALSE,FALSE,1518,,,Leesburg,College,1
+st thomas aquinas college,St. Thomas Aquinas College,TRUE,TRUE,TRUE,TRUE,1519,sparkill,new york,Sparkill,College,0.9803921569
+mayville state university,Mayville State University,TRUE,TRUE,TRUE,FALSE,1522,mayville,north dakota,Mayville,University,1
+mount marty university,Mount Marty University,FALSE,TRUE,FALSE,TRUE,1523,yankton,south dakota,Yankton,University,1
+webber international university,Webber International University,TRUE,FALSE,TRUE,TRUE,1524,babson park,,Babson Park,University,1
+vermont college of fine arts,Vermont College of Fine Arts,TRUE,FALSE,FALSE,FALSE,1525,,,Montpelier,College,1
+monmouth college,Monmouth College,FALSE,TRUE,TRUE,TRUE,1529,monmouth,illinois,Monmouth,College,1
+mitchell college,Mitchell College,TRUE,TRUE,FALSE,TRUE,1530,new london,connecticut,New London,College,1
+humphreys university,Humphreys University,TRUE,FALSE,FALSE,TRUE,1532,,,Stockton,University,1
+pacific oaks college,Pacific Oaks College,FALSE,TRUE,FALSE,TRUE,1533,chicago,illinois,Pasadena,College,1
+morris college,Morris College,TRUE,FALSE,FALSE,FALSE,1534,,,Sumter,College,1
+baptist university of florida,Baptist University of Florida,FALSE,TRUE,FALSE,TRUE,1535,graceville,florida,Graceville,University,1
+baruch college cuny,"Baruch College, CUNY",FALSE,TRUE,FALSE,FALSE,1536,new york,new york,New York City,College,0.9743589744
+illinois college of optometry,Illinois College of Optometry,TRUE,FALSE,FALSE,FALSE,1537,,,Chicago,College,1
+greensboro college,Greensboro College,TRUE,TRUE,FALSE,TRUE,1538,greesboro,north carolina,Greensboro,College,1
+simpson university,Simpson University,TRUE,TRUE,TRUE,TRUE,1540,redding,california,Redding,University,1
+hodges university,Hodges University,TRUE,FALSE,FALSE,FALSE,1542,,,Fort Myers,University,1
+new york college of podiatric medicine,New York College of Podiatric Medicine,TRUE,FALSE,FALSE,FALSE,1543,,,New York City,College,1
+fisher college,Fisher College,TRUE,TRUE,TRUE,TRUE,1544,boston,massachusetts,Boston,College,1
+brewtonparker college,Brewton-Parker College,TRUE,TRUE,FALSE,TRUE,1546,mount vernon,georgia,Mount Vernon,College,0.976744186
+principia college,Principia College,TRUE,TRUE,TRUE,FALSE,1547,elsah,illinois,Elsah,College,1
+rust college,Rust College,TRUE,FALSE,FALSE,FALSE,1548,,,Holly Springs,College,1
+bethel university tennessee,"Bethel University, Tennessee",FALSE,FALSE,TRUE,TRUE,1549,mckenzie,,McKenzie,University,0.9818181818
+goldeybeacom college,Goldey-Beacom College,TRUE,TRUE,TRUE,TRUE,1550,wilmington,delaware,Wilmington,College,0.9756097561
+art academy of cincinnati,Art Academy of Cincinnati,FALSE,FALSE,FALSE,TRUE,1551,,,Cincinnati,Other/Specialized,1
+alice lloyd college,Alice Lloyd College,TRUE,FALSE,FALSE,FALSE,1552,,,Pippa Passes,College,1
+hanniballagrange university,Hannibal-LaGrange University,FALSE,TRUE,TRUE,TRUE,1553,hannibal,missouri,Hannibal,University,0.9818181818
+pennsylvania college of art  design,Pennsylvania College of Art and Design,TRUE,FALSE,FALSE,TRUE,1554,,,Lancaster,Art/Design,0.9444444444
+university of the west,University of the West,FALSE,TRUE,FALSE,FALSE,1555,rosemead,california,Rosemead,University,1
+new england college of optometry,New England College of Optometry,TRUE,TRUE,FALSE,TRUE,1556,boston,massachusetts,Boston,College,1
+calumet college of st joseph,Calumet College of St. Joseph,TRUE,TRUE,TRUE,TRUE,1557,whiting,indiana,Whiting,College,0.9824561404
+the university of tennessee southern,The University of Tennessee Southern,TRUE,FALSE,TRUE,FALSE,1558,pulaski,,Pulaski,University,1
+centralia college,Centralia College,TRUE,TRUE,TRUE,FALSE,1559,centralia college,washington,Centralia,College,1
+oakland city university,Oakland City University,TRUE,FALSE,FALSE,TRUE,1560,,,Oakland City,University,1
+metropolitan college of new york,Metropolitan College of New York,TRUE,TRUE,TRUE,FALSE,1562,new york,new york,New York City,College,1
+allen university,Allen University,TRUE,FALSE,FALSE,FALSE,1563,,,Columbia,University,1
+peirce college,Peirce College,TRUE,TRUE,FALSE,FALSE,1564,philadelphia,pennsylvania,Philadelphia,College,1
+south georgia state college  douglas,South Georgia State College,TRUE,FALSE,FALSE,FALSE,1565,,,Douglas,College,0.8709677419
+midamerica christian university,Mid-America Christian University,TRUE,TRUE,FALSE,TRUE,1566,oklahoma city,oklahoma,Oklahoma City,University,0.9841269841
+graduate center cuny the,"The Graduate Center, CUNY",FALSE,TRUE,FALSE,FALSE,1567,new york,new york,New York City,Other/Specialized,0.9795918367
+university of maine at machias,University of Maine at Machias,FALSE,TRUE,FALSE,FALSE,1568,machias,maine,Machias,University,1
+williams baptist university,Williams Baptist University,FALSE,FALSE,TRUE,TRUE,1570,walnut ridge,,Walnut Ridge,University,1
+washington adventist university,Washington Adventist University,TRUE,TRUE,TRUE,TRUE,1572,takoma park,maryland,Takoma Park,University,1
+truett mcconnell university,Truett McConnell University,FALSE,FALSE,FALSE,TRUE,1573,,,Cleveland,University,1
+kettering college,Kettering College,TRUE,FALSE,FALSE,FALSE,1574,,,Kettering,College,1
+blackburn college,Blackburn College,TRUE,FALSE,FALSE,TRUE,1575,,,Carlinville,College,1
+bacone college,Bacone College,TRUE,FALSE,FALSE,FALSE,1577,,,Muskogee,College,1
+laguna college of art and design,Laguna College of Art and Design,FALSE,TRUE,FALSE,TRUE,1579,laguna beach,california,Laguna Beach,Art/Design,1
+davis and elkins college,Davis & Elkins College,TRUE,TRUE,FALSE,FALSE,1580,elkins,west virginia,Elkins,College,0.9130434783
+tennessee wesleyan university,Tennessee Wesleyan University,FALSE,FALSE,FALSE,TRUE,1581,,,Athens,University,1
+northern new mexico college,Northern New Mexico College,FALSE,TRUE,FALSE,TRUE,1582,espanola,new mexico,Espanola,College,1
+villa maria college,Villa Maria College,FALSE,FALSE,TRUE,FALSE,1583,buffalo,,Buffalo,College,1
+the school of architecture,The School of Architecture,TRUE,FALSE,FALSE,FALSE,1585,,,Paradise Valley,Art/Design,1
+emmaus university,Emmaus University,TRUE,FALSE,FALSE,FALSE,1586,,,Dubuque,University,1
+barclay college,Barclay College,TRUE,FALSE,FALSE,TRUE,1587,,,Haviland,College,1
+university of hawaii west oahu,University of Hawaii-West Oahu,TRUE,TRUE,FALSE,FALSE,1588,kapolei,hawaii,Kapolei,University,1
+manhattan christian college,Manhattan Christian College,TRUE,TRUE,FALSE,FALSE,1589,manhattan,kansas,Manhattan,College,1
+florida college,Florida College,TRUE,FALSE,FALSE,TRUE,1590,,,Temple Terrace,College,1
+dallas christian college,Dallas Christian College,TRUE,FALSE,FALSE,FALSE,1591,,,Dallas,College,1
+mount carmel college of nursing,Mount Carmel College of Nursing,TRUE,FALSE,FALSE,FALSE,1592,,,Columbus,Medical/Health Sciences,1
+central christian college of kansas,Central Christian College of Kansas,FALSE,FALSE,TRUE,TRUE,1593,mcpherson,,McPherson,College,1
+university of valley forge,University of Valley Forge,FALSE,FALSE,FALSE,TRUE,1594,,,Phoenixville,University,1
+trinity collegeflorida,Trinity College of Florida,TRUE,FALSE,FALSE,FALSE,1596,,,Trinity,College,0.9166666667
+allen college,Allen College,TRUE,FALSE,FALSE,FALSE,1597,,,Waterloo,College,1
+universiry of alaska southeast,University of Alaska Southeast,TRUE,FALSE,FALSE,FALSE,1599,,,Juneau,University,0.9666666667
+bryn athyn college,Bryn Athyn College,TRUE,TRUE,FALSE,TRUE,1600,bryn athyn,pennsylvania,Bryn Athyn,College,1
+the wright institute,The Wright Institute,FALSE,TRUE,FALSE,FALSE,1601,berkeley,,Berkeley,Institute,1
+thomas university,Thomas University,TRUE,TRUE,FALSE,TRUE,1602,thomasville,georgia,Thomasville,University,1
+boston graduate school of psychoanalysis,Boston Graduate School of Psychoanalysis,TRUE,TRUE,FALSE,FALSE,1603,brookline,massachusetts,Brookline,Other/Specialized,1
+arkansas baptist college,Arkansas Baptist College,TRUE,FALSE,TRUE,FALSE,1604,arkansas,,Little Rock,College,1
+salem university,Salem University,FALSE,FALSE,TRUE,TRUE,1605,salem,,Salem,University,1
+carolina university,Carolina University,FALSE,TRUE,FALSE,TRUE,1607,winstonsalem,north carolina,Winston Salem,University,1
+trocaire college,Trocaire College,TRUE,FALSE,FALSE,FALSE,1609,,,Buffalo,College,1
+mercy college of ohio,Mercy College of Ohio,TRUE,FALSE,FALSE,FALSE,1610,,,Toledo,College,1
+sofia university,Sofia University,TRUE,TRUE,TRUE,TRUE,1611,palo alto,california,Palo Alto,University,1
+gratz college,Gratz College,TRUE,TRUE,FALSE,FALSE,1612,melrose park,pennsylvania,Melrose Park,College,1
+central baptist college,Central Baptist College,TRUE,FALSE,FALSE,FALSE,1613,,,Conway,College,1
+welch college,Welch College,TRUE,FALSE,FALSE,FALSE,1614,,,Gallatin,College,1
+john paul the great catholic university,John Paul the Great Catholic University,TRUE,TRUE,FALSE,TRUE,1615,escondido,california,Escondido,University,1
+adler graduate school,Adler Graduate School,TRUE,TRUE,FALSE,FALSE,1616,minnetonka,minnesota,Minnetonka,Other/Specialized,1
+rocky mountain university of health professionals,Rocky Mountain University of Health Professions,TRUE,FALSE,FALSE,FALSE,1617,,,Provo,University,0.9791666667
+san diego christian college,San Diego Christian College,TRUE,TRUE,FALSE,TRUE,1619,santee,california,Santee,College,1
+point university,Point University,TRUE,FALSE,FALSE,TRUE,1621,,,West Point,University,1
+university of the southwest,University of the Southwest,TRUE,TRUE,TRUE,TRUE,1622,hobbs,new mexico,Hobbs,University,1
+saint augustines college,Saint Augustine College,TRUE,FALSE,FALSE,FALSE,1623,,,Chicago,College,0.9787234043
+rand school of public policy,RAND School of Public Policy,FALSE,TRUE,FALSE,FALSE,1625,santa monica,california,Santa Monica,Other/Specialized,1
+united states university,United States University,TRUE,TRUE,FALSE,TRUE,1627,national city,california,San Diego,University,1
+donnelly college,Donnelly College,TRUE,FALSE,FALSE,FALSE,1629,,,Kansas City,College,1
+thomas more college of liberal arts,Thomas More College of Liberal Arts,TRUE,FALSE,FALSE,FALSE,1630,,,Merrimack,College,1
+five towns college,Five Towns College,TRUE,TRUE,TRUE,FALSE,1631,dix hills,new york,Dix Hills,College,1
+the kings university,The King's University,TRUE,FALSE,FALSE,FALSE,1634,,,Southlake,University,0.9756097561
+atlanta metropolitan state college,Atlanta Metropolitan State College,FALSE,TRUE,FALSE,FALSE,1635,atlanta,georgia,Atlanta,College,1
+bay state college,Bay State College,TRUE,FALSE,TRUE,FALSE,1638,boston,,Boston,College,1
+michigan school of psychology,Michigan School of Psychology,FALSE,FALSE,TRUE,TRUE,1641,farmington hills,,Farmington Hills,Other/Specialized,1
+calvary university,Calvary University,FALSE,FALSE,TRUE,TRUE,1642,kansas city,,Kansas City,University,1
+eastwest university,East-West University,TRUE,FALSE,FALSE,FALSE,1643,,,Chicago,University,0.9743589744
+central christian college of the bible,Central Christian College of the Bible,TRUE,FALSE,TRUE,TRUE,1644,moberly,,Moberly,College,1
+criswell college,Criswell College,TRUE,FALSE,FALSE,TRUE,1645,,,Dallas,College,1
+kuyper college,Kuyper College,TRUE,TRUE,TRUE,TRUE,1648,grand rapids,michigan,Grand Rapids,College,1
+appalachian college of pharmacy,Appalachian College of Pharmacy,TRUE,FALSE,FALSE,FALSE,1651,,,Oakwood,College,1
+davis college,Davis College,TRUE,FALSE,FALSE,FALSE,1655,,,Johnson City,College,1
+san joaquin college of law,San Joaquin College of Law,TRUE,FALSE,FALSE,FALSE,1656,,,Clovis,Law School,1
+great lakes christian college,Great Lakes Christian College,TRUE,FALSE,FALSE,FALSE,1658,,,Lansing,College,1
+aquinas collegetennessee,"Aquinas College, Tennessee",TRUE,FALSE,FALSE,FALSE,1660,,,Nashville,College,0.96
+dharma realm buddhist university,Dharma Realm Buddhist University,TRUE,FALSE,FALSE,TRUE,1661,,,Ukiah,University,1
+john jay college of criminal justice,John Jay College of Criminal Justice,TRUE,FALSE,FALSE,FALSE,1662,,,New York City,College,1
+afi conservatory american film institute,American Film Institute Conservatory,FALSE,TRUE,FALSE,FALSE,1663,los angeles,california,Los Angeles,Art/Design,0.9473684211
+lakeview college of nursing,Lakeview College of Nursing,TRUE,FALSE,FALSE,FALSE,1666,,,Danville,Medical/Health Sciences,1
+midatlantic christian university,Mid-Atlantic Christian University,TRUE,TRUE,FALSE,TRUE,1669,elizabeth city,north carolina,Elizabeth City,University,0.9846153846
+goldfarb school of nursing at barnesjewsih college,Goldfarb School of Nursing at Barnes-Jewish College,TRUE,FALSE,FALSE,FALSE,1670,,,St. Louis,Medical/Health Sciences,0.9702970297
+heritage christian university,Heritage Christian University,TRUE,FALSE,FALSE,TRUE,1671,,,Florence,University,1
+cabarrus college of health sciences,Cabarrus College of Health Sciences,TRUE,FALSE,FALSE,FALSE,1672,,,Concord,Medical/Health Sciences,1
+jamestown business college,Jamestown Business College,TRUE,FALSE,FALSE,FALSE,1674,,,Jamestown,Business School,1
+southwestern christian university,Southwestern Christian University,TRUE,TRUE,FALSE,FALSE,1676,bethany,oklahoma,Bethany,University,1
+arlington baptist university,Arlington Baptist University,TRUE,FALSE,FALSE,FALSE,1677,,,Arlington,University,1
+mission university,Mission University,FALSE,FALSE,FALSE,TRUE,1680,,,Springfield,University,1
+university of alaska anchorage,University of Alaska Anchorage,TRUE,TRUE,FALSE,TRUE,1682,anchorage,alaska,Anchorage,University,1
+indiana university fort wayne,Indiana University Fort Wayne,FALSE,FALSE,TRUE,FALSE,1683,fort wayne,,Fort Wayne,University,1
+pillar college,Pillar College,TRUE,TRUE,FALSE,FALSE,1686,newark,new jersey,Newark,College,1
+won institute of graduate studies,WON Institute of Graduate Studies,TRUE,FALSE,FALSE,FALSE,1687,,,Warminster,Institute,1
+university of west los angeles,The University of West Los Angeles,FALSE,FALSE,TRUE,TRUE,1689,inglewood,,Inglewood,University,1
+boricua college,Boricua College,TRUE,FALSE,FALSE,FALSE,1690,,,New York City,College,1
+richmont graduate university,Richmont Graduate University,TRUE,FALSE,FALSE,FALSE,1691,,,Chattanooga,University,1
+westfield state university,Westfield State University,FALSE,TRUE,FALSE,TRUE,1693,westfield,,Westfield,University,1
+ecclesia college,Ecclesia College,TRUE,TRUE,TRUE,TRUE,1695,springdale,arkansas,Springdale,College,1
+trinity college of nursing  health sciences,Trinity College of Nursing & Health Sciences,TRUE,FALSE,FALSE,FALSE,1696,,,Rock Island,Medical/Health Sciences,0.976744186
+new hope christian college  hawaii,New Hope Christian College,TRUE,FALSE,FALSE,FALSE,1697,,,Eugene,College,0.8813559322
+city university of new yorkyork college,"York College, City University of New York",TRUE,FALSE,FALSE,FALSE,1700,,,Jamaica,University,0.975
+crowleys ridge college,Crowley's Ridge College,TRUE,FALSE,FALSE,FALSE,1701,,,Paragould,College,0.9777777778
+florida memorial university,Florida Memorial University,TRUE,FALSE,TRUE,TRUE,1703,miami gardens,,Miami Gardens,University,1
+st louis christian college,St. Louis Christian College,TRUE,FALSE,FALSE,FALSE,1705,,,Florissant,College,0.9811320755
+providence christian college,Providence Christian College,FALSE,TRUE,FALSE,FALSE,1706,pasadena,california,Pasadena,College,1
+baptist university of the americas,Baptist University of the Americas,TRUE,FALSE,FALSE,FALSE,1708,,,San Antonio,University,1
+good samaritan college of nursing  health science,Good Samaritan College of Nursing and Health Science,TRUE,FALSE,FALSE,FALSE,1709,,,Cincinnati,Medical/Health Sciences,0.96
+bethesda university,Bethesda University,FALSE,FALSE,FALSE,TRUE,1711,,,Anaheim,University,1
+southeastern baptist college,Southeastern Baptist College,TRUE,FALSE,FALSE,FALSE,1712,,,Laurel,College,1
+university of maine at farmington,University of Maine at Farmington,FALSE,FALSE,TRUE,FALSE,1713,farmington,,Farmington,University,1
+college of staten island cuny,College of Staten Island,FALSE,TRUE,FALSE,FALSE,1716,staten island,new york,Staten Island,College,0.9056603774
+cuny school of law,CUNY School of Law,TRUE,FALSE,FALSE,FALSE,1717,,,Long Island City,Law School,1
+medgar evers college,Medgar Evers College,FALSE,FALSE,FALSE,TRUE,1718,,,Brooklyn,College,1
+antioch university los angeles,Antioch University Los Angeles,TRUE,TRUE,FALSE,FALSE,Un,culver city,california,Culver City,University,1
+antioch university new england,Antioch University New England,TRUE,FALSE,FALSE,TRUE,Un,,,Keene,University,1
+antioch university santa barbara,Antioch University Santa Barbara,TRUE,TRUE,FALSE,FALSE,Un,santa barbara,california,Santa Barbara,University,1
+antioch universityseattle,Antioch University Seattle,TRUE,FALSE,FALSE,FALSE,Un,,,Seattle,University,0.9803921569
